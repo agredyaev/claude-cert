@@ -14,7 +14,7 @@ Scenario judgment, official Foundation case transfer, hands-on labs, and Profess
 {
   "foundation": {
     "scenario_pct": 100.0,
-    "decision_stem_pct": 96.7
+    "decision_stem_pct": 96.3
   },
   "professional": {
     "scenario_pct": 98.3,

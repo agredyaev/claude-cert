@@ -27,7 +27,7 @@
       },
       {
         "letter": "D",
-        "text": "updatedToolOutput, because it replaces output for all tools (built‑in and MCP) in the PostToolUse hook, while updatedMCPToolOutput only works for MCP tools.",
+        "text": "updatedToolOutput; it is the current cross-tool replacement field, whereas updatedMCPToolOutput is limited to MCP tool output.",
         "correct": true,
         "explanation": "According to Anthropic's Agent SDK documentation, updatedToolOutput is the recommended field for true data normalization within PostToolUse hooks. It completely replaces the original tool result for both MCP and built-in tools (e.g., Bash, WebFetch, Read), ensuring a consistent, canonical shape. This approach saves tokens, reduces errors, and is key for unifying output normalization across all tool types."
       }
@@ -237,25 +237,25 @@
     "options": [
       {
         "letter": "A",
-        "text": "Dynamic orchestration should be adopted anyway, since it always produces better brand-tone results than any fixed check order can ever achieve.",
+        "text": "Use dynamic orchestration so the pipeline can choose a different checker order for different descriptions, even though both checks still run on every item.",
         "correct": false,
         "explanation": "This is overstated and unsupported by the research. Dynamic orchestration is useful for complex tasks where subtasks cannot be predicted in advance, but it does not automatically produce better brand-tone results. For a fixed, predictable sequence, prompt chaining can improve accuracy by allowing Claude to focus on one subtask at a time, and a dynamic orchestrator would add unnecessary complexity."
       },
       {
         "letter": "B",
-        "text": "Because both checks always run in the same fixed order regardless of content, a prompt chain already handles this predictably; introducing a dynamic orchestrator adds unnecessary complexity and latency without improving the outcome.",
+        "text": "Keep a fixed prompt chain: both checks run in the same known order, so dynamic orchestration adds coordination cost without a requirement that justifies it.",
         "correct": true,
         "explanation": "Anthropic's guidance recommends prompt chaining for tasks that can be cleanly decomposed into fixed, sequential subtasks. In this pipeline, the brand-tone check and profanity filter always run in a predetermined order, so the sequence is predictable and does not require runtime decision-making. Replacing that with an orchestrator-workers pattern would add orchestration overhead and latency without meaningful benefit, since the subtasks are not dynamic or path-dependent."
       },
       {
         "letter": "C",
-        "text": "The profanity filter cannot function correctly unless it always runs before the tone checker in every possible pipeline design imaginable.",
+        "text": "Merge the tone and profanity checks into one prompt, because related checks should share a single model call whenever possible.",
         "correct": false,
         "explanation": "There is no documentation-backed universal rule requiring the profanity filter to run before the tone checker in every pipeline. The current pipeline runs the tone checker first and then the profanity filter, and a fixed order can be perfectly valid. This option invents an absolute dependency that is not supported by Anthropic's guidance."
       },
       {
         "letter": "D",
-        "text": "A dynamic orchestrator is necessary because product descriptions vary in length, something a fixed chain is fundamentally unable to accommodate.",
+        "text": "Use a dynamic orchestrator because variable description content is enough to justify choosing the checker order at runtime.",
         "correct": false,
         "explanation": "Prompt chaining passes outputs from one step to the next and is not limited by variable input length. Variation in description length does not make the subtasks unpredictable or require dynamic orchestration. Dynamic orchestration is justified when the subtasks themselves cannot be determined in advance, not simply because input text length varies."
       }
@@ -357,7 +357,7 @@
       },
       {
         "letter": "B",
-        "text": "It is unsafe, because each hook runs only when its matched tool is invoked, but nothing guarantees that get_customer is invoked before process_refund. The model could skip the prerequisite tool entirely, causing the process_refund hook to read a file that may not exist or contain valid data.",
+        "text": "Unsafe. Matchers decide which hook runs for a tool call; they do not force get_customer to run before process_refund, so the prerequisite can be skipped.",
         "correct": true,
         "explanation": "The hook mechanism only ensures that a hook fires when its tool is called; it does not enforce that get_customer is called first. Without a programmatic gate, the model might directly call process_refund, leading to a missing or stale file. Anthropic's certification guidance emphasizes implementing programmatic prerequisites or hooks that block downstream calls until prerequisite steps complete, rather than relying on prompt engineering or implicit ordering."
       },
@@ -661,7 +661,7 @@
       },
       {
         "letter": "B",
-        "text": "Have the coordinator assess each ticket's complexity by running a dedicated lightweight classification prompt that returns a structured JSON object with fields like complexity (e.g., low, medium, high) and required_subagents, then dynamically invoke only the subagents listed in that output.",
+        "text": "Classify each ticket's complexity into a structured list of required subagents, then have the coordinator invoke only those workers.",
         "correct": true,
         "explanation": "This directly addresses how to measure complexity on the coordinator: use a structured prompt contract that scores complexity and lists required subagents. Anthropic guidance recommends defining explicit output formats (e.g., JSON fields for severity, recommended owner, and similar) and using lightweight models like Claude Haiku for triage. The coordinator consumes this JSON and invokes only the listed subagents, avoiding the full five-subagent pipeline for simple tickets. Add few-shot examples and confidence thresholds, routing low-confidence classifications to a human review queue."
       },
@@ -863,7 +863,7 @@
       },
       {
         "letter": "D",
-        "text": "In the coordinator, but only after the web-search subagent has performed its own bounded local retries; if the transient error persists, the subagent returns control to the coordinator with a retryable flag, and the coordinator then makes the final retry or fallback decision.",
+        "text": "Let the web-search subagent perform bounded local retries; if the transient failure persists, return a retryable error to the coordinator, which chooses the final retry or fallback.",
         "correct": true,
         "explanation": "Hub-and-spoke centralizes final error-handling responsibility in the coordinator, but transient errors are best retried locally first. The web-search subagent should make a bounded number of retries (e.g., 2-3) because it has the immediate context; if the error persists, it stops and returns control to the coordinator with a retryable flag set to true, letting the orchestrator decide on further retries or fallback. This keeps recovery consistent and auditable.\n\nAnthropic’s guidance notes that web-search API requests can return HTTP 200 while embedding failures in web_search_tool_result, so the coordinator may also need content-aware handling after the local retries are exhausted."
       }
@@ -917,7 +917,7 @@
     "task_id": "1.6",
     "objective": "Design task decomposition strategies for complex workflows",
     "situation": "A team is reviewing a 60-file pull request for a payment processing service. They plan to run one agent pass per file to flag local issues, then feed all sixty per-file summaries into a second pass that looks specifically for mismatches between how modules call each other. During implementation, the second pass keeps missing a bug where one file's function signature changed but three callers in other files were not updated.",
-    "question": "What is the most likely root cause?",
+    "question": "Why is the cross-file pass missing this interface break?",
     "options": [
       {
         "letter": "A",
@@ -2589,7 +2589,7 @@
     "task_id": "1.7",
     "objective": "Manage session state, resumption, and forking",
     "situation": "A CI worker runs claude --resume <session-id> to continue a session that was created and last active on a different ephemeral build machine. The resume call returns a brand-new session with none of the prior history instead of the expected conversation.",
-    "question": "What is the most likely root cause?",
+    "question": "Why does --resume fail to restore the previous conversation on this worker?",
     "options": [
       {
         "letter": "A",
@@ -3251,9 +3251,9 @@
       },
       {
         "letter": "C",
-        "text": "Modify the PreToolUse hook to inspect the explicit verification result included in the process_refund tool call parameters, confirming that the human review expressly passed, instead of relying on a separate boolean flag that can be set incorrectly.",
+        "text": "Have the PreToolUse hook validate the authoritative human-review decision instead of trusting a separately mutable is_verified flag.",
         "correct": true,
-        "explanation": "Embedding the verification outcome as a parameter to process_refund allows the PreToolUse hook (which has access to tool inputs) to deterministically confirm the actual review result. This follows Anthropic’s recommended practice of using explicit, self-contained tool interactions to avoid reliance on decoupled, mutable global state that can be corrupted."
+        "explanation": "The failure came from trusting a mutable boolean that did not faithfully represent the human decision. The gating hook should validate the authoritative reviewer decision at the enforcement boundary before allowing the irreversible refund, rather than treating an intermediate flag as proof of approval."
       },
       {
         "letter": "D",
@@ -3859,7 +3859,7 @@
       },
       {
         "letter": "C",
-        "text": "Execute the three actions in parallel using separate, concurrent LLM calls, then aggregate the results. Justification: The subtasks are independent, so parallelization improves efficiency and follows Anthropic's recommended pattern for independent subtask execution.",
+        "text": "Run the three independent actions concurrently and aggregate the results; none needs another action's output, so sequencing only adds latency.",
         "correct": true,
         "explanation": "Anthropic recommends a Parallelization workflow when a task can be broken into independent subtasks, including the Sectioning variation where independent subtasks are run concurrently. Because the three actions (classification, sentiment extraction, summary generation) do not depend on each other, separate concurrent LLM calls can handle each consideration more efficiently, reducing latency while preserving accuracy. This is the appropriate execution pattern for fixed, independent subtasks."
       },
@@ -5075,7 +5075,7 @@
       },
       {
         "letter": "C",
-        "text": "Start by reading CLAUDE.md or AGENTS.md if they exist to gain high-level architecture context, then use Grep to locate the route handler and its imports, and read files incrementally along the call chain.",
+        "text": "Read project instructions first, locate the route handler with search, then follow imports and calls incrementally and read only the files needed along that chain.",
         "correct": true,
         "explanation": "According to Anthropic's documentation, CLAUDE.md and AGENTS.md are project context files that Claude Code reads at the start of every session, providing persistent high-level context without manual prompting. Leveraging these files first gives the architect necessary architectural overview, then using grep to pinpoint the route handler and progressively reading only relevant files keeps context usage low and targets the specific call chain efficiently. This incremental approach avoids overwhelming context with irrelevant files and aligns with recommended onboarding practices."
       },
@@ -5405,7 +5405,7 @@
     "options": [
       {
         "letter": "A",
-        "text": "When manual extended thinking is enabled, the tool_choice values {\"type\": \"any\"} and {\"type\": \"tool\", ...} are not supported; set it to {\"type\": \"auto\"} or {\"type\": \"none\"} instead. To force a tool call while still using thinking, migrate to adaptive thinking (supported on newer models), or disable manual extended thinking.",
+        "text": "Manual extended thinking does not support forced tool_choice (any or a named tool). Use auto/none, switch to adaptive thinking when forced tool use is required, or disable manual thinking.",
         "correct": true,
         "explanation": "Anthropic's documentation states that tool use with manual extended thinking (thinking: {type: \"enabled\"}) supports only tool_choice: {\"type\": \"auto\"} (the default) or tool_choice: {\"type\": \"none\"}. Attempting {\"type\": \"any\"} or {\"type\": \"tool\", ...} forces tool use and causes an error with manual extended thinking. Adaptive thinking on newer models does support forced tool use, so if forced tool calling is required, use adaptive thinking or disable manual extended thinking."
       },
@@ -6361,7 +6361,7 @@
       },
       {
         "letter": "B",
-        "text": "Rename analyze_content to a more specific name, such as summarize_pasted_text, and limit its description to pasted text only, while analyze_document handles uploaded PDFs.",
+        "text": "Rename analyze_content to a specific pasted-text name and narrow its description to pasted text; keep analyze_document scoped to uploaded PDFs.",
         "correct": true,
         "explanation": "Per CCAR-F guidance, tools must have distinct, non-overlapping descriptions to prevent model confusion. The study guide explicitly warns: \"Avoid identical or overlapping descriptions across tools.\" Renaming and scoping the tool to its specific input type eliminates overlap with the PDF-focused analyze_document, following the recommended pattern of clarifying tool boundaries."
       },
@@ -6807,7 +6807,7 @@
     "task_id": "2.1",
     "objective": "Design effective tool interfaces with clear descriptions and boundaries",
     "situation": "A team names two tools process_data and process_information, and both share the description \"Processes data provided by the user.\" The model routes roughly half of matching tasks to the wrong tool.",
-    "question": "What is the most likely root cause?",
+    "question": "What is causing the tool-routing failures?",
     "options": [
       {
         "letter": "A",
@@ -6937,7 +6937,7 @@
       },
       {
         "letter": "C",
-        "text": "A text block explaining the rejection, along with structured metadata including errorCategory: \"business\" to indicate a business rule violation and a description stating the order fell outside the 30-day return window.",
+        "text": "Return explanatory text plus structured metadata with errorCategory: \"business\" and a description that the order is outside the 30-day return window.",
         "correct": true,
         "explanation": "Per Anthropic's Claude Certification Guide, business rule violations like an order being past the return window should be communicated with a structured error response. The recommended approach includes errorCategory: \"business\", which tells the agent that the error is permanent and the request must not be retried. The plain-text description can be relayed to the customer. Although MCP tools do not provide a standard isRetryable field, the errorCategory field serves the same purpose: a business error implies that retries will never succeed, guiding the agent toward an alternative workflow."
       },
@@ -7393,7 +7393,7 @@
       },
       {
         "letter": "C",
-        "text": "Replace the three subdirectory CLAUDE.md files with one .claude/rules/testing.md file using a paths glob that matches the project's test file naming (e.g., \"**/*.test.*\" or \"**/*.spec.*\"), so the convention applies by file type across the repo rather than depending on directory structure.",
+        "text": "Move the convention to .claude/rules/testing.md with a paths glob such as **/*.test.* and **/*.spec.*, so it follows test files rather than directories.",
         "correct": true,
         "explanation": "This is the recommended approach per Anthropic's official documentation. The .claude/rules/ directory supports modular, path-scoped rules that load only when Claude interacts with matching files. By using a glob pattern tailored to your actual test file naming (e.g., **/*.test.* for projects using .test. suffixes, or **/*.spec.* for .spec. conventions), the testing conventions are automatically applied to all test files across the entire repository, regardless of their directory location. This method conserves context window tokens and ensures consistent, scalable application of rules without depending on directory hierarchy."
       },
@@ -7431,7 +7431,7 @@
       },
       {
         "letter": "C",
-        "text": "The session retains the reasoning and assumptions used while writing the code, so it tends to re-apply the same blind spots when checking its own output instead of evaluating it fresh",
+        "text": "The review inherits the implementation session's assumptions, so the same blind spots can survive instead of being challenged from a fresh context.",
         "correct": true,
         "explanation": "Because the same session already committed to an approach, it carries forward the mental model and assumptions from implementation, making it prone to confirming its own reasoning rather than critically re-examining the change the way an independent session would."
       },
@@ -7567,7 +7567,7 @@
     "task_id": "3.1",
     "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
     "situation": "In a monorepo, an engineer working exclusively on packages/web finds that Claude Code's context is cluttered at startup with CLAUDE.md content from packages/admin-dashboard and several packages/legacy-* packages. This happens because the monorepo's root CLAUDE.md file uses import statements to load all subpackage CLAUDE.md files. The engineer wants these excluded from their own sessions without affecting other teammates who might work in those packages.",
-    "question": "What should they do?",
+    "question": "Which configuration change removes the irrelevant package instructions only from this engineer's sessions?",
     "options": [
       {
         "letter": "A",
@@ -7909,7 +7909,7 @@
     "task_id": "3.2",
     "objective": "Create and configure custom slash commands and skills",
     "situation": "A project ships a shared .claude/skills/commit/SKILL.md skill that writes commit messages in a style one developer finds too terse for their own habits. The developer wants a personal richer version of that skill while continuing to invoke the same /commit slash command themselves. Teammates should continue to see the original project skill when they run /commit.",
-    "question": "What should they do?",
+    "question": "How should the developer override the shared skill for personal use without changing the project version?",
     "options": [
       {
         "letter": "A",
@@ -8571,7 +8571,7 @@
       },
       {
         "letter": "C",
-        "text": "The trailing asterisk in Bash(npm run migrate*) triggers prefix matching, so the pattern matches any command that starts with 'npm run migrate', including npm run migrate-cleanup, not just the exact npm run migrate command.",
+        "text": "The trailing * in Bash(npm run migrate*) creates a prefix match, so it also permits commands such as npm run migrate-cleanup.",
         "correct": true,
         "explanation": "Anthropic's official documentation states that Bash rules use prefix matching, not regex. The asterisk in Bash(npm run migrate*) causes the pattern to match any command that begins with \"npm run migrate\", such as npm run migrate-cleanup. To restrict the match to the exact command, drop the asterisk and specify Bash(npm run migrate) without any trailing wildcard."
       },
@@ -8745,7 +8745,7 @@
     "task_id": "3.3",
     "objective": "Apply path-specific rules for conditional convention loading",
     "situation": "A developer configured .claude/rules/db-migrations.md with paths: [\"db/migrations/**/*.sql\"], but during a session where Claude edited a migration file, the conventions in that rule do not seem to have been followed. The developer wants to confirm exactly which instruction files loaded and when, to determine whether the rule ever entered context.",
-    "question": "What should they do?",
+    "question": "Which diagnostic step best verifies whether the path-scoped rule entered context?",
     "options": [
       {
         "letter": "A",
@@ -8973,7 +8973,7 @@
     "task_id": "3.3",
     "objective": "Apply path-specific rules for conditional convention loading",
     "situation": "An engineering organization maintains ten separate repositories that should all follow the same security review checklist whenever Claude edits authentication-related code. The security team wants a single source of truth that automatically stays in sync across all ten repos without copy-pasting the rule file.",
-    "question": "What should they do?",
+    "question": "Which configuration approach gives the organization one centrally maintained rule across repositories?",
     "options": [
       {
         "letter": "A",
@@ -9277,7 +9277,7 @@
     "task_id": "3.2",
     "objective": "Create and configure custom slash commands and skills",
     "situation": "An engineer keeps pasting the same eight-step deployment checklist into chat whenever they ask Claude to help ship a release, and the same steps have started to also live as a growing section in the project's CLAUDE.md. They want the procedure available on demand without it consuming context on every single turn of every session.",
-    "question": "What should they do?",
+    "question": "Where should the reusable deployment procedure be moved?",
     "options": [
       {
         "letter": "A",
@@ -9581,7 +9581,7 @@
     "task_id": "3.1",
     "objective": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
     "situation": "A new engineer joins a team that has used Claude Code for six months. All other teammates report that Claude consistently follows the project's commit message format and test-running conventions, but for the new engineer Claude ignores these conventions entirely, even though they cloned the repository fresh and confirmed that a CLAUDE.md file is present in the repo on GitHub. Upon inspection, however, the file is empty and contains none of the expected conventions.",
-    "question": "What is the most likely root cause?",
+    "question": "Why are the team's conventions absent for the new engineer?",
     "options": [
       {
         "letter": "A",
@@ -9591,7 +9591,7 @@
       },
       {
         "letter": "B",
-        "text": "The conventions are stored in the existing team members' personal CLAUDE.md files (e.g., ~/.claude/CLAUDE.md), not in the project's committed CLAUDE.md, so the new engineer never loads them.",
+        "text": "The conventions live in teammates' personal CLAUDE.md files, not the committed project file, so a new clone never loads them.",
         "correct": true,
         "explanation": "This is the most likely cause. Per Anthropic's documentation, team-wide conventions must be placed in a project-level CLAUDE.md file (e.g., ./CLAUDE.md or ./.claude/CLAUDE.md) that is committed to the repository. This ensures every developer, including new hires, automatically receives and loads these instructions. User-level ~/.claude/CLAUDE.md files are for personal preferences only and are not shared via Git, so conventions stored there remain invisible to others. Since the committed project file was empty, the new engineer's Claude Code session had no team conventions to follow."
       },
@@ -9717,7 +9717,7 @@
       },
       {
         "letter": "D",
-        "text": "Deploy a managed-settings.json file to the system directory (e.g., /etc/claude-code/ on Linux) using the organization's configuration management system, as it enforces policies that override developer and project settings.",
+        "text": "Deploy managed-settings.json through organization configuration management at the system level; managed settings override user and project settings.",
         "correct": true,
         "explanation": "Managed settings in Claude Code are designed to be non‑overridable by any user, project, or local settings. Deploying a managed-settings.json file to the system directory via configuration management ensures these policies are present on every machine. According to Anthropic documentation, this file‑based deployment is a recommended method for organizations that manage system configuration through automation. The managed policy has the highest precedence in the permission hierarchy, meaning it cannot be overridden by developer global settings (~/.claude/CLAUDE.md), project settings (CLAUDE.md), or local overrides (CLAUDE.local.md), thus satisfying the requirement."
       }
@@ -10427,7 +10427,7 @@
       },
       {
         "letter": "B",
-        "text": "The api-security.md rule has not been loaded into context yet, because path-scoped rules load when Claude reads a file matching the pattern, not merely when it uses other tools like Glob or Bash.",
+        "text": "Not yet. A path-scoped rule loads when Claude reads a matching file; Glob or Bash references alone do not trigger it.",
         "correct": true,
         "explanation": "Path-scoped rules trigger when Claude reads a file matching the pattern, not on every tool use, so running git status or listing files with Glob does not load the rule."
       },
@@ -10693,7 +10693,7 @@
       },
       {
         "letter": "B",
-        "text": "In a PreToolUse hook in the project's .claude/settings.json that inspects Bash tool inputs, blocks any direct commit to main, and returns a message instructing the user to open a pull request.",
+        "text": "Use a project PreToolUse hook that inspects Bash calls and blocks direct commits to main, returning guidance to open a pull request.",
         "correct": true,
         "explanation": "Claude Code hooks are the documented enforcement mechanism for critical project rules. A PreToolUse hook runs before the Bash tool executes, can inspect the command, and return a blocking decision. This cannot be skipped by the model because the hook is executed by the Claude Code platform, not by following text instructions. Claude Code security guidance explicitly recommends keeping enforcement in hooks rather than relying solely on CLAUDE.md."
       },
@@ -11769,7 +11769,7 @@
       },
       {
         "letter": "D",
-        "text": "The second pass gives the model a separate opportunity to check each draft finding against the explicit criteria in isolation, catching cases where the first pass may have misapplied the criteria due to generating a large set of findings in one response.",
+        "text": "The second pass evaluates each draft independently against explicit criteria, separating generation from verification and catching first-pass over-flagging.",
         "correct": true,
         "explanation": "Anthropic's documentation recommends multi-pass review and prompt chaining as a core pattern for improving accuracy. The second pass provides a dedicated evaluation stage, allowing the model to focus solely on applying the criteria to each finding, which reduces errors such as false positives. This aligns with the Claude Certified Architect Guide’s inclusion of 'multi-pass review' under Prompt Engineering & Structured Output."
       }
@@ -11845,7 +11845,7 @@
       },
       {
         "letter": "D",
-        "text": "Provide the model with extraction examples from both a labeled Methodology section and from an embedded sentence in Results, demonstrating how to extract the fields in both cases.",
+        "text": "Add few-shot examples covering both labeled Methodology sections and embedded Results or Discussion sentences so the model learns both valid evidence patterns.",
         "correct": true,
         "explanation": "This is a few-shot prompting technique that directly addresses the extraction failure. By showing the model examples of both scenarios, it learns to recognize the relevant information regardless of section heading. Anthropic's documentation on prompt engineering recommends using diverse examples to guide model behavior and improve performance on varied inputs."
       }
@@ -12377,7 +12377,7 @@
       },
       {
         "letter": "D",
-        "text": "Split the 150,000 invoices across at least 2 batch submissions, because a single Message Batch is capped at 100,000 requests or 256 MB total payload, whichever comes first. (More batches may be needed if the total payload exceeds 256 MB.)",
+        "text": "Split the workload across at least two batches: one Message Batch is limited to 100,000 requests or 256 MB, whichever comes first.",
         "correct": true,
         "explanation": "According to the current Anthropic Message Batches API documentation, each Message Batch can contain up to 100,000 requests or 256 MB of total payload, whichever limit is reached first. Since 150,000 invoices exceed the request limit, the team must split them into at least 2 batch submissions (150,000 ÷ 100,000 = 1.5, rounded up to 2). If the combined payload of any batch exceeds 256 MB, additional batches will be necessary."
       }
@@ -12583,7 +12583,7 @@
     "task_id": "4.2",
     "objective": "Apply few-shot prompting to improve output consistency and quality",
     "situation": "A team's code-review assistant prompt already spells out an exhaustive, itemized rubric for flagging issues, but reviewers still receive inconsistently formatted findings across runs: some list severity before location, others omit the suggested fix entirely. The team wants the most effective fix for this output-consistency problem.",
-    "question": "What should they do?",
+    "question": "Which prompt change most directly improves output-format consistency?",
     "options": [
       {
         "letter": "A",
@@ -12962,7 +12962,7 @@
     "domain": 4,
     "task_id": "4.3",
     "objective": "Enforce structured output using tool use and JSON schemas",
-    "situation": "A team building a resume-parsing tool wants to guarantee that structured candidate data is extracted via a parse_resume tool on the current turn. They also want to know whether Claude can include natural-language reasoning about ambiguous resume sections before that tool call.",
+    "situation": "A team building a resume-parsing tool wants to guarantee that structured candidate data is extracted via a parse_resume tool on the current turn. They also want to know whether Claude can include natural-language reasoning about ambiguous resume sections before that tool call. Assume the selected model and configuration support forced tool choice.",
     "question": "Which tool_choice configuration should be used to guarantee the parse_resume call, and what does Anthropic documentation state about natural-language commentary before a forced tool call?",
     "options": [
       {
@@ -12973,7 +12973,7 @@
       },
       {
         "letter": "B",
-        "text": "tool_choice: {\"type\": \"tool\", \"name\": \"parse_resume\"}, because this is the documented way to force the specific tool; the trade-off is that forced tool use suppresses natural-language text before the tool call",
+        "text": "Use {\"type\": \"tool\", \"name\": \"parse_resume\"}; forcing a specific tool guarantees that call, but suppresses natural-language text before it.",
         "correct": true,
         "explanation": "According to Anthropic documentation, setting tool_choice to {\"type\": \"tool\", \"name\": \"parse_resume\"} explicitly forces Claude to invoke the named tool. The documentation states that when tool_choice is tool or any, the API prefills the assistant message to force a tool use, meaning the model will not emit a natural language response or explanation before the tool_use content block, even if explicitly asked. This satisfies the guarantee of the parse_resume call but confirms the limitation that no natural-language reasoning can appear before the forced tool call."
       },
@@ -13403,7 +13403,7 @@
       },
       {
         "letter": "D",
-        "text": "The Message Batches API, since the workload is latency-tolerant and the 50% cost discount scales well across 40,000 requests, while the 24-hour SLA fits the team's deadline.",
+        "text": "Use Message Batches: the workload is asynchronous and latency-tolerant, and batch pricing is 50% of standard API cost while fitting the 24-hour window.",
         "correct": true,
         "explanation": "The Message Batches API is purpose-built for asynchronous, latency-tolerant bulk processing. It provides a 50% cost reduction on input and output tokens compared to the synchronous API, and its 24-hour SLA aligns with the team's requirement to have results ready within 24 hours for next-day review. By splitting the 40,000 requests into multiple batches (up to 10,000 per batch), the workload can be processed in parallel using spare capacity, making it the most cost-effective and appropriate choice."
       }
@@ -14140,7 +14140,7 @@
     "domain": 4,
     "task_id": "4.1",
     "objective": "Design prompts with explicit criteria to improve precision and reduce false positives",
-    "situation": "A code review agent flags a helper function because its naming does not match the dominant naming convention in the file. However, the file already contains legacy functions with several naming styles, and the helper function's name is consistent with one of those legacy styles but not with the project's canonical naming standard. The architect is using a subagent-based code review workflow and wants a criterion that reduces this kind of false positive without suppressing genuine naming defects.",
+    "situation": "A code review agent flags a helper function because its naming does not match the dominant naming convention in the file. The file contains several legacy naming styles, but the helper itself follows the project's canonical naming standard. The architect is using a subagent-based code review workflow and wants a criterion that reduces this false positive without suppressing genuine naming defects.",
     "question": "Which criterion best addresses this failure mode?",
     "options": [
       {
@@ -14163,7 +14163,7 @@
       },
       {
         "letter": "D",
-        "text": "Dedicate a subagent to naming review with an isolated context window, a custom system prompt that instructs it to ignore pre-existing local style variations and flag only deviations from the project's canonical naming standard, and least-privilege tool access. This reduces false positives by focusing the review on the canonical standard, though it cannot eliminate all false positives.",
+        "text": "Use a focused naming-review subagent whose instructions compare names against the project's canonical standard and explicitly ignore accepted legacy variation.",
         "correct": true,
         "explanation": "Anthropic's documentation recommends isolating focused tasks in separate subagents with their own context windows, custom system prompts, and least-privilege tool access. A naming-review subagent can be instructed to ignore legacy local style noise and flag only deviations from the canonical naming standard, which directly reduces the false positives caused by mixed local styles. Note that this reduces, but does not completely eliminate, false positives—no automated review can guarantee zero false positives."
       }
@@ -14233,7 +14233,7 @@
       },
       {
         "letter": "C",
-        "text": "At least every 10 hours, since the worst-case wait until the next batch (the interval) plus the 24-hour processing and the 2-hour formatting must not exceed 36 hours.",
+        "text": "Every 10 hours: 10 hours of queueing plus 24 hours of batch processing plus 2 hours of formatting equals the 36-hour limit.",
         "correct": true,
         "explanation": "The total pipeline duration for any single data point consists of: (1) the time from ingestion until the next batch submission (which can be as long as the interval between submissions), (2) the Batches API processing time (up to 24 hours, as per the API’s SLA), and (3) the 2-hour formatting step. To guarantee delivery within 36 hours, the worst-case sum must be ≤ 36 h: interval + 24 h + 2 h ≤ 36 h, so interval ≤ 10 h. Therefore, batches must be submitted at least every 10 hours."
       },
@@ -14293,7 +14293,7 @@
     "task_id": "5.2",
     "objective": "Design effective escalation and ambiguity resolution patterns",
     "situation": "A streaming service agent looks up a customer to resolve a billing question and finds two profiles sharing the same email domain and last name, consistent with a family plan. Usage data shows one profile is far more active than the other.",
-    "question": "What should the agent do?",
+    "question": "What is the safest next step before acting on the billing question?",
     "options": [
       {
         "letter": "A",
@@ -14597,7 +14597,7 @@
     "task_id": "5.5",
     "objective": "Design human review workflows and confidence calibration",
     "situation": "A financial-statement extraction pipeline routes any field scored below 0.85 confidence to human review. After several months, reviewers report that many fields scored at 0.9 or higher are still wrong, and they've begun manually re-checking most extractions regardless of the score, defeating the purpose of the threshold.",
-    "question": "What is the most likely root cause?",
+    "question": "What best explains why the confidence threshold is not separating reliable from unreliable fields?",
     "options": [
       {
         "letter": "A",
@@ -15585,7 +15585,7 @@
     "task_id": "5.2",
     "objective": "Design effective escalation and ambiguity resolution patterns",
     "situation": "An insurance customer asks whether their policy covers a rental car while their electric vehicle's battery is being replaced under a separate manufacturer recall. The policy documentation addresses rental reimbursement only for collision and comprehensive claims, and does not mention manufacturer recall repairs.",
-    "question": "What should the agent do?",
+    "question": "How should the agent answer when the policy does not cover this recall scenario?",
     "options": [
       {
         "letter": "A",
@@ -15721,7 +15721,7 @@
       },
       {
         "letter": "D",
-        "text": "Give each subagent its own uniquely named scratchpad file, e.g., one per module, and have the coordinator aggregate all files only after all subagents have finished their investigations.",
+        "text": "Give each subagent a unique scratchpad file and have the coordinator aggregate the files after the parallel investigations finish.",
         "correct": true,
         "explanation": "Anthropic's multi-agent architecture guidelines recommend isolating subagent output to prevent interference. Each subagent should write to its own scratchpad or external memory (e.g., uniquely named files). The coordinator then aggregates these separate outputs once all subagents complete, avoiding race conditions and ensuring data integrity."
       }
@@ -15741,7 +15741,7 @@
     "options": [
       {
         "letter": "A",
-        "text": "Acknowledge the patient's frustration, signal that the rescheduling can be handled right away, and also offer to escalate to a staff member if the patient prefers.",
+        "text": "Acknowledge the frustration, offer to reschedule now, and mention staff escalation as an option if the patient wants it.",
         "correct": true,
         "explanation": "This reflects the recommended approach from user feedback and aligns with Anthropic's guidance that healthcare scheduling assistants should provide empathetic, human-like interactions while maintaining clear pathways for human escalation when the patient wants it. Acknowledging frustration reduces friction, signalling immediate resolution addresses the request, and offering escalation respects patient autonomy without forcing them to choose. It does not escalate solely based on tone, nor does it withhold an option that may be comforting."
       },
@@ -15987,7 +15987,7 @@
       },
       {
         "letter": "D",
-        "text": "Have the main agent search and read the relevant file directly within its existing permitted and isolated context, because the lookup is small and targeted enough that subagent coordination overhead is not warranted.",
+        "text": "Have the main agent search and read the relevant file directly; the lookup is small and targeted, so subagent coordination adds unnecessary overhead.",
         "correct": true,
         "explanation": "Direct main-agent tool use is appropriate for a quick, targeted file lookup. Anthropic's multi-agent guidance supports delegating to subagents for parallelizable, isolated, or specialized work, but not for every small step. Even so, security guidance still requires the main agent to operate under explicit permissions and isolation; the task being small does not waive isolation."
       }
@@ -16003,7 +16003,7 @@
     "task_id": "5.2",
     "objective": "Design effective escalation and ambiguity resolution patterns",
     "situation": "An airline support agent searches for a passenger by name and flight route to check a baggage claim. The lookup tool returns three passenger records with the same name on that route, each with a different booking reference.",
-    "question": "What should the agent do?",
+    "question": "What must the agent do before accessing or changing the baggage claim?",
     "options": [
       {
         "letter": "A",
@@ -16127,7 +16127,7 @@
       },
       {
         "letter": "B",
-        "text": "Require each subagent to attach metadata such as source location and retrieval date in a structured format (e.g., JSON) alongside every reported fact",
+        "text": "Require structured provenance for each fact, including source location and retrieval date, so the coordinator can resolve conflicting evidence.",
         "correct": true,
         "explanation": "This directly addresses the root cause by giving the orchestrator the source and retrieval date. Using a structured format ensures the metadata is reliably machine-parseable, preventing the ambiguity that arises from free-text descriptions. Anthropic strongly recommends structured outputs for critical data fields in agentic workflows to guarantee consistent formatting, as opposed to relying on plain-text instructions which can be inconsistently followed."
       },
@@ -16953,7 +16953,7 @@
     "task_id": "5.2",
     "objective": "Design effective escalation and ambiguity resolution patterns",
     "situation": "A telecom support agent is helping a customer dispute a charge. An account lookup by last name and area code returns two accounts with similar details, and neither the customer's phone number nor account number has been confirmed yet.",
-    "question": "What should the agent do?",
+    "question": "What is the correct next step before taking action on the charge dispute?",
     "options": [
       {
         "letter": "A",
@@ -17409,7 +17409,7 @@
     "task_id": "5.2",
     "objective": "Design effective escalation and ambiguity resolution patterns",
     "situation": "A rideshare customer asks for a fare adjustment based on stacking two promotional codes together, a combination the promotions policy documentation never addresses in either direction. The customer is calm and not asking for a human agent.",
-    "question": "What should the agent do?",
+    "question": "How should the agent handle a policy combination that is not documented?",
     "options": [
       {
         "letter": "A",

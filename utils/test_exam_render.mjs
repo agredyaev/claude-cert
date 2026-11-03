@@ -600,7 +600,40 @@ function checkLocalePair(enFile, ruFile) {
   check('both pages render the EN/RU language switch', en.includes('class="language-toggle"') && ru.includes('class="language-toggle"'));
 }
 
+
+function checkDecisionMap() {
+  console.log('\nDecision Map and fast-answer protocol');
+  const taxonomy = JSON.parse(fs.readFileSync(
+    path.join(ROOT, 'validation/architect/decision_taxonomy.json'), 'utf8'));
+  const ruleIds = Object.keys(taxonomy.decision_rules || {});
+  const trapIds = Object.keys(taxonomy.trap_families || {});
+  check('taxonomy contains 18 decision rules', ruleIds.length === 18, String(ruleIds.length));
+  check('taxonomy contains 15 trap families', trapIds.length === 15, String(trapIds.length));
+
+  for (const lang of ['en', 'ru']) {
+    const file = `docs/method/decision-map-${lang}.html`;
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    check(`${lang.toUpperCase()} decision map renders every rule`,
+      ruleIds.every(id => html.includes(`id="${id.toLowerCase()}"`)));
+    check(`${lang.toUpperCase()} decision map renders every trap family`,
+      trapIds.every(id => html.includes(`id="${id.toLowerCase()}"`)));
+    check(`${lang.toUpperCase()} decision map renders the four-step protocol`,
+      (html.match(/class="decision-protocol"/g) || []).length === 1 &&
+      (html.match(/class="study-method-row"/g) || []).length >= 4);
+  }
+
+  for (const file of ['docs/index.html', 'docs/ru.html',
+                      'docs/professional.html', 'docs/professional-ru.html']) {
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    check(`${file} links the Decision Map`,
+      /method\/decision-map-(en|ru)\.html/.test(html));
+    check(`${file} embeds the decision protocol in the training method`,
+      html.includes('class="decision-protocol"'));
+  }
+}
+
 // Every shipped Architect interface variant.
+checkDecisionMap();
 checkPage('ccaf/dist/exam_en.html');
 checkPage('ccaf/dist/exam_ru.html');
 checkPage('ccap/dist/exam_en.html');

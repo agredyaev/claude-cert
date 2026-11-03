@@ -3,26 +3,62 @@
   "tracks": {
     "Foundation": {
       "findings": [],
+      "warnings": [],
+      "review_queue": [],
       "metrics": {
         "questions": 481,
+        "single_choice_questions": 471,
         "repeated_option_openings": [],
         "repeated_rationale_openings": [],
+        "repeated_leadins": [],
+        "exact_duplicate_stem_groups": [],
         "lexical_giveaway_items": 0,
-        "absolute_word_wrong": 364,
-        "absolute_word_correct": 91,
-        "correct_wrong_mean_length_ratio": 1.028
+        "absolute_word_wrong": 362,
+        "absolute_word_correct": 86,
+        "absolute_word_wrong_rate": 0.2516,
+        "absolute_word_correct_rate": 0.1737,
+        "correct_wrong_mean_length_ratio": 0.993,
+        "correct_is_longest_rate": 0.397,
+        "correct_is_shortest_rate": 0.3227,
+        "strong_correct_length_outliers": [],
+        "answer_position_counts": {
+          "D": 117,
+          "B": 122,
+          "A": 130,
+          "C": 102
+        },
+        "meta_option_items": [],
+        "review_queue_size": 0
       }
     },
     "Professional": {
       "findings": [],
+      "warnings": [],
+      "review_queue": [],
       "metrics": {
         "questions": 421,
+        "single_choice_questions": 319,
         "repeated_option_openings": [],
         "repeated_rationale_openings": [],
+        "repeated_leadins": [],
+        "exact_duplicate_stem_groups": [],
         "lexical_giveaway_items": 0,
         "absolute_word_wrong": 259,
         "absolute_word_correct": 78,
-        "correct_wrong_mean_length_ratio": 0.942
+        "absolute_word_wrong_rate": 0.208,
+        "absolute_word_correct_rate": 0.1277,
+        "correct_wrong_mean_length_ratio": 0.942,
+        "correct_is_longest_rate": 0.373,
+        "correct_is_shortest_rate": 0.326,
+        "strong_correct_length_outliers": [],
+        "answer_position_counts": {
+          "B": 80,
+          "A": 82,
+          "D": 80,
+          "C": 77
+        },
+        "meta_option_items": [],
+        "review_queue_size": 0
       }
     }
   }

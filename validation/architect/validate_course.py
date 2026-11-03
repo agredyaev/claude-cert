@@ -218,7 +218,14 @@ def validator_04_objective_coverage():
         findings.append("Generated Architect knowledge ontology is missing.")
         status = "FAIL"
     else:
-        ontology = load_json(ontology_path).get("tracks", {})
+        ontology_doc = load_json(ontology_path)
+        ontology = ontology_doc.get("tracks", {})
+        taxonomy = ontology_doc.get("reasoning_taxonomy", {})
+        known_rules = set(taxonomy.get("decision_rules", {}))
+        known_traps = set(taxonomy.get("trap_families", {}))
+        if not known_rules or not known_traps:
+            findings.append("Generated ontology is missing the decision-rule / trap taxonomy.")
+            status = "FAIL"
         for code, expected_count in (("CCAR-F", 30), ("CCAR-P", 38)):
             track = ontology.get(code, {})
             tasks = [task for domain in track.get("domains", {}).values() for task in domain.get("tasks", [])]
@@ -228,6 +235,18 @@ def validator_04_objective_coverage():
             no_sources = [task.get("id") for task in tasks if not task.get("sources")]
             no_training = [task.get("id") for task in tasks if task.get("questions", {}).get("training", 0) < 5]
             no_held = [task.get("id") for task in tasks if task.get("questions", {}).get("held_out", 0) < 1]
+            no_rules = [task.get("id") for task in tasks if not task.get("reasoning", {}).get("decision_rule_ids")]
+            no_traps = [task.get("id") for task in tasks if not task.get("reasoning", {}).get("trap_family_ids")]
+            unknown_rules = sorted({
+                rid for task in tasks
+                for rid in task.get("reasoning", {}).get("decision_rule_ids", [])
+                if rid not in known_rules
+            })
+            unknown_traps = sorted({
+                tid for task in tasks
+                for tid in task.get("reasoning", {}).get("trap_family_ids", [])
+                if tid not in known_traps
+            })
             if no_sources:
                 findings.append(f"{code}: ontology tasks without official/current sources: {no_sources}.")
                 status = "FAIL"
@@ -237,11 +256,27 @@ def validator_04_objective_coverage():
             if no_held:
                 findings.append(f"{code}: ontology tasks missing held-out evidence: {no_held}.")
                 status = "FAIL"
+            if no_rules:
+                findings.append(f"{code}: ontology tasks without decision rules: {no_rules}.")
+                status = "FAIL"
+            if no_traps:
+                findings.append(f"{code}: ontology tasks without trap families: {no_traps}.")
+                status = "FAIL"
+            if unknown_rules:
+                findings.append(f"{code}: ontology references unknown decision rules: {unknown_rules}.")
+                status = "FAIL"
+            if unknown_traps:
+                findings.append(f"{code}: ontology references unknown trap families: {unknown_traps}.")
+                status = "FAIL"
             ontology_metrics[code] = {
                 "tasks": len(tasks),
                 "min_training_per_task": min((task["questions"]["training"] for task in tasks), default=0),
                 "min_held_out_per_task": min((task["questions"]["held_out"] for task in tasks), default=0),
                 "tasks_without_sources": len(no_sources),
+                "tasks_without_decision_rules": len(no_rules),
+                "tasks_without_trap_families": len(no_traps),
+                "decision_rules_used": len({rid for task in tasks for rid in task.get("reasoning", {}).get("decision_rule_ids", [])}),
+                "trap_families_used": len({tid for task in tasks for tid in task.get("reasoning", {}).get("trap_family_ids", [])}),
             }
 
     return result("04-objective-coverage", status,
@@ -304,6 +339,9 @@ def validator_05_key_integrity_and_defensibility():
         "Claude Code sessions",
         "Claude Code bare mode",
         "Model specifications",
+        "Claude Code extension selection",
+        "Prompting / agentic best practices",
+        "MCP 2026-07-28 specification",
     ]
     review_ok = review_path.exists()
     review_text = review_path.read_text(encoding="utf-8") if review_ok else ""

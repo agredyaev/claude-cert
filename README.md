@@ -45,7 +45,7 @@ Progress is based on task-statement mastery rather than pages read.
 
 validation/architect/knowledge_ontology.json is generated from the source material and links:
 
-domain → official objective → finer guidance → case family / capstone → questions → held-out evidence → sources
+domain → official objective → finer guidance → decision rule / failure mode → trap family → case family / capstone → questions → held-out evidence → sources
 
 Build it with:
 
@@ -75,7 +75,7 @@ node utils/test_exam_render.mjs
 
 The ten validation lenses cover official blueprint exactness, provenance, format fidelity, objective coverage, answer-key defensibility, distractor quality, explanation quality, scenario transfer, duplication/balance, and learning methodology.
 
-The anti-slop lint separately checks repeated option templates and superficial answer cues.
+The anti-slop lint separately checks duplicate/repeated stems, repeated lead-ins, meta-answer options, lexical giveaways, absolute-word asymmetry, answer-position balance, and correct-option length cues. Hard leaks fail the gate; weaker heuristics are emitted as a review queue instead of being silently accepted.
 
 ## Build
 

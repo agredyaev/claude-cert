@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "purpose": "Cross-track reasoning taxonomy for CCAR-F -> CCAR-P. These are training abstractions, not official exam statements. They make the decision rule and the plausible failure mode explicit so practice tests transfer rather than reward memorization.",
+  "decision_rules": {
+    "R01": {
+      "name": "Explicit constraints beat generic best practice",
+      "rule": "Choose the option that satisfies the scenario's stated constraints before applying a generally good pattern.",
+      "failure_mode": "Selecting a fashionable or normally reasonable architecture that violates an explicit latency, safety, scope, provenance, cost, or stakeholder requirement.",
+      "discriminator": "Which stated fact would make the preferred answer change?"
+    },
+    "R02": {
+      "name": "Use the minimum sufficient architecture",
+      "rule": "Start with the simplest pattern that satisfies the requirements; add agents, orchestration, retrieval, or extra infrastructure only when a concrete constraint requires them.",
+      "failure_mode": "Prematurely choosing a multi-agent or highly dynamic design for a fixed, predictable workflow.",
+      "discriminator": "What requirement actually needs the added coordination or autonomy?"
+    },
+    "R03": {
+      "name": "Enforce non-negotiable controls outside model discretion",
+      "rule": "Put financial, security, legal, authorization, and irreversible-action constraints at deterministic enforcement boundaries rather than relying on prompt wording.",
+      "failure_mode": "Treating a prompt instruction as a guarantee that a prohibited action cannot occur.",
+      "discriminator": "Must this rule hold even if the model reasons incorrectly or ignores an instruction?"
+    },
+    "R04": {
+      "name": "Fix the failure layer, not the visible symptom",
+      "rule": "Diagnose where the failure originates and change that layer before adding retries, larger prompts, a stronger model, or downstream cleanup.",
+      "failure_mode": "Masking a retrieval, permission, schema, routing, or observability defect with a workaround at another layer.",
+      "discriminator": "What evidence identifies the first layer where expected behavior diverges?"
+    },
+    "R05": {
+      "name": "Minimize capability and privilege",
+      "rule": "Give each tool or agent only the capabilities and authorization required for its role, and separate read, propose, approve, and mutate powers when consequence warrants it.",
+      "failure_mode": "Exposing broad tools and attempting to control unsafe use only with instructions.",
+      "discriminator": "Could this component cause harm outside its assigned responsibility?"
+    },
+    "R06": {
+      "name": "Parallelize independence; sequence dependencies",
+      "rule": "Execute independent work concurrently, but preserve ordering when a later action needs data, authorization, or state produced by an earlier action.",
+      "failure_mode": "Serializing independent work or racing dependent calls whose inputs are not yet valid.",
+      "discriminator": "Can each operation determine all of its inputs without another operation's result?"
+    },
+    "R07": {
+      "name": "Pass the smallest complete context",
+      "rule": "Isolate noisy or specialized work and pass enough context, metadata, constraints, and provenance for the recipient to act without reconstructing missing state.",
+      "failure_mode": "Either flooding every component with monolithic context or delegating with an incomplete prompt that forces rediscovery.",
+      "discriminator": "What information is necessary for this component's next decision, and what is merely historical noise?"
+    },
+    "R08": {
+      "name": "Preserve provenance and uncertainty",
+      "rule": "Carry source identity, evidence, confidence, and disagreement through synthesis instead of collapsing conflicting or incomplete information into false certainty.",
+      "failure_mode": "Silently selecting one source, averaging incompatible claims, or presenting unsupported precision.",
+      "discriminator": "Can a reviewer trace this conclusion to evidence and see what remains uncertain?"
+    },
+    "R09": {
+      "name": "Use explicit contracts at boundaries",
+      "rule": "Use schemas, typed/structured errors, stable handoff fields, and clear tool descriptions where downstream behavior depends on predictable structure.",
+      "failure_mode": "Requiring another component to infer missing fields, error semantics, or tool boundaries from free-form prose.",
+      "discriminator": "What must the next component know deterministically to continue safely?"
+    },
+    "R10": {
+      "name": "Gate by consequence, reversibility, and uncertainty",
+      "rule": "Place human review or approval where an error is high-impact, hard to reverse, explicitly requested by the user, or insufficiently certain; do not blanket-review low-risk work.",
+      "failure_mode": "Automating irreversible decisions because the model can technically execute them, or sending every routine case to a human.",
+      "discriminator": "What is the cost of a wrong decision, and can it be safely undone?"
+    },
+    "R11": {
+      "name": "Evaluate the behavior you actually care about",
+      "rule": "Define task-specific success metrics and representative slices before optimizing or releasing; aggregate scores must not hide critical regressions.",
+      "failure_mode": "Optimizing a proxy metric or global average that improves while a critical user, document, or safety slice degrades.",
+      "discriminator": "Which measured outcome corresponds directly to the user or business risk?"
+    },
+    "R12": {
+      "name": "Optimize only above the quality and safety floor",
+      "rule": "Make cost, latency, caching, routing, and model changes from measured bottlenecks while preserving predeclared quality and safety thresholds.",
+      "failure_mode": "Reducing cost or latency by switching models, truncating context, or caching aggressively without proving that required quality still holds.",
+      "discriminator": "What release threshold must remain true after the optimization?"
+    },
+    "R13": {
+      "name": "Select patterns from trade-offs, not maximum capability",
+      "rule": "Choose model, workflow, agent, retrieval, and integration mechanisms according to the required accuracy, latency, cost, autonomy, interoperability, and control boundaries.",
+      "failure_mode": "Choosing the most capable model or most general integration even when a narrower mechanism better fits the requirements.",
+      "discriminator": "Which trade-off is dominant in this scenario, and what is the cheapest design that satisfies it?"
+    },
+    "R14": {
+      "name": "Make failure layers observable",
+      "rule": "Instrument model, prompt, retrieval, tool, permission, integration, and downstream layers so evidence can localize failures before remediation.",
+      "failure_mode": "Treating every bad answer as a model-quality problem because traces and layer-specific signals are absent.",
+      "discriminator": "What signal would distinguish two plausible root causes?"
+    },
+    "R15": {
+      "name": "Reason end to end",
+      "rule": "Evaluate input, processing, tools/data, output, feedback, governance, operations, and handoff as one system rather than optimizing a single component in isolation.",
+      "failure_mode": "Producing a locally elegant component that fails at release, ownership, feedback, or downstream integration.",
+      "discriminator": "What happens before and after this component, including failure and feedback paths?"
+    },
+    "R16": {
+      "name": "Match the control mechanism to scope and guarantee",
+      "rule": "Use persistent instructions, scoped rules, Skills, hooks, permissions, or external controls according to when the behavior should load and whether it is guidance or enforcement.",
+      "failure_mode": "Putting everything in one always-loaded prompt or using advisory text for a rule that must be guaranteed.",
+      "discriminator": "Is this reusable guidance, conditional guidance, an on-demand workflow, or a mandatory control?"
+    },
+    "R17": {
+      "name": "Recover deliberately and preserve state",
+      "rule": "Retry genuinely transient failures with bounded policy; preserve completed work and evidence; escalate when progress is blocked or policy requires it.",
+      "failure_mode": "Retrying permanent failures forever, restarting completed work, or escalating every transient error without recovery.",
+      "discriminator": "Is the failure recoverable, and what state must survive the retry or handoff?"
+    },
+    "R18": {
+      "name": "Make architecture decisions reviewable",
+      "rule": "Record the decision, governing constraints, rejected alternatives, residual risk, owner, and revisit trigger so stakeholders can challenge and safely change it later.",
+      "failure_mode": "Presenting an architecture as self-evident, with no explanation of trade-offs or conditions under which it should change.",
+      "discriminator": "What evidence or changed assumption would cause this decision to be revisited?"
+    }
+  },
+  "trap_families": {
+    "T01": {
+      "name": "Generic best practice over explicit constraint",
+      "tell": "An option is broadly sensible but ignores a fact the stem deliberately supplied."
+    },
+    "T02": {
+      "name": "Eventual solution instead of first action",
+      "tell": "The option may belong later in the workflow but skips the immediate diagnostic, approval, or evidence-gathering step."
+    },
+    "T03": {
+      "name": "Workaround instead of root cause",
+      "tell": "The option hides or compensates for a failure without fixing the layer that produced it."
+    },
+    "T04": {
+      "name": "Overengineering instead of minimum sufficient change",
+      "tell": "The option adds agents, infrastructure, a stronger model, or broad redesign before the scenario demonstrates a need."
+    },
+    "T05": {
+      "name": "Reversible and irreversible actions treated alike",
+      "tell": "The option applies the same autonomy or approval rule despite materially different consequences."
+    },
+    "T06": {
+      "name": "Guidance confused with enforcement",
+      "tell": "A prompt, CLAUDE.md instruction, or convention is treated as a deterministic security or policy boundary."
+    },
+    "T07": {
+      "name": "Capability confused with authorization",
+      "tell": "Because a tool can perform an action, the option assumes the agent is permitted to perform it."
+    },
+    "T08": {
+      "name": "Local optimization over end-to-end outcome",
+      "tell": "One component gets faster, cheaper, or cleaner while a downstream requirement, feedback loop, or ownership boundary is ignored."
+    },
+    "T09": {
+      "name": "Proxy metric over outcome",
+      "tell": "The option optimizes token count, average accuracy, or another convenient metric without tying it to the required user/business result."
+    },
+    "T10": {
+      "name": "Product recall instead of scenario judgment",
+      "tell": "The option repeats a true product fact but does not answer the decision the scenario asks for."
+    },
+    "T11": {
+      "name": "Current product behavior confused with exam snapshot",
+      "tell": "A changing Claude or MCP implementation detail is treated as timeless exam truth without checking the official guide/current-doc distinction."
+    },
+    "T12": {
+      "name": "Right idea at the wrong architectural layer",
+      "tell": "The technique is valid, but it is applied to prompt/model behavior when the defect is in retrieval, permissions, tools, integration, evaluation, or governance."
+    },
+    "T13": {
+      "name": "Parallelism across a dependency",
+      "tell": "The option parallelizes operations whose parameters, authorization, or state depend on prior results."
+    },
+    "T14": {
+      "name": "False precision",
+      "tell": "The option resolves conflicting, absent, or low-confidence evidence by inventing a single confident value."
+    },
+    "T15": {
+      "name": "Unbounded retry or premature escalation",
+      "tell": "The option either retries a nonrecoverable failure indefinitely or escalates a normal transient failure before bounded recovery is attempted."
+    }
+  },
+  "mappings": {
+    "CCAR-F": {
+      "domain_defaults": {
+        "1": {"rules": ["R02", "R06", "R07", "R10", "R17"], "traps": ["T04", "T05", "T13", "T15"]},
+        "2": {"rules": ["R05", "R09", "R13"], "traps": ["T07", "T10", "T12"]},
+        "3": {"rules": ["R03", "R16", "R18"], "traps": ["T06", "T11", "T12"]},
+        "4": {"rules": ["R01", "R09", "R11", "R12"], "traps": ["T01", "T09", "T10", "T12"]},
+        "5": {"rules": ["R07", "R08", "R10", "R17"], "traps": ["T05", "T14", "T15"]}
+      },
+      "task_overrides": {
+        "1.1": {"rules": ["R06", "R17"], "traps": ["T13", "T15"]},
+        "1.2": {"rules": ["R02", "R06", "R13"], "traps": ["T04", "T13"]},
+        "1.3": {"rules": ["R05", "R07", "R09"], "traps": ["T07", "T12"]},
+        "1.4": {"rules": ["R03", "R09", "R10", "R17"], "traps": ["T05", "T06", "T15"]},
+        "1.5": {"rules": ["R03", "R04", "R16"], "traps": ["T03", "T06", "T12"]},
+        "1.6": {"rules": ["R02", "R06", "R13"], "traps": ["T04", "T13"]},
+        "1.7": {"rules": ["R07", "R17"], "traps": ["T11", "T15"]},
+        "2.1": {"rules": ["R05", "R09"], "traps": ["T07", "T10"]},
+        "2.2": {"rules": ["R09", "R17"], "traps": ["T12", "T15"]},
+        "2.3": {"rules": ["R05", "R06", "R13"], "traps": ["T07", "T13"]},
+        "2.4": {"rules": ["R09", "R13"], "traps": ["T10", "T11"]},
+        "2.5": {"rules": ["R04", "R13"], "traps": ["T02", "T12"]},
+        "3.1": {"rules": ["R03", "R16"], "traps": ["T06", "T12"]},
+        "3.2": {"rules": ["R07", "R16"], "traps": ["T06", "T11"]},
+        "3.3": {"rules": ["R16"], "traps": ["T06", "T12"]},
+        "3.4": {"rules": ["R02", "R10", "R18"], "traps": ["T04", "T05"]},
+        "3.5": {"rules": ["R04", "R11"], "traps": ["T03", "T09"]},
+        "3.6": {"rules": ["R03", "R10", "R12"], "traps": ["T05", "T06", "T08"]},
+        "4.1": {"rules": ["R01", "R11"], "traps": ["T01", "T09"]},
+        "4.2": {"rules": ["R01", "R11"], "traps": ["T09", "T10"]},
+        "4.3": {"rules": ["R09", "R17"], "traps": ["T10", "T12"]},
+        "4.4": {"rules": ["R04", "R09", "R11"], "traps": ["T03", "T09"]},
+        "4.5": {"rules": ["R06", "R12", "R13"], "traps": ["T08", "T13"]},
+        "4.6": {"rules": ["R06", "R11", "R13"], "traps": ["T04", "T09", "T13"]},
+        "5.1": {"rules": ["R07", "R17"], "traps": ["T08", "T15"]},
+        "5.2": {"rules": ["R01", "R10"], "traps": ["T02", "T05"]},
+        "5.3": {"rules": ["R09", "R17"], "traps": ["T12", "T15"]},
+        "5.4": {"rules": ["R07", "R14"], "traps": ["T08", "T12"]},
+        "5.5": {"rules": ["R10", "R11"], "traps": ["T05", "T09"]},
+        "5.6": {"rules": ["R08", "R09"], "traps": ["T14", "T12"]}
+      }
+    },
+    "CCAR-P": {
+      "domain_defaults": {
+        "1": {"rules": ["R01", "R02", "R13", "R15", "R18"], "traps": ["T01", "T04", "T08", "T10"]},
+        "2": {"rules": ["R01", "R07", "R11", "R12", "R13"], "traps": ["T01", "T08", "T09", "T11"]},
+        "3": {"rules": ["R04", "R05", "R06", "R09", "R13", "R14"], "traps": ["T03", "T07", "T12", "T13"]},
+        "4": {"rules": ["R04", "R11", "R12", "R14"], "traps": ["T03", "T08", "T09", "T12"]},
+        "5": {"rules": ["R03", "R05", "R10", "R18"], "traps": ["T05", "T06", "T07", "T14"]},
+        "6": {"rules": ["R01", "R15", "R18"], "traps": ["T01", "T08", "T09"]},
+        "7": {"rules": ["R04", "R14", "R16", "R17"], "traps": ["T03", "T06", "T12", "T15"]}
+      },
+      "task_overrides": {
+        "1.2": {"rules": ["R15", "R18"], "traps": ["T08"]},
+        "1.3": {"rules": ["R02", "R13"], "traps": ["T04", "T10"]},
+        "1.4": {"rules": ["R02", "R06", "R07", "R13"], "traps": ["T04", "T13"]},
+        "1.5": {"rules": ["R02", "R06"], "traps": ["T04", "T13"]},
+        "1.6": {"rules": ["R01", "R11", "R12", "R18"], "traps": ["T01", "T09"]},
+        "2.1": {"rules": ["R11", "R12", "R13"], "traps": ["T09", "T10", "T11"]},
+        "2.4": {"rules": ["R07", "R12"], "traps": ["T08", "T11"]},
+        "2.5": {"rules": ["R07", "R12", "R16"], "traps": ["T06", "T08", "T11"]},
+        "3.1": {"rules": ["R02", "R05"], "traps": ["T04", "T07"]},
+        "3.2": {"rules": ["R03", "R05"], "traps": ["T06", "T07"]},
+        "3.3": {"rules": ["R11", "R12", "R13"], "traps": ["T08", "T09"]},
+        "3.4": {"rules": ["R04", "R14"], "traps": ["T03", "T12"]},
+        "3.5": {"rules": ["R07", "R09", "R11"], "traps": ["T08", "T09", "T12"]},
+        "3.6": {"rules": ["R07", "R13"], "traps": ["T08", "T10"]},
+        "3.7": {"rules": ["R05", "R09", "R13"], "traps": ["T07", "T10", "T12"]},
+        "3.8": {"rules": ["R02", "R07"], "traps": ["T04", "T08"]},
+        "4.1": {"rules": ["R11"], "traps": ["T09"]},
+        "4.2": {"rules": ["R11", "R18"], "traps": ["T09", "T14"]},
+        "4.3": {"rules": ["R11", "R18"], "traps": ["T09", "T08"]},
+        "4.4": {"rules": ["R04", "R14"], "traps": ["T03", "T12"]},
+        "4.5": {"rules": ["R11", "R12", "R13"], "traps": ["T08", "T09"]},
+        "4.6": {"rules": ["R04", "R14"], "traps": ["T03", "T12"]},
+        "5.1": {"rules": ["R03", "R05", "R10"], "traps": ["T05", "T06", "T07"]},
+        "5.2": {"rules": ["R04", "R10"], "traps": ["T03", "T05"]},
+        "5.3": {"rules": ["R10", "R11"], "traps": ["T05", "T09"]},
+        "5.4": {"rules": ["R03", "R05", "R18"], "traps": ["T06", "T07", "T14"]},
+        "5.5": {"rules": ["R08", "R11", "R18"], "traps": ["T09", "T14"]},
+        "6.1": {"rules": ["R01", "R18"], "traps": ["T01", "T09"]},
+        "6.2": {"rules": ["R18"], "traps": ["T10", "T08"]},
+        "6.3": {"rules": ["R01", "R11", "R18"], "traps": ["T01", "T09"]},
+        "6.4": {"rules": ["R09", "R15", "R18"], "traps": ["T08", "T12"]},
+        "6.5": {"rules": ["R15", "R17", "R18"], "traps": ["T08", "T15"]},
+        "7.1": {"rules": ["R05", "R16"], "traps": ["T06", "T07"]},
+        "7.2": {"rules": ["R02", "R11", "R16"], "traps": ["T04", "T09"]},
+        "7.3": {"rules": ["R04", "R14", "R17"], "traps": ["T03", "T12", "T15"]}
+      }
+    }
+  }
+}

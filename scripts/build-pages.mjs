@@ -364,6 +364,104 @@ async function buildFoundationCases() {
 }
 
 
+
+function decisionProtocol(lang = 'en') {
+  const ru = lang === 'ru';
+  const rows = [
+    ['01', ru ? 'Ограничение' : 'Constraint', ru
+      ? 'Найдите 1–2 факта, которые реально меняют решение: риск, обратимость, зависимость, latency/cost, authorization, provenance или uncertainty.'
+      : 'Find the 1–2 facts that can actually change the decision: risk, reversibility, dependency, latency/cost, authorization, provenance, or uncertainty.',
+      ru ? 'constraint > generic best practice' : 'constraint > generic best practice'],
+    ['02', ru ? 'Правило до вариантов' : 'Rule before choices', ru
+      ? 'До чтения вариантов сформулируйте governing rule одной фразой. Это блокирует угадывание по стилю ответа.'
+      : 'State the governing rule in one sentence before reading the choices. This blocks answer-style recognition.',
+      ru ? 'predict first' : 'predict first'],
+    ['03', ru ? 'Отсечение ловушек' : 'Eliminate traps', ru
+      ? 'Для двух финальных вариантов назовите, почему один нарушает constraint: FIRST vs final, root cause vs workaround, guidance vs enforcement, minimum change vs overengineering.'
+      : 'For the final two choices, name the violated constraint: FIRST vs final, root cause vs workaround, guidance vs enforcement, minimum change vs overengineering.',
+      ru ? 'reject by reason' : 'reject by reason'],
+    ['04', ru ? 'Тип ошибки' : 'Classify the miss', ru
+      ? 'После ошибки пометьте только причину: knowledge gap, decision-hinge miss, distractor/trap или current-vs-snapshot confusion. Повторяйте именно этот слой.'
+      : 'After a miss, tag only the cause: knowledge gap, decision-hinge miss, distractor/trap, or current-vs-snapshot confusion. Restudy that layer only.',
+      ru ? 'targeted remediation' : 'targeted remediation'],
+  ];
+  return `
+    <div class="decision-protocol">
+      <p class="training-panel-label">${ru ? 'Протокол решения' : 'Decision protocol'}</p>
+      <ol class="study-method-list">
+        ${rows.map(([n,title,copy,tag]) => `
+          <li class="study-method-row">
+            <span class="training-path-number">${n}</span>
+            <strong>${title}</strong>
+            <span>${copy}</span>
+            <small>${tag}</small>
+          </li>`).join('')}
+      </ol>
+    </div>`;
+}
+
+function decisionMapPage(taxonomy, lang = 'en') {
+  const ru = lang === 'ru';
+  const rules = Object.entries(taxonomy.decision_rules).map(([id, item]) => `
+    <article class="decision-card" id="${id.toLowerCase()}">
+      <span class="training-path-number">${id}</span>
+      <h2>${item.name}</h2>
+      <p>${item.rule}</p>
+      <dl>
+        <dt>${ru ? 'Failure mode' : 'Failure mode'}</dt>
+        <dd>${item.failure_mode}</dd>
+        <dt>${ru ? 'Discriminator' : 'Discriminator'}</dt>
+        <dd>${item.discriminator}</dd>
+      </dl>
+    </article>`).join('');
+
+  const traps = Object.entries(taxonomy.trap_families).map(([id, item]) => `
+    <article class="decision-card trap-card" id="${id.toLowerCase()}">
+      <span class="training-path-number">${id}</span>
+      <h2>${item.name}</h2>
+      <p>${item.tell}</p>
+    </article>`).join('');
+
+  return `<main class="training-dashboard decision-map-page">
+    <section class="labs-head">
+      <div>
+        <p class="training-panel-label">CCAR-F → CCAR-P · Architecture judgment</p>
+        <h1>${ru ? 'Decision Map: правила и ловушки' : 'Decision Map: rules and traps'}</h1>
+      </div>
+      <span class="training-domain-id">18 rules · 15 traps</span>
+    </section>
+    <p class="labs-note">${ru
+      ? 'Это учебная методика, а не официальный blueprint. Используйте её для переноса архитектурного reasoning между разными сценариями, а не для заучивания формулировок.'
+      : 'This is a training methodology, not an official blueprint. Use it to transfer architecture reasoning across scenarios, not to memorize wording.'}</p>
+    <section class="training-section">
+      <div class="training-section-head"><div><span class="training-panel-label">${ru ? 'Как решать' : 'How to answer'}</span><h2>${ru ? '4 шага до rationale' : '4 steps before rationale'}</h2></div></div>
+      ${decisionProtocol(lang)}
+    </section>
+    <section class="training-section">
+      <div class="training-section-head"><div><span class="training-panel-label">Ontology</span><h2>18 decision rules</h2></div></div>
+      <div class="decision-grid">${rules}</div>
+    </section>
+    <section class="training-section">
+      <div class="training-section-head"><div><span class="training-panel-label">Anti-patterns</span><h2>15 trap families</h2></div></div>
+      <div class="decision-grid">${traps}</div>
+    </section>
+  </main>`;
+}
+
+async function buildDecisionMap() {
+  const data = JSON.parse(await fs.readFile(path.join(ROOT, 'validation', 'architect', 'decision_taxonomy.json'), 'utf8'));
+  const out = path.join(DOCS, 'method');
+  await ensureDir(out);
+  for (const lang of ['en', 'ru']) {
+    await fs.writeFile(path.join(out, `decision-map-${lang}.html`), pageShell({
+      title: lang === 'ru' ? 'CCAR · Decision Map · RU' : 'CCAR · Decision Map',
+      lang,
+      baseHref: SITE_BASE_HREF,
+      body: `${header(lang, lang === 'ru' ? 'method/decision-map-en.html' : 'method/decision-map-ru.html')}${decisionMapPage(data, lang)}`,
+    }));
+  }
+}
+
 function professionalCapstonePage(data, lang = 'en') {
   const ru = lang === 'ru';
   const artifacts = data.artifacts.map((artifact, index) => `
@@ -437,6 +535,7 @@ function professionalDashboard(blueprint, lang = 'en') {
   const bank = ru ? 'practical/bank-professional-ru.html' : 'practical/bank-professional-en.html';
   const guide = ru ? 'guides/professional-ru.html' : 'guides/professional-en.html';
   const capstone = ru ? 'professional/capstone-ru.html' : 'professional/capstone-en.html';
+  const decisionMap = ru ? 'method/decision-map-ru.html' : 'method/decision-map-en.html';
   const readinessA = ru ? 'practical/readiness-a-professional-ru.html' : 'practical/readiness-a-professional-en.html';
   const readinessB = ru ? 'practical/readiness-b-professional-ru.html' : 'practical/readiness-b-professional-en.html';
   const preflight = 'preflight/architect-professional.html';
@@ -535,6 +634,7 @@ function professionalDashboard(blueprint, lang = 'en') {
       <div class="material-list">
         <a href="${guide}"><strong>Professional guide</strong><span>${ru ? '7 доменов, 38 objectives, decision rules и architecture patterns.' : '7 domains, 38 objectives, decision rules, and architecture patterns.'}</span></a>
         <a href="${capstone}"><strong>Professional capstone</strong><span>${ru ? '9 artifacts + 5 stress tests на одной end-to-end системе.' : '9 artifacts + 5 stress tests on one end-to-end system.'}</span></a>
+        <a href="${decisionMap}"><strong>Decision Map</strong><span>${ru ? '18 decision rules + 15 trap families для архитектурного reasoning.' : '18 decision rules + 15 trap families for architecture reasoning.'}</span></a>
         <a href="${bank}"><strong>${ru ? 'Банк вопросов' : 'Question bank'}</strong><span>${ru ? 'Сценарные задачи, варианты и rationale.' : 'Scenario tasks, choices, and rationale.'}</span></a>
         <a href="${readinessA}"><strong>Held-out readiness A</strong><span>${ru ? 'Первая независимая форма: 63 unseen questions.' : 'First independent 63-question unseen form.'}</span></a>
         <a href="${readinessB}"><strong>Held-out readiness B</strong><span>${ru ? 'Вторая непересекающаяся форма после remediation.' : 'Second non-overlapping form after remediation.'}</span></a>
@@ -544,6 +644,8 @@ function professionalDashboard(blueprint, lang = 'en') {
 
     <details class="training-section study-method">
       <summary>${ru ? 'Метод обучения' : 'Training method'}</summary>
+      ${decisionProtocol(lang)}
+      <p class="training-panel-label">${ru ? 'Учебный маршрут' : 'Learning path'}</p>
       <ol class="study-method-list">${methodRows}</ol>
     </details>
 
@@ -564,6 +666,7 @@ function trainingDashboard(blueprint, lang = 'en') {
   const guide = ru ? 'guides/ru.html' : 'guides/en.html';
   const casesHref = ru ? 'cases/foundation-ru.html' : 'cases/foundation-en.html';
   const labsHref = ru ? 'labs/foundation-ru.html' : 'labs/foundation-en.html';
+  const decisionMap = ru ? 'method/decision-map-ru.html' : 'method/decision-map-en.html';
   const readinessA = ru ? 'practical/readiness-a-ru.html' : 'practical/readiness-a-en.html';
   const readinessB = ru ? 'practical/readiness-b-ru.html' : 'practical/readiness-b-en.html';
   const readinessC = ru ? 'practical/readiness-c-ru.html' : 'practical/readiness-c-en.html';
@@ -670,6 +773,7 @@ function trainingDashboard(blueprint, lang = 'en') {
         <a href="${guide}"><strong>${ru ? 'Foundation guide' : 'Foundation guide'}</strong><span>${ru ? 'Теория, decision rules, worked examples, domain notes.' : 'Theory, decision rules, worked examples, domain notes.'}</span></a>
         <a href="${casesHref}"><strong>Scenario cases</strong><span>${ru ? '6 official scenario families · письменное reasoning + rubric.' : '6 official scenario families · written reasoning + rubric.'}</span></a>
         <a href="${labsHref}"><strong>Hands-on labs</strong><span>${ru ? '4 практических задания с acceptance criteria.' : 'Four practical builds with acceptance criteria.'}</span></a>
+        <a href="${decisionMap}"><strong>Decision Map</strong><span>${ru ? '18 decision rules + 15 trap families для архитектурного reasoning.' : '18 decision rules + 15 trap families for architecture reasoning.'}</span></a>
         <a href="${bank}"><strong>${ru ? 'Банк вопросов' : 'Question bank'}</strong><span>${ru ? 'Поиск по task statement, варианты и rationale.' : 'Browse task statements, options, and rationale.'}</span></a>
         <a href="cheatsheet/${lang}.html"><strong>Cheatsheet</strong><span>${ru ? 'Краткое повторение decision rules.' : 'Compact review of decision rules.'}</span></a>
         <a href="score-report.html"><strong>Score report</strong><span>${ru ? 'Привязать официальный результат к слабым objectives.' : 'Map an official score report to weak objectives.'}</span></a>
@@ -678,6 +782,8 @@ function trainingDashboard(blueprint, lang = 'en') {
 
     <details class="training-section study-method">
       <summary>${ru ? 'Метод обучения' : 'Training method'}</summary>
+      ${decisionProtocol(lang)}
+      <p class="training-panel-label">${ru ? 'Учебный маршрут' : 'Learning path'}</p>
       <ol class="study-method-list">${methodRows}</ol>
     </details>
 
@@ -1770,6 +1876,7 @@ async function main() {
   await buildGuides();
   await buildFoundationCases();
   await buildFoundationLabs();
+  await buildDecisionMap();
   await buildProfessionalCapstone();
   await copyScoreReport();
   await copyPracticalTests();

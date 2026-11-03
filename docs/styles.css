@@ -1608,6 +1608,49 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--subtle);
   font-size: .68rem;
 }
+.decision-protocol {
+  padding: 4px 0 14px;
+}
+.decision-protocol > .training-panel-label {
+  display: block;
+  margin: 2px 0 8px;
+}
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.decision-card {
+  position: relative;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+}
+.decision-card .training-path-number {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.decision-card h2 {
+  margin: 0 0 8px;
+  font-size: .95rem;
+}
+.decision-card p,
+.decision-card dd {
+  color: var(--muted);
+  font-size: .79rem;
+  line-height: 1.55;
+}
+.decision-card dl { margin: 14px 0 0; }
+.decision-card dt {
+  margin-top: 9px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.decision-card dd { margin: 3px 0 0; }
 
 .professional-row {
   display: flex;
@@ -1670,6 +1713,9 @@ h1, h2, h3 { text-wrap: balance; }
   }
   .study-method-row > small {
     grid-column: 2 / 4;
+  }
+  .decision-grid {
+    grid-template-columns: 1fr;
   }
   .professional-row {
     align-items: stretch;

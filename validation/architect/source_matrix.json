@@ -14,7 +14,9 @@
         "sources": [
           "https://code.claude.com/docs/en/agent-sdk/subagents",
           "https://code.claude.com/docs/en/agent-sdk/hooks",
-          "https://code.claude.com/docs/en/cli-reference"
+          "https://code.claude.com/docs/en/cli-reference",
+          "https://code.claude.com/docs/en/features-overview",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         ]
       },
       "2": {
@@ -23,7 +25,8 @@
           "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
           "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
           "https://code.claude.com/docs/en/mcp",
-          "https://modelcontextprotocol.io/docs/concepts/tools"
+          "https://modelcontextprotocol.io/docs/concepts/tools",
+          "https://modelcontextprotocol.io/specification/2026-07-28"
         ]
       },
       "3": {
@@ -32,7 +35,8 @@
           "https://code.claude.com/docs/en/skills",
           "https://code.claude.com/docs/en/cli-reference",
           "https://code.claude.com/docs/en/hooks",
-          "https://code.claude.com/docs/en/github-actions"
+          "https://code.claude.com/docs/en/github-actions",
+          "https://code.claude.com/docs/en/features-overview"
         ]
       },
       "4": {
@@ -40,7 +44,8 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
           "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
-          "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+          "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         ]
       },
       "5": {
@@ -49,7 +54,9 @@
           "https://platform.claude.com/docs/en/models/overview",
           "https://code.claude.com/docs/en/agent-sdk/hooks",
           "https://code.claude.com/docs/en/agent-sdk/subagents",
-          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+          "https://code.claude.com/docs/en/features-overview",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         ]
       }
     }
@@ -62,7 +69,9 @@
         "name": "Solution Design & Architecture",
         "sources": [
           "https://www.anthropic.com/research/building-effective-agents",
-          "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional"
+          "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional",
+          "https://code.claude.com/docs/en/features-overview",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         ]
       },
       "2": {
@@ -70,7 +79,8 @@
         "sources": [
           "https://platform.claude.com/docs/en/models/overview",
           "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
-          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         ]
       },
       "3": {
@@ -79,7 +89,9 @@
           "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
           "https://code.claude.com/docs/en/mcp",
           "https://modelcontextprotocol.io/docs/concepts/tools",
-          "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional"
+          "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional",
+          "https://modelcontextprotocol.io/specification/2026-07-28",
+          "https://code.claude.com/docs/en/features-overview"
         ]
       },
       "4": {
@@ -87,14 +99,16 @@
         "sources": [
           "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
           "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-          "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional"
+          "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         ]
       },
       "5": {
         "name": "Governance, Safety & Risk Management",
         "sources": [
           "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional",
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use"
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use",
+          "https://modelcontextprotocol.io/specification/2026-07-28"
         ]
       },
       "6": {
@@ -109,7 +123,8 @@
           "https://code.claude.com/docs/en/overview",
           "https://code.claude.com/docs/en/skills",
           "https://code.claude.com/docs/en/hooks",
-          "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional"
+          "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional",
+          "https://code.claude.com/docs/en/features-overview"
         ]
       }
     }

@@ -12,7 +12,7 @@
         "C": 59
       },
       "max_position_deviation": 0.197,
-      "median_correct_wrong_length_ratio": 1.016,
+      "median_correct_wrong_length_ratio": 1.0,
       "duplicate_options": 0
     },
     "professional": {

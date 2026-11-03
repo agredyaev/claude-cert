@@ -7,11 +7,11 @@
     "foundation": {
       "counts": {
         "judgment": 242,
-        "applied": 49,
-        "recall": 10
+        "applied": 48,
+        "recall": 11
       },
       "judgment_pct": 80.4,
-      "nonrecall_pct": 96.7,
+      "nonrecall_pct": 96.3,
       "lowest_scoring_ids": [
         "f2-069",
         "f3-022",
@@ -20,6 +20,7 @@
         "f1-068",
         "f2-011",
         "f2-039",
+        "f2-071",
         "f2-072",
         "f3-016",
         "f3-074",
@@ -31,8 +32,7 @@
         "f1-099",
         "f1-105",
         "f2-020",
-        "f2-059",
-        "f2-066"
+        "f2-059"
       ]
     },
     "professional": {
