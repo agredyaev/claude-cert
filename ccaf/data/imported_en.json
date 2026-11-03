@@ -4868,32 +4868,32 @@
     "domain": 2,
     "task_id": "2.5",
     "objective": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
-    "situation": "Claude Code is asked to create a brand-new configuration file, config/feature-flags.json, that does not yet exist anywhere in the repository, with content fully specified by the architect in the request.",
-    "question": "Which tool should Claude use to create this file?",
+    "situation": "A Claude Code task must update repository configuration safely. The target path may already exist with environment-specific settings that must be preserved; if it does not exist, the requested content is complete. The workflow should avoid shell text manipulation when structured file tools are sufficient.",
+    "question": "Which tool-selection strategy best preserves existing state while still handling first-time creation?",
     "options": [
       {
         "letter": "A",
-        "text": "Read, followed immediately by Write, on the assumption that Write always requires a preceding Read regardless of whether the target file exists",
+        "text": "Always Read and then Write the entire file, even when it already exists, because full replacement is the safest universal pattern.",
         "correct": false,
-        "explanation": "Read fails on a file that does not exist, and the prior-read requirement for Write only applies to overwriting an existing file, so a Read step is both impossible and unnecessary here."
+        "explanation": "Full replacement can overwrite unrelated existing settings; the chosen operation should depend on whether state already exists."
       },
       {
         "letter": "B",
-        "text": "Write, providing the full file path and the complete specified content, since creating a brand-new file does not require a prior read",
+        "text": "If the file exists, Read then Edit the scoped setting; if it is missing, Write the complete new file.",
         "correct": true,
-        "explanation": "Write creates a new file or overwrites an existing one with the full content provided; the requirement to have previously read the file only applies when overwriting a file that already exists, so a brand-new file can be created directly."
+        "explanation": "This matches the operation to the data state: inspect before modifying existing content, but use direct creation when there is nothing to preserve."
       },
       {
         "letter": "C",
-        "text": "Bash, using a heredoc to populate the file, on the assumption that Write cannot create files that do not already exist",
+        "text": "Use Bash for both cases so the same sed or heredoc command can create or mutate the file without branching.",
         "correct": false,
-        "explanation": "Write is fully capable of creating new files directly; there is no need to route file creation through a Bash heredoc when the built-in Write tool already handles this case."
+        "explanation": "Shell text manipulation widens the execution surface and is less explicit than the built-in file tools for this requirement."
       },
       {
         "letter": "D",
-        "text": "Edit, providing an old_string that matches the contents of an empty file and a new_string containing the specified content",
+        "text": "Use Edit in both cases and treat a missing file as an empty document with an implicit old_string.",
         "correct": false,
-        "explanation": "Edit requires old_string to match existing text in a file that Claude has already read; there is no file yet to read or match against, so Edit cannot be used to create a new file."
+        "explanation": "Edit requires an existing target/known text to replace; it is not the appropriate creation mechanism for a missing file."
       }
     ],
     "correct": "B",
@@ -9770,32 +9770,32 @@
     "domain": 3,
     "task_id": "3.6",
     "objective": "Integrate Claude Code into CI/CD pipelines",
-    "situation": "A CI job runs claude -p \"apply the lint fixes\" --permission-mode acceptEdits, but the run aborts partway through when Claude attempts to invoke a network request to fetch an updated dependency list.",
-    "question": "Why did this specific action fail to auto-approve under acceptEdits, even though file edits earlier in the same run went through without prompting?",
+    "situation": "A non-interactive CI job is allowed to apply deterministic lint fixes inside the repository, but policy forbids network access and deployment actions unless they are explicitly approved for that pipeline. The job must fail closed rather than pause for a human prompt.",
+    "question": "Which permission design best matches those CI constraints?",
     "options": [
       {
         "letter": "A",
-        "text": "Network requests are always blocked outright in print mode, meaning the attempt to fetch an updated dependency list would have been stopped regardless of acceptEdits or any other permission configuration.",
+        "text": "Grant the CI agent unrestricted tool access because the job already runs inside a trusted repository checkout.",
         "correct": false,
-        "explanation": "Network requests are not universally blocked in print mode; their permissibility depends on the configured permission mode and allow rules. The abort occurred because acceptEdits did not cover this network action, not because print mode blocks all network requests."
+        "explanation": "Repository trust does not imply authorization for network or deployment side effects; broad access violates the stated policy."
       },
       {
         "letter": "B",
-        "text": "The job needed the --bare flag alongside acceptEdits, since acceptEdits has no effect at all unless bare mode is also enabled; without --bare, the network request to fetch dependency lists required interactive approval and caused the abort.",
+        "text": "Allow every tool but add a system-prompt sentence telling Claude not to use network or deployment capabilities.",
         "correct": false,
-        "explanation": "acceptEdits functions independently of --bare; the --bare flag controls auto-discovery of local configuration files like CLAUDE.md and hooks, not the effect of permission modes. The abort was due to the network request not being covered by acceptEdits, not the absence of --bare."
+        "explanation": "Prompt guidance is advisory and cannot enforce a CI safety boundary."
       },
       {
         "letter": "C",
-        "text": "acceptEdits only applies to the first tool call in a run, so while it auto-approved earlier file edits, the later network request to fetch dependency lists required interactive approval and caused the abort.",
+        "text": "Require interactive approval for every edit and every read so no action can happen without a person watching the run.",
         "correct": false,
-        "explanation": "acceptEdits applies to the entire session for the categories of actions it covers, not just the first tool call. The network request failed not because of call order, but because network requests are not included in the actions that acceptEdits auto-approves."
+        "explanation": "The workflow is explicitly non-interactive and permits deterministic repository edits; blanket approval defeats automation without improving the stated boundary."
       },
       {
         "letter": "D",
-        "text": "acceptEdits auto-approves file writes and common filesystem commands like mkdir, mv, and cp, but other shell commands and network requests require an --allowedTools entry or a permissions.allow rule.",
+        "text": "Allow only the file operations required by linting, deny forbidden capabilities at execution, and fail closed on any unapproved action.",
         "correct": true,
-        "explanation": "acceptEdits auto-approves file writes and common filesystem commands such as mkdir, mv, and cp, but other shell commands and network requests are not covered. This action failed because fetching a dependency list requires network access, which falls outside the scope of acceptEdits and must be explicitly allowed via --allowedTools or a permissions.allow rule."
+        "explanation": "A narrow deterministic allow/deny boundary preserves automation for permitted work while preventing the agent from expanding its authority in CI."
       }
     ],
     "correct": "D",

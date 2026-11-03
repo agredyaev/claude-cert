@@ -42,7 +42,13 @@ Official:
 Candidate signals:
 - Hands-on work with one end-to-end system is repeatedly described as high-value preparation.
 - Reports emphasize architecture trade-offs, integration, RAG/retrieval diagnosis, auth/least privilege, evaluation, governance, stakeholder communication, and lifecycle ordering.
+- Multiple August–October 2026 pass reports independently describe Professional as higher-level than Foundation: system design, stakeholder communication, integration, project/lifecycle decisions, and business trade-offs matter more than implementation-detail recall.
+- Difficulty reports conflict: several candidates found Professional easier than Foundation, while another described it as the hardest exam in the program. Difficulty is therefore not a stable design signal; question shape and skill coverage are.
 - Dense scenarios and plausible distractors are a better calibration target than recall-style questions.
+
+Official Professional prep-course signal:
+- Anthropic explicitly frames the Professional architect as an end-to-end system designer who must make and defend decisions before implementation: reference architecture, integration, safety control placement, evaluation gates, reviewer routing by confidence/reversibility/cost, stakeholder discovery, and durable handoff.
+- This supports training Professional through ADRs, end-to-end cases, evaluation/release gates, governance ownership, stakeholder explanations, and handoff artifacts rather than product-feature trivia.
 
 ## Consequences for this repository
 
@@ -64,6 +70,7 @@ Official:
 - https://anthropic-partners.skilljar.com/page/faq-certifications
 - https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional
 - https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses
+- https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional
 
 Candidate reports:
 - https://www.reddit.com/r/ClaudeAI/comments/1w4cd7w/
@@ -72,6 +79,10 @@ Candidate reports:
 - https://www.reddit.com/r/claudeskills/comments/1w0sbla/
 - https://www.reddit.com/r/ClaudeAI/comments/1vrl9ng/
 - https://www.reddit.com/r/ClaudeAI/comments/1x0nhvy/
+- https://www.reddit.com/r/Anthropic/comments/1ve5liq/passed_the_claude_certified_architect_professional/
+- https://certsafari.com/exam-experiences/anthropic/claude-architect-professional
+- https://www.linkedin.com/posts/purcellmatthew_claude-certified-architect-professional-activity-7481089917645914112-Nz_6
+- https://www.linkedin.com/pulse/passed-claude-certified-architect-professional-ccar-p-faizan-riaz-ikfzf
 
 Community benchmarks:
 - https://github.com/ianklassen/ccar-f-prep

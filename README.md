@@ -73,7 +73,7 @@ node utils/test_exam_engine.mjs
 node utils/test_exam_render.mjs
 ~~~
 
-The ten validation lenses cover official blueprint exactness, provenance, format fidelity, objective coverage, answer-key defensibility, distractor quality, explanation quality, scenario transfer, duplication/balance, and learning methodology.
+The ten validation lenses cover official blueprint exactness, provenance, format fidelity, objective coverage, answer-key defensibility, distractor quality, explanation quality, scenario transfer, duplication/balance, and learning methodology. Key defensibility also rejects compound volatile implementation claims in correct answers (for example, model-version facts combined with exact flags, environment variables, API fields, or operational limits) unless they are rewritten into durable architecture judgment or separately source-verified.
 
 The anti-slop lint separately checks duplicate/repeated stems, repeated lead-ins, meta-answer options, lexical giveaways, absolute-word asymmetry, answer-position balance, and correct-option length cues. Hard leaks fail the gate; weaker heuristics are emitted as a review queue instead of being silently accepted.
 

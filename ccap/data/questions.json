@@ -2947,44 +2947,44 @@
     "domain": 2,
     "task_id": "2.5",
     "objective": "Implement prompt reuse strategies (caching, modular prompts, Skills)",
-    "situation": "A developer is deciding what to mark with cache_control in a Messages API request that includes tool definitions, a system prompt, multi-turn message history with images, and citation-enabled document blocks.",
-    "question": "Which of the following are directly cacheable? (Select 3.)",
+    "situation": "A high-volume contract-analysis service repeats the same tool definitions, system policy, and long reference instructions across thousands of requests. Each request then adds a different contract, retrieved evidence, and user question. The team wants lower cost and latency without caching volatile user-specific material or turning the whole prompt into one monolith.",
+    "question": "Which three prompt-reuse decisions best fit those constraints? (Select 3.)",
     "options": [
       {
         "letter": "A",
-        "text": "The tools array that holds the tool definitions Claude can call",
+        "text": "Cache the stable tool definitions and other reusable prefix content that is identical across requests.",
         "correct": true,
-        "explanation": "The tools array is explicitly listed as cacheable content."
+        "explanation": "Stable repeated prefix content is the best caching target because reuse reduces repeated processing without freezing per-request data."
       },
       {
         "letter": "B",
-        "text": "Thinking blocks marked directly with their own cache_control entry",
+        "text": "Cache the complete request including each customer's contract and retrieved evidence so every future request can reuse the same block.",
         "correct": false,
-        "explanation": "Thinking blocks cannot be explicitly marked with their own cache_control entry; they are only cached implicitly as part of a previous assistant turn."
+        "explanation": "Per-request private and changing content has poor reuse and risks coupling later requests to stale or inappropriate data."
       },
       {
         "letter": "C",
-        "text": "Message content blocks like text, images, and tool results",
+        "text": "Keep reusable policy/instruction modules separate from the variable contract and question so stable components can be reused independently.",
         "correct": true,
-        "explanation": "Message content blocks, including text, images, documents, tool use, and tool results, are cacheable."
+        "explanation": "Modular boundaries let the system reuse durable instructions while keeping request-specific context fresh."
       },
       {
         "letter": "D",
-        "text": "Empty text blocks inserted as placeholders between conversation turns",
+        "text": "Move all reusable instructions into the user's variable question so the prompt has only one content block.",
         "correct": false,
-        "explanation": "Empty text blocks are explicitly excluded from caching."
+        "explanation": "Mixing durable and variable content destroys the reuse boundary and makes maintenance harder."
       },
       {
         "letter": "E",
-        "text": "The system array that holds Claude's fixed instructions",
+        "text": "Package repeatable task procedures as reusable Skills or modules when they should load on demand instead of occupying every request.",
         "correct": true,
-        "explanation": "The system array is explicitly listed as cacheable content."
+        "explanation": "On-demand reusable procedures avoid repeatedly carrying task-specific instructions when they are not needed."
       },
       {
         "letter": "F",
-        "text": "Citation sub-content blocks nested inside a cached document block",
+        "text": "Disable caching whenever images or tool results may appear anywhere in a conversation, because mixed content makes prefix reuse unsafe by definition.",
         "correct": false,
-        "explanation": "Sub-content blocks like citations are not cached individually; the guidance is to cache the top-level document block instead."
+        "explanation": "Mixed content does not eliminate the value of caching stable eligible prefixes; the design should separate stable from volatile content."
       }
     ],
     "correct": [
@@ -4591,32 +4591,32 @@
     "domain": 2,
     "task_id": "2.5",
     "objective": "Implement prompt reuse strategies (caching, modular prompts, Skills)",
-    "situation": "A developer marks a 600-token system prompt with cache_control while calling Claude Sonnet 5 through the Claude API. After several identical calls, usage.cache_creation_input_tokens and usage.cache_read_input_tokens are both 0 on every request.",
-    "question": "What explains this?",
+    "situation": "A high-volume analysis service has a large stable policy/reference prefix and a short per-request tail. The team enabled prompt reuse, but cache hit rate remains near zero because every request injects a unique request ID and timestamp before the stable reference material.",
+    "question": "Which change most directly restores effective prefix reuse without caching user-specific content?",
     "options": [
       {
         "letter": "A",
-        "text": "The developer is calling the API through Bedrock, where prompt caching is disabled entirely; so no caching occurs for any prefix length.",
+        "text": "Cache the complete request after generation so the unique request ID and user question become part of one reusable object.",
         "correct": false,
-        "explanation": "Prompt caching is supported on Amazon Bedrock; it is not disabled entirely, though minimum token thresholds may differ from the direct API. Therefore, the scenario of no caching due to Bedrock usage is inaccurate."
+        "explanation": "Per-request identifiers and questions make the object unique, so this does not create a reusable prefix."
       },
       {
         "letter": "B",
-        "text": "The account has not enabled the prompt-caching beta header; this silently disables caching without raising an error on any request.",
+        "text": "Disable prompt caching and rely only on a larger context window, because variable metadata makes caching impossible anywhere in the request.",
         "correct": false,
-        "explanation": "Prompt caching is a generally available feature that does not require a special beta header to be enabled; missing such a header would not silently disable caching. The observed zero usage metrics are consistent with the prefix length falling below the minimum token requirement, not with a missing header."
+        "explanation": "Variable metadata does not prevent reuse when the prompt is structured so stable content forms the shared prefix."
       },
       {
         "letter": "C",
-        "text": "Claude Sonnet 5 requires a minimum of 1,024 tokens for a cacheable prefix; a 600-token system prompt falls short and is never cached.",
+        "text": "Move the stable instructions and reference material before the volatile request metadata, place the reuse boundary on that stable prefix, and keep the unique tail after it.",
         "correct": true,
-        "explanation": "Claude Sonnet 5 requires a minimum of 1,024 tokens for a cacheable prefix, so a 600-token system prompt is below the threshold and never gets cached. Consequently, both cache_creation_input_tokens and cache_read_input_tokens remain at 0 across all requests."
+        "explanation": "Prefix reuse depends on identical leading content; separating the stable prefix from the volatile tail fixes the architectural cause of the misses."
       },
       {
         "letter": "D",
-        "text": "The system prompt must be wrapped in a messages array rather than the system field; so caching never takes effect on any model.",
+        "text": "Duplicate the stable reference text in both the system section and the user message so at least one copy is likely to match a previous request.",
         "correct": false,
-        "explanation": "The system field is an explicitly cacheable location; content placed in the system parameter can be cached without needing to be moved into the messages array. Thus, wrapping the system prompt in messages is unnecessary for caching to take effect."
+        "explanation": "Duplication increases tokens and does not solve the changing-prefix problem."
       }
     ],
     "correct": "C",
@@ -5673,44 +5673,44 @@
     "domain": 3,
     "task_id": "3.5",
     "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
-    "situation": "A developer is configuring calls to the Voyage embed() API for a new semantic search feature: one code path embeds indexed passages during ingestion, and a separate code path embeds the user's typed question at query time.",
-    "question": "Which practices should the developer follow when configuring these calls? (Select 3.)",
+    "situation": "A semantic-search system indexes long technical manuals with headings, tables, product versions, and region metadata. Users ask narrow troubleshooting questions, and retrieval tests show that one-page fixed chunks often split procedures while broad chunks return too much unrelated text. The architect can change chunking and indexing but must preserve traceability to the source.",
+    "question": "Which three RAG design changes best address the retrieval failure? (Select 3.)",
     "options": [
       {
         "letter": "A",
-        "text": "Set input_type='document' when embedding indexed passages during ingestion.",
+        "text": "Use structure-aware chunks that keep coherent procedures or sections together instead of cutting only by a fixed token count.",
         "correct": true,
-        "explanation": "input_type='document' should be used when embedding indexed passages, prepending the retrieval-document prompt so document and query embeddings are optimized for matching each other."
+        "explanation": "Chunk boundaries should follow the information shape when fixed windows split the units users actually need."
       },
       {
         "letter": "B",
-        "text": "Treat cosine similarity and dot-product similarity as producing the same ranking, since Voyage embeddings are normalized to unit length.",
+        "text": "Store source, version, region, and section metadata with indexed chunks so retrieval can filter and trace evidence.",
         "correct": true,
-        "explanation": "Because Voyage embeddings are normalized to length 1, cosine similarity is equivalent to dot-product similarity and produces identical rankings, while dot-product can be computed faster."
+        "explanation": "Metadata supports query-time filtering and preserves provenance needed for precise, reviewable retrieval."
       },
       {
         "letter": "C",
-        "text": "Use input_type='document' for both the query and the indexed passages to keep the configuration identical everywhere.",
+        "text": "Index each entire manual as one embedding so every procedure remains intact regardless of document length.",
         "correct": false,
-        "explanation": "Using input_type='document' for the query as well removes the query-specific prompt formatting that improves retrieval quality, contradicting the documented guidance to distinguish queries from documents."
+        "explanation": "Whole-document embeddings preserve too much unrelated context and reduce retrieval precision for narrow questions."
       },
       {
         "letter": "D",
-        "text": "Leave input_type unspecified so the same code path can be reused for both queries and documents.",
+        "text": "Split every sentence into its own chunk with no overlap or parent reference so the index contains the smallest possible units.",
         "correct": false,
-        "explanation": "Leaving input_type unspecified or None is explicitly discouraged for retrieval tasks like this one, since specifying query versus document produces better dense vector representations for retrieval quality."
+        "explanation": "Over-fragmentation loses procedural context and relationships between adjacent steps."
       },
       {
         "letter": "E",
-        "text": "Set input_type='query' when embedding the user's typed question at search time.",
+        "text": "Tune chunk size/overlap and indexing choices against representative retrieval queries and measure whether the correct supporting passages are returned.",
         "correct": true,
-        "explanation": "For retrieval tasks, input_type='query' should be used when embedding the user's question, which prepends the appropriate retrieval-query prompt for better retrieval quality."
+        "explanation": "RAG design should be selected from retrieval evidence, not from a universal chunk-size rule."
       },
       {
         "letter": "F",
-        "text": "Always request binary-quantized output for both queries and documents to maximize retrieval accuracy.",
+        "text": "Remove metadata and source identifiers from the index to maximize embedding density and let the model infer provenance later.",
         "correct": false,
-        "explanation": "Binary quantization trades precision for storage and cost savings; it is not described as maximizing retrieval accuracy, and float output provides the highest precision."
+        "explanation": "Discarding provenance weakens filtering, traceability, and the ability to verify retrieved evidence."
       }
     ],
     "correct": [
@@ -5956,38 +5956,38 @@
     "domain": 3,
     "task_id": "3.8",
     "objective": "Evaluate progressive discovery vs. monolithic context strategy",
-    "situation": "A platform team is deciding whether tool search will be active by default for their Claude Agent SDK deployment across different environments.",
-    "question": "In which of the following situations is tool search off by default unless explicitly overridden? (Select 3.)",
+    "situation": "An enterprise agent platform is choosing between loading every tool definition into context and using progressive discovery. The architecture should use discovery only when it materially improves context efficiency or tool selection rather than enabling it everywhere by default.",
+    "question": "Which three situations most strongly justify progressive discovery? (Select 3.)",
     "options": [
       {
         "letter": "A",
-        "text": "The combined token count of all tool definitions is under 5,000 tokens total.",
+        "text": "A fixed workflow has six tools and every request uses four or five of them.",
         "correct": false,
-        "explanation": "With ENABLE_TOOL_SEARCH left unset, the default behavior is on, not conditioned on an absolute token count threshold; that kind of threshold only applies under the explicit auto:N setting."
+        "explanation": "A small, dense catalog has little long-tail context waste; direct availability is simpler."
       },
       {
         "letter": "B",
-        "text": "The ANTHROPIC_BASE_URL environment variable points to a non-first-party proxy host.",
+        "text": "A shared platform exposes hundreds of specialized tools, while a typical request needs only a few.",
         "correct": true,
-        "explanation": "Tool search is disabled by default when ANTHROPIC_BASE_URL points to a non-first-party host, since most proxies do not forward tool_reference blocks."
+        "explanation": "A large sparse catalog creates exactly the context and selection pressure progressive discovery is designed to reduce."
       },
       {
         "letter": "C",
-        "text": "The SDK is running on Google Cloud's Agent Platform.",
+        "text": "Different tenant roles can access different slices of a very large catalog, so the relevant capability set changes by request.",
         "correct": true,
-        "explanation": "Tool search is disabled by default on Google Cloud's Agent Platform, where it is only supported for specific newer Sonnet and Opus model versions."
+        "explanation": "Discovery can narrow the active catalog to the role- and task-relevant subset instead of preloading every possible definition."
       },
       {
         "letter": "D",
-        "text": "The agent connects to a remote MCP server instead of a custom SDK MCP server.",
+        "text": "A deterministic pipeline has eight known tools that are all required on every run.",
         "correct": false,
-        "explanation": "Tool search applies equally to tools from remote MCP servers and custom SDK MCP servers; the source of the tool is not a factor in the default."
+        "explanation": "When the complete set is small and always used, discovery adds an unnecessary lookup step."
       },
       {
         "letter": "E",
-        "text": "The agent's configured model is Claude Haiku, which tool search does not support.",
+        "text": "Long-running sessions already carry substantial working context and occasionally need rare specialist integrations.",
         "correct": true,
-        "explanation": "Tool search is supported on every Claude model except Haiku, so an agent configured to use Haiku cannot use it regardless of the default setting."
+        "explanation": "Deferring rare tools preserves context for the task while retaining access to the long tail when needed."
       }
     ],
     "correct": [
@@ -7714,44 +7714,44 @@
     "domain": 3,
     "task_id": "3.3",
     "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
-    "situation": "A team is configuring a customer-facing chat assistant that must feel instantaneous, handles simple FAQ-style queries, and runs at very high volume. They are deciding which configuration choices to adopt for this workflow.",
-    "question": "Select the choices that are appropriate for this use case. (Select 3.)",
+    "situation": "A customer-facing FAQ assistant has a strict p95 latency target and very high request volume. Most questions are simple, but a small ambiguous slice needs deeper reasoning. The team can choose model tier, reasoning effort, streaming behavior, and routing policy, but must preserve a measured answer-quality floor.",
+    "question": "Which three configuration decisions best balance latency, cost, and quality? (Select 3.)",
     "options": [
       {
         "letter": "A",
-        "text": "Start with Claude Haiku 4.5 rather than a larger model, since it offers near-frontier intelligence at the lowest per-token cost and fastest comparative latency.",
+        "text": "Benchmark the smallest/fastest candidate model against the FAQ quality bar and use it for the routine path if it passes.",
         "correct": true,
-        "explanation": "Claude Haiku 4.5 delivers competitive intelligence at the lowest per-token cost and fastest latency among models, ideal for handling high volumes of simple queries. Starting with this model balances performance and cost, ensuring the assistant remains responsive and economical."
+        "explanation": "Model selection should be driven by measured quality requirements; a smaller model is appropriate when it satisfies the task at lower latency and cost."
       },
       {
         "letter": "B",
-        "text": "Set the effort parameter to max for every FAQ query, ensuring the assistant performs the deepest possible reasoning before responding, which provides thorough answers to customers.",
+        "text": "Use maximum reasoning effort on every request so the system never risks underthinking a simple question.",
         "correct": false,
-        "explanation": "Max effort instructs the model to use unrestricted reasoning, leading to higher latency and cost that are unnecessary for simple FAQ queries. In this high-volume scenario, low effort is more appropriate to maintain fast response times."
+        "explanation": "Uniform maximum effort wastes latency and tokens on the dominant easy workload without evidence that quality requires it."
       },
       {
         "letter": "C",
-        "text": "Set the effort parameter to low for all FAQ queries to reduce token spend and favor faster responses, suitable for simple, high-volume customer interactions.",
+        "text": "Use lower reasoning effort for routine questions and route ambiguous or low-confidence cases to a higher-effort path.",
         "correct": true,
-        "explanation": "Setting the effort parameter to low directly reduces token consumption and speeds up response generation, which aligns with the need for low-latency, high-volume FAQ interactions. This configuration prioritizes quick answers over deep reasoning, matching the assistant’s goal of feeling instantaneous."
+        "explanation": "Adaptive routing spends reasoning budget where task difficulty warrants it while protecting the common fast path."
       },
       {
         "letter": "D",
-        "text": "Enable display \"omitted\" for any thinking so that text can begin streaming immediately, avoiding the wait for thinking-token output in the response entirely.",
+        "text": "Stream user-visible output as soon as the selected configuration safely permits it instead of waiting for nonessential intermediate material before showing any response.",
         "correct": true,
-        "explanation": "Hiding thinking tokens by displaying 'omitted' allows the response text to start streaming without delay, significantly improving perceived responsiveness. For a chat that must feel instantaneous, this avoids any noticeable wait time for users."
+        "explanation": "Streaming reduces perceived latency without changing the quality threshold, provided the architecture does not expose internal reasoning or bypass required checks."
       },
       {
         "letter": "E",
-        "text": "Route every chat request through the Message Batches API to handle high volume, so each customer interaction results in an immediate synchronous reply and maintains responsiveness.",
+        "text": "Send every interactive request through an asynchronous batch workflow because batching is cheaper at high volume.",
         "correct": false,
-        "explanation": "The Message Batches API is asynchronous, batching requests for non-urgent processing, so it cannot provide the real-time, synchronous replies expected in a chat. For immediate customer interactions, standard synchronous API calls are required."
+        "explanation": "Asynchronous batch processing conflicts with the strict interactive latency requirement."
       },
       {
         "letter": "F",
-        "text": "Increase the thinking budget substantially to enable the model to reason through every FAQ variation before responding, which ensures complete coverage of common inquiries.",
+        "text": "Increase reasoning budget for every FAQ variation until no routing policy is needed.",
         "correct": false,
-        "explanation": "A larger thinking budget forces the model to generate more reasoning tokens before answering, which adds latency and deviates from the instant response requirement. For straightforward FAQ queries, minimal thinking is sufficient and more efficient."
+        "explanation": "This turns a heterogeneous workload into the most expensive path and ignores the explicit latency/cost constraints."
       }
     ],
     "correct": [
@@ -8194,32 +8194,32 @@
     "domain": 3,
     "task_id": "3.8",
     "objective": "Evaluate progressive discovery vs. monolithic context strategy",
-    "situation": "An agent has a GitHub tool used in nearly every request alongside 40 rarely used specialized tools.",
-    "question": "To optimize tool search performance, how should the frequently used GitHub tool be configured?",
+    "situation": "An enterprise agent uses one GitHub integration on almost every request and has 40 specialized integrations needed only for rare workflows. Loading all definitions up front hurts context efficiency, but making the common GitHub capability searchable first would add latency to the dominant path.",
+    "question": "Which progressive-discovery strategy best balances those constraints?",
     "options": [
       {
         "letter": "A",
-        "text": "Remove the GitHub tool from the tools array entirely and rely on the system prompt to describe it instead.",
+        "text": "Remove the common GitHub capability from the declared tool set and describe it only in the system prompt.",
         "correct": false,
-        "explanation": "Every tool that could be called, deferred or not, must still have a full definition in the tools array; a system prompt mention alone does not let Claude invoke it."
+        "explanation": "A prompt description cannot replace an invocable tool contract."
       },
       {
         "letter": "B",
-        "text": "Register the GitHub tool as the tool search tool itself so every search request routes through it.",
+        "text": "Route every discovery request through GitHub first, even for unrelated specialized capabilities.",
         "correct": false,
-        "explanation": "The tool search tool is a distinct tool type used to discover deferred tools; a regular capability like a GitHub tool cannot be substituted for it."
+        "explanation": "Making one business tool the discovery mechanism conflates capability use with catalog search."
       },
       {
         "letter": "C",
-        "text": "Set defer_loading to true on the GitHub tool so it is treated identically to the 40 rarely used tools.",
+        "text": "Defer the common GitHub tool together with every rare tool so all capabilities have identical discovery cost.",
         "correct": false,
-        "explanation": "Deferring a tool used in nearly every request forces an unnecessary search on the common path, defeating the point of keeping frequent tools fast to reach."
+        "explanation": "Uniform deferral ignores the dominant access pattern and adds avoidable latency to nearly every request."
       },
       {
         "letter": "D",
-        "text": "Leave the GitHub tool non-deferred so Claude can call it immediately without first performing a search.",
+        "text": "Keep the frequently used GitHub tool immediately available and defer the rarely used specialized tools behind progressive discovery.",
         "correct": true,
-        "explanation": "Optimization guidance recommends keeping the 3-5 most frequently used tools non-deferred so Claude can call them directly without paying a search round-trip first."
+        "explanation": "This preserves a fast common path while keeping the long-tail catalog out of active context until needed."
       }
     ],
     "correct": "D",
@@ -10432,32 +10432,32 @@
     "domain": 4,
     "task_id": "4.6",
     "objective": "Monitor system performance using logging and observability tools",
-    "situation": "An organization's OTLP collector requires a bearer token that expires every 15 minutes, but the static value in OTEL_EXPORTER_OTLP_HEADERS becomes stale mid-session and telemetry export starts failing with authentication errors.",
-    "question": "What is the correct fix?",
+    "situation": "An observability pipeline sends telemetry to a collector that uses short-lived credentials. Static credentials work at startup but expire during long agent sessions, causing gaps in traces. Security policy forbids long-lived bearer tokens, and restarting agents just to refresh telemetry credentials would disrupt work.",
+    "question": "Which observability design best satisfies the reliability and security constraints?",
     "options": [
       {
         "letter": "A",
-        "text": "Switch from OTLP HTTP header authentication to mTLS by generating a client certificate and key, and then configuring the collector's TLS settings to accept them, avoiding token expiry entirely.",
+        "text": "Replace the expiring credential with a permanent shared token stored in the agent configuration.",
         "correct": false,
-        "explanation": "While mTLS using client certificates provides transport authentication, it replaces bearer-token-based auth entirely rather than solving the token rotation problem. This approach may not comply with the collector's requirement for bearer tokens and introduces certificate management overhead without addressing the specific issue of token expiry."
+        "explanation": "A long-lived shared token violates the stated security policy and increases credential exposure."
       },
       {
         "letter": "B",
-        "text": "Configure otelHeadersHelper to run a script that emits a fresh JSON header map, and set the refresh interval below 15 minutes via CLAUDE_CODE_OTEL_HEADERS_HELPER_DEBOUNCE_MS.",
+        "text": "Use a credential provider or helper that can refresh collector headers before expiry without restarting the agent, and monitor refresh failures as part of the telemetry path.",
         "correct": true,
-        "explanation": "The otelHeadersHelper mechanism allows dynamic regeneration of OTLP headers by running a script on a configurable interval. Setting CLAUDE_CODE_OTEL_HEADERS_HELPER_DEBOUNCE_MS to a value less than 15 minutes (e.g., 840000 for 14 minutes) ensures the bearer token is refreshed before the 15-minute expiry, preventing authentication failures."
+        "explanation": "Dynamic credential refresh preserves long sessions, avoids long-lived secrets, and makes the observability dependency itself observable."
       },
       {
         "letter": "C",
-        "text": "Restart the Claude Code process every 14 minutes using a systemd timer, ensuring each new process reads a freshly generated token from the environment before token expiry.",
+        "text": "Restart every agent on a fixed schedule shorter than the credential lifetime so each process reads a new token.",
         "correct": false,
-        "explanation": "Restarting the Claude Code process on a 14-minute cycle is disruptive to active sessions and can cause loss of in-flight telemetry data during each restart. The exporter is designed to operate continuously, and scheduled process restarts are not a reliable way to manage short-lived credentials."
+        "explanation": "Scheduled restarts couple business-session availability to telemetry authentication and create unnecessary disruption."
       },
       {
         "letter": "D",
-        "text": "Concatenate several bearer tokens with staggered expiry times, separated by commas, into the OTEL_EXPORTER_OTLP_HEADERS environment variable so the collector can parse and use the first unexpired token.",
+        "text": "Preload several future credentials into the process and let the collector choose whichever one is still valid.",
         "correct": false,
-        "explanation": "The OTEL_EXPORTER_OTLP_HEADERS variable expects a static map of headers and has no built-in logic to parse or rotate among multiple comma-separated tokens. Providing several tokens concatenated in this way would produce a malformed Authorization header, not a valid rotation scheme."
+        "explanation": "Distributing multiple future secrets expands exposure and does not provide a controlled refresh mechanism."
       }
     ],
     "correct": "B",
@@ -12299,44 +12299,44 @@
     "domain": 5,
     "task_id": "5.1",
     "objective": "Implement guardrails and safety controls",
-    "situation": "A platform team is hardening its use of the streaming Messages API against production incidents caused by unhandled stop_reason: refusal responses.",
-    "question": "Based on Anthropic's documented best practices for streaming refusals, select all practices the team should implement. (Select 3.)",
+    "situation": "A customer-service agent can read account data, propose refunds, and execute refunds. A wrong read is reversible, but an unauthorized refund has financial impact. The organization also needs to know when the model refuses or cannot safely complete a request instead of treating every non-success as an infrastructure error.",
+    "question": "Which three controls form the strongest guardrail design? (Select 3.)",
     "options": [
       {
         "letter": "A",
-        "text": "Reset the conversation context automatically, by clearing or rephrasing the triggering turn, before allowing the conversation to continue",
+        "text": "Enforce refund authorization and policy limits at the action boundary rather than relying only on instructions in the prompt.",
         "correct": true,
-        "explanation": "The documented behavior requires resetting the conversation context before continuing after a refusal, or the same refusal will recur."
+        "explanation": "Financial constraints must remain true even if the model reasons incorrectly, so they belong at a deterministic enforcement boundary."
       },
       {
         "letter": "B",
-        "text": "Configure a fallback so refused requests are retried on a different Claude model instead of surfacing a raw refusal to the user",
+        "text": "Require human approval for refunds above the defined consequence threshold while allowing low-risk read-only work to proceed automatically.",
         "correct": true,
-        "explanation": "Configuring server-side fallback or SDK middleware to retry refused requests on another model is an explicit best practice."
+        "explanation": "Approval should be concentrated where consequence and reversibility justify it instead of applied uniformly to all actions."
       },
       {
         "letter": "C",
-        "text": "Check for stop_reason: refusal in the message_delta event and treat it as its own signal rather than only monitoring HTTP error rates",
+        "text": "Instrument refusals and policy-blocked actions as distinct operational signals so the system can route, explain, and evaluate them separately from transport failures.",
         "correct": true,
-        "explanation": "A refusal is a successful HTTP 200 response, not an error, so monitoring must explicitly check stop_reason rather than relying only on error-rate tracking."
+        "explanation": "Safety outcomes need their own observability path; collapsing them into generic errors hides whether controls are working."
       },
       {
         "letter": "D",
-        "text": "Assume stop_details is always populated with a category and explanation, and build user-facing messaging that depends on that field being present",
+        "text": "Treat the model's statement that a refund is authorized as sufficient evidence because the same model saw the policy text.",
         "correct": false,
-        "explanation": "stop_details, including its category and explanation, can be null, so user-facing messaging must not assume it is always present."
+        "explanation": "A model assertion is not an authoritative authorization signal."
       },
       {
         "letter": "E",
-        "text": "Treat every refusal as a billing error, since Anthropic never charges for any request that returns stop_reason: refusal",
+        "text": "Grant broad refund permissions to avoid approval latency and add a warning to the system prompt not to misuse them.",
         "correct": false,
-        "explanation": "Billing depends on whether Claude generated output before the refusal; if it did, that request is billed, so refusals are not always free."
+        "explanation": "Broad capability plus advisory wording weakens the safety boundary rather than enforcing it."
       },
       {
         "letter": "F",
-        "text": "Retry the exact same request against the same model repeatedly until it eventually succeeds, since refusals are randomly distributed",
+        "text": "Retry every refused or blocked action automatically until one attempt succeeds, because repeated attempts improve availability.",
         "correct": false,
-        "explanation": "Resubmitting the identical request to the same model typically produces continued refusals rather than eventually succeeding."
+        "explanation": "Retries must not bypass policy or refusal outcomes; repeated attempts can turn a safe block into unsafe behavior."
       }
     ],
     "correct": [
@@ -14286,38 +14286,38 @@
     "domain": 6,
     "task_id": "6.2",
     "objective": "Communicate architectural decisions and trade-offs",
-    "situation": "You're advising a team building agents on both Claude Opus 4.8 and Claude Haiku 4.5, and need to explain how their thinking modes differ so the team can budget development time correctly.",
-    "question": "Select TWO accurate statements.",
+    "situation": "An architecture team must choose between two approved Claude configurations for a customer workflow. Configuration X is cheaper and faster but scores slightly lower on complex cases; configuration Y has stronger reasoning quality but higher latency and cost. Stakeholders need an ADR they can revisit when traffic mix or quality requirements change.",
+    "question": "Which TWO statements belong in a strong architectural decision record? (Select 2.)",
     "options": [
       {
         "letter": "A",
-        "text": "Claude Opus 4.8 supports both extended thinking and adaptive thinking simultaneously, letting a single request combine both reasoning modes for maximum transparency",
+        "text": "State only the chosen configuration; rejected alternatives are implementation detail and make the decision harder to read.",
         "correct": false,
-        "explanation": "— the models comparison table shows each model has exactly one of these modes, not both simultaneously."
+        "explanation": "Without alternatives and trade-offs, reviewers cannot tell why the choice was made or when it should change."
       },
       {
         "letter": "B",
-        "text": "Adaptive thinking is exclusive to Claude Haiku 4.5, while every other current model relies solely on extended thinking for step-by-step reasoning",
+        "text": "Describe the selected model as permanently best so future teams do not reopen a settled decision.",
         "correct": false,
-        "explanation": "— adaptive thinking is available on Opus 4.8, Sonnet 5, and Fable 5/Mythos 5, not exclusive to Haiku 4.5, which actually lacks it."
+        "explanation": "Model economics and task requirements change; architecture should not encode a reversible trade-off as timeless truth."
       },
       {
         "letter": "C",
-        "text": "Neither extended thinking nor adaptive thinking is available on any current Claude model; both were fully retired ahead of the Claude 5 generation",
+        "text": "Copy the current product feature matrix into the ADR and treat those feature differences as the complete rationale.",
         "correct": false,
-        "explanation": "— both modes are current, generally available features listed in the models comparison table."
+        "explanation": "A feature inventory is not a decision rationale unless tied to the workload's measured constraints and outcomes."
       },
       {
         "letter": "D",
-        "text": "Claude Haiku 4.5 supports extended thinking, giving visibility into the model's step-by-step reasoning before its final answer, but does not support adaptive thinking",
+        "text": "Record the governing quality, latency, and cost constraints plus the evidence showing why the selected configuration satisfies them.",
         "correct": true,
-        "explanation": "— the comparison table shows Claude Haiku 4.5 with extended thinking Yes and adaptive thinking No."
+        "explanation": "A reviewable decision needs the requirements and evidence that discriminate between the alternatives."
       },
       {
         "letter": "E",
-        "text": "On Claude Opus 4.8, adaptive thinking is the only thinking mode, so the model itself decides when and how much to think rather than exposing a separate extended-thinking toggle",
+        "text": "Record the rejected alternative, residual risk, and a revisit trigger such as a quality regression, traffic change, or material shift in model economics.",
         "correct": true,
-        "explanation": "— Opus 4.8's row shows extended thinking as No and adaptive thinking as Yes, and adaptive thinking is described as the only thinking mode on Claude Opus 4.8 and 4.7."
+        "explanation": "Explicit alternatives and revisit conditions make the decision reversible and maintainable as assumptions change."
       }
     ],
     "correct": [

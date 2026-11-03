@@ -14,10 +14,10 @@ Estimates scenario judgment vs isolated product-fact recall.
 {
   "foundation": {
     "counts": {
-      "judgment": 253,
-      "applied": 48
+      "judgment": 254,
+      "applied": 47
     },
-    "judgment_pct": 84.1,
+    "judgment_pct": 84.4,
     "nonrecall_pct": 100.0,
     "lowest_scoring_ids": [
       "f1-011",
@@ -27,7 +27,6 @@ Estimates scenario judgment vs isolated product-fact recall.
       "f1-056",
       "f1-099",
       "f1-105",
-      "f2-020",
       "f2-059",
       "f2-066",
       "f3-013",
@@ -39,15 +38,16 @@ Estimates scenario judgment vs isolated product-fact recall.
       "f4-070",
       "f5-016",
       "f5-021",
-      "f5-051"
+      "f5-051",
+      "mr1-002"
     ]
   },
   "professional": {
     "counts": {
-      "judgment": 245,
-      "applied": 50
+      "judgment": 250,
+      "applied": 45
     },
-    "judgment_pct": 83.1,
+    "judgment_pct": 84.7,
     "nonrecall_pct": 100.0,
     "lowest_scoring_ids": [
       "p1-021",
@@ -55,7 +55,6 @@ Estimates scenario judgment vs isolated product-fact recall.
       "p1-038",
       "p1-056",
       "p1-059",
-      "p2-001",
       "p2-048",
       "p2-051",
       "p3-026",
@@ -64,12 +63,13 @@ Estimates scenario judgment vs isolated product-fact recall.
       "p3-037",
       "p3-049",
       "p3-066",
-      "p3-074",
       "p4-004",
       "p4-010",
       "p5-004",
       "p5-011",
-      "p5-017"
+      "p5-025",
+      "p5-037",
+      "p6-007"
     ]
   }
 }

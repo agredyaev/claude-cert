@@ -384,6 +384,54 @@ def validator_05_key_integrity_and_defensibility():
         findings.append("Official-source coverage matrix is missing, incomplete, or contains non-official sources.")
         status = "FAIL"
 
+    volatile_patterns = {
+        "cli_flag": (re.compile(r"(?<![\w])--[a-z][a-z0-9_-]*"), 2),
+        "env_var": (re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"), 2),
+        "api_field": (re.compile(
+            r"\b(?:stop_reason|stop_details|tool_choice|cache_control|input_type|"
+            r"defer_loading|allowedTools|updatedToolOutput|updatedMCPToolOutput|"
+            r"fork_session|bypassPermissions|permission_mode)\b", re.I), 2),
+        "operational_limit": (re.compile(
+            r"\b\d+(?:\.\d+)?\s*(?:MB|GB|KB|tokens?|hours?|minutes?|seconds?|"
+            r"requests?|%|percent)\b", re.I), 2),
+        "versioned_model": (re.compile(
+            r"\b(?:Claude[- ]?(?:[0-9]|Opus|Sonnet|Haiku)[A-Za-z0-9. -]*|"
+            r"claude-[a-z0-9.-]+)\b", re.I), 1),
+    }
+    volatile_metrics = {}
+    critical_volatile = []
+    for track_name, questions in (("foundation", f), ("professional", p)):
+        review = []
+        critical = []
+        for q in questions:
+            correct_text = " ".join(
+                o.get("text", "") for o in q.get("options", []) if o.get("correct")
+            )
+            hits = [name for name, (pattern, _) in volatile_patterns.items()
+                    if pattern.search(correct_text)]
+            score = sum(volatile_patterns[name][1] for name in hits)
+            if score >= 3:
+                critical.append({"id": q.get("id"), "task_id": q.get("task_id"),
+                                 "score": score, "signals": hits})
+            elif score == 2:
+                review.append({"id": q.get("id"), "task_id": q.get("task_id"),
+                               "signals": hits})
+        volatile_metrics[track_name] = {
+            "critical_count": len(critical),
+            "review_count": len(review),
+            "critical": critical,
+            "review_sample": review[:25],
+        }
+        critical_volatile.extend((track_name, item) for item in critical)
+
+    if critical_volatile:
+        findings.append(
+            "Correct answers contain compound volatile implementation claims that need "
+            "rewrite or explicit current-source verification: "
+            + ", ".join(f"{track}:{item['id']}" for track, item in critical_volatile[:20])
+        )
+        status = "FAIL"
+
     stale_patterns = {
         "legacy Task tool": r"subagent invocation tool, Task|Task tool spawns subagents|allowedTools[^\n]{0,80}\"Task\"",
         "false bare-mode claim": r"No --bare flag exists",
@@ -409,6 +457,7 @@ def validator_05_key_integrity_and_defensibility():
                       "source_matrix_missing": source_matrix_missing,
                       "non_official_sources": non_official_sources,
                       "stale_hits": stale_hits,
+                      "volatile_claims": volatile_metrics,
                   })
 
 

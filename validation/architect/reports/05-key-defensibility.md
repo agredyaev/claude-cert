@@ -17,11 +17,11 @@ Answer-key integrity plus current-document freshness for evolving Claude product
     "updatedToolOutput": 13,
     "updatedMCPToolOutput": 7,
     ".claude/commands/": 18,
-    "allowedTools": 55,
+    "allowedTools": 53,
     "bypassPermissions": 82,
-    "Message Batches API": 65,
+    "Message Batches API": 63,
     "--resume": 18,
-    "--bare": 10,
+    "--bare": 5,
     "fork_session": 12,
     "tool_choice": 126,
     "Agent tool": 31
@@ -31,6 +31,330 @@ Answer-key integrity plus current-document freshness for evolving Claude product
   "source_matrix": true,
   "source_matrix_missing": [],
   "non_official_sources": [],
-  "stale_hits": {}
+  "stale_hits": {},
+  "volatile_claims": {
+    "foundation": {
+      "critical_count": 0,
+      "review_count": 19,
+      "critical": [],
+      "review_sample": [
+        {
+          "id": "f1-004",
+          "task_id": "1.5",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "f1-056",
+          "task_id": "1.1",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "f1-057",
+          "task_id": "1.3",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "f1-058",
+          "task_id": "1.1",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "f1-071",
+          "task_id": "1.7",
+          "signals": [
+            "cli_flag"
+          ]
+        },
+        {
+          "id": "f1-077",
+          "task_id": "1.1",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "f1-090",
+          "task_id": "1.7",
+          "signals": [
+            "cli_flag"
+          ]
+        },
+        {
+          "id": "f2-002",
+          "task_id": "2.4",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "f2-034",
+          "task_id": "2.3",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "f2-068",
+          "task_id": "2.5",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "f3-027",
+          "task_id": "3.6",
+          "signals": [
+            "cli_flag"
+          ]
+        },
+        {
+          "id": "f3-033",
+          "task_id": "3.6",
+          "signals": [
+            "cli_flag"
+          ]
+        },
+        {
+          "id": "f3-042",
+          "task_id": "3.6",
+          "signals": [
+            "cli_flag"
+          ]
+        },
+        {
+          "id": "f3-065",
+          "task_id": "3.6",
+          "signals": [
+            "operational_limit"
+          ]
+        },
+        {
+          "id": "f4-004",
+          "task_id": "4.5",
+          "signals": [
+            "operational_limit"
+          ]
+        },
+        {
+          "id": "f4-009",
+          "task_id": "4.3",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "f4-031",
+          "task_id": "4.3",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "f4-090",
+          "task_id": "4.3",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "f4-093",
+          "task_id": "4.5",
+          "signals": [
+            "operational_limit"
+          ]
+        }
+      ]
+    },
+    "professional": {
+      "critical_count": 0,
+      "review_count": 31,
+      "critical": [],
+      "review_sample": [
+        {
+          "id": "p2-010",
+          "task_id": "2.4",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p2-017",
+          "task_id": "2.4",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p2-032",
+          "task_id": "2.4",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p2-042",
+          "task_id": "2.5",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p2-045",
+          "task_id": "2.5",
+          "signals": [
+            "operational_limit"
+          ]
+        },
+        {
+          "id": "p3-004",
+          "task_id": "3.2",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p3-007",
+          "task_id": "3.1",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p3-014",
+          "task_id": "3.4",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "p3-016",
+          "task_id": "3.4",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "p3-027",
+          "task_id": "3.8",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p3-037",
+          "task_id": "3.8",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p3-042",
+          "task_id": "3.4",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "p3-055",
+          "task_id": "3.5",
+          "signals": [
+            "operational_limit"
+          ]
+        },
+        {
+          "id": "p3-068",
+          "task_id": "3.1",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p3-084",
+          "task_id": "3.7",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p4-016",
+          "task_id": "4.5",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p4-020",
+          "task_id": "4.6",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "p4-030",
+          "task_id": "4.6",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "p4-032",
+          "task_id": "4.6",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "p4-039",
+          "task_id": "4.5",
+          "signals": [
+            "operational_limit"
+          ]
+        },
+        {
+          "id": "p4-060",
+          "task_id": "4.6",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "p4-066",
+          "task_id": "4.6",
+          "signals": [
+            "env_var"
+          ]
+        },
+        {
+          "id": "p5-003",
+          "task_id": "5.3",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p5-012",
+          "task_id": "5.3",
+          "signals": [
+            "api_field"
+          ]
+        },
+        {
+          "id": "p5-018",
+          "task_id": "5.3",
+          "signals": [
+            "api_field"
+          ]
+        }
+      ]
+    }
+  }
 }
 ~~~

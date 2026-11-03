@@ -23,7 +23,7 @@ Checks answer-position, option-length, lexical-echo, and absolute-word shortcuts
     "median_key_distractor_length_ratio": 1.0,
     "median_key_overlap_advantage": 0.032,
     "absolute_terms_key": 27,
-    "absolute_terms_distractors": 257
+    "absolute_terms_distractors": 258
   },
   "professional": {
     "single_key_positions": {
@@ -36,7 +36,7 @@ Checks answer-position, option-length, lexical-echo, and absolute-word shortcuts
     "median_key_distractor_length_ratio": 1.0,
     "median_key_overlap_advantage": 0.024,
     "absolute_terms_key": 33,
-    "absolute_terms_distractors": 241
+    "absolute_terms_distractors": 242
   }
 }
 ~~~

@@ -15,8 +15,8 @@ Checks whether feedback teaches why alternatives fail the governing constraint.
   "foundation": {
     "options": 1211,
     "empty": 0,
-    "short": 9,
-    "stem_tied_pct": 83.1,
+    "short": 10,
+    "stem_tied_pct": 82.9,
     "empty_sample": [],
     "short_sample": [
       "f2-011:D",
@@ -27,22 +27,22 @@ Checks whether feedback teaches why alternatives fail the governing constraint.
       "f3-016:D",
       "f3-022:A",
       "f3-034:B",
+      "f3-072:B",
       "f3-074:B"
     ]
   },
   "professional": {
     "options": 1301,
     "empty": 0,
-    "short": 8,
-    "stem_tied_pct": 84.3,
+    "short": 7,
+    "stem_tied_pct": 83.9,
     "empty_sample": [],
     "short_sample": [
       "p1-002:D",
-      "p2-001:A",
-      "p2-001:D",
-      "p2-001:E",
       "p3-033:B",
       "p3-050:C",
+      "p3-074:A",
+      "p5-017:D",
       "p5-049:A",
       "p6-054:F"
     ]
