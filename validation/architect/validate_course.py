@@ -15,6 +15,7 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "utils"))
@@ -385,8 +386,15 @@ def validator_05_key_integrity_and_defensibility():
         status = "FAIL"
 
     volatile_patterns = {
-        "cli_flag": (re.compile(r"(?<![\w])--[a-z][a-z0-9_-]*"), 2),
-        "env_var": (re.compile(r"\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b"), 2),
+        "cli_flag": (re.compile(
+            r"(?<![\w])--(?:resume|continue|fork-session|bare|output-format|json-schema|"
+            r"max-turns|debug|plugin-dir|mcp-config|append-system-prompt|settings|"
+            r"allowedTools|disallowedTools|dangerously-skip-permissions|permission-mode|"
+            r"add-dir|model|verbose)\b", re.I), 2),
+        "env_var": (re.compile(
+            r"\b(?:ANTHROPIC_[A-Z0-9_]+|CLAUDE[A-Z0-9_]*_[A-Z0-9_]+|OTEL_[A-Z0-9_]+|"
+            r"MCP_[A-Z0-9_]+|NODE_EXTRA_CA_CERTS|MAX_THINKING_TOKENS|DISABLE_[A-Z0-9_]+|"
+            r"DO_NOT_TRACK|SLASH_COMMAND_TOOL_CHAR_BUDGET)\b"), 2),
         "api_field": (re.compile(
             r"\b(?:stop_reason|stop_details|tool_choice|cache_control|input_type|"
             r"defer_loading|allowedTools|updatedToolOutput|updatedMCPToolOutput|"
@@ -420,6 +428,7 @@ def validator_05_key_integrity_and_defensibility():
             "critical_count": len(critical),
             "review_count": len(review),
             "critical": critical,
+            "review": review,
             "review_sample": review[:25],
         }
         critical_volatile.extend((track_name, item) for item in critical)
@@ -431,6 +440,86 @@ def validator_05_key_integrity_and_defensibility():
             + ", ".join(f"{track}:{item['id']}" for track, item in critical_volatile[:20])
         )
         status = "FAIL"
+
+    # Product-sensitive keys need question-level first-party evidence, not merely
+    # a domain-level source list. This is traceability, not automatic truth:
+    # when first-party pages conflict, the exact claim must be rewritten or removed.
+    evidence_path = ROOT / "validation" / "architect" / "question_evidence.json"
+    evidence_metrics = {
+        "required": sum(v["review_count"] for v in volatile_metrics.values()),
+        "covered": 0,
+        "missing": [],
+        "invalid": [],
+        "extra": [],
+    }
+    if not evidence_path.exists():
+        findings.append("Question-level evidence map is missing.")
+        status = "FAIL"
+    else:
+        evidence = load_json(evidence_path)
+        evidence_sources = evidence.get("sources", {})
+        evidence_questions = evidence.get("questions", {})
+        evidence_reviewed = evidence.get("reviewed")
+        allowed_evidence_hosts = set(evidence.get("allowed_hosts", []))
+        expected = {}
+        for track_name, data in volatile_metrics.items():
+            for item in data["review"]:
+                expected[item["id"]] = (track_name, str(item["task_id"]))
+
+        invalid_sources = []
+        for sid, source in evidence_sources.items():
+            url = source.get("url", "")
+            host = urlparse(url).hostname
+            if (
+                source.get("kind") != "first_party"
+                or urlparse(url).scheme != "https"
+                or host not in allowed_evidence_hosts
+            ):
+                invalid_sources.append(sid)
+
+        for qid, (track_name, task_id) in expected.items():
+            entry = evidence_questions.get(qid)
+            if not entry:
+                evidence_metrics["missing"].append(qid)
+                continue
+            reasons = []
+            if entry.get("track") != track_name:
+                reasons.append(f"track={entry.get('track')!r}")
+            if str(entry.get("task_id")) != task_id:
+                reasons.append(f"task_id={entry.get('task_id')!r}")
+            source_ids = entry.get("source_ids") or []
+            if not source_ids:
+                reasons.append("no source_ids")
+            unknown = [sid for sid in source_ids if sid not in evidence_sources]
+            if unknown:
+                reasons.append(f"unknown sources={unknown}")
+            if entry.get("verified") != evidence_reviewed:
+                reasons.append(
+                    f"verified={entry.get('verified')!r} != review={evidence_reviewed!r}"
+                )
+            if not (entry.get("claim_scope") or "").strip():
+                reasons.append("empty claim_scope")
+            if reasons:
+                evidence_metrics["invalid"].append({"id": qid, "reasons": reasons})
+            else:
+                evidence_metrics["covered"] += 1
+
+        evidence_metrics["extra"] = sorted(set(evidence_questions) - set(expected))
+        if invalid_sources:
+            evidence_metrics["invalid_sources"] = invalid_sources
+
+        if (
+            evidence_metrics["missing"]
+            or evidence_metrics["invalid"]
+            or evidence_metrics["extra"]
+            or invalid_sources
+            or evidence_metrics["covered"] != evidence_metrics["required"]
+        ):
+            findings.append(
+                "Question-level evidence coverage is incomplete or invalid "
+                f"({evidence_metrics['covered']}/{evidence_metrics['required']} covered)."
+            )
+            status = "FAIL"
 
     stale_patterns = {
         "legacy Task tool": r"subagent invocation tool, Task|Task tool spawns subagents|allowedTools[^\n]{0,80}\"Task\"",
@@ -458,6 +547,7 @@ def validator_05_key_integrity_and_defensibility():
                       "non_official_sources": non_official_sources,
                       "stale_hits": stale_hits,
                       "volatile_claims": volatile_metrics,
+                      "question_evidence": evidence_metrics,
                   })
 
 
@@ -465,6 +555,29 @@ def validator_06_distractor_quality():
     findings = []
     status = "PASS"
     metrics = {}
+    stop = {
+        "the", "a", "an", "and", "or", "to", "of", "in", "for", "is", "are",
+        "with", "that", "this", "which", "what", "how", "should", "would",
+        "could", "as", "by", "from", "on", "at", "be", "it", "its", "their",
+        "your", "using", "use", "into", "when", "where", "who", "why",
+    }
+    absolute_re = re.compile(
+        r"\b(always|never|only|must|entirely|completely|guarantee[sd]?|"
+        r"impossible|regardless|all cases|every time)\b",
+        re.I,
+    )
+    giveaway_re = re.compile(
+        r"\b(all of the above|none of the above|obviously|clearly the best|"
+        r"obviously correct|obviously wrong)\b",
+        re.I,
+    )
+
+    def content_tokens(text):
+        return [
+            token for token in re.findall(r"[a-z0-9_]+", (text or "").lower())
+            if len(token) > 2 and token not in stop
+        ]
+
     for name, qs in (("Foundation", foundation_bank()), ("Professional", professional_bank())):
         singles = [q for q in qs if isinstance(q.get("correct"), str)]
         letters = Counter(q["correct"] for q in singles)
@@ -474,6 +587,12 @@ def validator_06_distractor_quality():
 
         ratios = []
         duplicate_options = 0
+        unique_longest = 0
+        unique_shortest = 0
+        stem_overlap_top = 0
+        absolute_correct = 0
+        absolute_wrong = 0
+        giveaway_items = []
         for q in qs:
             texts = [norm(o.get("text")) for o in q.get("options", [])]
             duplicate_options += len(texts) - len(set(texts))
@@ -481,6 +600,37 @@ def validator_06_distractor_quality():
             wrong_lengths = [len(o.get("text", "").split()) for o in q["options"] if not o.get("correct")]
             if correct_lengths and wrong_lengths:
                 ratios.append(statistics.mean(correct_lengths) / max(1, statistics.mean(wrong_lengths)))
+
+            if isinstance(q.get("correct"), str):
+                correct = next(o for o in q["options"] if o.get("correct"))
+                wrong = [o for o in q["options"] if not o.get("correct")]
+                lengths = {
+                    o["letter"]: max(1, len(content_tokens(o.get("text", ""))))
+                    for o in q["options"]
+                }
+                c_len = lengths[correct["letter"]]
+                if c_len == max(lengths.values()) and list(lengths.values()).count(c_len) == 1:
+                    unique_longest += 1
+                if c_len == min(lengths.values()) and list(lengths.values()).count(c_len) == 1:
+                    unique_shortest += 1
+
+                stem = set(content_tokens(
+                    (q.get("situation") or "") + " " + (q.get("question") or "")
+                ))
+                overlaps = {
+                    o["letter"]: len(stem & set(content_tokens(o.get("text", ""))))
+                    / max(1, len(set(content_tokens(o.get("text", "")))))
+                    for o in q["options"]
+                }
+                c_overlap = overlaps[correct["letter"]]
+                if c_overlap == max(overlaps.values()) and list(overlaps.values()).count(c_overlap) == 1:
+                    stem_overlap_top += 1
+
+                absolute_correct += bool(absolute_re.search(correct.get("text", "")))
+                absolute_wrong += sum(bool(absolute_re.search(o.get("text", ""))) for o in wrong)
+
+            if giveaway_re.search(" ".join(o.get("text", "") for o in q.get("options", []))):
+                giveaway_items.append(q.get("id"))
 
         if max_dev > 0.25:
             findings.append(f"{name}: correct-answer position imbalance is high ({dict(letters)}).")
@@ -493,17 +643,59 @@ def validator_06_distractor_quality():
             findings.append(f"{name}: {duplicate_options} duplicate option text(s) within items.")
             status = "FAIL"
 
+        longest_rate = unique_longest / n if n else 0
+        shortest_rate = unique_shortest / n if n else 0
+        overlap_rate = stem_overlap_top / n if n else 0
+        correct_absolute_rate = absolute_correct / n if n else 0
+        wrong_absolute_rate = absolute_wrong / max(1, 3 * n)
+        absolute_gap = wrong_absolute_rate - correct_absolute_rate
+
+        # These are answer-leak gates, not prose-style preferences. They detect
+        # corpus-level shortcuts a candidate could exploit without knowing the
+        # architecture: "pick the longest", "pick the option that echoes the
+        # stem", or "discard the categorical distractors".
+        if longest_rate > 0.35 or shortest_rate > 0.35:
+            findings.append(
+                f"{name}: local answer-length cue is too strong "
+                f"(unique-longest={longest_rate:.1%}, unique-shortest={shortest_rate:.1%})."
+            )
+            status = "FAIL"
+        if overlap_rate > 0.50:
+            findings.append(
+                f"{name}: correct option too often has the highest lexical overlap with the stem "
+                f"({overlap_rate:.1%})."
+            )
+            status = "FAIL"
+        if absolute_gap > 0.18:
+            findings.append(
+                f"{name}: categorical wording is disproportionately concentrated in distractors "
+                f"(wrong={wrong_absolute_rate:.1%}, correct={correct_absolute_rate:.1%})."
+            )
+            status = "FAIL"
+        if giveaway_items:
+            findings.append(
+                f"{name}: explicit giveaway phrasing appears in {len(giveaway_items)} item(s): "
+                + ", ".join(giveaway_items[:12])
+            )
+            status = "FAIL"
+
         metrics[name.lower()] = {
             "single_answer_positions": dict(letters),
             "max_position_deviation": round(max_dev, 3),
             "median_correct_wrong_length_ratio": round(med, 3),
             "duplicate_options": duplicate_options,
+            "correct_unique_longest_rate": round(longest_rate, 3),
+            "correct_unique_shortest_rate": round(shortest_rate, 3),
+            "correct_highest_stem_overlap_rate": round(overlap_rate, 3),
+            "categorical_correct_rate": round(correct_absolute_rate, 3),
+            "categorical_wrong_rate": round(wrong_absolute_rate, 3),
+            "categorical_wrong_minus_correct": round(absolute_gap, 3),
+            "explicit_giveaway_items": giveaway_items[:20],
         }
 
     return result("06-distractor-quality", status,
-                  "Checks whether superficial cues can reveal the key without domain reasoning.",
+                  "Anti-slop and answer-leak gate: position, length, lexical overlap, categorical wording, and explicit giveaway cues.",
                   findings, metrics)
-
 
 def validator_07_explanation_quality():
     findings = []
@@ -687,6 +879,27 @@ def validator_10_learning_methodology():
     engine = (ROOT / "utils" / "build_exam_html.py").read_text(encoding="utf-8")
     findings = []
     status = "PASS"
+
+    signal_path = ROOT / "validation" / "architect" / "external_evidence.md"
+    if not signal_path.exists():
+        findings.append("External Architect readiness-evidence review is missing.")
+        status = "FAIL"
+    else:
+        signal_text = signal_path.read_text(encoding="utf-8")
+        required_signal_markers = [
+            "Source hierarchy",
+            "Candidate signals",
+            "several options can sound reasonable",
+            "Difficulty reports conflict",
+            "candidate/community material out of answer-key authority",
+            "current-doc review for product-sensitive claims",
+        ]
+        missing_signal_markers = [m for m in required_signal_markers if m not in signal_text]
+        if missing_signal_markers:
+            findings.append(
+                "External readiness-evidence review is incomplete: " + ", ".join(missing_signal_markers)
+            )
+            status = "FAIL"
 
     # Foundation method must remain practice-first and ordered.
     dashboard_start = src.index("function trainingDashboard")

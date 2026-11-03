@@ -617,9 +617,9 @@ function checkDecisionMap() {
       ruleIds.every(id => html.includes(`id="${id.toLowerCase()}"`)));
     check(`${lang.toUpperCase()} decision map renders every trap family`,
       trapIds.every(id => html.includes(`id="${id.toLowerCase()}"`)));
-    check(`${lang.toUpperCase()} decision map renders the four-step protocol`,
+    check(`${lang.toUpperCase()} decision map renders the five-step protocol`,
       (html.match(/class="decision-protocol"/g) || []).length === 1 &&
-      (html.match(/class="study-method-row"/g) || []).length >= 4);
+      (html.match(/class="study-method-row"/g) || []).length >= 5);
   }
 
   for (const file of ['docs/index.html', 'docs/ru.html',

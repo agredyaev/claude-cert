@@ -16,7 +16,7 @@ Checks whether feedback teaches why alternatives fail the governing constraint.
     "options": 1211,
     "empty": 0,
     "short": 10,
-    "stem_tied_pct": 82.9,
+    "stem_tied_pct": 82.7,
     "empty_sample": [],
     "short_sample": [
       "f2-011:D",
@@ -35,7 +35,7 @@ Checks whether feedback teaches why alternatives fail the governing constraint.
     "options": 1301,
     "empty": 0,
     "short": 7,
-    "stem_tied_pct": 83.9,
+    "stem_tied_pct": 83.7,
     "empty_sample": [],
     "short_sample": [
       "p1-002:D",

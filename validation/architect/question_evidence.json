@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "reviewed": "2026-11-03",
+  "policy": "Every scored correct answer flagged as product-sensitive by the volatility detector must map to current first-party evidence. Mapping proves audit traceability, not truth by itself: conflicting official pages require rewriting/removing the disputed exact claim.",
+  "allowed_hosts": [
+    "code.claude.com",
+    "platform.claude.com",
+    "www.anthropic.com"
+  ],
+  "sources": {
+    "code_hooks": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "scope": "Agent SDK hooks, hook output and execution semantics",
+      "kind": "first_party"
+    },
+    "code_cli": {
+      "url": "https://code.claude.com/docs/en/cli-reference",
+      "scope": "Claude Code CLI flags and print/output modes",
+      "kind": "first_party"
+    },
+    "code_sessions": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+      "scope": "Agent SDK session resume/fork lifecycle",
+      "kind": "first_party"
+    },
+    "code_subagents": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "scope": "Agent SDK subagent definitions, tool scope and inheritance",
+      "kind": "first_party"
+    },
+    "code_permissions": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "scope": "Agent SDK permission evaluation order, modes, allowed/disallowed tools and hooks",
+      "kind": "first_party"
+    },
+    "code_skills": {
+      "url": "https://code.claude.com/docs/en/skills",
+      "scope": "Claude Code Skills discovery and progressive loading",
+      "kind": "first_party"
+    },
+    "code_monitoring": {
+      "url": "https://code.claude.com/docs/en/monitoring-usage",
+      "scope": "Claude Code OpenTelemetry metrics/logs/resource attributes",
+      "kind": "first_party"
+    },
+    "code_observability": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+      "scope": "Agent SDK tracing and OpenTelemetry integration",
+      "kind": "first_party"
+    },
+    "code_network": {
+      "url": "https://code.claude.com/docs/en/network-config",
+      "scope": "Claude Code network/proxy/TLS configuration",
+      "kind": "first_party"
+    },
+    "code_github_actions": {
+      "url": "https://code.claude.com/docs/en/github-actions",
+      "scope": "Claude Code GitHub Actions integration",
+      "kind": "first_party"
+    },
+    "code_mcp": {
+      "url": "https://code.claude.com/docs/en/mcp",
+      "scope": "Claude Code MCP configuration and diagnostics",
+      "kind": "first_party"
+    },
+    "code_managed_settings": {
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "scope": "Enterprise managed settings and restrictive controls",
+      "kind": "first_party"
+    },
+    "platform_stop_reasons": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "scope": "Messages API stop reasons and context-window termination",
+      "kind": "first_party"
+    },
+    "platform_tool_choice": {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "scope": "Tool choice modes and forced tool use",
+      "kind": "first_party"
+    },
+    "platform_thinking": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "scope": "Thinking configuration and tool-choice interactions",
+      "kind": "first_party"
+    },
+    "platform_prompt_cache": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "scope": "Prompt caching TTLs, invalidation and cache_control",
+      "kind": "first_party"
+    },
+    "platform_batch": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "scope": "Message Batches timing, pricing and result retention",
+      "kind": "first_party"
+    },
+    "platform_retention": {
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+      "scope": "ZDR/HIPAA feature eligibility and retention",
+      "kind": "first_party"
+    },
+    "platform_tool_search": {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+      "scope": "Tool search and deferred tool loading",
+      "kind": "first_party"
+    },
+    "platform_mcp_connector": {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+      "scope": "MCPToolset default_config/configs and defer_loading",
+      "kind": "first_party"
+    },
+    "contextual_retrieval": {
+      "url": "https://www.anthropic.com/research/contextual-retrieval",
+      "scope": "Anthropic Contextual Retrieval method and measured configuration",
+      "kind": "first_party"
+    },
+    "code_settings_reference": {
+      "url": "https://code.claude.com/docs/en/settings-reference",
+      "scope": "Claude Code settings reference including managed MCP/hook restrictions and sideload controls",
+      "kind": "first_party"
+    }
+  },
+  "questions": {
+    "f1-004": {
+      "track": "foundation",
+      "task_id": "1.5",
+      "source_ids": [
+        "code_hooks"
+      ],
+      "claim_scope": "PostToolUse result modification/output field behavior.",
+      "verified": "2026-11-03"
+    },
+    "f1-056": {
+      "track": "foundation",
+      "task_id": "1.1",
+      "source_ids": [
+        "platform_stop_reasons"
+      ],
+      "claim_scope": "Use stop_reason to distinguish normal model termination from tool-use continuation.",
+      "verified": "2026-11-03"
+    },
+    "f1-057": {
+      "track": "foundation",
+      "task_id": "1.3",
+      "source_ids": [
+        "code_subagents",
+        "code_permissions"
+      ],
+      "claim_scope": "Subagent invocation plus tool/capability scoping.",
+      "verified": "2026-11-03"
+    },
+    "f1-058": {
+      "track": "foundation",
+      "task_id": "1.1",
+      "source_ids": [
+        "platform_stop_reasons",
+        "code_sessions"
+      ],
+      "claim_scope": "Agent loop/session behavior and result termination signals.",
+      "verified": "2026-11-03"
+    },
+    "f1-071": {
+      "track": "foundation",
+      "task_id": "1.7",
+      "source_ids": [
+        "code_cli",
+        "code_sessions"
+      ],
+      "claim_scope": "Forking a Claude Code session from existing state.",
+      "verified": "2026-11-03"
+    },
+    "f1-077": {
+      "track": "foundation",
+      "task_id": "1.1",
+      "source_ids": [
+        "platform_stop_reasons"
+      ],
+      "claim_scope": "end_turn and related stop_reason semantics.",
+      "verified": "2026-11-03"
+    },
+    "f1-090": {
+      "track": "foundation",
+      "task_id": "1.7",
+      "source_ids": [
+        "code_cli",
+        "code_sessions"
+      ],
+      "claim_scope": "Resume a named/existing Claude Code session.",
+      "verified": "2026-11-03"
+    },
+    "f2-034": {
+      "track": "foundation",
+      "task_id": "2.3",
+      "source_ids": [
+        "platform_thinking",
+        "platform_tool_choice"
+      ],
+      "claim_scope": "Manual/adaptive thinking compatibility with forced tool choice.",
+      "verified": "2026-11-03"
+    },
+    "f3-027": {
+      "track": "foundation",
+      "task_id": "3.6",
+      "source_ids": [
+        "code_cli"
+      ],
+      "claim_scope": "Non-interactive JSON output and session resume flags in CI.",
+      "verified": "2026-11-03"
+    },
+    "f3-033": {
+      "track": "foundation",
+      "task_id": "3.6",
+      "source_ids": [
+        "code_cli"
+      ],
+      "claim_scope": "Bare/non-interactive Claude Code CLI behavior.",
+      "verified": "2026-11-03"
+    },
+    "f3-042": {
+      "track": "foundation",
+      "task_id": "3.6",
+      "source_ids": [
+        "code_cli"
+      ],
+      "claim_scope": "Structured non-interactive output using output-format/json-schema CLI options.",
+      "verified": "2026-11-03"
+    },
+    "f4-004": {
+      "track": "foundation",
+      "task_id": "4.5",
+      "source_ids": [
+        "platform_batch"
+      ],
+      "claim_scope": "Message Batch processing deadline used in throughput/latency reasoning.",
+      "verified": "2026-11-03"
+    },
+    "f4-009": {
+      "track": "foundation",
+      "task_id": "4.3",
+      "source_ids": [
+        "platform_tool_choice"
+      ],
+      "claim_scope": "tool_choice any semantics.",
+      "verified": "2026-11-03"
+    },
+    "f4-031": {
+      "track": "foundation",
+      "task_id": "4.3",
+      "source_ids": [
+        "platform_tool_choice"
+      ],
+      "claim_scope": "Named forced tool_choice semantics.",
+      "verified": "2026-11-03"
+    },
+    "f4-090": {
+      "track": "foundation",
+      "task_id": "4.3",
+      "source_ids": [
+        "platform_thinking",
+        "platform_tool_choice"
+      ],
+      "claim_scope": "Current thinking mode and forced named-tool compatibility.",
+      "verified": "2026-11-03"
+    },
+    "f4-093": {
+      "track": "foundation",
+      "task_id": "4.5",
+      "source_ids": [
+        "platform_batch"
+      ],
+      "claim_scope": "24-hour batch upper bound used in scheduling arithmetic.",
+      "verified": "2026-11-03"
+    },
+    "p2-010": {
+      "track": "professional",
+      "task_id": "2.4",
+      "source_ids": [
+        "platform_stop_reasons"
+      ],
+      "claim_scope": "Context-window stop_reason as an observable context-management signal.",
+      "verified": "2026-11-03"
+    },
+    "p2-017": {
+      "track": "professional",
+      "task_id": "2.4",
+      "source_ids": [
+        "platform_prompt_cache"
+      ],
+      "claim_scope": "tool_choice changes and prompt-cache invalidation scope.",
+      "verified": "2026-11-03"
+    },
+    "p2-032": {
+      "track": "professional",
+      "task_id": "2.4",
+      "source_ids": [
+        "platform_prompt_cache"
+      ],
+      "claim_scope": "Explicit one-hour prompt-cache TTL and its cost trade-off.",
+      "verified": "2026-11-03"
+    },
+    "p2-042": {
+      "track": "professional",
+      "task_id": "2.5",
+      "source_ids": [
+        "platform_prompt_cache"
+      ],
+      "claim_scope": "Thinking/tool-choice/image changes that invalidate cached message prefixes.",
+      "verified": "2026-11-03"
+    },
+    "p3-004": {
+      "track": "professional",
+      "task_id": "3.2",
+      "source_ids": [
+        "code_permissions",
+        "code_subagents"
+      ],
+      "claim_scope": "Permission-mode inheritance and subagent safety boundary.",
+      "verified": "2026-11-03"
+    },
+    "p3-007": {
+      "track": "professional",
+      "task_id": "3.1",
+      "source_ids": [
+        "code_subagents"
+      ],
+      "claim_scope": "Subagent-specific tool list in AgentDefinition.",
+      "verified": "2026-11-03"
+    },
+    "p3-014": {
+      "track": "professional",
+      "task_id": "3.4",
+      "source_ids": [
+        "code_monitoring"
+      ],
+      "claim_scope": "OTEL_RESOURCE_ATTRIBUTES for team/tenant attribution.",
+      "verified": "2026-11-03"
+    },
+    "p3-027": {
+      "track": "professional",
+      "task_id": "3.8",
+      "source_ids": [
+        "platform_mcp_connector",
+        "platform_tool_search"
+      ],
+      "claim_scope": "MCPToolset default/per-tool defer_loading and tool-search integration.",
+      "verified": "2026-11-03"
+    },
+    "p3-042": {
+      "track": "professional",
+      "task_id": "3.4",
+      "source_ids": [
+        "code_monitoring"
+      ],
+      "claim_scope": "OTEL exporters/resource attributes for centralized telemetry.",
+      "verified": "2026-11-03"
+    },
+    "p3-055": {
+      "track": "professional",
+      "task_id": "3.5",
+      "source_ids": [
+        "contextual_retrieval"
+      ],
+      "claim_scope": "Anthropic Contextual Retrieval's short chunk-specific context and retrieval trade-off.",
+      "verified": "2026-11-03"
+    },
+    "p3-068": {
+      "track": "professional",
+      "task_id": "3.1",
+      "source_ids": [
+        "code_permissions"
+      ],
+      "claim_scope": "allowedTools plus dontAsk as a locked-down non-interactive permission posture.",
+      "verified": "2026-11-03"
+    },
+    "p3-084": {
+      "track": "professional",
+      "task_id": "3.7",
+      "source_ids": [
+        "platform_mcp_connector",
+        "platform_tool_search"
+      ],
+      "claim_scope": "Focused MCP toolsets plus deferred discovery for large catalogs.",
+      "verified": "2026-11-03"
+    },
+    "p4-016": {
+      "track": "professional",
+      "task_id": "4.5",
+      "source_ids": [
+        "platform_prompt_cache"
+      ],
+      "claim_scope": "Ephemeral cache_control behavior.",
+      "verified": "2026-11-03"
+    },
+    "p4-020": {
+      "track": "professional",
+      "task_id": "4.6",
+      "source_ids": [
+        "code_monitoring"
+      ],
+      "claim_scope": "OTLP metrics/log endpoint configuration.",
+      "verified": "2026-11-03"
+    },
+    "p4-030": {
+      "track": "professional",
+      "task_id": "4.6",
+      "source_ids": [
+        "code_monitoring"
+      ],
+      "claim_scope": "Session-ID telemetry cardinality control.",
+      "verified": "2026-11-03"
+    },
+    "p4-032": {
+      "track": "professional",
+      "task_id": "4.6",
+      "source_ids": [
+        "code_monitoring"
+      ],
+      "claim_scope": "Telemetry enablement versus per-signal exporter selection; Agent SDK traces additionally require enhanced telemetry.",
+      "verified": "2026-11-03"
+    },
+    "p4-039": {
+      "track": "professional",
+      "task_id": "4.5",
+      "source_ids": [
+        "platform_batch"
+      ],
+      "claim_scope": "Asynchronous Message Batches, 24-hour processing bound and 50% pricing discount.",
+      "verified": "2026-11-03"
+    },
+    "p4-060": {
+      "track": "professional",
+      "task_id": "4.6",
+      "source_ids": [
+        "code_monitoring"
+      ],
+      "claim_scope": "Resource attributes for per-query/team telemetry dimensions.",
+      "verified": "2026-11-03"
+    },
+    "p5-003": {
+      "track": "professional",
+      "task_id": "5.3",
+      "source_ids": [
+        "code_permissions",
+        "code_hooks"
+      ],
+      "claim_scope": "Permission evaluation order, ask/canUseTool, hooks and bypassPermissions.",
+      "verified": "2026-11-03"
+    },
+    "p5-012": {
+      "track": "professional",
+      "task_id": "5.3",
+      "source_ids": [
+        "code_permissions",
+        "code_hooks"
+      ],
+      "claim_scope": "PreToolUse as an enforcement point that runs before permission-mode approval.",
+      "verified": "2026-11-03"
+    },
+    "p5-018": {
+      "track": "professional",
+      "task_id": "5.3",
+      "source_ids": [
+        "code_permissions",
+        "code_hooks"
+      ],
+      "claim_scope": "Hook ordering and most-restrictive result when multiple hooks run in parallel.",
+      "verified": "2026-11-03"
+    },
+    "p6-024": {
+      "track": "professional",
+      "task_id": "6.2",
+      "source_ids": [
+        "platform_batch",
+        "platform_retention"
+      ],
+      "claim_scope": "Batch cost/timing plus the fact that batch processing is not ZDR eligible.",
+      "verified": "2026-11-03"
+    },
+    "p7-004": {
+      "track": "professional",
+      "task_id": "7.2",
+      "source_ids": [
+        "code_github_actions",
+        "code_cli"
+      ],
+      "claim_scope": "GitHub Actions integration and bounded non-interactive agent execution.",
+      "verified": "2026-11-03"
+    },
+    "p7-005": {
+      "track": "professional",
+      "task_id": "7.3",
+      "source_ids": [
+        "code_network"
+      ],
+      "claim_scope": "Custom CA/TLS configuration with NODE_EXTRA_CA_CERTS.",
+      "verified": "2026-11-03"
+    },
+    "p7-020": {
+      "track": "professional",
+      "task_id": "7.3",
+      "source_ids": [
+        "code_mcp",
+        "code_cli"
+      ],
+      "claim_scope": "MCP reconnect/debug troubleshooting workflow.",
+      "verified": "2026-11-03"
+    },
+    "p7-022": {
+      "track": "professional",
+      "task_id": "7.1",
+      "source_ids": [
+        "code_settings_reference"
+      ],
+      "claim_scope": "Managed settings that restrict MCP servers/hooks and disable CLI sideload paths.",
+      "verified": "2026-11-03"
+    }
+  }
+}

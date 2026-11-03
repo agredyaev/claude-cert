@@ -4798,35 +4798,35 @@
     "domain": 2,
     "task_id": "2.5",
     "objective": "Implement prompt reuse strategies (caching, modular prompts, Skills)",
-    "situation": "A team wants to give Claude Code access to 40 different custom Skills covering various internal workflows, but is worried that installing all of them will bloat the context window before any task begins.",
-    "question": "Based on how Skills load, is this a valid concern?",
+    "situation": "A team has dozens of internal Skills. Only a few are relevant to a typical task, and the team wants reusable procedures without loading every full SKILL.md body into every prompt. Some low-priority Skills also have verbose descriptions.",
+    "question": "Which configuration best preserves discoverability while controlling startup context?",
     "options": [
       {
         "letter": "A",
-        "text": "No — Skills are stored entirely outside the context window and are referenced only by a content hash, so even when a Skill is triggered, its instructions and metadata are processed without consuming any context tokens.",
+        "text": "Inline every full SKILL.md body into CLAUDE.md so Claude has all procedures before it decides which one applies.",
         "correct": false,
-        "explanation": "When a Skill is triggered, its SKILL.md instructions are read and do consume context tokens; they are not processed outside the context window. Only unread bundled files avoid token consumption."
+        "explanation": "Inlining all procedure bodies defeats progressive disclosure and makes every task pay the full context cost."
       },
       {
         "letter": "B",
-        "text": "Yes — only the first 10 installed Skills are loaded at startup, with each one adding around 150 tokens to the context; any Skills beyond the tenth are excluded entirely and cannot be used until older ones are removed.",
-        "correct": false,
-        "explanation": "There is no arbitrary limit of 10 Skills at startup; all installed Skills contribute their lightweight metadata regardless of total count. Skills beyond the tenth are not excluded; they are available for use when triggered."
+        "text": "Keep concise Skill descriptions for discovery, load the full body only on invocation, and reduce low-priority entries to name-only if the listing budget becomes material.",
+        "correct": true,
+        "explanation": "Current Skills behavior keeps discovery metadata in the listing while loading the full body on invocation; descriptions are budgeted/capped, and low-priority entries can be reduced to name-only when needed."
       },
       {
         "letter": "C",
-        "text": "Yes — every SKILL.md body is read into context at startup so Claude can decide which Skill to use, loading roughly 2000 tokens per Skill, so 40 Skills would consume roughly 80,000 tokens, filling the context window before any task begins.",
+        "text": "Disable all Skill descriptions and require users to memorize exact Skill names, because any description forces the full body into context.",
         "correct": false,
-        "explanation": "Only the lightweight frontmatter metadata is loaded at startup, not the full SKILL.md bodies, so 40 Skills would consume far fewer tokens than 80,000. This concern is based on a misunderstanding of how Skills progressively disclose content."
+        "explanation": "Descriptions support automatic selection and do not imply that the full Skill body is loaded before invocation."
       },
       {
         "letter": "D",
-        "text": "No — only each Skill's name and description from the YAML frontmatter loads at startup, roughly 100 tokens per Skill, while the full SKILL.md body loads only once that Skill is triggered by a matching request.",
-        "correct": true,
-        "explanation": "Only the name and description from the YAML frontmatter (about 100 tokens per Skill) are loaded at startup, giving Claude enough information to know when to invoke each Skill. The full SKILL.md body is loaded only after the Skill is triggered by a matching request, keeping startup context bloat minimal."
+        "text": "Convert every Skill into an always-loaded system instruction so context usage is predictable even when most procedures are irrelevant.",
+        "correct": false,
+        "explanation": "Always-loading the long tail sacrifices the context-efficiency benefit of on-demand Skills."
       }
     ],
-    "correct": "D",
+    "correct": "B",
     "select": 1,
     "source": "practice-bank",
     "fingerprint": "cda02e1ca7cdb0a525043cc29acb38d3ccb50b7380aab960994edec72da3b044"
@@ -5821,9 +5821,9 @@
       },
       {
         "letter": "C",
-        "text": "Call query() while an OpenTelemetry span is active in the app, letting the SDK auto-inject TRACEPARENT, and set CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1 so the CLI nests its span under the caller's span.",
+        "text": "Enable Claude Code telemetry and OTLP trace export, enable enhanced telemetry, then call query() while the application's OpenTelemetry span is active so the SDK propagates TRACEPARENT and the CLI span becomes a child of the request span.",
         "correct": true,
-        "explanation": "Calling query() while an active OpenTelemetry span exists allows the SDK to automatically inject the current trace context (TRACEPARENT) into the CLI process. Setting CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1 instructs the CLI to create its span as a child of that injected parent, so the agent run appears nested inside the existing request trace."
+        "explanation": "The SDK propagates the active OpenTelemetry trace context into the Claude Code child process. Claude Code must also have telemetry/tracing enabled and a trace exporter configured; enhanced telemetry produces the trace spans that can attach to that parent."
       },
       {
         "letter": "D",
@@ -6657,35 +6657,35 @@
     "domain": 3,
     "task_id": "3.8",
     "objective": "Evaluate progressive discovery vs. monolithic context strategy",
-    "situation": "A developer applies cache_control to a tool definition that also has defer_loading set to true, intending to cache the deferred tool's definition for reuse across turns.",
-    "question": "What is the outcome?",
+    "situation": "An enterprise assistant has five tools used on nearly every request and hundreds of long-tail tools discovered only for specialized workflows. The team also relies on prompt caching and wants the common request prefix to stay stable as rare integrations are added or removed.",
+    "question": "Which tool-loading design best preserves both fast common-path access and cache stability?",
     "options": [
       {
         "letter": "A",
-        "text": "The cache_control setting is silently dropped while defer_loading continues to function normally for that tool, as the API prioritizes deferral over caching when both are set.",
+        "text": "Load every tool eagerly and place a cache breakpoint after the entire catalog so all definitions are available without discovery.",
         "correct": false,
-        "explanation": "The API does not silently drop conflicting settings. When both cache_control and defer_loading are present on a tool definition, the request is rejected with a 400 error. Deferral does not continue to function because the request never succeeds."
+        "explanation": "Eagerly loading a large changing catalog expands context and makes the cached prefix sensitive to long-tail tool changes."
       },
       {
         "letter": "B",
-        "text": "The request succeeds and the deferred tool's definition is cached exactly as requested, independent of when it gets discovered, because cache_control overrides deferral.",
-        "correct": false,
-        "explanation": "cache_control does not override defer_loading. The two settings cannot be combined on the same tool definition, so the request fails with a 400 error rather than succeeding with caching behavior."
+        "text": "Keep common tools eager, defer the long tail behind tool search, and keep the cache breakpoint on the stable eager prefix.",
+        "correct": true,
+        "explanation": "This preserves immediate access to the common tools while keeping rare definitions out of the initial model-visible prefix; deferred tools can be discovered when needed without making the long-tail catalog part of the stable cached prefix."
       },
       {
         "letter": "C",
-        "text": "The defer_loading setting is silently dropped while cache_control continues to function normally for that tool, as the API prioritizes caching over deferral when both are set.",
+        "text": "Defer every tool, including the tool-search mechanism itself, so no tool definitions consume initial context.",
         "correct": false,
-        "explanation": "The API does not silently drop defer_loading. Since cache_control and defer_loading are mutually exclusive, combining them triggers a 400 error, and neither caching nor deferral takes effect."
+        "explanation": "The discovery mechanism must remain available; deferring everything can leave Claude unable to discover the deferred catalog and adds avoidable latency to the common path."
       },
       {
         "letter": "D",
-        "text": "The API returns a 400 error, since a deferred tool cannot also carry a cache breakpoint; cache_control must go on a non-deferred tool instead.",
-        "correct": true,
-        "explanation": "In the Anthropic Messages API, cache_control and defer_loading are mutually exclusive on the same tool definition. If a request includes both on a single tool, the API rejects it with a 400 error before caching or deferral occurs. To cache a tool definition, defer_loading must be omitted or set to false."
+        "text": "Disable prompt caching whenever progressive discovery is used, because tool search and caching are fundamentally incompatible.",
+        "correct": false,
+        "explanation": "Progressive discovery is specifically useful for reducing the model-visible tool prefix and can be designed to preserve prompt-cache reuse."
       }
     ],
-    "correct": "D",
+    "correct": "B",
     "select": 1,
     "source": "practice-bank",
     "fingerprint": "56ab343a4ffd08af53b1f09aadbfe3bfaac3666f0e45e431b1dc20528e19be85"
@@ -10041,9 +10041,9 @@
       },
       {
         "letter": "D",
-        "text": "Telemetry is enabled but no exporter was selected, so OTEL_METRICS_EXPORTER and OTEL_LOGS_EXPORTER default to producing no export at all",
+        "text": "CLAUDE_CODE_ENABLE_TELEMETRY alone selects no exporter. Configure the desired metrics/log exporters; traces additionally require the trace exporter and enhanced-telemetry tracing.",
         "correct": true,
-        "explanation": "Enabling telemetry alone does not choose a destination. Each signal has its own exporter switch (OTEL_METRICS_EXPORTER, OTEL_LOGS_EXPORTER, OTEL_TRACES_EXPORTER), and leaving them unset means nothing is exported even though telemetry generation is on."
+        "explanation": "Telemetry enablement is not the same as exporter selection. Metrics and logs need their respective exporters, while Agent SDK tracing also requires trace export plus enhanced telemetry. With none configured, the collector receives no signals."
       }
     ],
     "correct": "D",
@@ -11484,9 +11484,9 @@
       },
       {
         "letter": "D",
-        "text": "The console exporter writes telemetry to standard output, which the SDK also uses as its message channel, so the two streams collide; set OTEL_EXPORTER_OTLP_ENDPOINT to a local collector or all-in-one Jaeger container instead.",
+        "text": "The console exporter writes telemetry to standard output, which the SDK also uses as its message channel, so the streams collide; export over OTLP to a collector instead.",
         "correct": true,
-        "explanation": "The SDK communicates with its CLI subprocess over standard output, so when the console exporter also writes telemetry there, the two streams interleave and corrupt message parsing. Setting OTEL_EXPORTER_OTLP_ENDPOINT to a local collector or Jaeger container redirects telemetry to a separate endpoint, preventing the collision."
+        "explanation": "Agent SDK observability guidance warns that console exporters write to stdout and interfere with the SDK JSON/message protocol. OTLP keeps telemetry on a separate transport."
       }
     ],
     "correct": "D",

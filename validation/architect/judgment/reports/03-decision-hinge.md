@@ -13,8 +13,8 @@ Checks that judgment questions expose a decision-relevant hinge rather than deco
 ~~~json
 {
   "foundation": {
-    "judgment_leadins": 207,
-    "with_explicit_factor": 189,
+    "judgment_leadins": 208,
+    "with_explicit_factor": 190,
     "pct": 91.3,
     "review_queue_total": 18,
     "review_queue": [
@@ -39,8 +39,8 @@ Checks that judgment questions expose a decision-relevant hinge rather than deco
     ]
   },
   "professional": {
-    "judgment_leadins": 220,
-    "with_explicit_factor": 211,
+    "judgment_leadins": 222,
+    "with_explicit_factor": 213,
     "pct": 95.9,
     "review_queue_total": 9,
     "review_queue": [

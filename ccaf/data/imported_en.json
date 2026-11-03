@@ -9504,32 +9504,32 @@
     "domain": 3,
     "task_id": "3.6",
     "objective": "Integrate Claude Code into CI/CD pipelines",
-    "situation": "A build script wants to pipe a large build-error log into Claude for a root-cause explanation: cat build-error.txt | claude -p 'explain the root cause' > output.txt. On one particularly verbose failure, the job exits immediately with an error and no explanation is produced.",
-    "question": "What is the most likely cause given how Claude Code handles piped stdin?",
+    "situation": "A CI job produces a very large build log. The team currently pipes the entire log into a one-shot Claude Code call, which makes the job brittle and spends context on thousands of irrelevant lines. The pipeline can persist the log as a workspace artifact and the agent can read files.",
+    "question": "Which integration design is more robust for root-cause analysis?",
     "options": [
       {
         "letter": "A",
-        "text": "The redirect operator > is not supported when combined with -p, so the shell discarded the response before Claude could write it",
+        "text": "Keep piping the complete log on every run and increase the model's context budget whenever the build becomes noisier.",
         "correct": false,
-        "explanation": "Standard shell output redirection works normally with -p mode; there is no special restriction preventing '>' from capturing Claude Code's output."
+        "explanation": "Growing the prompt with unfiltered logs makes cost and reliability depend on incidental output volume instead of the diagnostic need."
       },
       {
         "letter": "B",
-        "text": "The build log exceeded the 10MB cap on piped stdin, so Claude Code exited with an error instead of processing the oversized input",
+        "text": "Persist the log as a file, give Claude the path plus the failure context, and let it inspect/search the relevant portions before producing the diagnosis.",
         "correct": true,
-        "explanation": "Piped stdin in Claude Code is capped at 10MB; exceeding it causes the CLI to exit with a clear error and non-zero status rather than processing the content. The documented workaround is to write the content to a file and reference the path in the prompt instead."
+        "explanation": "File-based access keeps the handoff stable, lets the agent retrieve only useful evidence, and avoids coupling the workflow to a giant inline payload."
       },
       {
         "letter": "C",
-        "text": "The build log contained non-UTF8 bytes, which -p mode rejects outright regardless of file size",
+        "text": "Discard the raw log and send only the final line because root causes always appear at the end of a failed build.",
         "correct": false,
-        "explanation": "The described stdin limitation in Claude Code's documentation is a size cap, not a character-encoding restriction; an encoding issue is not the documented failure mode here."
+        "explanation": "The final line often reports a symptom; removing surrounding evidence can make root-cause analysis impossible."
       },
       {
         "letter": "D",
-        "text": "Piped stdin is only accepted when --input-format stream-json is explicitly set, so plain text piping silently failed",
+        "text": "Split the log into fixed equal chunks and ask independent agents to summarize every chunk before the root-cause task, regardless of log size or structure.",
         "correct": false,
-        "explanation": "Plain text stdin piping is the default and documented pattern for -p mode; --input-format stream-json is only needed for the stream-json input/output pairing, not for ordinary piped text."
+        "explanation": "Unconditional fan-out adds coordination and summarization loss even when targeted inspection of the artifact is sufficient."
       }
     ],
     "correct": "B",

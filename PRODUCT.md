@@ -15,7 +15,7 @@ The product assumes technical fluency. It does not teach general AI literacy, co
 
 ## Purpose
 
-Produce exam-ready architectural judgment as efficiently as possible.
+Produce transferable architectural judgment for CCAR-F → CCAR-P preparation as efficiently as possible. Readiness is measured internally with held-out evidence, but is not presented as empirically proven against the live exam until real-candidate calibration exists.
 
 The core learning unit is a demonstrated decision:
 
@@ -75,7 +75,7 @@ Principles:
 4. Candidate reports identify calibration risks only.
 5. Community repositories are comparison benchmarks, not authorities.
 
-If current product behavior differs from the exam-guide snapshot, the material must state the distinction instead of silently choosing one.
+If current product behavior differs from the exam-guide snapshot, the material must state the distinction instead of silently choosing one. Product-sensitive scored keys require question-level first-party evidence in validation/architect/question_evidence.json; an evidence mapping is only traceability, so conflicting first-party documentation forces the exact claim out of scored material.
 
 ## Knowledge Model
 
@@ -99,7 +99,7 @@ Required gates:
 - provenance/scope discipline;
 - exam-format coverage;
 - objective coverage;
-- answer-key integrity and current-doc freshness;
+- answer-key integrity, current-doc freshness, and question-level first-party evidence for product-sensitive keys;
 - distractor quality;
 - per-option explanation quality;
 - scenario/hands-on skill transfer;

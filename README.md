@@ -61,7 +61,7 @@ The source hierarchy is:
 4. candidate reports as calibration evidence only;
 5. community repositories as comparison benchmarks only.
 
-See validation/architect/source_matrix.json, validation/architect/external_evidence.md, and validation/architect/official_baseline.json.
+See validation/architect/source_matrix.json, validation/architect/question_evidence.json, validation/architect/external_evidence.md, and validation/architect/official_baseline.json. Domain-level source coverage is not enough for changing product behavior: every scored correct answer flagged as product-sensitive must also have a question-level first-party evidence mapping. The mapping is an audit trail, not automatic proof; if current first-party pages conflict, the disputed exact claim is removed or rewritten into a durable architectural decision.
 
 ## Quality gates
 
@@ -73,7 +73,7 @@ node utils/test_exam_engine.mjs
 node utils/test_exam_render.mjs
 ~~~
 
-The ten validation lenses cover official blueprint exactness, provenance, format fidelity, objective coverage, answer-key defensibility, distractor quality, explanation quality, scenario transfer, duplication/balance, and learning methodology. Key defensibility also rejects compound volatile implementation claims in correct answers (for example, model-version facts combined with exact flags, environment variables, API fields, or operational limits) unless they are rewritten into durable architecture judgment or separately source-verified.
+The ten validation lenses cover official blueprint exactness, provenance, format fidelity, objective coverage, answer-key defensibility, distractor quality, explanation quality, scenario transfer, duplication/balance, and learning methodology. Key defensibility rejects compound volatile implementation claims in correct answers and requires every remaining product-sensitive key to match a current first-party question-level evidence entry. Missing, stale, mismatched, non-first-party, or orphaned evidence mappings fail the gate.
 
 The anti-slop lint separately checks duplicate/repeated stems, repeated lead-ins, meta-answer options, lexical giveaways, absolute-word asymmetry, answer-position balance, and correct-option length cues. Hard leaks fail the gate; weaker heuristics are emitted as a review queue instead of being silently accepted.
 

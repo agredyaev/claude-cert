@@ -368,21 +368,25 @@ async function buildFoundationCases() {
 function decisionProtocol(lang = 'en') {
   const ru = lang === 'ru';
   const rows = [
-    ['01', ru ? 'Ограничение' : 'Constraint', ru
-      ? 'Найдите 1–2 факта, которые реально меняют решение: риск, обратимость, зависимость, latency/cost, authorization, provenance или uncertainty.'
-      : 'Find the 1–2 facts that can actually change the decision: risk, reversibility, dependency, latency/cost, authorization, provenance, or uncertainty.',
+    ['01', ru ? 'Что именно спрашивают' : 'Question operator', ru
+      ? 'Сначала зафиксируйте оператор вопроса: FIRST/NEXT, BEST/MOST, root cause, before/after, minimum change или конечное состояние. Не отвечайте на соседний, более привычный вопрос.'
+      : 'First lock the operator: FIRST/NEXT, BEST/MOST, root cause, before/after, minimum change, or final state. Do not answer the adjacent, more familiar question.',
+      ru ? 'answer the asked stage' : 'answer the asked stage'],
+    ['02', ru ? 'Решающее ограничение' : 'Decision hinge', ru
+      ? 'Найдите 1–2 факта, которые реально меняют выбор: риск, обратимость, зависимость, latency/cost, authorization, provenance, uncertainty или stakeholder evidence.'
+      : 'Find the 1–2 facts that actually change the choice: risk, reversibility, dependency, latency/cost, authorization, provenance, uncertainty, or stakeholder evidence.',
       ru ? 'constraint > generic best practice' : 'constraint > generic best practice'],
-    ['02', ru ? 'Правило до вариантов' : 'Rule before choices', ru
-      ? 'До чтения вариантов сформулируйте governing rule одной фразой. Это блокирует угадывание по стилю ответа.'
-      : 'State the governing rule in one sentence before reading the choices. This blocks answer-style recognition.',
+    ['03', ru ? 'Правило до вариантов' : 'Rule before choices', ru
+      ? 'До чтения вариантов сформулируйте governing rule одной фразой. Затем предскажите форму решения. Это блокирует угадывание по стилю и знакомой формулировке.'
+      : 'State the governing rule in one sentence before reading the choices, then predict the shape of the solution. This blocks answer-style and wording recognition.',
       ru ? 'predict first' : 'predict first'],
-    ['03', ru ? 'Отсечение ловушек' : 'Eliminate traps', ru
-      ? 'Для двух финальных вариантов назовите, почему один нарушает constraint: FIRST vs final, root cause vs workaround, guidance vs enforcement, minimum change vs overengineering.'
-      : 'For the final two choices, name the violated constraint: FIRST vs final, root cause vs workaround, guidance vs enforcement, minimum change vs overengineering.',
+    ['04', ru ? 'Сравнение двух финалистов' : 'Compare the final two', ru
+      ? 'Если два варианта технически работают, назовите, какой constraint каждый удовлетворяет или нарушает. Предпочитайте root cause вместо workaround, enforcement вместо prompt-only guidance и минимально достаточную архитектуру вместо лишней сложности.'
+      : 'If two options can technically work, name the constraint each satisfies or violates. Prefer root cause over workaround, enforcement over prompt-only guidance, and the minimally sufficient architecture over unnecessary complexity.',
       ru ? 'reject by reason' : 'reject by reason'],
-    ['04', ru ? 'Тип ошибки' : 'Classify the miss', ru
-      ? 'После ошибки пометьте только причину: knowledge gap, decision-hinge miss, distractor/trap или current-vs-snapshot confusion. Повторяйте именно этот слой.'
-      : 'After a miss, tag only the cause: knowledge gap, decision-hinge miss, distractor/trap, or current-vs-snapshot confusion. Restudy that layer only.',
+    ['05', ru ? 'Тип ошибки' : 'Classify the miss', ru
+      ? 'После ошибки пометьте только причину: knowledge gap, operator/stage miss, decision-hinge miss, distractor/trap или current-vs-snapshot confusion. Повторяйте именно этот слой, а не весь домен.'
+      : 'After a miss, tag only the cause: knowledge gap, operator/stage miss, decision-hinge miss, distractor/trap, or current-vs-snapshot confusion. Restudy that layer, not the whole domain.',
       ru ? 'targeted remediation' : 'targeted remediation'],
   ];
   return `
@@ -434,7 +438,7 @@ function decisionMapPage(taxonomy, lang = 'en') {
       ? 'Это учебная методика, а не официальный blueprint. Используйте её для переноса архитектурного reasoning между разными сценариями, а не для заучивания формулировок.'
       : 'This is a training methodology, not an official blueprint. Use it to transfer architecture reasoning across scenarios, not to memorize wording.'}</p>
     <section class="training-section">
-      <div class="training-section-head"><div><span class="training-panel-label">${ru ? 'Как решать' : 'How to answer'}</span><h2>${ru ? '4 шага до rationale' : '4 steps before rationale'}</h2></div></div>
+      <div class="training-section-head"><div><span class="training-panel-label">${ru ? 'Как решать' : 'How to answer'}</span><h2>${ru ? '5 шагов до rationale' : '5 steps before rationale'}</h2></div></div>
       ${decisionProtocol(lang)}
     </section>
     <section class="training-section">
