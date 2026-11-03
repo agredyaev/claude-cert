@@ -726,32 +726,32 @@
     "domain": 1,
     "task_id": "1.3",
     "objective": "Configure subagent invocation, context passing, and spawning",
-    "situation": "An architect is defining a \"database-migration\" AgentDefinition with a long prompt field describing SQL best practices, rollback strategy, and data integrity checks. Separately, each time the coordinator invokes this subagent it supplies a different per-call prompt describing the specific table and migration at hand.",
-    "question": "What is the correct relationship between these two prompt sources?",
+    "situation": "A coordinator needs a reusable database-migration specialist. SQL safety rules, rollback expectations, and integrity checks must stay stable across runs, while the target table and requested migration change on every invocation.",
+    "question": "How should the architect divide context between the subagent definition and each invocation?",
     "options": [
       {
         "letter": "A",
-        "text": "Both prompt sources are concatenated and then truncated to the shorter of the two, so only whichever prompt is more concise is guaranteed to reach the subagent intact",
+        "text": "Put both kinds of context into one generated prompt and truncate whichever section exceeds the current task's length.",
         "correct": false,
-        "explanation": "There is no truncation-to-the-shorter-prompt behavior; both the definition's system prompt and the invocation prompt are used in full."
+        "explanation": "Truncation is not a sound boundary between durable role constraints and per-run task data."
       },
       {
         "letter": "B",
-        "text": "AgentDefinition.prompt is ignored at runtime once a per-call prompt is supplied, so only the invocation-time prompt actually reaches the subagent's model",
+        "text": "Put only the per-run migration request in the invocation and discard the specialist's standing instructions whenever a task prompt is supplied.",
         "correct": false,
-        "explanation": "AgentDefinition.prompt is not discarded; it continues to shape the subagent's behavior as its system prompt on every invocation, alongside the per-call prompt."
+        "explanation": "The stable expertise and constraints must remain present across invocations; per-run input should not replace them."
       },
       {
         "letter": "C",
-        "text": "The per-call prompt is merged into the coordinator's own system prompt instead of the subagent's, so the subagent only ever sees AgentDefinition.prompt",
+        "text": "Keep the table-specific request in the coordinator's system prompt and let the subagent receive only generic migration guidance.",
         "correct": false,
-        "explanation": "The per-call prompt is delivered to the subagent being invoked, not folded into the coordinator's own system prompt."
+        "explanation": "The specialist needs the concrete task it is expected to perform; hiding it in the coordinator's context breaks the handoff contract."
       },
       {
         "letter": "D",
-        "text": "AgentDefinition.prompt sets the subagent's persistent system prompt and expertise, while the per-call prompt passed at invocation supplies the specific task details for that run",
+        "text": "Keep durable migration expertise and constraints in AgentDefinition.prompt, and pass the specific table, change, and local evidence in the invocation prompt.",
         "correct": true,
-        "explanation": "AgentDefinition.prompt defines the subagent's standing role, expertise, and constraints as its system prompt, while the prompt string passed at each invocation carries the specific task and data for that particular run; both reach the subagent together."
+        "explanation": "This separates stable role context from run-specific task context and gives the subagent the smallest complete handoff."
       }
     ],
     "correct": "D",
@@ -2284,32 +2284,32 @@
     "domain": 1,
     "task_id": "1.7",
     "objective": "Manage session state, resumption, and forking",
-    "situation": "An architect is scripting a build pipeline where each single prompt is a one-shot task with no follow-up question expected afterward.",
-    "question": "According to session-management guidance, what is the appropriate amount of session handling to add for this task?",
+    "situation": "A CI build launches thousands of independent one-shot Claude tasks. No task has a follow-up turn, no later job needs the earlier conversation, and the team wants the smallest state-management surface.",
+    "question": "Which session strategy best matches those constraints?",
     "options": [
       {
         "letter": "A",
-        "text": "Set continue_conversation=True so a follow-up could be added later without refactoring",
+        "text": "Create resumable conversation state for every task in case a future requirement eventually needs follow-up.",
         "correct": false,
-        "explanation": "The Anthropic Messages API does not have a continue_conversation parameter. Each request is self-contained; to maintain context across calls, you would need to include the full conversation history in subsequent requests rather than relying on a session flag."
+        "explanation": "Persisting unused session state adds complexity and storage without serving the current independent-workload requirement."
       },
       {
         "letter": "B",
-        "text": "Capture the session ID and pass it to resume immediately after, to be safe",
+        "text": "Capture a session identifier for every call and immediately resume it before accepting the result.",
         "correct": false,
-        "explanation": "Capturing and immediately resuming a session adds unnecessary overhead for a one-shot task. Session resumption is designed for long-running or multi-turn interactions where context must be preserved. In a build pipeline where each prompt stands alone, this complexity is not justified."
+        "explanation": "Immediate resume adds an extra lifecycle step but contributes no value when there is no second turn."
       },
       {
         "letter": "C",
-        "text": "None beyond a single query() call, since no additional prompts will share context afterward",
+        "text": "Use one independent query per task with no session-resume or fork machinery.",
         "correct": true,
-        "explanation": "For one-shot, independent tasks, session management is unnecessary. Anthropic recommends starting a new session for each distinct task to prevent context convolution and potential hallucinations. Because these pipeline prompts do not require shared state, using a single stateless API call without session tracking is the simplest and most appropriate approach."
+        "explanation": "Stateless one-shot execution is the minimum sufficient design when no context must survive into another prompt."
       },
       {
         "letter": "D",
-        "text": "Enable fork_session so a parallel branch is available if a follow-up becomes necessary",
+        "text": "Fork every task into a spare branch so a parallel continuation is available if the build later changes.",
         "correct": false,
-        "explanation": "Forking a session is intended for creating parallel conversation branches when multiple continuations are needed from a shared starting point. Since the requirement is explicitly one-shot with no follow-up, enabling fork_session is irrelevant and would add unneeded complexity."
+        "explanation": "Forking is useful only when multiple continuations from shared state are actually required."
       }
     ],
     "correct": "C",
@@ -2550,32 +2550,32 @@
     "domain": 1,
     "task_id": "1.2",
     "objective": "Orchestrate multi-agent systems with coordinator-subagent patterns",
-    "situation": "A coordinator has several custom subagents defined, each with a description field summarizing what it's for. When a new query arrives, the coordinator does not explicitly name any subagent.",
-    "question": "How does it typically decide which, if any, subagent to invoke?",
+    "situation": "A coordinator owns several specialist subagents and must delegate automatically without hardcoded routing rules. The architect can control each subagent's description and wants routing to remain understandable as specialists are added.",
+    "question": "Which routing contract should the design rely on?",
     "options": [
       {
         "letter": "A",
-        "text": "It requires the query to include the subagent's exact name, otherwise no subagent is ever considered for delegation",
+        "text": "Require every user request to name the exact subagent, otherwise disable delegation.",
         "correct": false,
-        "explanation": "Explicit naming is one way to guarantee a specific subagent is used, but it is not required; automatic delegation based on description matching works without naming a subagent."
+        "explanation": "This removes automatic delegation and pushes internal routing knowledge onto the user."
       },
       {
         "letter": "B",
-        "text": "It always invokes every defined subagent and discards the ones whose output isn't relevant to the query",
+        "text": "Invoke every specialist and discard irrelevant results after the fact.",
         "correct": false,
-        "explanation": "Invoking every subagent regardless of relevance wastes effort and contradicts the coordinator's role in dynamically selecting which subagents a query actually needs."
+        "explanation": "Fan-out to every subagent wastes work and does not scale as the specialist set grows."
       },
       {
         "letter": "C",
-        "text": "It invokes subagents in the fixed order they were defined in the agents configuration, regardless of the query",
+        "text": "Use the order of agent definitions as a fixed routing priority independent of request semantics.",
         "correct": false,
-        "explanation": "Definition order in the agents configuration has no bearing on invocation; matching is based on the description field's relevance to the query, not declaration sequence."
+        "explanation": "Definition order is not a meaningful semantic contract for deciding which specialist fits a task."
       },
       {
         "letter": "D",
-        "text": "It matches the query against each subagent's description field and delegates automatically when a match is found",
+        "text": "Use distinct subagent descriptions and let the coordinator route each request by semantic match.",
         "correct": true,
-        "explanation": "Claude determines whether to invoke a subagent based on how well the query matches that subagent's description field, delegating automatically without requiring an explicit name."
+        "explanation": "Clear, discriminative descriptions provide the coordinator with the semantic signal needed for automatic delegation."
       }
     ],
     "correct": "D",
@@ -4526,32 +4526,32 @@
     "domain": 2,
     "task_id": "2.1",
     "objective": "Design effective tool interfaces with clear descriptions and boundaries",
-    "situation": "A team observes that adding 'If in doubt, use the search tool' to the system prompt caused the model to call search_web even when the lookup_internal_docs tool was more appropriate.",
-    "question": "What does this scenario illustrate?",
+    "situation": "An internal-support agent has both search_web and lookup_internal_docs. After the team adds a blanket system instruction saying 'If in doubt, use search', internal-policy questions begin going to the public-search tool despite a better matching internal source. Accuracy matters more than maximizing search-tool usage.",
+    "question": "What should the architect fix first?",
     "options": [
       {
         "letter": "A",
-        "text": "System prompts can significantly influence tool selection, and explicit instructions may override the model's assessment of which tool is most appropriate.",
+        "text": "Remove or narrow the blanket system instruction so tool descriptions and the request's actual source requirement can drive selection.",
         "correct": true,
-        "explanation": "This scenario illustrates that the system prompt has a strong influence on tool selection. Even when a tool's description makes it more appropriate, an explicit directive like 'If in doubt, use the search tool' can cause the model to disregard its normal tool-evaluation logic and favor the instructed tool. Anthropic's documentation emphasizes that prompts can bias completions and recommends clear, unambiguous instructions."
+        "explanation": "The system instruction is overriding a better tool-selection signal; narrowing it fixes the failure at the layer that introduced it."
       },
       {
         "letter": "B",
-        "text": "The lookup_internal_docs tool must have a malformed JSON schema, since that is the only way a tool can be excluded from selection.",
+        "text": "Change the internal tool's JSON schema because a valid schema is the only factor that affects whether a tool can be selected.",
         "correct": false,
-        "explanation": "Tool selection is not solely based on JSON schema validity; the model considers the full context including tool descriptions and the prompt. Here, the system prompt's explicit instruction overrode the descriptions, not a schema defect."
+        "explanation": "The observed routing shift followed a prompt change, not a schema failure, and selection depends on more than schema validity."
       },
       {
         "letter": "C",
-        "text": "System prompts have no measurable effect on tool selection; the behavior must be caused by a defect in the model.",
+        "text": "Keep the instruction and treat the routing error as an unavoidable model defect.",
         "correct": false,
-        "explanation": "System prompts do influence tool selection, as they act as a persistent directive layer that shapes model behavior. Anthropic's documentation notes that prompts can bias completions, so the observed behavior is expected when the prompt contains explicit instructions, not a model defect."
+        "explanation": "The behavior is explainable by the explicit directive; keeping the conflicting instruction preserves the root cause."
       },
       {
         "letter": "D",
-        "text": "The word 'search' appearing anywhere in a tool's name always takes absolute priority over any other tool regardless of prompt content.",
+        "text": "Rename search_web so it no longer contains the word 'search', because tool names always override descriptions and system instructions.",
         "correct": false,
-        "explanation": "The model considers the complete tool description and the entire prompt context, not just keywords in tool names. This scenario shows the effect of an explicit instruction in the prompt, not an absolute naming rule."
+        "explanation": "Tool selection is not governed by an absolute keyword-priority rule."
       }
     ],
     "correct": "A",
@@ -5590,32 +5590,32 @@
     "domain": 2,
     "task_id": "2.1",
     "objective": "Design effective tool interfaces with clear descriptions and boundaries",
-    "situation": "A tool description reads \"Updates a customer record with given fields.\" In practice, the model frequently passes fields that don't exist on the schema, and it's unclear whether partial updates are supported.",
-    "question": "What documentation gap explains this failure mode?",
+    "situation": "A customer-update tool is producing invalid field names and inconsistent partial updates. Its current description says only 'Updates a customer record with given fields'; the backend schema itself is stable and the team wants to fix the contract before changing the model or adding retries.",
+    "question": "Which interface change addresses the root cause?",
     "options": [
       {
         "letter": "A",
-        "text": "The description omits the expected input format and boundary behavior, such as which fields are valid and whether partial updates work.",
+        "text": "Specify valid fields, input shape, partial-update semantics, and relevant boundary conditions in the tool contract.",
         "correct": true,
-        "explanation": "Anthropic's best practices stress that tool descriptions must specify valid fields, expected formats, and boundary conditions (like partial update support) to prevent model hallucination. Without these details, the model cannot reliably infer correct inputs, leading to the observed failures. Official documentation emphasizes clear input schemas to avoid such ambiguity."
+        "explanation": "The model needs an explicit contract for what inputs are valid and how partial updates behave; this fixes ambiguity at the tool boundary."
       },
       {
         "letter": "B",
-        "text": "The model cannot reliably handle optional parameters, so the documentation must require every field to be marked required, such as all fields being mandatory.",
+        "text": "Make every field mandatory so the model never has to reason about optional inputs.",
         "correct": false,
-        "explanation": "Claude can handle optional parameters if they are properly defined in the tool's schema. Requiring all fields as mandatory is not a documentation gap but an overly restrictive design choice that deviates from standard API practices and limits flexibility. The core issue is insufficient description, not optional parameter support."
+        "explanation": "Mandatory fields would reduce flexibility without documenting the intended partial-update semantics."
       },
       {
         "letter": "C",
-        "text": "The tool's JSON schema uses camelCase field names, which conflicts with the model's snake_case training, causing invalid field passing.",
+        "text": "Rename all fields from camelCase to snake_case because casing is the primary cause of invalid model-generated fields.",
         "correct": false,
-        "explanation": "Anthropic models are trained on diverse text and can handle camelCase field names without issue. There is no documented conflict with snake_case that would cause the model to pass invalid fields. The failure stems from unclear tool specification, not casing conventions."
+        "explanation": "There is no architectural basis for treating casing style as the root cause when the contract itself is underspecified."
       },
       {
         "letter": "D",
-        "text": "The customer record tool was declared after read-only tools, causing the model to deprioritize it and pass fields not defined in the schema.",
+        "text": "Move the tool earlier in the tools array so the model will infer the backend schema more accurately.",
         "correct": false,
-        "explanation": "Tool declaration order does not influence tool prioritization or cause the model to pass invalid fields. The model selects tools based on user intent and tool descriptions, not declaration order. No evidence suggests order impacts field validity."
+        "explanation": "Declaration order does not provide the missing field and boundary semantics."
       }
     ],
     "correct": "A",
@@ -6730,32 +6730,32 @@
     "domain": 2,
     "task_id": "2.4",
     "objective": "Integrate MCP servers into Claude Code and agent workflows",
-    "situation": "A team member tries to add a custom MCP server named computer-use to give the agent a specialized screenshot tool.",
-    "question": "What should the architect expect to happen?",
+    "situation": "A Claude Code environment already exposes a built-in integration namespace. A team wants to add a custom MCP server for a different screenshot workflow but proposes reusing that same reserved name. The custom capability must coexist with the built-in one and remain unambiguous in configuration and logs.",
+    "question": "Which integration decision is safest?",
     "options": [
       {
         "letter": "A",
-        "text": "Claude Code loads the custom server normally and simply hides the built-in server named computer-use for the rest of that session",
+        "text": "Reuse the built-in name and rely on session order to decide which server wins.",
         "correct": false,
-        "explanation": "Claude Code does not silently substitute a custom server for a built-in one under a reserved name; it skips the conflicting custom entry and warns instead."
+        "explanation": "Shadowing a built-in namespace creates ambiguity and is not a stable coexistence strategy."
       },
       {
         "letter": "B",
-        "text": "Claude Code merges the tools from the custom server directly into the built-in server's own tool set under the shared reserved name",
+        "text": "Merge the custom server's tools into the built-in namespace so callers do not need to distinguish the integrations.",
         "correct": false,
-        "explanation": "There is no field-level merging of a custom server's tools into a built-in server; a reserved-name conflict simply causes the custom entry to be skipped."
+        "explanation": "Combining independently managed integrations under one reserved namespace obscures ownership and can conflict with built-in behavior."
       },
       {
         "letter": "C",
-        "text": "Claude Code loads the custom server but silently strips its screenshot tool since that capability is presumed reserved for the built-in server",
+        "text": "Keep the conflicting server name but hide only the screenshot tool until runtime.",
         "correct": false,
-        "explanation": "Claude Code does not selectively strip individual tools from a reserved-name server; the entire conflicting server entry is skipped at load time."
+        "explanation": "Selective hiding does not resolve the namespace collision itself."
       },
       {
         "letter": "D",
-        "text": "Claude Code rejects or skips the server because computer-use is a reserved built-in name, so the team member needs to pick a different name",
+        "text": "Give the custom MCP server a distinct non-reserved name and keep the built-in namespace untouched.",
         "correct": true,
-        "explanation": "Names like workspace, claude-in-chrome, computer-use, and the Claude Preview/Browser names are reserved for Claude Code's built-in servers; a configuration using one of these names is skipped at load time with a warning, and claude mcp add rejects it outright."
+        "explanation": "A unique namespace avoids collision, preserves provenance, and lets both integrations coexist predictably."
       }
     ],
     "correct": "D",
@@ -6806,32 +6806,32 @@
     "domain": 2,
     "task_id": "2.1",
     "objective": "Design effective tool interfaces with clear descriptions and boundaries",
-    "situation": "A team names two tools process_data and process_information, and both share the description \"Processes data provided by the user.\" The model routes roughly half of matching tasks to the wrong tool.",
-    "question": "What is causing the tool-routing failures?",
+    "situation": "Two tools, process_data and process_information, both advertise only 'Processes data provided by the user.' Production traces show roughly half of otherwise well-formed requests route to the wrong tool. The backend implementations are healthy.",
+    "question": "Which change should the architect make before considering model upgrades or retries?",
     "options": [
       {
         "letter": "A",
-        "text": "The model's context window is too small to hold both full tool definitions during a single request's generation pass, leading to ambiguous routing.",
+        "text": "Increase the model context window because two tool definitions are competing for too little context.",
         "correct": false,
-        "explanation": "Modern context windows are large enough to accommodate many tool definitions; two short tool descriptions would not approach the limit, so context window size is not the cause of the ambiguous routing."
+        "explanation": "Two short definitions do not create meaningful context pressure; more tokens do not provide the missing distinction."
       },
       {
         "letter": "B",
-        "text": "The near-duplicate descriptions give the model no differentiating signal, since descriptions are its main basis for choosing similar tools.",
+        "text": "Rewrite the descriptions to state each tool's distinct intent, inputs, boundaries, and when not to use it.",
         "correct": true,
-        "explanation": "Because the descriptions are nearly identical, the model cannot reliably distinguish between the two tools; descriptions are the primary signal used for tool selection when tools are otherwise similar."
+        "explanation": "The current contracts provide no discriminating signal, so clarifying them addresses the routing failure at its source."
       },
       {
         "letter": "C",
-        "text": "The user's request phrasing was too vague to reliably distinguish between the tools, so the fix belongs in the user's prompt rather than the tool definitions.",
+        "text": "Require users to phrase requests differently while leaving the indistinguishable tool contracts unchanged.",
         "correct": false,
-        "explanation": "The problem is that both tools have identical descriptions, so the model cannot differentiate regardless of user phrasing; the root cause is the tool definitions, not the user's prompt. Fixing the descriptions is the correct solution."
+        "explanation": "The tool interface should make the distinction explicit instead of outsourcing internal routing semantics to users."
       },
       {
         "letter": "D",
-        "text": "The tools were declared in the wrong order in the tools array, and reordering them so that the intended tool is listed first will correct the routing behavior.",
+        "text": "Reorder the tools so the preferred one appears first and rely on position as the routing policy.",
         "correct": false,
-        "explanation": "The order of tools in the array does not influence the model's selection; the model bases its decision on the content of tool descriptions, not their position. Reordering will not resolve the ambiguous routing."
+        "explanation": "Array position is not a robust semantic routing contract."
       }
     ],
     "correct": "B",
@@ -6844,32 +6844,32 @@
     "domain": 2,
     "task_id": "2.4",
     "objective": "Integrate MCP servers into Claude Code and agent workflows",
-    "situation": "A custom MCP server dynamically adds a new tool partway through a long-running session, based on state changes on its own backend. The server sends the appropriate MCP notification for this.",
-    "question": "What should the architect expect Claude Code to do, without any manual reconnect?",
+    "situation": "An MCP-backed workflow exposes capabilities that can appear or disappear as backend state changes during a long session. Restarting the client for every catalog change would break active work, but the client must not keep using a stale tool list.",
+    "question": "Which protocol behavior best supports that requirement?",
     "options": [
       {
         "letter": "A",
-        "text": "It will automatically refresh the tools from that server after receiving its list_changed notification, making the new tool usable without a disconnect.",
+        "text": "Use capability-change notifications and refresh the affected tool catalog in place when the server signals a list change.",
         "correct": true,
-        "explanation": "Claude Code supports the MCP list_changed notification, which signals that a server's tool list has been updated. Upon receiving this notification, Claude automatically refreshes its internal tool list for that server, making the new tool immediately usable without any manual intervention or session restart."
+        "explanation": "A change notification lets the client update discovery state without tearing down the whole connection or keeping stale capabilities."
       },
       {
         "letter": "B",
-        "text": "Ignore the list_changed notification and continue with the initial tool set, as tools are only loaded at session start and no dynamic refresh is supported.",
+        "text": "Freeze the tool list at session start and ignore later server capability changes until the next manual restart.",
         "correct": false,
-        "explanation": "Tool lists are not fixed for the entire session; the list_changed notification is specifically designed to allow dynamic updates to a server's capabilities mid-session. Claude Code handles this notification and updates its tool set accordingly, so the initial tool set is not the final one."
+        "explanation": "This leaves the client with stale discovery state, violating the requirement."
       },
       {
         "letter": "C",
-        "text": "Disconnect from the server and silently reconnect in the background, discarding any in-flight tool calls, then rely on the reconnect to pick up the new tool list.",
+        "text": "Disconnect and recreate the entire MCP connection on every catalog change, even if tool calls are in flight.",
         "correct": false,
-        "explanation": "Handling a list_changed notification does not require disconnecting from the MCP server or discarding in-flight tool calls. The tool list is refreshed in-place, preserving the existing connection and any ongoing tool executions."
+        "explanation": "A full reconnect is unnecessarily disruptive when the protocol can signal list changes directly."
       },
       {
         "letter": "D",
-        "text": "Require the user to run /mcp and manually select \"Refresh tools\" before the newly added tool becomes available, since the tool list updates only on manual refresh.",
+        "text": "Require a user-operated refresh command for every change so no automated discovery update can occur.",
         "correct": false,
-        "explanation": "The refresh of the tool list is fully automatic when the list_changed notification is received; no manual action, such as running /mcp or selecting 'Refresh tools', is necessary for the update to take effect."
+        "explanation": "Manual refresh adds operational coupling and does not meet the requirement for long-running automatic adaptation."
       }
     ],
     "correct": "A",
@@ -7642,32 +7642,32 @@
     "domain": 3,
     "task_id": "3.4",
     "objective": "Determine when to use plan mode vs direct execution",
-    "situation": "A developer asks Claude to add a check that rejects an expiration date earlier than today's date inside one existing form-validation function. The function and its surrounding file are already well understood by the team.",
-    "question": "What is the most efficient way to handle this request?",
+    "situation": "A developer asks Claude to add one expiration-date check inside a known validation function. The file is already understood, the acceptance rule is explicit, there is no cross-file dependency, and the team wants the shortest safe path to a tested change.",
+    "question": "Which execution mode is appropriate?",
     "options": [
       {
         "letter": "A",
-        "text": "Treat the request as a multi-file migration and draft a phased plan covering all forms in the application",
+        "text": "Treat it as a migration project and write a phased multi-file plan before touching the known function.",
         "correct": false,
-        "explanation": "The request only concerns one function, not every form in the application, so treating it as a multi-file migration inflates the scope beyond what was asked."
+        "explanation": "The requested scope and dependencies do not justify project-level planning."
       },
       {
         "letter": "B",
-        "text": "Proceed with direct execution, since the change is confined to one function with a clear, well-scoped requirement",
+        "text": "Execute the scoped change directly and validate it, because the requirement and edit location are already clear.",
         "correct": true,
-        "explanation": "Adding a single validation conditional to one already-understood function is a simple, well-scoped change, which direct execution handles efficiently without added process."
+        "explanation": "Direct execution is the minimum sufficient workflow for a small, well-understood, reversible code change."
       },
       {
         "letter": "C",
-        "text": "Delegate the task to an Explore subagent to catalog every date-handling function in the repository before writing the conditional",
+        "text": "Delegate repository-wide date-handling discovery to an Explore subagent before editing.",
         "correct": false,
-        "explanation": "There is no broad discovery need for a change scoped to one known function, so routing it through the Explore subagent adds overhead without benefit."
+        "explanation": "Broad discovery adds work without evidence that unknown dependencies matter here."
       },
       {
         "letter": "D",
-        "text": "Enter plan mode first to explore whether other validation functions in the codebase should also be restructured",
+        "text": "Enter plan mode to redesign neighboring validation functions even though they are outside the request.",
         "correct": false,
-        "explanation": "The request does not ask for restructuring other validation functions; expanding scope into plan mode here investigates a problem that was never posed."
+        "explanation": "Expanding scope is not justified by the stated task."
       }
     ],
     "correct": "B",
@@ -7870,32 +7870,32 @@
     "domain": 3,
     "task_id": "3.6",
     "objective": "Integrate Claude Code into CI/CD pipelines",
-    "situation": "A team's release-notes generator asks Claude to extract structured data and passes the --json-schema flag with a schema string that contains a typo (an unescaped brace).",
-    "question": "What should they expect to happen?",
+    "situation": "A CI release-notes job requires schema-valid structured output because downstream automation publishes the result without human editing. A malformed JSON schema is introduced in configuration. The pipeline must fail closed rather than silently publish unstructured or partial data.",
+    "question": "Which failure-handling design best satisfies that requirement?",
     "options": [
       {
         "letter": "A",
-        "text": "claude silently falls back to unstructured plain-text output with no indication that the schema was invalid",
+        "text": "Fall back to plain text whenever schema validation fails so the release can continue.",
         "correct": false,
-        "explanation": "Anthropic's documentation specifies that invalid JSON schemas cause the request to fail with an explicit error, not a silent fallback. The purpose of structured outputs is to guarantee schema-compliant output; falling back to unstructured text would defeat this guarantee and is not implemented."
+        "explanation": "Silent fallback violates the requirement that downstream output be schema-valid."
       },
       {
         "letter": "B",
-        "text": "claude exits with an error stating the value is not a valid JSON Schema, along with the validator's diagnostic, instead of producing any output",
+        "text": "Validate the schema and fail the job with a clear non-retryable diagnostic before accepting any model output.",
         "correct": true,
-        "explanation": "Anthropic's Structured Outputs feature enforces strict JSON Schema Draft 2020-12 validation on input schemas. When a malformed schema (e.g., unescaped brace) is provided, the API returns a 400 status code with an 'invalid_request_error' type and a diagnostic message. Claude Code, which wraps the API, surfaces this error and exits without generating any output. This aligns with official documentation stating that such client-side errors must be fixed before retrying."
+        "explanation": "A malformed client-side schema is a configuration defect; failing closed makes the contract explicit and prevents invalid downstream data."
       },
       {
         "letter": "C",
-        "text": "claude retries the request against the API up to three times using --max-retries before giving up and printing the raw text response",
+        "text": "Retry the same malformed schema several times and then publish the last raw response if every attempt fails.",
         "correct": false,
-        "explanation": "Automatic retries in Anthropic SDKs are designed for transient errors (e.g., rate limits, server errors). A 400 error due to an invalid JSON schema is a permanent, client-side error and is explicitly not retried per documentation. The schema must be corrected before resubmitting."
+        "explanation": "Retries do not repair deterministic schema defects, and raw fallback breaks the output contract."
       },
       {
         "letter": "D",
-        "text": "claude ignores the malformed schema and instead of failing, returns an empty structured_output object with no fields",
+        "text": "Replace invalid structured output with an empty object so downstream parsing still succeeds.",
         "correct": false,
-        "explanation": "The system does not partially apply or ignore an invalid schema. Constrained decoding relies on a valid grammar compiled from the schema; if the schema cannot be parsed, the request is rejected with an error. An empty structured_output object would still be a response, but no response is generated at all."
+        "explanation": "A syntactically convenient empty object can still violate the required schema and hides the configuration failure."
       }
     ],
     "correct": "B",
@@ -9846,32 +9846,32 @@
     "domain": 3,
     "task_id": "3.2",
     "objective": "Create and configure custom slash commands and skills",
-    "situation": "A developer creates a migration-plan skill with the body: 'Follow the approach we discussed for moving the billing service.' When invoked as a subagent, it returns a generic, unhelpful plan.",
-    "question": "What is the most likely reason?",
+    "situation": "A reusable migration-planning skill is invoked in isolated subagent context. Its body says only 'Follow the approach we discussed for moving the billing service.' The parent conversation contains the actual constraints, but the skill must also work when invoked from other sessions.",
+    "question": "Which change makes the skill's context contract robust?",
     "options": [
       {
         "letter": "A",
-        "text": "The skill is missing an arguments field, so the system ignores the entire skill body and substitutes a placeholder prompt.",
+        "text": "Add an unused arguments field and keep relying on the phrase 'we discussed'.",
         "correct": false,
-        "explanation": "Anthropic's subagent implementation does not silently discard the skill body when arguments are omitted. The body serves as the instruction prompt; missing arguments might lead to unparameterized behavior but not a wholesale replacement with a placeholder."
+        "explanation": "A parameter declaration does not provide the missing migration decisions or constraints."
       },
       {
         "letter": "B",
-        "text": "The model cannot write multi-step plans, so it defaults to a short generic response regardless of the prompt.",
+        "text": "Use a stronger model so it can reconstruct the absent conversation from the vague reference.",
         "correct": false,
-        "explanation": "There is no evidence that language models used in subagents are inherently unable to produce multi-step plans. With proper context, Anthropic's models can generate detailed, structured plans. The failure is due to missing context, not an inability to plan."
+        "explanation": "Model capability cannot recover context that was never supplied."
       },
       {
         "letter": "C",
-        "text": "Subagents cannot return text results to the main conversation, so the developer only sees an error message instead of a plan.",
+        "text": "Return only an error from isolated subagents because reusable skills cannot produce planning text.",
         "correct": false,
-        "explanation": "Subagents are designed to return condensed results, typically as text summaries, back to the main agent. Receiving an error message is not standard behavior and would indicate a different issue, such as a misconfiguration or runtime error."
+        "explanation": "Isolation does not prevent a subagent from returning useful results when it receives complete inputs."
       },
       {
         "letter": "D",
-        "text": "The subagent does not have access to the main conversation's history, so the reference to an earlier discussion provides no actionable detail.",
+        "text": "Put durable procedure in the skill and explicitly pass the relevant migration constraints and prior decisions in the invocation context.",
         "correct": true,
-        "explanation": "Standard subagents operate with isolated context windows and do not inherit history from the parent conversation. A directive like 'Follow the approach we discussed' is meaningless without that context. Official guidance recommends explicitly summarizing relevant context in the subagent’s prompt (see Anthropic’s sub-agent architecture documentation)."
+        "explanation": "A reusable skill should not depend on hidden parent history; the handoff must contain the information needed for the current plan."
       }
     ],
     "correct": "D",

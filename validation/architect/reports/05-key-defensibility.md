@@ -17,14 +17,14 @@ Answer-key integrity plus current-document freshness for evolving Claude product
     "updatedToolOutput": 13,
     "updatedMCPToolOutput": 7,
     ".claude/commands/": 18,
-    "allowedTools": 59,
-    "bypassPermissions": 84,
+    "allowedTools": 55,
+    "bypassPermissions": 82,
     "Message Batches API": 65,
     "--resume": 18,
     "--bare": 10,
-    "fork_session": 14,
+    "fork_session": 12,
     "tool_choice": 126,
-    "Agent tool": 35
+    "Agent tool": 31
   },
   "current_docs_review": true,
   "missing_review_markers": [],

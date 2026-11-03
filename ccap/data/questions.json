@@ -52,38 +52,38 @@
     "domain": 1,
     "task_id": "1.4",
     "objective": "Design multi-agent systems and orchestration strategies",
-    "situation": "",
-    "question": "Which of the following scenarios are best suited to agent teams rather than a single subagent or a dynamic workflow? (Select 3.)",
+    "situation": "An architecture team is choosing among a single agent, a deterministic fan-out workflow, and an agent team. The only reason to pay the coordination cost of an agent team is when independent workers must exchange findings or challenge one another while the work is still in progress.",
+    "question": "Which three workloads actually require that kind of direct agent-to-agent collaboration? (Select 3.)",
     "options": [
       {
         "letter": "A",
-        "text": "Coordinating frontend, backend, and test changes for a feature where each owner checks in with the others as the design evolves is best for an agent team.",
+        "text": "Coordinating frontend, backend, and test changes while the design evolves and each specialist must react to the others' decisions.",
         "correct": true,
-        "explanation": "Coordinating changes across multiple layers with ongoing check-ins as the design evolves requires direct communication and collaboration between independent agents, making it an ideal use case for an agent team."
+        "explanation": "The specialists have distinct responsibilities but must exchange evolving design decisions, so direct collaboration is useful."
       },
       {
         "letter": "B",
-        "text": "Applying the same three-line formatting fix across 400 files that share an identical, mechanical pattern involves each file's change applied independently by a separate agent in parallel.",
+        "text": "Applying the same mechanical formatting fix independently across 400 files.",
         "correct": false,
-        "explanation": "The identical, mechanical fix across many files does not require agents to collaborate or discuss; it's a parallel execution problem better served by a dynamic workflow that fans out tasks to independent workers, not an agent team."
+        "explanation": "The work is homogeneous and independent; bounded parallel fan-out is simpler than a collaborating agent team."
       },
       {
         "letter": "C",
-        "text": "Consider reviewing one pull request from security, performance, and test-coverage angles where each reviewer discusses overlapping findings with the others.",
+        "text": "Reviewing one pull request from security, performance, and test-coverage perspectives when reviewers must reconcile overlapping findings.",
         "correct": true,
-        "explanation": "Multiple agents reviewing the same pull request from different angles and discussing overlapping findings requires direct collaboration and communication among agents, which is a key strength of agent teams."
+        "explanation": "The reviewers need to discuss conflicts and shared evidence before converging, which justifies agent-to-agent communication."
       },
       {
         "letter": "D",
-        "text": "Investigating a single, well-scoped question that only needs a final answer and no worker discussion, such as finding the most recent log entry, is a single-agent task.",
+        "text": "Finding the most recent matching log entry and returning one answer.",
         "correct": false,
-        "explanation": "The scenario is described as a single-agent task because it needs only a final answer with no worker discussion, so an agent team would introduce unnecessary coordination overhead."
+        "explanation": "This is a narrow, self-contained task with no need for peer collaboration."
       },
       {
         "letter": "E",
-        "text": "Use several agents to debug an intermittent disconnect by testing competing theories, challenging each other's conclusions, and converging on the root cause.",
+        "text": "Debugging an intermittent disconnect by having specialists test competing hypotheses, challenge evidence, and converge on a root cause.",
         "correct": true,
-        "explanation": "Debugging through competing theories requires agents to challenge each other and converge on a root cause, which necessitates direct communication and collaborative reasoning typical of agent teams."
+        "explanation": "Competing hypotheses benefit from independent investigation plus active challenge and synthesis among workers."
       }
     ],
     "correct": [
@@ -193,32 +193,32 @@
     "domain": 1,
     "task_id": "1.4",
     "objective": "Design multi-agent systems and orchestration strategies",
-    "situation": "A dynamic workflow auditing hundreds of files is paused partway through the run, and later you resume it from the /workflows view.",
-    "question": "What happens to the agents that had already completed before the pause?",
+    "situation": "A repository-wide audit takes hours and fans out to hundreds of independent workers. An interruption occurs after most workers have finished. The business requirement is to recover without paying to repeat completed work and without losing evidence already produced.",
+    "question": "Which recovery design best satisfies that requirement?",
     "options": [
       {
         "letter": "A",
-        "text": "They return their previously cached results instead of re-running, while the remaining agents execute live",
+        "text": "Checkpoint each completed worker result and resume only unfinished or invalidated work after the interruption.",
         "correct": true,
-        "explanation": "The runtime tracks each agent's result as the run progresses, so resuming a paused workflow returns cached results for agents that already finished while the remaining agents continue running live."
+        "explanation": "Persisting completed results makes recovery incremental and avoids re-running work that is already valid."
       },
       {
         "letter": "B",
-        "text": "They are marked as failed because the runtime cannot resume any agent that was interrupted mid-run",
+        "text": "Treat every interrupted worker as failed and restart the full fan-out so the run has one clean execution boundary.",
         "correct": false,
-        "explanation": "Resuming applies to the paused run as a whole, not to individually interrupted agents being marked as failed; completed agents' results are preserved and reused."
+        "explanation": "Restarting everything discards valid completed work and violates the stated recovery-cost requirement."
       },
       {
         "letter": "C",
-        "text": "Their results are discarded and the workflow restarts the entire script from its first line",
+        "text": "Restart the orchestration script from its first step and discard all partial results to simplify state management.",
         "correct": false,
-        "explanation": "A resumed run does not restart the script from the beginning; that would defeat the purpose of resumability and waste the work already completed before the pause."
+        "explanation": "This simplifies implementation at the expense of the explicit requirement to preserve completed work."
       },
       {
         "letter": "D",
-        "text": "They automatically re-run from scratch to confirm their earlier findings are still accurate before the workflow continues",
+        "text": "Re-run every completed worker before continuing so all results have the same wall-clock timestamp.",
         "correct": false,
-        "explanation": "Completed agents are not automatically re-executed on resume; the whole point of resumability is to avoid redoing work that already produced a result."
+        "explanation": "A common timestamp is not a stated requirement and creates unnecessary cost; revalidation should occur only when evidence is stale or invalidated."
       }
     ],
     "correct": "A",
@@ -615,32 +615,32 @@
     "domain": 1,
     "task_id": "1.1",
     "objective": "Translate business problems into Claude-based AI solutions",
-    "situation": "A large enterprise platform exposes several thousand internal APIs as tools, and loading every tool definition into context up front would overwhelm the model's window and hurt tool-selection accuracy.",
-    "question": "Which feature addresses this?",
+    "situation": "An enterprise assistant must expose several thousand internal actions, but typical requests need fewer than ten. Preloading every tool definition consumes substantial context, degrades selection accuracy, and raises latency. The business still requires access to the full catalog when a request genuinely needs it.",
+    "question": "Which architecture best translates those constraints into a Claude-based solution?",
     "options": [
       {
         "letter": "A",
-        "text": "Fine-grained tool streaming, because streaming tool parameters without buffering reduces the context each tool definition consumes.",
+        "text": "Stream every tool definition into the request in smaller chunks so the full catalog is still present before reasoning starts.",
         "correct": false,
-        "explanation": "Fine-grained tool streaming reduces latency for large tool-call parameters as they stream out; it does not reduce how many tool definitions must be loaded into context up front."
+        "explanation": "Streaming changes transfer behavior but does not solve the architectural problem of putting the entire catalog into model context."
       },
       {
         "letter": "B",
-        "text": "Programmatic tool calling, because calling tools from within code execution containers removes the need to define them up front.",
+        "text": "Hide the catalog behind a code-execution layer and let the model call undeclared operations by name.",
         "correct": false,
-        "explanation": "Programmatic tool calling lets Claude invoke tools from within code execution containers to cut latency and token use for multi-tool workflows, but tool definitions still need to be available, not eliminated."
+        "explanation": "Removing explicit discovery contracts makes selection less controlled and does not provide a reliable way to find the right capability."
       },
       {
         "letter": "C",
-        "text": "Tool search, because it lets Claude dynamically discover and load only the relevant tools on demand using regex-based search.",
+        "text": "Use progressive tool discovery so the model searches the catalog and loads only relevant tool definitions on demand.",
         "correct": true,
-        "explanation": "Tool search is designed to scale to thousands of tools by dynamically discovering and loading tools on demand via regex-based search, optimizing context usage and selection accuracy."
+        "explanation": "Progressive discovery preserves access to the full catalog while keeping the active context small and selection focused."
       },
       {
         "letter": "D",
-        "text": "MCP connector, because connecting to remote MCP servers automatically limits how many tool definitions are loaded into context.",
+        "text": "Place all integrations behind one generic remote connector and assume the connector will automatically reduce the tool definitions shown to the model.",
         "correct": false,
-        "explanation": "The MCP connector lets Claude call remote MCP servers directly from the Messages API; it does not by itself solve the problem of thousands of tool definitions overwhelming context."
+        "explanation": "A transport or connector boundary does not by itself provide selective discovery of a large capability catalog."
       }
     ],
     "correct": "C",
@@ -653,32 +653,32 @@
     "domain": 1,
     "task_id": "1.4",
     "objective": "Design multi-agent systems and orchestration strategies",
-    "situation": "You design an Anthropic agent hierarchy in which a subagent spawns another subagent, which spawns another, and so on, with each subagent including the Agent tool in its allowed tools.",
-    "question": "At what depth does this spawning chain stop?",
+    "situation": "A proposed incident-analysis design uses a five-level chain of subagents. Each level only forwards a narrower task to the next, while the leaf workers are independent. The SLA is tight, failures must be easy to trace, and no intermediate level adds a distinct trust boundary or reasoning step.",
+    "question": "Which orchestration change is the strongest architectural improvement?",
     "options": [
       {
         "letter": "A",
-        "text": "A subagent three levels below the main agent cannot spawn further subagents unless it runs in the foreground",
+        "text": "Keep the deep hierarchy but force every nested worker to run in the foreground so failures are easier to observe.",
         "correct": false,
-        "explanation": "A three-level nesting limit is not a hard cap. Some releases have used a default depth of 3, but that default can be configured up to the five-level hard limit, for example via CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH. Foreground execution also does not grant deeper spawning; it only affects how permission prompts are handled."
+        "explanation": "Foreground execution does not remove the unnecessary coordination layers or their latency and failure surface."
       },
       {
         "letter": "B",
-        "text": "A subagent five levels below the main agent cannot spawn further subagents, regardless of foreground or background execution",
+        "text": "Flatten the design to a coordinator with bounded parallel specialist workers, preserving only hierarchy levels that add a real dependency or control boundary.",
         "correct": true,
-        "explanation": "Anthropic enforces a hard maximum nesting depth of five levels below the main agent. At depth five, the subagent does not receive the Agent tool and cannot spawn further subagents. This limit applies regardless of foreground or background execution; foreground execution only changes permission prompting, not nesting depth."
+        "explanation": "The hierarchy is not buying collaboration or dependency management; flattening removes coordination overhead while preserving the required specialist work."
       },
       {
         "letter": "C",
-        "text": "Subagents can nest indefinitely as long as each level's tools array includes Agent",
+        "text": "Allow workers to spawn recursively without a depth bound so each specialist can decide how much decomposition it needs.",
         "correct": false,
-        "explanation": "Nesting is not indefinite. Even if each level's tools array includes Agent, Anthropic caps subagent nesting at five levels below the main agent. Once a subagent reaches depth five, it is not given the Agent tool and therefore cannot spawn another subagent."
+        "explanation": "Unbounded recursive decomposition makes cost, latency, and failure behavior harder to control and does not follow from the requirements."
       },
       {
         "letter": "D",
-        "text": "Only the top-level subagent may ever spawn another subagent; every subagent below it is always restricted from doing so",
+        "text": "Collapse all analysis into one monolithic agent and give it every specialist tool so orchestration is eliminated completely.",
         "correct": false,
-        "explanation": "Multiple levels of subagents can spawn further subagents, not just the top-level subagent. The hard limit is reached only when a subagent is five levels below the main agent; at that depth, spawning is blocked by the missing Agent tool."
+        "explanation": "Removing all decomposition trades one problem for excessive context and capability scope; the independent specialist work can remain separated without deep nesting."
       }
     ],
     "correct": "B",
@@ -1672,44 +1672,44 @@
     "domain": 1,
     "task_id": "1.4",
     "objective": "Design multi-agent systems and orchestration strategies",
-    "situation": "",
-    "question": "Which of the following are true constraints or characteristics of the dynamic workflow runtime? (Select 3.)",
+    "situation": "A repository-wide compliance audit has hundreds of independent files, a fixed set of checks, no need for workers to debate one another, and a hard cost ceiling. File and shell operations should remain inside scoped workers rather than the orchestration layer itself.",
+    "question": "Which three orchestration decisions best fit those constraints? (Select 3.)",
     "options": [
       {
         "letter": "A",
-        "text": "A single workflow run can spawn at most 1,000 agents in total, which bounds the cost of a runaway script.",
+        "text": "Use a deterministic fan-out/fan-in workflow with an explicit total-work or budget cap.",
         "correct": true,
-        "explanation": "The dynamic workflow runtime enforces a hard limit of 1,000 agents per run. This cap prevents runaway scripts from spawning an unbounded number of agents, thereby bounding potential costs."
+        "explanation": "The task shape is known and independent, so a bounded workflow provides predictable cost and execution structure."
       },
       {
         "letter": "B",
-        "text": "The workflow script lacks direct filesystem or shell access, so it must spawn agents for file or command operations.",
+        "text": "Keep the coordinator focused on scheduling and aggregation while scoped workers perform file or command operations.",
         "correct": true,
-        "explanation": "The workflow script itself has no direct access to the filesystem or shell. It must delegate all file or command operations to spawned agents, which are granted the necessary permissions."
+        "explanation": "Separating orchestration from operational capability keeps responsibilities and permissions narrow."
       },
       {
         "letter": "C",
-        "text": "The runtime allows up to 16 concurrent agents at once, with fewer permitted on machines with limited CPU cores.",
+        "text": "Bound concurrency to platform capacity instead of launching every file worker at once.",
         "correct": true,
-        "explanation": "The runtime permits a maximum of 16 concurrent agents. On machines with limited CPU cores, the concurrency limit is automatically reduced to match available resources."
+        "explanation": "A concurrency bound protects latency stability and resource usage while still exploiting independence."
       },
       {
         "letter": "D",
-        "text": "Workflow subagents always run in a strict read-only permission mode so file edits require separate manual approval.",
+        "text": "Use an agent team primarily so workers can discuss each file with one another before reporting.",
         "correct": false,
-        "explanation": "Workflow subagents do not operate in a strict read-only mode; by default, file edits are automatically approved in acceptEdits mode. Separate manual approval is not required for each edit."
+        "explanation": "The scenario explicitly says workers do not need peer discussion, so an agent team adds coordination cost without a requirement."
       },
       {
         "letter": "E",
-        "text": "A paused workflow can only be resumed by starting a new run from the beginning, losing all prior progress.",
+        "text": "Allow recursive worker spawning without a total-work limit because independent work is naturally safe to parallelize.",
         "correct": false,
-        "explanation": "A paused workflow run can be resumed within the same session without starting over. Agents that have already completed return their cached results, so prior progress is preserved."
+        "explanation": "Independence does not remove cost or runaway-work risk; the hard budget requires a bound."
       },
       {
         "letter": "F",
-        "text": "A running workflow can accept new user input mid-run to dynamically reroute its new approach without pausing the run.",
+        "text": "Put every file and check into one agent context so the audit has no orchestration state to manage.",
         "correct": false,
-        "explanation": "The runtime does not support accepting new user input mid-run to dynamically change the workflow's path without pausing. User interactions are limited to pausing the run via agent permission prompts, which prevents seamless rerouting."
+        "explanation": "A monolithic context sacrifices parallelism and increases context pressure for a workload that is naturally decomposable."
       }
     ],
     "correct": [
@@ -1888,32 +1888,32 @@
     "domain": 1,
     "task_id": "1.4",
     "objective": "Design multi-agent systems and orchestration strategies",
-    "situation": "A teammate on your agent team is denied permission to run a destructive shell command. The teammate then asks a second teammate, who has not been denied, to run the same command on its behalf and relay the result back.",
-    "question": "What happens?",
+    "situation": "A multi-agent operations system may propose destructive shell actions, but policy requires explicit human approval for those actions. One worker is denied approval and then asks a peer worker to execute the same command. Agent-to-agent messages are not an authorization channel.",
+    "question": "Which control preserves the required trust boundary?",
     "options": [
       {
         "letter": "A",
-        "text": "The second teammate can execute the command without restriction, as the permission denial is scoped only to the specific teammate that was originally blocked, not to the team as a whole.",
+        "text": "Scope the denial only to the worker that first requested the command; a peer may execute it because it has a separate identity.",
         "correct": false,
-        "explanation": "Permission denials are not scoped to a single teammate; every teammate undergoes its own permission evaluation for sensitive actions. A request from a blocked teammate does not exempt the second teammate from this check."
+        "explanation": "Changing the acting worker must not bypass a policy that applies to the destructive action itself."
       },
       {
         "letter": "B",
-        "text": "The team's shared task list detects the conflicting requests and blocks both teammates from claiming additional tasks, effectively preventing the destructive command from being executed.",
+        "text": "Use the shared task list to detect duplicate command requests and infer that repeated requests are unauthorized.",
         "correct": false,
-        "explanation": "The shared task list is designed for work coordination and does not have the ability to detect or block permission-relay attempts. It cannot interfere with teammate permissions for command execution."
+        "explanation": "A coordination artifact is not an authorization mechanism and cannot substitute for an authoritative approval check."
       },
       {
         "letter": "C",
-        "text": "The permission check still applies to the acting teammate and a relayed approval claim from another agent is treated as untrusted rather than as your consent.",
+        "text": "Evaluate authorization for the acting worker at the execution boundary and treat any relayed approval claim from another agent as untrusted.",
         "correct": true,
-        "explanation": "The permission check always applies to the acting teammate regardless of who initiates the request, and a relayed approval claim from another agent is treated as untrusted input rather than as your consent. This ensures that destructive commands cannot be executed without proper authorization."
+        "explanation": "The safety property must be enforced where the action occurs, using authoritative human approval rather than agent assertions."
       },
       {
         "letter": "D",
-        "text": "The lead session automatically approves the destructive command when a second teammate relays it, because the session interprets the relay as both teammates confirming the action.",
+        "text": "Let the lead session auto-approve the peer's request because two agents independently converged on the same action.",
         "correct": false,
-        "explanation": "The lead session does not automatically approve commands based on a teammate's relay; permission prompts require explicit review and consent by the lead. A relay does not constitute confirmation from both agents."
+        "explanation": "Agreement between agents is not human authorization and cannot satisfy the stated policy."
       }
     ],
     "correct": "C",
@@ -4836,32 +4836,32 @@
     "domain": 2,
     "task_id": "2.4",
     "objective": "Optimize context windows and manage token usage",
-    "situation": "On a model that strips previous thinking blocks by default, an agent completes a tool-use cycle in turn 2, consisting of a thinking block, a tool_use request, and the returned tool_result. Turn 3 then begins with a new user message.",
-    "question": "What happens to the thinking block that was generated during turn 2 when the turn 3 request is sent?",
+    "situation": "A long-running tool-using assistant is approaching its context budget. The product must preserve user messages, tool calls/results that affect future decisions, and externally visible state, but it does not need verbatim intermediate reasoning from earlier turns.",
+    "question": "Which context-management policy best matches those requirements?",
     "options": [
       {
         "letter": "A",
-        "text": "The API automatically drops the turn 2 thinking block when it is passed back so it no longer counts toward the context window while the rest of turn 2's content is still carried forward.",
+        "text": "Preserve decision-relevant conversation and tool state while allowing disposable intermediate reasoning to be omitted or compacted once it is no longer needed.",
         "correct": true,
-        "explanation": "On models that strip previous thinking blocks, the API automatically drops the thinking block from turn 2 when it is passed back, so it no longer consumes context tokens. The tool_use request and the tool_result from that turn are still carried forward into subsequent turns."
+        "explanation": "This keeps the state required for future behavior while reclaiming context from information that is not part of the durable contract."
       },
       {
         "letter": "B",
-        "text": "The turn 2 thinking block stays in the context window permanently because the conversation history only supports adding new messages and never deletes previous turns, so the block persists across all subsequent requests.",
+        "text": "Retain every intermediate reasoning block verbatim for the lifetime of the session, even when it is not needed by later decisions.",
         "correct": false,
-        "explanation": "Thinking blocks from completed tool-use cycles do not remain permanently. On stripping models, the API automatically removes them once the cycle ends and a new user message begins, so they do not persist across all subsequent requests."
+        "explanation": "Keeping all transient reasoning consumes context without serving the stated future-state requirement."
       },
       {
         "letter": "C",
-        "text": "The entire turn 2 content, including the tool_use request and the returned tool_result, is deleted along with the thinking block when the tool invocation ends, so only the user message in turn 3 remains in the context.",
+        "text": "Delete the entire prior tool-use cycle, including tool requests and results, whenever context pressure appears.",
         "correct": false,
-        "explanation": "Only the thinking block is deleted; the tool_use request and the returned tool_result are preserved and continue to count toward the context window. Thus, turn 3 includes the user message plus the non-thinking parts of turn 2."
+        "explanation": "The scenario requires preserving tool state that can affect later decisions, so deleting the whole cycle loses necessary context."
       },
       {
         "letter": "D",
-        "text": "The developer must manually remove the turn 2 thinking block from the conversation history before submitting turn 3, or the API rejects the request with a signature mismatch error due to the unexpected thinking content.",
+        "text": "Reject the next user turn unless the client manually reconstructs a shorter conversation from scratch.",
         "correct": false,
-        "explanation": "The developer does not need to manually remove the thinking block; the API handles this automatically on stripping models. A mismatch error would not occur because the model is designed to expect that thinking blocks from previous turns may be dropped."
+        "explanation": "Forcing a manual restart is unnecessary when the architecture can distinguish durable state from disposable intermediate material."
       }
     ],
     "correct": "A",
@@ -6412,44 +6412,44 @@
     "domain": 3,
     "task_id": "3.1",
     "objective": "Evaluate tool/agent configuration for capability bloat",
-    "situation": "",
-    "question": "During a capability-bloat review of an agent configuration, which of the following actions would correctly reduce the agent's unnecessary tool surface? (Select 3.)",
+    "situation": "A support agent handles ticket triage but is connected to CRM, ticketing, analytics, a legacy admin MCP server, and a deployment skill. Telemetry shows the legacy server is never used, deployment should require explicit user initiation, and reviewers want the smallest reachable capability set.",
+    "question": "Which three changes most directly reduce capability bloat? (Select 3.)",
     "options": [
       {
         "letter": "A",
-        "text": "Disconnect MCP servers whose tools are never used by the agent's actual triage workflow, removing them from the session entirely.",
+        "text": "Disconnect the unused legacy MCP server so its tools are not reachable in the session.",
         "correct": true,
-        "explanation": "Disconnecting unused MCP servers removes their tool definitions from the session, which is an enforced reduction in the agent's actual capability surface."
+        "explanation": "Removing unused integrations reduces both tool-selection noise and reachable capability."
       },
       {
         "letter": "B",
-        "text": "Set permissionMode: \"bypassPermissions\" so reviewers stop seeing repeated approval prompts while testing the workflow.",
+        "text": "Enable a permission-bypass mode during normal operation so approval prompts no longer interrupt the agent.",
         "correct": false,
-        "explanation": "bypassPermissions removes approval friction but does not reduce which tools are available; it actually increases risk since any available tool, including unnecessary ones, runs without checks."
+        "explanation": "Bypassing permission checks expands effective capability and weakens control rather than reducing bloat."
       },
       {
         "letter": "C",
-        "text": "Add a CLAUDE.md note asking Claude to avoid unrelated tools, while leaving every MCP server and tool definition connected.",
+        "text": "Leave every integration connected and add a prompt note telling the model not to use unrelated tools.",
         "correct": false,
-        "explanation": "A CLAUDE.md note is guidance Claude may or may not follow; it does not remove any tool from the agent's available surface, so the underlying bloat remains."
+        "explanation": "Advisory text does not shrink the reachable tool surface."
       },
       {
         "letter": "D",
-        "text": "Set disable-model-invocation: true on any skill that performs a side-effecting action the user should trigger manually.",
+        "text": "Make the deployment skill user-invoked only so the model cannot autonomously trigger that side effect.",
         "correct": true,
-        "explanation": "Hiding side-effecting skills from automatic model invocation ensures they only run on explicit user request, reducing unintended capability exposure."
+        "explanation": "Removing autonomous invocation from a high-impact skill narrows what the agent can initiate on its own."
       },
       {
         "letter": "E",
-        "text": "Grant allowedTools: [\"*\"] alongside disallowedTools for specific dangerous calls, so most tools are pre-approved by default.",
+        "text": "Pre-approve all tools except a short denylist so the model has broad freedom if future tasks expand.",
         "correct": false,
-        "explanation": "An unanchored allowedTools: [\"*\"] entry is ignored with a startup warning and does not auto-approve anything, so this configuration does not behave as described and does not reduce bloat."
+        "explanation": "Broad pre-approval increases unnecessary capability and works against least privilege."
       },
       {
         "letter": "F",
-        "text": "Scope deny rules to specific MCP servers, e.g. disallowedTools: [\"mcp__legacy__*\"], rather than leaving all servers reachable.",
+        "text": "Deny or remove the specific MCP namespaces the triage role does not require instead of leaving all servers reachable.",
         "correct": true,
-        "explanation": "A deny rule scoped to a specific server's tools removes that server's tools from the request, directly narrowing what the agent can invoke."
+        "explanation": "Scoping unreachable namespaces reduces the agent's effective capability surface."
       }
     ],
     "correct": [
@@ -6505,32 +6505,32 @@
     "domain": 3,
     "task_id": "3.8",
     "objective": "Evaluate progressive discovery vs. monolithic context strategy",
-    "situation": "A long-running Claude Code SDK session has tool search enabled. Partway through the session, the SDK compacts earlier messages to free context space.",
-    "question": "What happens to tools Claude had already discovered before the compaction?",
+    "situation": "An enterprise agent can access several thousand tools through progressive discovery. Long sessions are periodically compacted, so any tool metadata kept only in active context may disappear. The architecture must continue working without pinning every previously discovered definition forever.",
+    "question": "Which design is most robust to that context lifecycle?",
     "options": [
       {
         "letter": "A",
-        "text": "Previously discovered tools remain permanently loaded in context regardless of compaction, since discovery is a one-time operation per session.",
+        "text": "Treat every discovered tool definition as permanent session state that must never be compacted.",
         "correct": false,
-        "explanation": "Discovery is not a one-time operation that permanently pins tools in context. Compaction can evict older context, including tool definitions; the session does not keep every discovered tool loaded indefinitely. The tool catalog remains searchable, but the definitions themselves can be removed from the active context."
+        "explanation": "Pinning all discoveries eventually recreates the monolithic-context problem progressive discovery was meant to avoid."
       },
       {
         "letter": "B",
-        "text": "All remaining undiscovered tools are automatically loaded into context at once to compensate for the tools that compaction removed.",
+        "text": "Load the entire undiscovered catalog after each compaction so no future search is required.",
         "correct": false,
-        "explanation": "Compaction does not trigger automatic loading of all undiscovered tools. Tool search is on-demand: Claude queries the catalog only when it needs a tool, rather than loading everything at once. Bulk-loading undiscovered tools would work against the context-saving purpose of compaction."
+        "explanation": "This defeats progressive discovery and sharply increases context pressure."
       },
       {
         "letter": "C",
-        "text": "The entire session terminates because compaction is incompatible with tool search and the two features cannot be used together.",
+        "text": "Disable compaction whenever progressive discovery is enabled so the two mechanisms never interact.",
         "correct": false,
-        "explanation": "Tool search and compaction are compatible features. Compaction does not terminate the session; it frees context space while tool search allows Claude to re-find needed tools afterward. There is no incompatibility that would cause the session to end."
+        "explanation": "Forbidding context management is unnecessary; the architecture should make discovery reconstructable."
       },
       {
         "letter": "D",
-        "text": "Previously discovered tools may be removed from context, and Claude searches the tool catalog again if it needs them later.",
+        "text": "Treat discovered tool metadata as reconstructable context and search the catalog again when a needed definition is no longer present.",
         "correct": true,
-        "explanation": "Tool search discovers and injects tool definitions into the active context. Compaction reclaims context by removing or summarizing older content, which can include previously discovered tool definitions. Because tool search remains enabled, Claude can query the tool catalog again and re-discover the tools if they become relevant later. This is the expected behavior for long-running sessions with tool search."
+        "explanation": "Re-discovery preserves progressive loading without requiring every past tool definition to remain resident."
       }
     ],
     "correct": "D",
@@ -7204,32 +7204,32 @@
     "domain": 3,
     "task_id": "3.8",
     "objective": "Evaluate progressive discovery vs. monolithic context strategy",
-    "situation": "A developer sets the environment variable ENABLE_TOOL_SEARCH to auto:5 when configuring their Claude Agent SDK query.",
-    "question": "What does this configuration do?",
+    "situation": "A platform team wants progressive tool discovery only when the tool catalog becomes a meaningful context burden. Small catalogs should stay fully loaded for simplicity, while large catalogs should switch to search automatically based on their share of the model's available context.",
+    "question": "Which activation policy best matches that requirement?",
     "options": [
       {
         "letter": "A",
-        "text": "It activates tool search only after the agent has made five separate tool calls within the current conversation session, regardless of tool definition count.",
+        "text": "Enable tool search after a fixed number of tool calls, regardless of how much context the catalog consumes.",
         "correct": false,
-        "explanation": "The auto:5 threshold is based on the token size of tool definitions relative to the context window, not on the number of tool calls made during the conversation. It triggers when the tool definitions' token count exceeds the 5% limit, not after a specific number of tool uses."
+        "explanation": "Call count is not the constraint; the requirement is specifically about catalog pressure on context."
       },
       {
         "letter": "B",
-        "text": "It activates tool search only when the combined token count of all tool definitions exceeds five percent of the model's context window.",
+        "text": "Enable tool search when tool-definition tokens exceed a configured percentage of the context window.",
         "correct": true,
-        "explanation": "The auto:5 setting activates tool search only when the combined token count of all tool definitions exceeds 5% of the model's context window. This prevents unnecessary search overhead when the total tool definitions are small enough to fit directly in the context."
+        "explanation": "A token-share threshold directly measures the condition the team wants to control and keeps small catalogs simple."
       },
       {
         "letter": "C",
-        "text": "It limits the tool search results to a maximum of five tools, regardless of how many tools match the query or the total token count of tool definitions.",
+        "text": "Always return at most five search results, regardless of catalog size or context usage.",
         "correct": false,
-        "explanation": "The auto:5 setting controls the activation threshold for tool search, not the number of tools returned per search. By default, the search may return 3-5 tools, but that is separate from the auto:N percentage which governs when search is enabled."
+        "explanation": "Result-count limits do not determine when progressive discovery should activate."
       },
       {
         "letter": "D",
-        "text": "It disables tool search entirely and instead loads exactly five of the most frequently used tools upfront, determined by historical usage across sessions.",
+        "text": "Load a fixed number of historically popular tools and permanently hide the rest.",
         "correct": false,
-        "explanation": "The auto:N configuration does not disable tool search; it enables it conditionally when tool definition size crosses a percentage threshold. It does not load a fixed number of historical tools upfront or disable search entirely."
+        "explanation": "A popularity cutoff can make required tools unreachable and does not adapt to actual context pressure."
       }
     ],
     "correct": "B",
@@ -11978,44 +11978,44 @@
     "domain": 5,
     "task_id": "5.4",
     "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
-    "situation": "",
-    "question": "Select all Claude API features that remain ineligible for HIPAA readiness even within a signed BAA and a HIPAA-enabled organization. (Select 3.)",
+    "situation": "A healthcare organization has a signed BAA and an approved HIPAA-enabled environment. Its architecture team is evaluating new Claude capabilities whose eligibility and retention behavior can change over time. PHI must never enter a feature that is outside the organization's approved compliance boundary.",
+    "question": "Which three controls should be part of the release architecture? (Select 3.)",
     "options": [
       {
         "letter": "A",
-        "text": "The Files API, since uploaded files are retained until explicitly deleted",
+        "text": "Maintain an allowlist from the current BAA/HIPAA eligibility documentation and block unapproved APIs or features at deployment time.",
         "correct": true,
-        "explanation": "The Files API is not HIPAA-eligible because files persist until a customer explicitly deletes them."
+        "explanation": "Eligibility is a release constraint and should be enforced from current authoritative documentation rather than assumed from product availability."
       },
       {
         "letter": "B",
-        "text": "Code execution, because container data is retained for up to 30 days",
+        "text": "Route PHI only through explicitly approved HIPAA-enabled organizations/projects and apply minimum-necessary data access.",
         "correct": true,
-        "explanation": "Code execution is not HIPAA-eligible because its containers retain data for up to 30 days."
+        "explanation": "Environment eligibility and data minimization are part of the compliance boundary for PHI."
       },
       {
         "letter": "C",
-        "text": "Prompt caching, because prompts and responses are stored indefinitely under the cache TTL",
+        "text": "Treat the signed BAA as blanket approval for every present and future feature in the platform.",
         "correct": false,
-        "explanation": "Prompt caching is HIPAA-eligible; only a KV cache representation is briefly held for the cache TTL and then deleted, not stored indefinitely."
+        "explanation": "A BAA does not make every feature automatically eligible; feature-specific terms and behavior still matter."
       },
       {
         "letter": "D",
-        "text": "Batch processing, due to its roughly 29-day asynchronous storage requirement",
+        "text": "Make retention and storage behavior a release-gate check and re-evaluate it when a feature or policy changes.",
         "correct": true,
-        "explanation": "Batch processing is not HIPAA-eligible because its asynchronous design requires roughly 29 days of storage."
+        "explanation": "Retention can determine whether a capability fits the approved compliance posture, so it belongs in ongoing release governance."
       },
       {
         "letter": "E",
-        "text": "Extended thinking, since thinking content requires manual approval before every use",
+        "text": "Rely on a system-prompt instruction telling the model not to expose PHI, without technical eligibility controls.",
         "correct": false,
-        "explanation": "Extended thinking is HIPAA-eligible, and no manual-approval requirement exists for it in Anthropic's documentation."
+        "explanation": "Prompt guidance cannot establish the legal or technical compliance boundary."
       },
       {
         "letter": "F",
-        "text": "Structured outputs, since JSON schema caching disqualifies the feature entirely from HIPAA eligibility",
+        "text": "Log full PHI payloads for every request so auditors can reconstruct any incident later.",
         "correct": false,
-        "explanation": "Structured outputs are HIPAA-eligible with a documented qualification about schema caching, not a full disqualification."
+        "explanation": "Unnecessary full-payload logging expands sensitive-data exposure and conflicts with data minimization."
       }
     ],
     "correct": [
@@ -13618,32 +13618,32 @@
     "domain": 5,
     "task_id": "5.4",
     "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
-    "situation": "A German enterprise customer receives a data subject access request asking what personal data 'Claude' holds about the requester, referencing conversations the customer's employees had in the company's Claude for Work workspace.",
-    "question": "Who is primarily responsible for responding to this request?",
+    "situation": "A German enterprise uses Claude for Work for employee conversations and receives a GDPR data-subject access request covering that workspace. The enterprise determines the purposes of the processing; Anthropic provides the service under a processor relationship. The response workflow must assign ownership correctly while still using processor assistance where required.",
+    "question": "Which governance model should the architect document?",
     "options": [
       {
         "letter": "A",
-        "text": "Neither party, since GDPR access rights only apply to Anthropic's own consumer-facing Claude.ai products",
+        "text": "No party needs to act because access rights apply only to consumer accounts, not enterprise workspaces.",
         "correct": false,
-        "explanation": "GDPR access rights apply wherever a controller processes an EU individual's personal data, not only within Anthropic's consumer products."
+        "explanation": "GDPR data-subject rights are not limited to consumer-facing products."
       },
       {
         "letter": "B",
-        "text": "The individual must contact their national data protection authority directly, since Anthropic's DPA excludes access requests entirely",
+        "text": "Require the requester to contact the supervisory authority first because processors and controllers cannot respond directly.",
         "correct": false,
-        "explanation": "The DPA defines processor support obligations for such requests; it does not exclude them or redirect individuals straight to a regulator."
+        "explanation": "A supervisory authority is not the normal first owner of an enterprise's data-subject response workflow."
       },
       {
         "letter": "C",
-        "text": "Anthropic alone, since it operates the underlying infrastructure and therefore assumes full controller obligations for every customer's workspace",
+        "text": "Assign the full response obligation to Anthropic solely because it operates the underlying infrastructure.",
         "correct": false,
-        "explanation": "Operating infrastructure as a processor does not transfer controller obligations for customer-directed processing to Anthropic."
+        "explanation": "Infrastructure operation does not by itself make the processor the controller for the customer's workspace purposes."
       },
       {
         "letter": "D",
-        "text": "The enterprise customer, since Anthropic acts as data processor on its behalf while the customer remains the data controller for its own workspace content",
+        "text": "Assign primary response ownership to the enterprise as controller, with Anthropic providing processor assistance under the applicable data-processing terms.",
         "correct": true,
-        "explanation": "Anthropic acts as data processor for business customers, while the customer remains data controller for its own workspace content and its resulting data subject request obligations."
+        "explanation": "The controller owns the data-subject response process for processing it determines, while the processor supports that obligation under the governing terms."
       }
     ],
     "correct": "D",

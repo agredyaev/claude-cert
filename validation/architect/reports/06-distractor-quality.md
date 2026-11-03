@@ -20,7 +20,7 @@ Checks whether superficial cues can reveal the key without domain reasoning.
       "C": 59
     },
     "max_position_deviation": 0.197,
-    "median_correct_wrong_length_ratio": 1.0,
+    "median_correct_wrong_length_ratio": 1.011,
     "duplicate_options": 0
   },
   "professional": {
