@@ -641,10 +641,16 @@ function professionalDashboard(blueprint, ontology, lang = 'en') {
     </li>`).join('');
 
   return `<main class="training-dashboard" data-prof-training-dashboard data-training-lang="${lang}">
+    <section class="training-section">
+      <h2>${ru ? 'Актуальная программа: декабрь 2026' : 'Current blueprint: December 2026'}</h2>
+      <p>${ru ? '70 заданий (60 оцениваемых, 10 пилотных), 120 минут, 39 навыков. Начните с новой диагностики. Остальные формы ниже относятся к предыдущей программе из 63 заданий/38 навыков и не подтверждают готовность к новой версии.' : '70 items (60 scored, 10 unscored), 120 minutes, 39 skills. Start with the new diagnostic. The remaining forms below use the previous 63-item/38-skill blueprint and do not establish readiness for the current exam.'}</p>
+      <a class="training-btn training-btn-primary" href="practical/professional-dec2026.html">${ru ? 'Диагностика: 39 заданий' : '39-skill diagnostic'}</a>
+    </section>
+
     <section class="study-status">
       <div class="study-status-head">
         <div>
-          <strong>CCAR-P · Professional</strong>
+          <strong>CCAR-P · Professional — ${ru ? 'предыдущая программа' : 'legacy blueprint'}</strong>
           <span>63 ${ru ? 'вопроса' : 'questions'} · 120 min · 720 / 1000 · 38 objectives</span>
         </div>
         <div class="study-status-metrics">
@@ -1245,9 +1251,9 @@ const PREFLIGHT_TRACKS = [
     storageKey: 'ccarp-preflight:state',
     title: 'Readiness — Claude Certified Architect – Professional · CCAR Training',
     eyebrow: 'Architect &mdash; Professional &middot; CCAR-P',
-    heading: 'Professional <span class="accent">readiness.</span>',
+    heading: 'Professional <span class="accent">legacy readiness.</span>',
     lede: 'Mark a check only when you can make and defend the architecture decision from an unfamiliar scenario.',
-    scope: '<strong>CCAR-P only.</strong> Stage 2 after Architect &mdash; Foundations.',
+    scope: '<strong>Legacy 63-item blueprint only.</strong> Not current December 2026 readiness. <a href="practical/professional-dec2026.html">Use the current 39-skill diagnostic.</a>',
     note: 'Train architecture trade-offs, integration, evaluation, governance, lifecycle, and operational enablement across all seven domains.',
     facts: [
       { k: 'Code', v: 'CCAR-P' },
@@ -1776,6 +1782,13 @@ async function buildFoundationScenarioExam() {
   const payload = JSON.stringify(data).replaceAll('<', '\\u003c');
   await fs.writeFile(path.join(out, 'scenario-en.html'), template.replace('__SCENARIO_DATA__', () => payload));
   await fs.copyFile(path.join(ROOT, 'scripts', 'scenario-exam.mjs'), path.join(out, 'scenario-exam.mjs'));
+  const blueprint = JSON.parse(await fs.readFile(path.join(ROOT, 'ccap', 'data', 'blueprint_dec2026.json'), 'utf8'));
+  const diagnostic = JSON.parse(await fs.readFile(path.join(ROOT, 'ccap', 'data', 'dec2026_diagnostic.json'), 'utf8'));
+  const diagnosticTemplate = await fs.readFile(path.join(ROOT, 'scripts', 'professional-skill-diagnostic.html'), 'utf8');
+  const diagnosticPayload = JSON.stringify({ blueprint, diagnostic }).replaceAll('<', "\\u003c");
+  await fs.writeFile(path.join(out, 'professional-dec2026.html'), diagnosticTemplate.replace('__PROFESSIONAL_DIAGNOSTIC__', () => diagnosticPayload));
+  await fs.copyFile(path.join(ROOT, 'scripts', 'professional-skill-diagnostic.mjs'), path.join(out, 'professional-skill-diagnostic.mjs'));
+
 }
 
 async function copyPracticalTests() {

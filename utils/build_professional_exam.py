@@ -26,28 +26,28 @@ def professional_ui(lang: str, exam: dict) -> dict:
     ui = dict(engine.UI[lang])
     if lang == "ru":
         ui["threshold_note"] = (
-            "Порог: {p}/1000 — реальный проходной балл CCAR-P. Каждая попытка "
-            f"берёт {EXAM_SIZE} вопросов с весами официального blueprint ({SPLIT}). "
+            "Порог: {p}/1000 — тренировочный ориентир. Предыдущий blueprint CCAR-P (не декабрь 2026). Каждая попытка "
+            f"берёт {EXAM_SIZE} вопросов с прежними весами blueprint ({SPLIT}). "
             "Вопросы с несколькими ответами засчитываются только при полностью "
             "правильном выборе. Результат масштабируется до 1000 как тренировочная "
             "аппроксимация реальной шкалы 100–1000."
         )
         ui["draw_note_full"] = (
             "Каждая попытка использует новую случайную выборку: {n} из {bank} "
-            f"вопросов банка. Полный режим соответствует {exam['code']}: "
+            f"вопросов банка. Полный режим предыдущего blueprint {exam['code']}: "
             f"{exam['items']} вопросов за {exam['minutes']} минут."
         )
     else:
         ui["threshold_note"] = (
-            "Pass mark set at {p}/1000, the real CCAR-P cut score. Each attempt draws "
-            + str(EXAM_SIZE) + " questions weighted to the official domain blueprint ("
+            "Pass mark set at {p}/1000, a study benchmark. Legacy CCAR-P blueprint (not December 2026). Each attempt draws "
+            + str(EXAM_SIZE) + " questions weighted to the previous domain blueprint ("
             + SPLIT + "). Multiple-response items are scored all-or-nothing. "
             "The score is scaled to 1000 as a study approximation of the real "
             "100–1,000 scaled score."
         )
         ui["draw_note_full"] = (
             "Every attempt draws a fresh random set: {n} of the {bank} bank "
-            f"questions this time. Full length mirrors the real {exam['code']} "
+            f"questions this time. Full length follows the previous {exam['code']} "
             f"exam — {exam['items']} questions in {exam['minutes']} minutes."
         )
     return ui
@@ -125,17 +125,17 @@ def main():
             readiness = [q for q in all_questions if q["id"] in readiness_form_ids]
             readiness_ui = dict(ui)
             readiness_ui["draw_note_full"] = (
-                f"Held-out readiness {form_name.upper()}: {{n}} unseen questions. "
+                f"Legacy held-out form {form_name.upper()}: {{n}} unseen questions (previous 63-item blueprint). "
                 "Answers reveal only after completion."
                 if lang == "en" else
-                f"Независимая проверка {form_name.upper()}: {{n}} ранее не показанных вопросов. "
+                f"Прежняя форма {form_name.upper()}: {{n}} ранее не показанных вопросов (программа из 63 заданий). "
                 "Ответы откроются только после завершения."
             )
             readiness_ui["threshold_note"] = (
-                "Held-out readiness signal. This set is excluded from normal study and bank browsing; "
+                "Legacy readiness signal only, not current December 2026 readiness. This set is excluded from normal study and bank browsing; "
                 "use the official 720 cut score only as a training reference, not a score prediction."
                 if lang == "en" else
-                "Независимый сигнал готовности. Этот набор исключён из обычной тренировки и банка; "
+                "Только сигнал по прежней программе, не подтверждение готовности к декабрю 2026. Этот набор исключён из обычной тренировки и банка; "
                 "порог 720 используется только как учебный ориентир, а не прогноз официального результата."
             )
             engine.render_page(

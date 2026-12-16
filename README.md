@@ -1,5 +1,7 @@
 # CCAR Architect Training
 
+> Professional blueprint warning (2026-12-16): the December 7 official guide defines 70 items (60 scored, 10 unscored) and 39 skills. The new original diagnostic covers 39/39 skills. The prior 63-item forms remain legacy controls, not evidence of current-exam readiness. See [December blueprint audit](validation/architect/dec2026-review.md).
+
 Task-first preparation for Claude Certified Architect — Foundations (CCAR-F) and Architect — Professional (CCAR-P).
 
 Live site: https://agredyaev.github.io/claude-cert/

@@ -1,0 +1,1216 @@
+{
+  "version": 1,
+  "blueprint": "blueprint_dec2026.json",
+  "purpose": "Original diagnostic practice against the December 7 Professional blueprint, one item per skill. Not a 70-item exam form or a live item bank.",
+  "items": [
+    {
+      "id": "pdec-1-1",
+      "domain": 1,
+      "task_id": "1.1",
+      "skill": "Human/Claude delegation",
+      "situation": "A health-insurance intake team measures three steps: classifying incoming attachments (98.9% accuracy in evaluation), drafting a coverage explanation (reviewers can edit it), and changing the policy's coverage status (a binding legal decision). The business wants faster throughput without delegating the coverage decision.",
+      "question": "Which division of responsibility meets the constraints?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Automate attachment classification; draft explanations for review; leave coverage changes to the responsible caseworker.",
+          "correct": true,
+          "explanation": "This uses evidence-backed automation for routine work, collaborative drafting, and human ownership of the binding decision."
+        },
+        {
+          "text": "Automate classification; permit high-confidence coverage changes; review the drafted explanation afterward.",
+          "correct": false,
+          "explanation": "Confidence does not transfer legal decision authority and can conceal a wrong binding decision."
+        },
+        {
+          "text": "Have caseworkers classify and change coverage; deliver generated explanations directly to members.",
+          "correct": false,
+          "explanation": "This unnecessarily gates tested routine classification and removes review of the generated explanation."
+        },
+        {
+          "text": "Automate classification and explanation delivery; send uncertain coverage changes to the caseworker.",
+          "correct": false,
+          "explanation": "An uncertainty score does not authorize an irreversible coverage change."
+        }
+      ]
+    },
+    {
+      "id": "pdec-1-2",
+      "domain": 1,
+      "task_id": "1.2",
+      "skill": "End-to-end architecture assessment",
+      "situation": "A document assistant uses a shared index and a tenant filter supplied by the UI. The load test shows p95 1.4 s at target traffic (limit 2 s). In a security test, a modified request changes tenant_id and retrieves another tenant's record. Authentication succeeds before the query.",
+      "question": "Where does the architecture first fail the stated requirements?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Attach tenant labels during ingestion; apply the filter received from the user interface.",
+          "correct": false,
+          "explanation": "Labels are valuable content metadata, but the client can still choose the wrong scope."
+        },
+        {
+          "text": "Create physically separated indexes; let the request body select the appropriate index.",
+          "correct": false,
+          "explanation": "Separate indexes do not prevent selecting another tenant's index if the selector remains untrusted."
+        },
+        {
+          "text": "Filter generated responses against tenant labels; retain the existing shared retrieval interface.",
+          "correct": false,
+          "explanation": "Post-generation filtering happens after the model receives unauthorized records."
+        },
+        {
+          "text": "Derive tenant identity from authentication; enforce tenant-scoped retrieval before building model context.",
+          "correct": true,
+          "explanation": "Authentication is already present; authorization of the retrieval must use trusted identity, not request-controlled scope."
+        }
+      ]
+    },
+    {
+      "id": "pdec-1-3",
+      "domain": 1,
+      "task_id": "1.3",
+      "skill": "Architecture pattern choice",
+      "situation": "An infrastructure company has a 12-step quarterly access-review procedure: all steps are prescribed, changes require sign-off, and the same checklist must be reused by 18 teams. Some evidence is narrative and needs model judgment. The approval workflow is already implemented externally.",
+      "question": "Which architecture is the best fit?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Use retrieval-backed chat; let each team coordinate checklist execution and request sign-off manually.",
+          "correct": false,
+          "explanation": "Retrieval helps answer questions but does not execute or verify the prescribed process."
+        },
+        {
+          "text": "Use an agentic loop; supply the checklist as guidance; retain sign-off after the loop.",
+          "correct": false,
+          "explanation": "Autonomy over required steps makes sign-off coverage unreliable."
+        },
+        {
+          "text": "Use the prescribed review workflow; package narrative assessment as a skill; preserve external sign-off.",
+          "correct": true,
+          "explanation": "The prescribed order and external sign-off favor a governed workflow; the model handles the bounded judgment task."
+        },
+        {
+          "text": "Use autonomous reviewers for individual steps; derive completion from agreement among their results.",
+          "correct": false,
+          "explanation": "Consensus among agents cannot replace the established approval authority."
+        }
+      ]
+    },
+    {
+      "id": "pdec-1-4",
+      "domain": 1,
+      "task_id": "1.4",
+      "skill": "Orchestrator and subagent boundaries",
+      "situation": "A claims-investigation coordinator gives four workers the same request. Each opens the same 200-page file, runs identical searches, and returns a proposed decision. The synthesis trace has conflicting recommendations but no citations. Search cost is also above budget.",
+      "question": "What decomposition change would address both observed failures?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Assign independent complete investigations; return confidence-ranked recommendations; reconcile disagreements during synthesis.",
+          "correct": false,
+          "explanation": "Full duplicate investigation preserves cost and the confidence choice does not establish evidence."
+        },
+        {
+          "text": "Assign complementary evidence scopes; return a claim-evidence map; synthesize after branch completion.",
+          "correct": true,
+          "explanation": "Distinct evidence scopes reduce duplicated work, and claim-linked outputs let synthesis resolve differences from sources."
+        },
+        {
+          "text": "Assign competing decision hypotheses; gather supporting evidence independently; combine each worker's conclusions.",
+          "correct": false,
+          "explanation": "Preassigning conclusions creates confirmation bias rather than independent evidence gathering."
+        },
+        {
+          "text": "Assign coordinator review of each worker's raw context; serialize approvals before starting additional branches.",
+          "correct": false,
+          "explanation": "Serial approval and raw context increase coordination cost without establishing consistent provenance."
+        }
+      ]
+    },
+    {
+      "id": "pdec-1-5",
+      "domain": 1,
+      "task_id": "1.5",
+      "skill": "Business value and SLA trade-offs",
+      "situation": "A team has a budget of $0.30 per resolved support case and a p95 limit of 4 s. Pilot A: 70% resolved, $0.18, 3.1 s. B: 82%, $0.29, 3.8 s. C: 88%, $0.34, 3.9 s. D: 84%, $0.25, 4.7 s. Costs are measured per resolved case, on the same distribution.",
+      "question": "Which pilot should the architect advance if the objective is maximum resolution within both limits?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Advance C: 88% resolution at $0.34 per resolved case and p95 3.9 seconds.",
+          "correct": false,
+          "explanation": "Although C meets the latency limit, its $0.34 per resolved case exceeds the binding budget; the additional resolution benefit cannot override that ceiling."
+        },
+        {
+          "text": "Advance B: 82% resolution at $0.29 per resolved case and p95 3.8 seconds.",
+          "correct": true,
+          "explanation": "B is the higher-resolution feasible candidate; compare confidence intervals before rollout."
+        },
+        {
+          "text": "Advance D: 84% resolution at $0.25 per resolved case and p95 4.7 seconds.",
+          "correct": false,
+          "explanation": "D violates the hard latency ceiling even though its resolution is higher."
+        },
+        {
+          "text": "Advance A: 70% resolution at $0.18 per resolved case and p95 3.1 seconds.",
+          "correct": false,
+          "explanation": "A is feasible but gives up measurable business value without a stated reason."
+        }
+      ]
+    },
+    {
+      "id": "pdec-1-6",
+      "domain": 1,
+      "task_id": "1.6",
+      "skill": "Deployment surface and agent runtime",
+      "situation": "A manufacturer has a signed contract requiring all model inputs to be processed in an approved cloud region. Its tested marketplace integration supports the required model. A desired hosted agent runtime is only available on a different deployment surface; a self-hosted loop is operationally acceptable if staffed.",
+      "question": "Which design decision is defensible?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Select the approved marketplace; staff the self-hosted loop and manage its session state.",
+          "correct": true,
+          "explanation": "The contractual processing location is binding; runtime ownership is the necessary trade-off under the stated availability facts."
+        },
+        {
+          "text": "Select the hosted runtime; obtain a no-retention arrangement and document its storage terms.",
+          "correct": false,
+          "explanation": "A no-retention contract controls whether data is stored after processing, not where the hosted service receives and processes the payload."
+        },
+        {
+          "text": "Select approved marketplace storage; forward documents to the hosted runtime for model processing.",
+          "correct": false,
+          "explanation": "Storing documents in-region does not keep transmitted model inputs in-region."
+        },
+        {
+          "text": "Select the hosted runtime; deploy a local proxy that records the document storage region.",
+          "correct": false,
+          "explanation": "Logging source storage location does not establish where inference occurs."
+        }
+      ]
+    },
+    {
+      "id": "pdec-2-1",
+      "domain": 2,
+      "task_id": "2.1",
+      "skill": "Model tier and constraints",
+      "situation": "A workload must achieve at least 95% exact extraction accuracy, p95 below 2.5 seconds, and at most $0.008 per record. Tested configurations: Small 93.8%/1.1 s/$0.003; Mid 96.2%/2.1 s/$0.007; Large 98.0%/3.2 s/$0.010; Small + verify 95.1%/2.7 s/$0.006.",
+      "question": "Which configuration satisfies the requirements?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Select Small + verify: 95.1% accuracy at 2.7 seconds p95 and $0.006 per record.",
+          "correct": false,
+          "explanation": "Small plus verification clears the quality and cost floors, but its measured 2.7-second p95 exceeds the latency budget."
+        },
+        {
+          "text": "Select Small: 93.8% accuracy at 1.1 seconds p95 and $0.003 per record.",
+          "correct": false,
+          "explanation": "Small meets the cost and latency constraints but its measured 93.8% accuracy is below the required quality floor."
+        },
+        {
+          "text": "Select Large: 98.0% accuracy at 3.2 seconds p95 and $0.010 per record.",
+          "correct": false,
+          "explanation": "The large model improves accuracy, but both measured p95 and per-record cost exceed their respective binding limits."
+        },
+        {
+          "text": "Select Mid: 96.2% accuracy at 2.1 seconds p95 and $0.007 per record.",
+          "correct": true,
+          "explanation": "Mid is the only measured feasible configuration; no speculative model improvement is needed."
+        }
+      ]
+    },
+    {
+      "id": "pdec-2-2",
+      "domain": 2,
+      "task_id": "2.2",
+      "skill": "System prompt root cause",
+      "situation": "The support prompt says 'Summarize all incidents.' On a labeled set, outputs merge customer-reported symptoms with confirmed root causes. Engineering needs both in a structured handoff, and unknown root causes are valid.",
+      "question": "Which prompt revision directly addresses the failure?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Request a concise symptom summary; require selection of the most likely inferred cause.",
+          "correct": false,
+          "explanation": "Compression preserves the ambiguity and prioritizes a guess."
+        },
+        {
+          "text": "Require a cause in each incident record; include a resolved incident as a reference example.",
+          "correct": false,
+          "explanation": "A required nonempty cause can increase unsupported inference."
+        },
+        {
+          "text": "Separate reported symptoms from confirmed causes; require cause evidence and permit unresolved entries.",
+          "correct": true,
+          "explanation": "The error is category conflation and pressure to infer missing evidence; the revision establishes the distinction and unknown state."
+        },
+        {
+          "text": "Separate severity from cause confidence; include both ratings alongside each narrative incident summary.",
+          "correct": false,
+          "explanation": "Confidence and severity do not separate observations from verified causal evidence."
+        }
+      ]
+    },
+    {
+      "id": "pdec-2-3",
+      "domain": 2,
+      "task_id": "2.3",
+      "skill": "Prompting technique choice",
+      "situation": "An extractor already returns valid JSON. Evaluation shows that two visually similar forms are distinguished incorrectly in 9% of borderline cases. It handles straightforward cases well, and the token budget leaves room for two short examples but not an extra model pass.",
+      "question": "Which change is the best targeted experiment?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Provide a detailed reasoning instruction while keeping the existing examples and output schema.",
+          "correct": false,
+          "explanation": "Generic extra reasoning is less targeted and may consume spend without resolving the rule."
+        },
+        {
+          "text": "Provide an expanded record schema with required explanation fields for each extracted value.",
+          "correct": false,
+          "explanation": "Output format is already valid; more fields do not teach the classification distinction."
+        },
+        {
+          "text": "Provide two contrasting borderline layouts with decisive markers and their expected classifications.",
+          "correct": true,
+          "explanation": "Contrastive examples target the observed boundary under the available budget."
+        },
+        {
+          "text": "Provide two independent extractions per form and reconcile the resulting schema-valid classifications.",
+          "correct": false,
+          "explanation": "A second pass exceeds the stated budget and two results do not form a meaningful majority."
+        }
+      ]
+    },
+    {
+      "id": "pdec-2-4",
+      "domain": 2,
+      "task_id": "2.4",
+      "skill": "Context composition and token cost",
+      "situation": "A weekly agent sends 15,000 tokens of stable policy plus a 3,000-token historical transcript per request. Trace attribution shows only the final 300 tokens of the transcript contain the active case identifier and prior approval. Policy determines correctness and must remain available.",
+      "question": "What change addresses context cost without discarding needed information?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Retain the transcript; replace the complete policy with its first two thousand tokens.",
+          "correct": false,
+          "explanation": "Truncation by position can omit decisive policy clauses; retaining a long conversation does not restore those rules."
+        },
+        {
+          "text": "Retain the policy; replace irrelevant history with a compact case and approval record.",
+          "correct": true,
+          "explanation": "Selective state retention preserves decision-critical context and removes irrelevant history."
+        },
+        {
+          "text": "Retain the policy; omit prior session state and recover case identity from the next message.",
+          "correct": false,
+          "explanation": "Omitting the active case state loses the approval evidence."
+        },
+        {
+          "text": "Retain the complete input; constrain the output length and reduce the completion token budget.",
+          "correct": false,
+          "explanation": "Shorter output does not reduce the repeated input cost identified by the trace."
+        }
+      ]
+    },
+    {
+      "id": "pdec-2-5",
+      "domain": 2,
+      "task_id": "2.5",
+      "skill": "Cache boundaries and reusable packaging",
+      "situation": "At steady traffic, all requests share a system policy and fixed tool definitions. A request timestamp appears in the first user message, before a long reusable reference guide. Cache telemetry shows frequent misses after the timestamp even when the guide has not changed.",
+      "question": "Which reorganization best exploits reuse?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Move the reference ahead of request-specific data; put the breakpoint after the stable guide.",
+          "correct": true,
+          "explanation": "Exact stable-prefix reuse requires the stable guide and definitions to precede request-specific changes."
+        },
+        {
+          "text": "Keep the current order; extend the cache retention setting for the reusable reference prefix.",
+          "correct": false,
+          "explanation": "A longer lifetime does not make differing prefixes identical."
+        },
+        {
+          "text": "Place the breakpoint before the policy; send the reference guide with each dynamic request.",
+          "correct": false,
+          "explanation": "This would cache less of the repeated input than necessary."
+        },
+        {
+          "text": "Keep the current order; put the breakpoint after the final request-specific question.",
+          "correct": false,
+          "explanation": "The breakpoint would follow varying information, preserving the cause of the misses."
+        }
+      ]
+    },
+    {
+      "id": "pdec-2-6",
+      "domain": 2,
+      "task_id": "2.6",
+      "skill": "Reasoning effort and context lifecycle",
+      "situation": "A six-hour incident investigation repeatedly loses earlier verified findings after automated context reduction. Active diagnosis benefits from deeper reasoning, but 70% of calls are simple log lookups. The service has a strict cost cap.",
+      "question": "Which configuration plan best addresses the observed trade-off?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Start independent lookup sessions; reconstruct the investigation from raw results during final analysis.",
+          "correct": false,
+          "explanation": "Fresh sessions without state handoff recreate the observed continuity problem."
+        },
+        {
+          "text": "Use high effort throughout; truncate older interactions when the session approaches its maximum context.",
+          "correct": false,
+          "explanation": "Uniform high effort wastes the budget and truncation can lose the same findings."
+        },
+        {
+          "text": "Use low effort throughout; retain the full transcript until the session reaches its budget.",
+          "correct": false,
+          "explanation": "Uniform low effort neglects harder diagnosis; unchanged full context still grows."
+        },
+        {
+          "text": "Vary effort by measured task complexity; carry forward structured findings through context reduction.",
+          "correct": true,
+          "explanation": "Effort follows measured task complexity; durable findings preserve the context needed by later reasoning."
+        }
+      ]
+    },
+    {
+      "id": "pdec-3-1",
+      "domain": 3,
+      "task_id": "3.1",
+      "skill": "Least-privilege tool exposure",
+      "situation": "A read-only incident reviewer sees 80 tool definitions, including deploy, delete artifact, and edit configuration. Logs show confused routing among overlapping tools; it only needs log search and repository reads. Authentication already limits the reviewer's access to its team.",
+      "question": "Which change reduces exposure and the observed routing issue?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Replace the tool catalog with a general shell interface using the existing team's identity.",
+          "correct": false,
+          "explanation": "A general shell expands the action surface and obscures the role boundary."
+        },
+        {
+          "text": "Keep current tool definitions; enforce team-scoped authorization when the model selects an operation.",
+          "correct": false,
+          "explanation": "Execution denial may protect writes but leaves routing bloat and confusing choices."
+        },
+        {
+          "text": "Keep current tools; require a stated reason before each selection and review its justification.",
+          "correct": false,
+          "explanation": "A stated justification is not a reduction in available capability or schema footprint."
+        },
+        {
+          "text": "Limit visible tools to scoped log search and repository reads; isolate deployment capabilities.",
+          "correct": true,
+          "explanation": "This reduces both visible routing candidates and unnecessary capabilities while retaining required reads."
+        }
+      ]
+    },
+    {
+      "id": "pdec-3-2",
+      "domain": 3,
+      "task_id": "3.2",
+      "skill": "Authentication and authorization",
+      "situation": "An automated analyst authenticates every request with one production credential accepted by all customer partitions. Application logs contain the credential in exception messages. The service allows analysts to submit tenant IDs from request body fields.",
+      "question": "Which change addresses credential exposure and privilege escalation?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Keep encrypted audit storage; share the production credential; validate customer identity at request entry.",
+          "correct": false,
+          "explanation": "Encryption at rest does not prevent authorized log readers from seeing the credential or limit its privileges."
+        },
+        {
+          "text": "Rotate common credentials frequently; preserve body-supplied tenant selection; retain existing error logging.",
+          "correct": false,
+          "explanation": "Rotation shortens exposure duration but leaves cross-tenant authority and logging defects."
+        },
+        {
+          "text": "Scope credentials to authorized tenants; derive access from identity; redact secrets from logs.",
+          "correct": true,
+          "explanation": "Scope limits the credential's authority; trusted identity controls tenant access; redaction prevents log exposure."
+        },
+        {
+          "text": "Validate requested tenant existence; redact client-facing errors; preserve shared production service credentials.",
+          "correct": false,
+          "explanation": "Existence does not prove access; client error redaction does not sanitize internal logs."
+        }
+      ]
+    },
+    {
+      "id": "pdec-3-3",
+      "domain": 3,
+      "task_id": "3.3",
+      "skill": "Binding performance constraint",
+      "situation": "A RAG service has 94% answer accuracy (floor 93%) and p95 4.8 s (goal 3 s). Trace medians: retrieval 0.3 s, model generation 3.7 s, other work 0.4 s. A tested shorter-output configuration preserves 94% accuracy and reduces generation to 2.0 s.",
+      "question": "Which next change should be evaluated on the target distribution?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Increase retrieval depth; test whether greater source recall reduces generation time under load.",
+          "correct": false,
+          "explanation": "More retrieval may improve accuracy but does not address the generation bottleneck and can add context."
+        },
+        {
+          "text": "Adopt the tested shorter-output configuration; verify end-to-end accuracy and latency under representative load.",
+          "correct": true,
+          "explanation": "Generation is the dominant measured bottleneck, and the tested change preserves the current quality floor."
+        },
+        {
+          "text": "Replace the retrieval service; target lower search latency while preserving the original generation parameters.",
+          "correct": false,
+          "explanation": "Even eliminating retrieval cannot meet the p95 goal alone."
+        },
+        {
+          "text": "Reduce retrieval depth; maintain the original generation settings and measure quality after rollout.",
+          "correct": false,
+          "explanation": "Optimizing an already small stage risks recall and leaves the dominant latency unchanged."
+        }
+      ]
+    },
+    {
+      "id": "pdec-3-4",
+      "domain": 3,
+      "task_id": "3.4",
+      "skill": "Monitoring blind spots",
+      "situation": "A multi-worker system's logs contain one successful top-level request record even when a worker returns no evidence. In one outage, summaries omitted entire categories for 45 minutes while endpoint latency and error rate remained normal.",
+      "question": "Which instrumentation change would detect this failure class?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Correlate worker completion and required coverage; alert when an expected evidence branch is missing.",
+          "correct": true,
+          "explanation": "The defect is missing branch coverage despite successful responses; correlated branch outcomes and expected coverage reveal it."
+        },
+        {
+          "text": "Increase top-level status sampling; alert when successful response rates fall below the service baseline.",
+          "correct": false,
+          "explanation": "HTTP status remains successful in the observed incident."
+        },
+        {
+          "text": "Aggregate model token usage; alert when consumption departs from the daily processing budget.",
+          "correct": false,
+          "explanation": "Token consumption alone does not establish evidence completeness."
+        },
+        {
+          "text": "Capture response summaries at debug level; alert when answer length falls below the baseline.",
+          "correct": false,
+          "explanation": "Response length is only a proxy and does not identify which required branch is missing."
+        }
+      ]
+    },
+    {
+      "id": "pdec-3-5",
+      "domain": 3,
+      "task_id": "3.5",
+      "skill": "Retrieval architecture choice",
+      "situation": "An internal knowledge service has 50,000 documents, frequent localized changes, and mostly specific policy questions. Full-corpus inclusion exceeds the budget. A pilot finds vector search misses exact policy identifiers and keyword search misses paraphrases. The p95 budget permits one retrieval stage plus reranking.",
+      "question": "Which retrieval design fits the evidence?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Use hybrid lexical-semantic retrieval with contextualized chunks and a bounded reranking stage.",
+          "correct": true,
+          "explanation": "Hybrid retrieval addresses both measured miss classes; reranking and bounded stages fit the stated latency limit."
+        },
+        {
+          "text": "Use a shared corpus digest in context with model-based recovery of omitted policy identifiers.",
+          "correct": false,
+          "explanation": "A digest can lose exact identifiers and current localized changes."
+        },
+        {
+          "text": "Use semantic retrieval with wider chunks and a bounded reranking stage for ambiguous queries.",
+          "correct": false,
+          "explanation": "Larger semantic chunks do not directly repair lexical-ID retrieval failures."
+        },
+        {
+          "text": "Use adaptive iterative search and stop when the model reports sufficient policy evidence.",
+          "correct": false,
+          "explanation": "Unbounded iterations may violate the single-stage-plus-reranking and latency constraints."
+        }
+      ]
+    },
+    {
+      "id": "pdec-3-6",
+      "domain": 3,
+      "task_id": "3.6",
+      "skill": "Integration connection mechanism",
+      "situation": "A service exposes a single deterministic status endpoint. The client already has a secured direct API connection, needs a synchronous read on every request, and shares no conversational state with the service. Neither dynamic tool discovery nor agent delegation is required.",
+      "question": "Which integration is the least complicated fit?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Introduce a command-line wrapper and execute status lookups through the existing shell interface.",
+          "correct": false,
+          "explanation": "An unrestricted shell expands permissions without solving any requirement."
+        },
+        {
+          "text": "Introduce an authenticated MCP server exposing the single status endpoint for runtime tool discovery.",
+          "correct": false,
+          "explanation": "MCP may be useful for reusable discovery but adds a layer without a stated need here."
+        },
+        {
+          "text": "Introduce a dedicated agent owning status calls and delegate each lookup through messages.",
+          "correct": false,
+          "explanation": "Agent handoff adds state and model overhead to a non-judgment read."
+        },
+        {
+          "text": "Keep a typed direct API adapter with existing endpoint authentication and bounded synchronous reads.",
+          "correct": true,
+          "explanation": "Existing authentication, a simple deterministic call and no discovery/inter-agent needs favor direct integration."
+        }
+      ]
+    },
+    {
+      "id": "pdec-3-7",
+      "domain": 3,
+      "task_id": "3.7",
+      "skill": "Progressive discovery and context loading",
+      "situation": "A developer assistant starts every request with all 300 API schemas and 40 runbooks. Typical requests use two APIs and one runbook; the p95 target allows a small discovery call. Traces show most input tokens are unused definitions.",
+      "question": "Which strategy addresses the dominant cost while keeping relevant information accessible?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Remove tool definitions from context; reconstruct required API signatures from previous conversation state.",
+          "correct": false,
+          "explanation": "Reconstructing schemas risks invalid calls and stale assumptions."
+        },
+        {
+          "text": "Cache all schemas in the prefix; compress the runbooks into a shared generic summary.",
+          "correct": false,
+          "explanation": "This leaves the largest schema footprint and may lose relevant runbook details."
+        },
+        {
+          "text": "Load a capability catalog; discover the relevant schemas and runbooks after determining task scope.",
+          "correct": true,
+          "explanation": "Progressive discovery loads relevant resources on demand within the tolerated discovery latency."
+        },
+        {
+          "text": "Load a fixed subset of common APIs and runbooks for every incoming request.",
+          "correct": false,
+          "explanation": "Popularity does not reliably match less common tasks."
+        }
+      ]
+    },
+    {
+      "id": "pdec-3-8",
+      "domain": 3,
+      "task_id": "3.8",
+      "skill": "Production reliability controls",
+      "situation": "A warehouse agent reserves stock using a side-effecting API. Trace: request R17 sent at 10:11:01; backend reservation committed; client timed out; retry R18 used a new operation identifier and committed a second reservation. The gateway already uses exponential backoff.",
+      "question": "Which control directly removes the duplicate-effect failure?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Extend the socket timeout; retain fresh operation identifiers for transport retries at the gateway.",
+          "correct": false,
+          "explanation": "Longer timeouts reduce frequency but do not solve ambiguous completion."
+        },
+        {
+          "text": "Retain the logical operation identifier across retries; deduplicate completed reservations at the service.",
+          "correct": true,
+          "explanation": "Deduplication at the side-effect boundary makes retry of the same logical operation safe."
+        },
+        {
+          "text": "Suppress retries on unknown outcomes; classify the requests as failed in the client wrapper.",
+          "correct": false,
+          "explanation": "Discarding unknown outcomes avoids some retries but can hide committed operations and leave state inconsistent."
+        },
+        {
+          "text": "Query available stock before retrying; retain the fresh operation identifier for the next reservation.",
+          "correct": false,
+          "explanation": "A preceding stock read can race and does not identify the original operation."
+        }
+      ]
+    },
+    {
+      "id": "pdec-4-1",
+      "domain": 4,
+      "task_id": "4.1",
+      "skill": "Evaluation coverage gap",
+      "situation": "A document Q&A release suite checks answer fluency, latency and JSON validity. Production complaints identify accurate-looking dates absent from the source. Existing dashboards show the original release metrics passed.",
+      "question": "What missing evaluation dimension would have detected the defect?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Measure generated-answer similarity to a reference answer for each question in the test set.",
+          "correct": false,
+          "explanation": "Text similarity alone can miss unsupported dates in similar answers."
+        },
+        {
+          "text": "Measure whether each asserted date is supported by its cited passage in the retrieved source.",
+          "correct": true,
+          "explanation": "Source support measures the observed factual grounding failure."
+        },
+        {
+          "text": "Measure the number of sources supplied per successfully formatted response across the evaluation suite.",
+          "correct": false,
+          "explanation": "Retrieval volume does not show whether claims are supported."
+        },
+        {
+          "text": "Measure p50 and p95 generation duration for questions involving dates and temporally sensitive facts.",
+          "correct": false,
+          "explanation": "Latency is unrelated to the identified unsupported claims."
+        }
+      ]
+    },
+    {
+      "id": "pdec-4-2",
+      "domain": 4,
+      "task_id": "4.2",
+      "skill": "Business-derived evaluation design",
+      "situation": "The finance team wants to release an invoice classifier. Incorrectly routing a disputed invoice to automatic payment is costly; routing a routine invoice to manual review is less costly. Historical cases contain both rare disputed invoices and common routine ones.",
+      "question": "Which evaluation design best aligns with the release decision?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Stratify disputes and routine cases; score unsafe routing and review load against business thresholds.",
+          "correct": true,
+          "explanation": "Stratification and cost-sensitive outcome metrics cover the asymmetric business risks."
+        },
+        {
+          "text": "Balance both classes equally; score overall routing accuracy against a uniform classification threshold.",
+          "correct": false,
+          "explanation": "A symmetric aggregate score can pass even when the costly high-stakes routing error remains frequent; measure the asymmetric failure separately."
+        },
+        {
+          "text": "Sample routine invoices by production frequency; score the share processed without manual review.",
+          "correct": false,
+          "explanation": "Routine-only samples underrepresent the rare costly failure, so this test cannot establish that the consequential routing decision is reliable."
+        },
+        {
+          "text": "Generate clear synthetic disputes; score classification format and completeness against a fixed schema.",
+          "correct": false,
+          "explanation": "Synthetic easy cases and format metrics cannot establish safe routing on production variation."
+        }
+      ]
+    },
+    {
+      "id": "pdec-4-3",
+      "domain": 4,
+      "task_id": "4.3",
+      "skill": "Judge bias and rubric calibration",
+      "situation": "In a paired evaluation, the judge prefers the first candidate in 72% of comparisons. Reversing answer order flips 38% of verdicts, including examples the human panel considers equivalent. The same rubric is used on both comparisons.",
+      "question": "Which correction primarily addresses the demonstrated bias?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Change the answer-generation model; maintain the judge's rubric and underlying presentation convention.",
+          "correct": false,
+          "explanation": "Changing the generator does not isolate a judge presentation defect."
+        },
+        {
+          "text": "Increase judge effort across comparisons; keep the presentation order and repeat the existing rubric.",
+          "correct": false,
+          "explanation": "Effort might affect reliability but does not remove systematic position exposure."
+        },
+        {
+          "text": "Prefer longer answers for uncertain comparisons; ask the judge to justify each tie-break decision.",
+          "correct": false,
+          "explanation": "Length introduces another bias unrelated to the demonstrated issue."
+        },
+        {
+          "text": "Balance candidate order across comparisons; test both orientations and calibrate against human labels.",
+          "correct": true,
+          "explanation": "The swap test identifies position sensitivity; balanced presentation and calibration address it directly."
+        }
+      ]
+    },
+    {
+      "id": "pdec-4-4",
+      "domain": 4,
+      "task_id": "4.4",
+      "skill": "Experimental design and variance",
+      "situation": "Two prompts are compared on 100 identical cases. Current experiment: prompt A is run Monday on one model version; B runs Friday after a model update. Both are sampled once with stochastic decoding. Budget supports 400 total calls.",
+      "question": "Which redesign produces a more interpretable comparison?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Evaluate one difficult case 400 times under B and compare against A's historical outcome.",
+          "correct": false,
+          "explanation": "One case is not representative and the old comparison remains confounded."
+        },
+        {
+          "text": "Allocate 200 distinct cases per prompt; use the model version available on each test date.",
+          "correct": false,
+          "explanation": "Different case populations and model versions introduce confounders, so the resulting metric cannot isolate the effect of the prompt."
+        },
+        {
+          "text": "Pin configuration; test both prompts twice on the same cases in interleaved order.",
+          "correct": true,
+          "explanation": "Paired inputs, pinned configuration and repeated trials address confounding and stochastic variation within budget."
+        },
+        {
+          "text": "Generate repeated samples for both prompts; compare their best-scoring individual responses on every case.",
+          "correct": false,
+          "explanation": "Selecting best samples biases the comparison and discards variability."
+        }
+      ]
+    },
+    {
+      "id": "pdec-4-5",
+      "domain": 4,
+      "task_id": "4.5",
+      "skill": "Root-cause isolation from traces",
+      "situation": "Trace: a query requests the latest cancellation policy. Retrieval returns policy v3; metadata says v3 expires June 1 and v4 became active June 2. The prompt says answer using retrieved evidence; the model accurately summarizes v3. Production is June 15.",
+      "question": "Where should remediation begin?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Upgrade the generation model so its prior knowledge compensates for the older policy evidence.",
+          "correct": false,
+          "explanation": "A stronger model cannot reliably infer private updated policy not retrieved."
+        },
+        {
+          "text": "Revise the prompt to express uncertainty about policy versions while retaining current retrieval results.",
+          "correct": false,
+          "explanation": "Expressing uncertainty may prevent overstatement, but it does not fetch the active policy or establish that a retrieved version is current."
+        },
+        {
+          "text": "Enforce active-version eligibility during retrieval; confirm the latest applicable policy reaches the context.",
+          "correct": true,
+          "explanation": "The trace shows stale evidence entering the otherwise correctly grounded generation stage."
+        },
+        {
+          "text": "Raise the confidence threshold for publishing answers while keeping the existing retrieval configuration.",
+          "correct": false,
+          "explanation": "Confidence thresholds express uncertainty about an answer, not the revision or effective date of evidence supplied by retrieval."
+        }
+      ]
+    },
+    {
+      "id": "pdec-4-6",
+      "domain": 4,
+      "task_id": "4.6",
+      "skill": "Cost and latency telemetry",
+      "situation": "A nightly extraction pipeline spends 78% of input cost on an unchanged 12,000-token reference prefix. Requests repeat every minute, but traces show dynamic customer text prepended to the reference. Quality and latency already pass their release gates.",
+      "question": "Which experiment targets the measured spend concentration?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Move every request to the smaller model tier; measure spend reduction and processing latency.",
+          "correct": false,
+          "explanation": "A model downgrade risks quality and is not the measured input-reuse issue."
+        },
+        {
+          "text": "Move stable reference content before customer input; verify cache reuse and extraction quality.",
+          "correct": true,
+          "explanation": "Reordering the unchanged prefix addresses repeated input computation without removing required reference text."
+        },
+        {
+          "text": "Replace the long reference with a compact summary; measure output cost and response time.",
+          "correct": false,
+          "explanation": "Summarization risks dropping relevant details and must be justified by quality tests."
+        },
+        {
+          "text": "Increase worker parallelism for the existing requests; evaluate throughput and reference input cost.",
+          "correct": false,
+          "explanation": "Parallel workers can affect throughput but leave repeated prefix costs unchanged."
+        }
+      ]
+    },
+    {
+      "id": "pdec-4-7",
+      "domain": 4,
+      "task_id": "4.7",
+      "skill": "Model migration readiness",
+      "situation": "A pinned model will be retired in 21 days. Candidate replacement passes formatting tests but loses 6 percentage points on a high-value rare failure category; overall accuracy remains unchanged. The team has capacity for a targeted prompt revision and regression retest before retirement.",
+      "question": "What is the defensible migration plan?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Retune the affected behavior; rerun category and overall regressions; stage the migration before retirement.",
+          "correct": true,
+          "explanation": "The category regression matters despite aggregate parity; targeted mitigation and validation fit the deadline."
+        },
+        {
+          "text": "Retain the currently pinned configuration indefinitely; use the rare category as the migration criterion.",
+          "correct": false,
+          "explanation": "Indefinite pinning is not feasible beyond the stated retirement date."
+        },
+        {
+          "text": "Switch to the candidate model before retirement; use aggregate accuracy and formatting as release criteria.",
+          "correct": false,
+          "explanation": "Aggregate parity can conceal a regression in the high-value slice; retirement pressure does not remove the need for focused release tests."
+        },
+        {
+          "text": "Schedule migration at retirement; preserve the previous model name as the rollback configuration.",
+          "correct": false,
+          "explanation": "Waiting removes mitigation time and a retired model may not be a viable rollback."
+        }
+      ]
+    },
+    {
+      "id": "pdec-5-1",
+      "domain": 5,
+      "task_id": "5.1",
+      "skill": "Guardrail placement",
+      "situation": "An HR assistant drafts policy emails for employees. The red team demonstrates it can choose an arbitrary outbound address supplied in a retrieved document. Emailing the verified employee address is legitimate; the workflow already verifies employee identity.",
+      "question": "Where should the primary control sit?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Remove the send capability from all workflows; provide drafted emails for manual delivery instead.",
+          "correct": false,
+          "explanation": "Disabling all sending closes the path but destroys the stated legitimate workflow unnecessarily."
+        },
+        {
+          "text": "Revise the drafting prompt to reject suspicious outbound addresses before invoking the send tool.",
+          "correct": false,
+          "explanation": "The generation instruction does not enforce the address used by the send operation."
+        },
+        {
+          "text": "Sample completed send operations; investigate incorrect recipients and revoke implicated users' access.",
+          "correct": false,
+          "explanation": "Post-send sampling detects failures only after information has left the controlled boundary, too late to prevent the specific disclosure."
+        },
+        {
+          "text": "Enforce the verified recipient in the send tool; authorize exceptions through a separate control.",
+          "correct": true,
+          "explanation": "Enforcing the recipient at the irreversible send protects the actual misuse path while preserving legitimate sends."
+        }
+      ]
+    },
+    {
+      "id": "pdec-5-2",
+      "domain": 5,
+      "task_id": "5.2",
+      "skill": "Untrusted-content injection controls",
+      "situation": "A ticket tool returns customer-controlled HTML. A hidden string instructs the agent to activate a payment capability. Ticket facts must still reach a privileged support workflow. A trace shows the tool response was appended as if it were trusted instructions.",
+      "question": "Which redesign best preserves useful ticket evidence and limits authority escalation?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Add explicit HTML injection instructions to the prompt; retain context-dependent payment authorization.",
+          "correct": false,
+          "explanation": "Prompt guidance is useful defense in depth but cannot be the authorization boundary."
+        },
+        {
+          "text": "Summarize tickets in an isolated model; allow its output to set payment capability permissions.",
+          "correct": false,
+          "explanation": "A summarizer can repeat malicious instructions and must not become an authorization principal."
+        },
+        {
+          "text": "Authenticate the ticket API and elevate its returned content to the support agent's instructions.",
+          "correct": false,
+          "explanation": "Authenticating the channel does not make customer-authored content authoritative instructions."
+        },
+        {
+          "text": "Extract required ticket fields as untrusted evidence; enforce payment authorization outside model context.",
+          "correct": true,
+          "explanation": "Untrusted ticket content can inform a decision but cannot grant authority; trusted action controls enforce this."
+        }
+      ]
+    },
+    {
+      "id": "pdec-5-3",
+      "domain": 5,
+      "task_id": "5.3",
+      "skill": "Risk ranking",
+      "situation": "An internal agent's review identifies: read-only search outages (recoverable), uncontrolled retry of a billable action (can duplicate effects), slow document retrieval (missed SLA), and unrestricted access to an external webhook receiving customer identifiers. The contract prohibits external identifier disclosure.",
+      "question": "Which risks should receive the highest initial remediation priority?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Prioritize search outages and duplicate billing; address identifier disclosure through the logging backlog.",
+          "correct": false,
+          "explanation": "Disclosure is a policy violation, not just logging quality."
+        },
+        {
+          "text": "Prioritize slow retrieval and search outages; then review disclosure and payment-related effects.",
+          "correct": false,
+          "explanation": "This prioritizes operational inconvenience over identified binding and irreversible risks."
+        },
+        {
+          "text": "Prioritize external identifier disclosure and duplicate billable effects; then handle availability and retrieval latency.",
+          "correct": true,
+          "explanation": "The first two violate a binding data rule and can produce material side effects; outages and latency are operational risks to manage next."
+        },
+        {
+          "text": "Prioritize retrieval latency and external disclosure; track duplicate billing using existing retry metrics.",
+          "correct": false,
+          "explanation": "Instrumenting retries can reveal duplicate billing but does not enforce idempotency at the transaction boundary."
+        }
+      ]
+    },
+    {
+      "id": "pdec-5-4",
+      "domain": 5,
+      "task_id": "5.4",
+      "skill": "Human approval checkpoints",
+      "situation": "An inventory assistant reads a shipment, suggests a new warehouse slot, updates a reversible internal note, and transfers ownership of a restricted item (not reversible by the agent). The operations manager needs fast routine throughput and approval before any ownership transfer.",
+      "question": "Which checkpoint design satisfies both requirements?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Authorize before the first read; carry that permission through the subsequent workflow operations.",
+          "correct": false,
+          "explanation": "An early gate may not bind to a later specific ownership transfer and slows every request."
+        },
+        {
+          "text": "Allow reads and audited reversible notes; authorize each ownership transfer at its execution boundary.",
+          "correct": true,
+          "explanation": "Approval applies to the actual high-stakes operation while acceptable low-risk paths continue."
+        },
+        {
+          "text": "Allow all operations above a confidence threshold; route the remaining cases to human review.",
+          "correct": false,
+          "explanation": "Confidence does not create authorization for irreversible transfer."
+        },
+        {
+          "text": "Execute the complete workflow; submit the operation audit and corrections for human review afterward.",
+          "correct": false,
+          "explanation": "Review after transfer cannot provide the required pre-execution approval."
+        }
+      ]
+    },
+    {
+      "id": "pdec-5-5",
+      "domain": 5,
+      "task_id": "5.5",
+      "skill": "Compliance control selection",
+      "situation": "A data-processing agreement requires model inference within a designated region, tenant-specific access, and evidence of administrative changes. A proposal offers region-unrestricted inference with zero retention and a common service account. Audit logs contain only response times.",
+      "question": "Which control set addresses the actual obligations?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Constrain processing region; derive tenant access from identity; record protected administrative audit events.",
+          "correct": true,
+          "explanation": "Processing location, isolation and change accountability are distinct requirements addressed by separate controls."
+        },
+        {
+          "text": "Configure zero retention; assign tenant display identifiers; use latency records as operational audit evidence.",
+          "correct": false,
+          "explanation": "Retention does not determine processing location; display names and latency are insufficient evidence."
+        },
+        {
+          "text": "Keep the shared account; specify tenant labels in prompts; document administrative changes in policy.",
+          "correct": false,
+          "explanation": "Prompt labels are not tenant isolation and a written policy is not proof of actual logging."
+        },
+        {
+          "text": "Store inputs regionally; allow inference elsewhere; summarize administrative activity in periodic stakeholder reports.",
+          "correct": false,
+          "explanation": "Regional storage does not constrain processing, and summaries may omit required event evidence."
+        }
+      ]
+    },
+    {
+      "id": "pdec-5-6",
+      "domain": 5,
+      "task_id": "5.6",
+      "skill": "Bias diagnosis and mitigation",
+      "situation": "A screening evaluation shows false negative rates of 6% and 19% for two groups. On manual review, labels for group B were produced under an older eligibility definition; the same model and prompt were used for both groups.",
+      "question": "What should the team investigate first?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Re-adjudicate representative cases under the current rubric; recompute group metrics using comparable labels.",
+          "correct": true,
+          "explanation": "Inconsistent labels are direct evidence of evaluation-design bias; create comparable ground truth before attributing the disparity."
+        },
+        {
+          "text": "Change the model tier; recompute aggregate accuracy against the existing evaluation labels.",
+          "correct": false,
+          "explanation": "A larger model cannot correct unfair or inconsistent measurement."
+        },
+        {
+          "text": "Remove group identifiers from prompts; reevaluate performance across the original labeled cases.",
+          "correct": false,
+          "explanation": "Removing identifiers may be relevant later but does not repair the label mismatch."
+        },
+        {
+          "text": "Adjust output thresholds by group; measure disparity reduction without revisiting earlier eligibility labels.",
+          "correct": false,
+          "explanation": "Threshold changes risk masking an evaluation artifact and need evidence of the actual source."
+        }
+      ]
+    },
+    {
+      "id": "pdec-6-1",
+      "domain": 6,
+      "task_id": "6.1",
+      "skill": "Unsupportable requirements and SLA commitments",
+      "situation": "Discovery notes promise every customer request will receive a correct answer in under one second. A load test achieves p95 0.8 s and 97% accuracy, with some answers requiring manual evidence review. Service owners can satisfy a one-second acknowledgment and provide a separate resolution target.",
+      "question": "What should the architect clarify before approval?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Upgrade the model tier; retain the current requirements pending production evidence of exceptions.",
+          "correct": false,
+          "explanation": "A model-tier change does not establish the promised service behavior."
+        },
+        {
+          "text": "Keep the one-second commitment; report measured p95 latency as evidence of SLA coverage.",
+          "correct": false,
+          "explanation": "p95 is not every request and latency says nothing about correctness."
+        },
+        {
+          "text": "Apply the measured accuracy as the correctness commitment; exclude manually reviewed cases from reporting.",
+          "correct": false,
+          "explanation": "A population accuracy estimate is not a per-request guarantee."
+        },
+        {
+          "text": "Separate acknowledgment and resolution targets; define measured quality and handling of unresolved cases.",
+          "correct": true,
+          "explanation": "The two promises are not supported by the evidence; clarify measurable service outcomes and the handling of uncertain cases."
+        }
+      ]
+    },
+    {
+      "id": "pdec-6-2",
+      "domain": 6,
+      "task_id": "6.2",
+      "skill": "Architecture decision records",
+      "situation": "Draft ADR: 'Use a hosted runtime because it reduces platform ownership.' The security team requires private network access to internal tools. The evaluated hosted configuration cannot reach one dependency without a connector owned by the company. Operations can maintain that connector if its cost and risk are explicit.",
+      "question": "Which ADR revision enables a decision?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Declare hosting a sufficient network control; document the private connector only in deployment steps.",
+          "correct": false,
+          "explanation": "Hosting does not prove private dependency reachability or risk elimination."
+        },
+        {
+          "text": "Treat reduced ownership as decisive; move the private connectivity constraint into an implementation ticket.",
+          "correct": false,
+          "explanation": "Moving the constraint to a ticket hides its impact on the architecture decision."
+        },
+        {
+          "text": "Document connectivity constraints and connector ownership; compare residual risk against the self-hosted alternative.",
+          "correct": true,
+          "explanation": "The ADR should surface the binding constraint, trade-off, alternative and residual operational responsibility."
+        },
+        {
+          "text": "Replace the decision record with a component diagram; describe the selected design without alternatives.",
+          "correct": false,
+          "explanation": "A diagram documents topology but not the unresolved decision rationale."
+        }
+      ]
+    },
+    {
+      "id": "pdec-6-3",
+      "domain": 6,
+      "task_id": "6.3",
+      "skill": "Operational handoff completeness",
+      "situation": "A handoff has a deployment diagram, model config, and normal-operation dashboard. A production exercise ships a model update that lowers validation quality. The receiving team does not know the release threshold, rollback trigger, previous known-good configuration, or escalation owner.",
+      "question": "What missing handoff artifact is most important?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Provide a complete deployment diagram with compute sizing and network topology for every component.",
+          "correct": false,
+          "explanation": "Resource topology is not the missing rollback decision contract."
+        },
+        {
+          "text": "Provide release thresholds and rollback procedures with the previous configuration and named escalation owner.",
+          "correct": true,
+          "explanation": "The incident requires executable recovery instructions and clear ownership tied to validation evidence."
+        },
+        {
+          "text": "Provide normal-operation dashboard examples with representative request metrics and model response durations.",
+          "correct": false,
+          "explanation": "Normal dashboard screenshots do not define failure thresholds or recovery steps."
+        },
+        {
+          "text": "Provide the design discussion transcript with the original reasoning for the current model configuration.",
+          "correct": false,
+          "explanation": "Conversation history may provide context but is not actionable operational guidance."
+        }
+      ]
+    },
+    {
+      "id": "pdec-7-1",
+      "domain": 7,
+      "task_id": "7.1",
+      "skill": "Workflow packaging and distribution",
+      "situation": "A tested team workflow contains a review skill, an audit hook and a read-only MCP dependency. Twenty teams should install the same package; security requires the audit hook and tool restrictions enforced centrally, while teams may change review rubrics. Runbooks must follow updates.",
+      "question": "Which distribution architecture fits?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Copy the workflow into team repositories; let owners install hooks and configure their review rubric.",
+          "correct": false,
+          "explanation": "Project copies drift and optional audit violates the mandate."
+        },
+        {
+          "text": "Distribute a versioned plugin; centrally enforce required hooks and permissions; permit team rubric customization.",
+          "correct": true,
+          "explanation": "Versioned distribution enables reuse and updates; centrally enforced controls separate policy from permitted team customization."
+        },
+        {
+          "text": "Distribute personal settings templates; ask team leads to confirm installation and document updates manually.",
+          "correct": false,
+          "explanation": "Manual evidence ages quickly and does not guarantee enforced runtime settings."
+        },
+        {
+          "text": "Publish a shared skill with broad tools; state audit requirements and customization rules in its instructions.",
+          "correct": false,
+          "explanation": "A skill description is not an enforcement mechanism for audit and tool policy."
+        }
+      ]
+    },
+    {
+      "id": "pdec-7-2",
+      "domain": 7,
+      "task_id": "7.2",
+      "skill": "SDK and Claude Code configuration",
+      "situation": "A headless CI reviewer must read files and run one approved test command. The platform forbids deployment and arbitrary shell commands. No operator can answer permission prompts during the job. A pilot in broad auto-approval mode attempted a deploy command.",
+      "question": "Which configuration best supports unattended operation?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Preauthorize read and the test capability; enforce command constraints; deny unresolved permissions unattended.",
+          "correct": true,
+          "explanation": "Pre-authorizing only necessary operations and failing closed enforces the non-interactive safety boundary."
+        },
+        {
+          "text": "Retain broad automatic approval; instruct reviewers to request confirmation for any deployment command.",
+          "correct": false,
+          "explanation": "Instruction-based confirmation is not deterministic enforcement, especially when no operator is present."
+        },
+        {
+          "text": "Use interactive permission handling; wait for operators to resolve unapproved CI tool requests.",
+          "correct": false,
+          "explanation": "Interactive waiting prevents unattended execution and may hang jobs."
+        },
+        {
+          "text": "Grant a shell for CI; record out-of-policy operations through a post-execution audit hook.",
+          "correct": false,
+          "explanation": "A post-execution audit can document a deployment that already occurred; it cannot prevent the unauthorized side effect."
+        }
+      ]
+    },
+    {
+      "id": "pdec-7-3",
+      "domain": 7,
+      "task_id": "7.3",
+      "skill": "Accountability for AI-generated code",
+      "situation": "A team lets agents draft changes and tests. A PR shows generated test cases pass, but its reviewer is also an agent using the author's summary. Management asks whether the PR can merge without a responsible engineer because all automated checks are green.",
+      "question": "Which control best preserves accountability?",
+      "select": 1,
+      "options": [
+        {
+          "text": "Require a human to approve the initial task plan; let the agent approve the final implementation.",
+          "correct": false,
+          "explanation": "Initial plan approval does not evaluate implementation changes or establish final merge responsibility."
+        },
+        {
+          "text": "Authorize merge when authoring and reviewing agents agree; store both generated review summaries for auditing.",
+          "correct": false,
+          "explanation": "Model agreement and logs do not establish human ownership or independent verification."
+        },
+        {
+          "text": "Authorize merge when an automated judge reports sufficient patch quality and test confidence.",
+          "correct": false,
+          "explanation": "A judge score is not a human decision or proof of correctness."
+        },
+        {
+          "text": "Require a named engineer to review the actual diff and independent test evidence before authorizing merge.",
+          "correct": true,
+          "explanation": "Automated evidence informs, but named human review and merge ownership preserve accountability for the resulting code."
+        }
+      ]
+    }
+  ]
+}

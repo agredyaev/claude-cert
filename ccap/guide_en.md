@@ -1,5 +1,7 @@
 # Claude Certified Architect — Professional
 
+**Blueprint notice (December 2026):** this guide covers the previous 38-skill blueprint. The current guide has 39 skills and 70 items; use the [December diagnostic](practical/professional-dec2026.html) as an initial current-blueprint check. Legacy forms do not establish readiness for the new version.
+
 ## How to use this material
 
 Professional preparation starts after the Foundation training stage in this workspace. That ordering is a learning policy, not an official exam prerequisite.

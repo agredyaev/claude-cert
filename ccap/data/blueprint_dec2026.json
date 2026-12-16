@@ -1,0 +1,106 @@
+{
+  "version": "1.1",
+  "effective": "2026-12-07",
+  "exam_code": "CCAR-P",
+  "source_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+  "source_note": "Reviewed public official guide, sections 4–7, on 2026-12-16. Skill titles below are concise local labels, not copied examination material.",
+  "items": 70,
+  "scored_items": 60,
+  "unscored_items": 10,
+  "minutes": 120,
+  "scale": [
+    100,
+    1000
+  ],
+  "cut_score": 720,
+  "domains": [
+    {
+      "id": 1,
+      "name": "Solution Design and Architecture",
+      "weight": 18,
+      "skills": [
+        "Human/Claude delegation",
+        "End-to-end architecture assessment",
+        "Architecture pattern choice",
+        "Orchestrator and subagent boundaries",
+        "Business value and SLA trade-offs",
+        "Deployment surface and agent runtime"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Models, Prompting, and Context",
+      "weight": 13,
+      "skills": [
+        "Model tier and constraints",
+        "System prompt root cause",
+        "Prompting technique choice",
+        "Context composition and token cost",
+        "Cache boundaries and reusable packaging",
+        "Reasoning effort and context lifecycle"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Integration",
+      "weight": 21,
+      "skills": [
+        "Least-privilege tool exposure",
+        "Authentication and authorization",
+        "Binding performance constraint",
+        "Monitoring blind spots",
+        "Retrieval architecture choice",
+        "Integration connection mechanism",
+        "Progressive discovery and context loading",
+        "Production reliability controls"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Evaluation, Testing, and Optimization",
+      "weight": 17,
+      "skills": [
+        "Evaluation coverage gap",
+        "Business-derived evaluation design",
+        "Judge bias and rubric calibration",
+        "Experimental design and variance",
+        "Root-cause isolation from traces",
+        "Cost and latency telemetry",
+        "Model migration readiness"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Governance, Safety, and Risk",
+      "weight": 16,
+      "skills": [
+        "Guardrail placement",
+        "Untrusted-content injection controls",
+        "Risk ranking",
+        "Human approval checkpoints",
+        "Compliance control selection",
+        "Bias diagnosis and mitigation"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Stakeholder Communication and Lifecycle",
+      "weight": 7,
+      "skills": [
+        "Unsupportable requirements and SLA commitments",
+        "Architecture decision records",
+        "Operational handoff completeness"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Developer Productivity and Operational Enablement",
+      "weight": 8,
+      "skills": [
+        "Workflow packaging and distribution",
+        "SDK and Claude Code configuration",
+        "Accountability for AI-generated code"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {createState,validState,grade} from '../scripts/professional-skill-diagnostic.mjs';
+const {items}=JSON.parse(fs.readFileSync(new URL('../ccap/data/dec2026_diagnostic.json',import.meta.url)));const s=createState(items,()=>0.5);assert(validState(s,items));assert.equal(grade(items,s.answers).total,39);assert.equal(grade(items,s.answers).answered,0);
+for(const q of items)s.answers[q.id]=q.options.findIndex(o=>o.correct);
+s.finished=true;assert(validState(s,items));assert.equal(grade(items,s.answers).correct,39);s.answers[items[0].id]=items[0].options.findIndex(o=>!o.correct);assert.equal(grade(items,s.answers).correct,38);assert(!validState({...s,order:Array(39).fill(items[0].id)},items));assert(!validState({...s,answers:{}},items));console.log('PASS December diagnostic state, navigation order and raw scoring');

@@ -66,6 +66,7 @@ jobs:
         run: |
           python3 validation/architect/audit_training_generalization.py
           python3 validation/architect/audit_scenario_content.py
+          python3 validation/architect/audit_professional_dec2026.py
 
       - name: Run the ten Architect validation lenses
         run: python3 validation/architect/validate_course.py
@@ -101,6 +102,9 @@ jobs:
         run: node utils/test_exam_render.mjs
       - name: Test scenario exam
         run: node utils/test_scenario_exam.mjs
+
+      - name: Test December Professional diagnostic
+        run: node utils/test_professional_dec2026.mjs
 
       # Must stay before build-pages.mjs: the site build copies the exam HTML,
       # and falls back to a "not generated yet" placeholder if it is missing.

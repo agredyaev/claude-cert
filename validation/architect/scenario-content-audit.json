@@ -1,6 +1,6 @@
 {
   "purpose": "diagnostic, not live exam score or replacement for core release gates",
-  "version": 2,
+  "version": 3,
   "cases": 6,
   "questions": 90,
   "singles": 87,
@@ -41,51 +41,52 @@
   ],
   "random_single_answer_baseline": 0.25,
   "cue_attacks": {
-    "trained_on_core_surface": 0.1954,
-    "trained_on_core_options_only": 0.4253,
-    "longest_option": 0.2701,
-    "shortest_option": 0.3218,
-    "leave_one_case_out_surface": 0.3103,
-    "leave_one_case_out_options_only": 0.3735
+    "trained_on_core_surface": 0.3103,
+    "trained_on_core_options_only": 0.3563,
+    "longest_option": 0.2481,
+    "shortest_option": 0.3324,
+    "leave_one_case_out_surface": 0.4023,
+    "leave_one_case_out_options_only": 0.4253
   },
   "leave_one_case_out": {
     "s1": {
       "n": 14,
-      "surface": 0.3571,
-      "option_only": 0.3571
+      "surface": 0.1429,
+      "option_only": 0.2143
     },
     "s2": {
       "n": 15,
-      "surface": 0.6,
-      "option_only": 0.5333
+      "surface": 0.3333,
+      "option_only": 0.3333
     },
     "s3": {
       "n": 15,
-      "surface": 0.2,
-      "option_only": 0.3333
+      "surface": 0.4,
+      "option_only": 0.4
     },
     "s4": {
       "n": 14,
-      "surface": 0.2143,
-      "option_only": 0.3214
+      "surface": 0.5714,
+      "option_only": 0.5714
     },
     "s5": {
       "n": 14,
-      "surface": 0.2143,
-      "option_only": 0.5
+      "surface": 0.5714,
+      "option_only": 0.6429
     },
     "s6": {
       "n": 15,
-      "surface": 0.2667,
-      "option_only": 0.2
+      "surface": 0.4,
+      "option_only": 0.4
     }
   },
-  "max_question_token_jaccard_against_core": 0.25,
+  "max_question_token_jaccard_against_core": 0.2,
   "question_similarity_at_least_0_58": 0,
-  "explanations_below_10_normalized_tokens": 65,
+  "explanations_below_10_normalized_tokens": 37,
   "warnings": [
-    "trained_on_core_options_only: 42.5% vs 25.0% chance",
-    "leave_one_case_out_options_only: 37.4% vs 25.0% chance",
-    "65/90 explanations have fewer than 10 normalized tokens; manual editorial review queue, not proof of invalid keys"
+    "trained_on_core_options_only: 35.6% vs 25.0% chance",
+    "leave_one_case_out_surface: 40.2% vs 25.0% chance",
+    "leave_one_case_out_options_only: 42.5% vs 25.0% chance",
+    "37/90 explanations have fewer than 10 normalized tokens; manual editorial review queue, not proof of invalid keys"
   ]
 }
