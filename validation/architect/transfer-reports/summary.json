@@ -1,0 +1,48 @@
+{
+  "validators": 10,
+  "pass": 10,
+  "warn": 0,
+  "fail": 0,
+  "results": [
+    {
+      "validator": "31-question-only-ablation-attack",
+      "status": "PASS"
+    },
+    {
+      "validator": "32-correct-option-nearest-neighbor-attack",
+      "status": "PASS"
+    },
+    {
+      "validator": "33-distractor-template-attack",
+      "status": "PASS"
+    },
+    {
+      "validator": "34-tradeoff-tension-coverage",
+      "status": "PASS"
+    },
+    {
+      "validator": "35-operator-hinge-realization",
+      "status": "PASS"
+    },
+    {
+      "validator": "36-rationale-scenario-grounding",
+      "status": "PASS"
+    },
+    {
+      "validator": "37-cross-track-near-duplicate-leakage",
+      "status": "PASS"
+    },
+    {
+      "validator": "38-professional-structural-lift",
+      "status": "PASS"
+    },
+    {
+      "validator": "39-heldout-concept-supportability",
+      "status": "PASS"
+    },
+    {
+      "validator": "40-option-permutation-invariance",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "validator": "13-lexical-answer-markers",
+  "status": "PASS",
+  "summary": "Finds training answer-marker vocabulary and requires the skew to reproduce on held-out items before failing.",
+  "findings": [],
+  "metrics": {
+    "foundation": {
+      "training_candidates": 33,
+      "heldout_validated_marker_count": 3,
+      "validated_markers": [
+        [
+          "separately",
+          12,
+          1,
+          11,
+          18.09,
+          6,
+          5,
+          0.833
+        ],
+        [
+          "boundary",
+          13,
+          2,
+          9,
+          12.99,
+          5,
+          3,
+          0.6
+        ],
+        [
+          "path",
+          15,
+          10,
+          12,
+          4.05,
+          5,
+          3,
+          0.6
+        ]
+      ]
+    },
+    "professional": {
+      "training_candidates": 23,
+      "heldout_validated_marker_count": 2,
+      "validated_markers": [
+        [
+          "against",
+          29,
+          16,
+          19,
+          3.6,
+          7,
+          5,
+          0.714
+        ],
+        [
+          "does",
+          8,
+          5,
+          10,
+          3.06,
+          7,
+          5,
+          0.714
+        ]
+      ]
+    }
+  }
+}

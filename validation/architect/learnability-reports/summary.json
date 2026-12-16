@@ -1,0 +1,48 @@
+{
+  "validators": 10,
+  "pass": 10,
+  "warn": 0,
+  "fail": 0,
+  "results": [
+    {
+      "validator": "51-objective-training-floor",
+      "status": "PASS"
+    },
+    {
+      "validator": "52-heldout-training-pressure",
+      "status": "PASS"
+    },
+    {
+      "validator": "53-operator-practice-diversity",
+      "status": "PASS"
+    },
+    {
+      "validator": "54-teaching-material-completeness",
+      "status": "PASS"
+    },
+    {
+      "validator": "55-distractor-feedback-floor",
+      "status": "PASS"
+    },
+    {
+      "validator": "56-keyed-rationale-grounding",
+      "status": "PASS"
+    },
+    {
+      "validator": "57-feedback-parroting",
+      "status": "PASS"
+    },
+    {
+      "validator": "58-foundation-professional-reasoning-bridge",
+      "status": "PASS"
+    },
+    {
+      "validator": "59-diverse-transfer-support",
+      "status": "PASS"
+    },
+    {
+      "validator": "60-objective-difficulty-cliffs",
+      "status": "PASS"
+    }
+  ]
+}

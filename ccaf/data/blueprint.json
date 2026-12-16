@@ -1,5 +1,5 @@
 {
-  "_source": "Claude Certified Architect – Foundations Exam Guide v1.0 (effective July 2026), reviewed snapshot SHA-256 9bac07c3e6671e55f6cd0232205340a370e8a13a97e8247237dcb71312bccfc2; practice-item mappings are validated against this blueprint.",
+  "_source": "Claude Certified Architect – Foundations Exam Guide v1.1 (effective November 2026), reviewed snapshot SHA-256 d4b17b38f6e82efb6ffca39c7ae51eec47a3ab8efb3288d1a7c2b4c444323e01; practice-item mappings are validated against this blueprint.",
   "domains": {
     "1": {
       "name": "Agentic Architecture & Orchestration",

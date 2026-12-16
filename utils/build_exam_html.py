@@ -30,7 +30,7 @@ import exam_data  # noqa: E402
 
 PASS_PCT = 72  # per-domain bar coloring threshold (study approximation)
 PASS_SCORE = 720  # overall cut score on the 100–1000 scale (real exam cut)
-PER_DOMAIN = 12  # questions drawn per domain each attempt → 5 × 12 = 60 total
+PER_DOMAIN = {"1": 16, "2": 11, "3": 12, "4": 12, "5": 9}  # 60 items, nearest blueprint allocation
 
 LANG_TITLES = {
     "en": "Claude Certified Architect — Practice Exam",
@@ -70,10 +70,10 @@ UI = {
         "Score by domain", "review_wrong": "Review incorrect answers",
         "all_correct": "Every question correct — outstanding!",
         "restart": "New attempt — new random draw", "weight": "weight",
-        "threshold_note": ("Pass mark set at {p}/1000. Each attempt draws 12 "
-                           "random questions per domain (60 total); the score "
-                           "is scaled to 1000 as a study approximation of the "
-                           "real 100–1000 scaled score."),
+        "threshold_note": ("Training threshold: {p}/1000. Full draws use 16/11/12/12/9 "
+                           "questions across the five domains (60 total). This is raw accuracy "
+                           "expressed out of 1000, not Anthropic's scaled exam score. Aim for "
+                           "at least 85% on two unseen forms before booking."),
         "incorrect": "incorrect", "domain": "Domain",
         "select_n": "Select {n} responses.",
         "select_full": "All {n} responses chosen. Deselect one to change your answer.",
@@ -165,9 +165,10 @@ UI["ru"] = {
     "by_domain": "Результат по доменам", "review_wrong": "Разобрать ошибки",
     "all_correct": "Все ответы правильные.",
     "restart": "Новая попытка — новая выборка", "weight": "вес",
-    "threshold_note": ("Порог: {p}/1000. Каждая полная попытка берёт по 12 случайных "
-                       "вопросов из каждого домена (60 всего); результат масштабируется "
-                       "до 1000 как тренировочная аппроксимация реальной шкалы 100–1000."),
+    "threshold_note": ("Учебный порог: {p}/1000. Полная выборка: 16/11/12/12/9 "
+                       "вопросов по пяти доменам (60 всего). Это доля правильных ответов "
+                       "в пересчёте на 1000, а не официальная шкала Anthropic. Перед записью "
+                       "цель — не менее 85% на двух независимых формах."),
     "incorrect": "ошибок", "domain": "Домен",
     "select_n": "Выберите {n} вариант(а).",
     "select_full": "Уже выбрано {n} вариант(а). Снимите один выбор, чтобы изменить ответ.",
@@ -861,14 +862,16 @@ const REPORT_CLEARED_KEY = "ccaf-score-report-target:cleared";
 // An older payload is dropped, which resets an attempt in progress once.
 const STORE_VERSION = 3;
 // Spaced weak-spot state, namespaced under the page's own store key.
-// n = lifetime misses; the first corrective success schedules a 1-day review,
-// then 3-day and 7-day reviews. A fourth success masters the weak spot.
+// n = lifetime misses. A miss is due immediately. A first-time correct answer
+// with low confidence is also treated as uncertain knowledge and gets a 1-day
+// retrieval. Corrective retrieval then expands to 3-day and 7-day spacing.
 const MISS_KEY = STORE_KEY + ":misses";
 const MISS_VERSION = 2;
 const REVIEW_DAY = 24 * 60 * 60 * 1000;
 const REVIEW_INTERVALS = [0, REVIEW_DAY, 3 * REVIEW_DAY, 7 * REVIEW_DAY];
 const MASTERY_KEY = STORE_KEY + ":mastery";
 const MASTERY_VERSION = 1;
+const DIAGNOSTIC_KEY = STORE_KEY + ":diagnostic";
 
 let persistenceUnavailable = false;
 
@@ -1131,8 +1134,8 @@ function weightedSample(items, count) {
 }
 
 // Weak-spot work is scheduled retrieval, not an endless list of every past
-// mistake. A miss is due immediately. A corrective success schedules a 1-day
-// review, then 3-day and 7-day reviews. The next success marks it mastered.
+// mistake. Misses are due immediately; low-confidence correct answers are
+// scheduled for a 1-day retrieval instead of being treated as fully stable.
 function confidencePriority(value) {
   return value === "high" ? 2 : value === "medium" ? 1 : 0;
 }
@@ -1142,7 +1145,8 @@ function missedIds() {
   const now = Date.now();
   const ids = Object.keys(m).filter(id => {
     const item = m[id];
-    return item && item.n > 0 && !item.mastered && (Number(item.due) || 0) <= now && qById(id);
+    return item && (Number(item.n) > 0 || item.uncertain === true) &&
+      !item.mastered && (Number(item.due) || 0) <= now && qById(id);
   });
   ids.sort((a, b) => ((m[a].due || 0) - (m[b].due || 0)) ||
                      (confidencePriority(m[b].confidence) - confidencePriority(m[a].confidence)) ||
@@ -1152,12 +1156,17 @@ function missedIds() {
   return ids.slice(0, examSize("full", "all"));
 }
 
-// Record one graded item. Every graded answer updates task-statement mastery.
-// Weak-spot scheduling begins only after an actual miss.
+function isBaselineDiagnostic() {
+  return !FIXED_EXAM && state.mode === "exam" && state.length === "quick" && state.focus === "all";
+}
+
+// Record one graded learning item. Baseline diagnostic answers are deliberately
+// excluded: they route study but do not count toward mastery or weak-spot spacing.
 function noteResult(q, ans) {
   if (!q || state.graded[q.id]) return;
   const touched = Array.isArray(ans) ? ans.length > 0 : (ans !== undefined && ans !== null);
   if (!touched) return;
+  if (isBaselineDiagnostic()) return;
   state.graded[q.id] = true;
 
   const correct = isCorrect(q, ans);
@@ -1175,6 +1184,7 @@ function noteResult(q, ans) {
       t: now,
       due: now,
       confidence,
+      uncertain: false,
       mastered: false,
     };
   } else if (cur) {
@@ -1182,15 +1192,28 @@ function noteResult(q, ans) {
     const baseInterval = REVIEW_INTERVALS[streak] || 0;
     const calibratedInterval = confidence === "low" ? Math.round(baseInterval / 2) : baseInterval;
     m[q.id] = {
-      n: Number(cur.n) || 1,
+      n: Number(cur.n) || 0,
       streak,
       t: now,
       due: streak >= 4 ? 0 : now + calibratedInterval,
       confidence,
+      uncertain: Boolean(cur.uncertain),
       mastered: streak >= 4,
     };
+  } else if (confidence === "low") {
+    // Correct-but-unsure is weak evidence of retention. Schedule delayed
+    // retrieval without misclassifying it as an actual miss.
+    m[q.id] = {
+      n: 0,
+      streak: 1,
+      t: now,
+      due: now + REVIEW_DAY,
+      confidence,
+      uncertain: true,
+      mastered: false,
+    };
   } else {
-    return;   // a first-time correct answer is not a weak spot
+    return;   // first-time medium/high-confidence correct is not a weak spot
   }
   saveMisses(m);
 }
@@ -1460,6 +1483,15 @@ function shuffleOrder() {
     }
     order.push(...(state.focus !== "all" ? ids : ids.slice(0, drawCount(key))));
   });
+  // Preserve the per-domain blueprint draw, but interleave the selected items
+  // for mixed/report attempts so the learner must discriminate between domains
+  // instead of solving one topical block at a time.
+  if (state.focus === "all" || state.focus === "report") {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+  }
   return order;
 }
 function qById(id) { return QUESTIONS.find(q => q.id === id); }
@@ -2253,6 +2285,36 @@ function showSummary(skipConfirm) {
   const total = tally.total, answered = tally.answered, correct = tally.correct;
   const wrong = tally.wrong, unanswered = tally.unanswered;
   const domStat = tally.domStat, wrongByDomain = tally.wrongByDomain;
+  const taskStat = {};
+  active.forEach(q => {
+    const id = String(q.task_id || "");
+    if (!id) return;
+    const row = taskStat[id] = taskStat[id] || {
+      domain: String(q.domain), correct: 0, total: 0,
+    };
+    row.total++;
+    if (isCorrect(q, state.answers[q.id])) row.correct++;
+  });
+  Object.values(taskStat).forEach(row => {
+    row.pct = row.total ? Math.round(row.correct / row.total * 100) : 0;
+  });
+  const diagnostic = isBaselineDiagnostic();
+  if (diagnostic) {
+    writeStored("local", DIAGNOSTIC_KEY, JSON.stringify({
+      v: 1,
+      total,
+      correct,
+      domains: Object.fromEntries(Object.entries(domStat).map(([d, stat]) => [
+        d, {
+          correct: stat.correct,
+          total: stat.total,
+          pct: stat.total ? Math.round(stat.correct / stat.total * 100) : 0,
+        },
+      ])),
+      tasks: taskStat,
+      completedAt: new Date().toISOString(),
+    }));
+  }
 
   const pct = total ? Math.round(correct / total * 100) : 0;
   const score = total ? Math.round(correct / total * 1000) : 0; // scaled to 1000
@@ -2264,6 +2326,17 @@ function showSummary(skipConfirm) {
         d, { correct: s.correct, total: s.total,
              pct: s.total ? Math.round(s.correct / s.total * 100) : 0 },
       ])),
+      tasks: taskStat,
+      completedAt: new Date().toISOString(), elapsed: state.elapsed,
+    }));
+  } else if (state.mode === "exam" && state.length === "full" && state.focus === "all") {
+    writeStored("local", BASE_STORE_KEY + ":mock-result", JSON.stringify({
+      v: 1, score, pct, correct, total, passed,
+      domains: Object.fromEntries(Object.entries(domStat).map(([d, s]) => [
+        d, { correct: s.correct, total: s.total,
+             pct: s.total ? Math.round(s.correct / s.total * 100) : 0 },
+      ])),
+      tasks: taskStat,
       completedAt: new Date().toISOString(), elapsed: state.elapsed,
     }));
   }
@@ -2607,13 +2680,14 @@ function requestedStartPreset() {
     mode: mode === "exam" ? "exam" : (mode === "study" ? "study" : null),
     length: length === "quick" ? "quick" : (length === "full" ? "full" : null),
     focus: null,
+    fresh: params.get("fresh") === "1",
   };
   if (requestedFocus === "all") preset.focus = "all";
   else if (requestedFocus === "misses" && missedIds().length) preset.focus = "misses";
   else if (requestedFocus && QUESTIONS.some(q => String(q.domain) === requestedFocus)) {
     preset.focus = requestedFocus;
   }
-  return preset.mode || preset.length || preset.focus ? preset : null;
+  return preset.mode || preset.length || preset.focus || preset.fresh ? preset : null;
 }
 
 function init() {
@@ -2637,7 +2711,8 @@ function init() {
     return;
   }
   buildFocusOptions();
-  const saved = load();
+  const preset = requestedStartPreset();
+  const saved = preset && preset.fresh ? null : load();
   if (saved) {
     state.answers = saved.answers || {};
     state.reasons = saved.reasons || {};
@@ -2653,7 +2728,6 @@ function init() {
     state.elapsed = saved.elapsed || 0;
     state.current = Math.min(saved.current || 0, state.order.length - 1);
   } else {
-    const preset = requestedStartPreset();
     if (reportScores()) {
       state.focus = "report";
       state.reportSignature = reportScoreSignature();
@@ -3040,11 +3114,13 @@ def build(lang):
             f"Независимая форма {form.upper()}: {{n}} ранее не показанных вопросов. Ответы откроются только после завершения."
         )
         readiness_ui["threshold_note"] = (
-            "Held-out readiness signal. This form is excluded from normal study and bank browsing; "
-            "use the official 720 cut score only as a training reference, not a score prediction."
+            "Held-out readiness signal. This form is excluded from normal study and bank browsing. "
+            "The score is raw accuracy out of 1000, not Anthropic's scaled score. Aim for 85% "
+            "(51/60) or more on two different unseen forms before booking; this is a heuristic."
             if lang == "en" else
-            "Независимый сигнал готовности. Эта форма исключена из обычной тренировки и банка; "
-            "порог 720 используется только как учебный ориентир, а не прогноз официального результата."
+            "Независимый сигнал готовности. Эта форма исключена из обычной тренировки и банка. "
+            "Результат — доля верных ответов в пересчёте на 1000, а не официальная шкала Anthropic. "
+            "Цель перед записью — 85% (51 из 60) или больше на двух различных незнакомых формах."
         )
         render_page(
             questions=readiness,

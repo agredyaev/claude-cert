@@ -500,13 +500,13 @@ console.log('Foundations engine (ccaf/dist/exam_en.html)');
 {
   const e = loadEngine('ccaf/dist/exam_en.html');
   check('5 domains in the bank', new Set(e.QUESTIONS.map(q => q.domain)).size === 5);
-  check('flat draw of 12 per domain', e.PER_DOMAIN === 12, `got ${JSON.stringify(e.PER_DOMAIN)}`);
+  check('Foundation blueprint draw 16/11/12/12/9', Object.entries({1:16,2:11,3:12,4:12,5:9}).every(([d,n]) => e.PER_DOMAIN[d]===n), `got ${JSON.stringify(e.PER_DOMAIN)}`);
   check('attempt size is 60', e.examSize() === 60, `got ${e.examSize()}`);
   check('shuffleOrder draws 60', e.shuffleOrder().length === 60);
-  check('quick drill draws 20 (4 per domain)', (() => {
+  check('quick drill draws 20 weighted (5/4/4/4/3)', (() => {
     const q = e.drawPerDomain('quick');
     return Object.values(q).reduce((s, c) => s + c, 0) === 20 &&
-      Object.values(q).every(c => c === 4);
+      Object.entries({1:5,2:4,3:4,4:4,5:3}).every(([d,n]) => q[d]===n);
   })());
   check('store key is Foundations-scoped', e.STORE_KEY === 'ccaf-exam-en', e.STORE_KEY);
   check('Foundation training page excludes every held-out readiness item', (() => {

@@ -1,0 +1,48 @@
+{
+  "validators": 10,
+  "pass": 10,
+  "warn": 0,
+  "fail": 0,
+  "results": [
+    {
+      "validator": "41-objective-conditioned-key-position",
+      "status": "PASS"
+    },
+    {
+      "validator": "42-mr-keyset-prior-attack",
+      "status": "PASS"
+    },
+    {
+      "validator": "43-negative-stem-integrity",
+      "status": "PASS"
+    },
+    {
+      "validator": "44-epistemic-style-leakage",
+      "status": "PASS"
+    },
+    {
+      "validator": "45-cross-form-conceptual-sibling-leakage",
+      "status": "PASS"
+    },
+    {
+      "validator": "46-easy-tail-concentration",
+      "status": "PASS"
+    },
+    {
+      "validator": "47-domain-difficulty-drift",
+      "status": "PASS"
+    },
+    {
+      "validator": "48-reasoning-rule-form-parity",
+      "status": "PASS"
+    },
+    {
+      "validator": "49-trap-family-form-parity",
+      "status": "PASS"
+    },
+    {
+      "validator": "50-mr-semantic-independence",
+      "status": "PASS"
+    }
+  ]
+}

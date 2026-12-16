@@ -14,29 +14,29 @@ Checks answer-position, option-length, lexical-echo, and absolute-word shortcuts
 {
   "foundation": {
     "single_key_positions": {
-      "D": 74,
-      "B": 74,
-      "A": 87,
+      "A": 89,
+      "B": 72,
+      "D": 68,
       "C": 59
     },
-    "position_max_relative_deviation": 0.197,
+    "position_max_relative_deviation": 0.236,
     "median_key_distractor_length_ratio": 1.0,
-    "median_key_overlap_advantage": 0.032,
-    "absolute_terms_key": 27,
-    "absolute_terms_distractors": 260
+    "median_key_overlap_advantage": 0.031,
+    "absolute_terms_key": 18,
+    "absolute_terms_distractors": 178
   },
   "professional": {
     "single_key_positions": {
-      "B": 52,
+      "B": 57,
       "A": 55,
       "D": 61,
-      "C": 56
+      "C": 55
     },
-    "position_max_relative_deviation": 0.089,
+    "position_max_relative_deviation": 0.07,
     "median_key_distractor_length_ratio": 1.0,
     "median_key_overlap_advantage": 0.024,
-    "absolute_terms_key": 33,
-    "absolute_terms_distractors": 243
+    "absolute_terms_key": 16,
+    "absolute_terms_distractors": 199
   }
 }
 ~~~

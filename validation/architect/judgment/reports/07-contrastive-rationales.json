@@ -5,38 +5,31 @@
   "findings": [],
   "metrics": {
     "foundation": {
-      "options": 1211,
+      "options": 1237,
       "empty": 0,
-      "short": 10,
-      "stem_tied_pct": 82.7,
+      "short": 9,
+      "stem_tied_pct": 79.9,
       "empty_sample": [],
       "short_sample": [
-        "f2-011:D",
-        "f2-071:D",
-        "f2-072:B",
-        "mr2-002:D",
-        "f3-016:A",
-        "f3-016:D",
+        "f1-033:B",
+        "f1-077:A",
+        "f1-077:B",
+        "f1-077:C",
+        "f1-083:A",
+        "mr2-002:E",
         "f3-022:A",
-        "f3-034:B",
-        "f3-072:B",
-        "f3-074:B"
+        "f3-032:C",
+        "f3-034:B"
       ]
     },
     "professional": {
-      "options": 1301,
+      "options": 1316,
       "empty": 0,
-      "short": 7,
-      "stem_tied_pct": 83.7,
+      "short": 1,
+      "stem_tied_pct": 83.1,
       "empty_sample": [],
       "short_sample": [
-        "p1-002:D",
-        "p3-033:B",
-        "p3-050:C",
-        "p3-074:A",
-        "p5-017:D",
-        "p5-049:A",
-        "p6-054:F"
+        "p5-037:A"
       ]
     }
   }

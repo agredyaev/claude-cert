@@ -44,20 +44,47 @@ jobs:
             mv "${file%.*}.pdf" pdf/
           done
 
-      - name: Regenerate practice exam HTML from guides + mock bank
+      - name: Build held-out readiness sets
+        run: python3 utils/build_readiness_sets.py
+
+      - name: Test pinned readiness membership
+        run: python3 utils/test_readiness_manifest.py
+
+      - name: Regenerate Foundation practice and readiness HTML
         run: python3 utils/build_exam_html.py
 
       - name: Validate the Professional question bank against the blueprint
         run: python3 utils/validate_professional_bank.py
 
-      - name: Regenerate the Professional practice exam
+      - name: Regenerate Professional practice and readiness HTML
         run: python3 utils/build_professional_exam.py
 
-      - name: Validate the Associate question bank against the blueprint
-        run: python3 utils/validate_associate_bank.py
+      - name: Build the Architect knowledge ontology
+        run: python3 utils/build_knowledge_ontology.py
 
-      - name: Regenerate the Associate practice exam
-        run: python3 utils/build_associate_exam.py
+      - name: Run the ten Architect validation lenses
+        run: python3 validation/architect/validate_course.py
+
+      - name: Run the ten independent judgment-review lenses
+        run: python3 validation/architect/judgment/validate_judgment.py
+
+      - name: Run the ten adversarial Architect red-team lenses
+        run: python3 validation/architect/validate_redteam.py
+
+      - name: Run the ten semantic-stress Architect lenses
+        run: python3 validation/architect/validate_stress.py
+
+      - name: Run the ten transfer-stress Architect lenses
+        run: python3 validation/architect/validate_transfer.py
+
+      - name: Run the ten robustness-stress Architect lenses
+        run: python3 validation/architect/validate_robustness.py
+
+      - name: Run the ten learnability-stress Architect lenses
+        run: python3 validation/architect/validate_learnability.py
+
+      - name: Reject question-bank slop and superficial answer cues
+        run: python3 validation/architect/lint_slop.py
 
       - name: Check the quiz engine
         run: node utils/test_exam_engine.mjs
@@ -67,6 +94,8 @@ jobs:
       # drops an item still scores it as incorrect.
       - name: Check the rendered exam screens
         run: node utils/test_exam_render.mjs
+      - name: Test scenario exam
+        run: node utils/test_scenario_exam.mjs
 
       # Must stay before build-pages.mjs: the site build copies the exam HTML,
       # and falls back to a "not generated yet" placeholder if it is missing.

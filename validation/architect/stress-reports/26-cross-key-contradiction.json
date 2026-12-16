@@ -1,0 +1,16 @@
+{
+  "validator": "26-cross-key-contradiction",
+  "status": "PASS",
+  "summary": "Flags near-identical answer statements that switch truth value across similar scenarios in the same objective.",
+  "findings": [],
+  "metrics": {
+    "foundation": {
+      "high_confidence_clashes": [],
+      "count": 0
+    },
+    "professional": {
+      "high_confidence_clashes": [],
+      "count": 0
+    }
+  }
+}

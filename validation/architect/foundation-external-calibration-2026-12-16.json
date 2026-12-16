@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-16",
+  "source": "https://raw.githubusercontent.com/utkarsh1agarwal/claude-architect-exam-guide/main/mock-exam/",
+  "source_sha256": {
+    "exam-1-questions.md": "172017aa7edd44861292c2ec11749074f4f2e130e76736775f489f1de4f66ecd",
+    "exam-1-answers.md": "aba4d5d8c1cb4c31fdf3a4a3188e9d2aa700dabbb39544ab85762c8451efe23b",
+    "exam-2-questions.md": "5eb13a313171769f2514a3d29e5749098d8e7fea841ea8697f83c92a6fb16117",
+    "exam-2-answers.md": "f65c1ec309d8e6145350258f68f915782d751952521d4dcd82a661059716af88",
+    "exam-3-questions.md": "4cdfde728b0d33590177ad4c4c5bc826aa595729bc43b4aa8b849dc1e39ee4b3",
+    "exam-3-answers.md": "fa773a3c98a3e0039616dc83e906ad64f9aeac2e8f92263874ad6ebd35e5f6fd",
+    "exam-4-questions.md": "b86f830f45ecaf9e233f1b958bfe418d9dfea891f8748b9b699fea9e1b757ddb",
+    "exam-4-answers.md": "ef88cf11680152fcf85d8754d14e91c0e1323f68391250ce4b196ac13cdacc12",
+    "exam-5-questions.md": "3f3597954546a5657a7aa065bb92e27e2933de4e94ef9832960fa6c6e4cd5093",
+    "exam-5-answers.md": "07a55c26cd4cd48df4521c6d4ffc2edda353ab6d67aa252b316d62ce9ed75a6f",
+    "exam-6-questions.md": "f2a23d3c029600957669055d2bc873994f3dcf938ff08173f4558091e47fcde1",
+    "exam-6-answers.md": "7ed984c36330a594c7a816a79db77221cbd3a1b4d072c6fd69492d75b65df690"
+  },
+  "parse_counts_by_form": [
+    [
+      1,
+      60,
+      56,
+      56
+    ],
+    [
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      56,
+      49,
+      45
+    ],
+    [
+      5,
+      56,
+      53,
+      49
+    ],
+    [
+      6,
+      55,
+      54,
+      49
+    ]
+  ],
+  "outside_bank": {
+    "items": 199,
+    "median_stem_chars": 380,
+    "multiple_response": 0,
+    "unique_longest_correct": 0.8392,
+    "domain_counts": {
+      "1": 36,
+      "2": 45,
+      "5": 27,
+      "3": 52,
+      "4": 39
+    }
+  },
+  "local_existing_bank": {
+    "items": 485,
+    "median_stem_chars": 334,
+    "multiple_response": 26,
+    "unique_longest_correct": 0.3856,
+    "domain_counts": {
+      "1": 114,
+      "2": 79,
+      "3": 99,
+      "4": 96,
+      "5": 97
+    }
+  },
+  "local_scenario_bank_excluding_shared_brief": {
+    "items": 90,
+    "median_stem_chars": 121.0,
+    "multiple_response": 3,
+    "unique_longest_correct": 0.8161,
+    "domain_counts": {
+      "1": 24,
+      "2": 18,
+      "3": 18,
+      "4": 18,
+      "5": 12
+    }
+  },
+  "limitations": "Descriptive surface/profile comparison of public original practice content, never exam psychometrics. No external item text or key stored. Different stem grouping affects length. Partial parse counts disclosed."
+}

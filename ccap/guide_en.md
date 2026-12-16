@@ -26,6 +26,16 @@ For each objective:
 
 The training sequence in this repository requires Foundation readiness before Professional so that Professional practice can focus on architecture trade-offs rather than basic product mechanics.
 
+## Current-product checkpoint before readiness
+
+The **Professional Exam Guide** defines scope. Current product details below are a short operational checkpoint for scored scenarios that depend on contemporary Claude behavior; they are secondary to the architecture decision itself.
+
+- **Workspace trust:** obtaining a repository is not the same as authorizing it. Current Claude Code holds back capability-expanding project configuration until the workspace is trusted.
+- **Usage monitoring:** minute-level bucket width is not the same as minute-level freshness. The current recommended Usage and Cost Analytics API supports 1m buckets but typically refreshes within hours, so use application/API telemetry or OpenTelemetry for live incidents and use organization analytics for aggregate usage, cost, and reconciliation.
+- **Computer/browser prompt injection:** current computer/browser tooling scans returned content such as screenshots for likely prompt injection and steers Claude to verify suspicious instructions. Keep isolation, least privilege, domain restrictions, and human approval as the actual risk boundaries.
+- **Retention and ZDR:** on Claude Platform, a ZDR organization can opt a non-default workspace into Standard 30-day retention when a covered capability requires storage while other workspaces remain on ZDR.
+- **Beta lifecycle:** beta capabilities are experimental. They may change materially, have different limits/pricing, or be deprecated or removed, so do not make an unconditional long-term SLA depend on them.
+- **Epistemic autonomy:** responsible assistance can challenge reasoning and present evidence without taking over the user's conclusion. Avoid both manipulative steering and mechanical false balance.
 ## The Seven-Domain Blueprint
 
 | Domain | Weight | What the exam expects |

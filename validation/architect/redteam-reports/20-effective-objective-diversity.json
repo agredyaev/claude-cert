@@ -1,0 +1,20 @@
+{
+  "validator": "20-effective-objective-diversity",
+  "status": "PASS",
+  "summary": "Checks that nominal per-objective item counts represent varied constraints and answer concepts.",
+  "findings": [],
+  "metrics": {
+    "foundation": {
+      "objectives": 30,
+      "weak_objectives": 0,
+      "weak_rate": 0.0,
+      "details": []
+    },
+    "professional": {
+      "objectives": 38,
+      "weak_objectives": 0,
+      "weak_rate": 0.0,
+      "details": []
+    }
+  }
+}

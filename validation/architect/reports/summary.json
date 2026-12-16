@@ -1,8 +1,8 @@
 {
   "validators": 10,
-  "pass": 10,
+  "pass": 9,
   "warn": 0,
-  "fail": 0,
+  "fail": 1,
   "results": [
     {
       "validator": "01-official-blueprint",
@@ -26,7 +26,7 @@
     },
     {
       "validator": "06-distractor-quality",
-      "status": "PASS"
+      "status": "FAIL"
     },
     {
       "validator": "07-explanation-quality",

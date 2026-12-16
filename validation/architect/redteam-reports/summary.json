@@ -1,0 +1,48 @@
+{
+  "validators": 10,
+  "pass": 9,
+  "warn": 0,
+  "fail": 1,
+  "results": [
+    {
+      "validator": "11-semantic-heldout-leakage",
+      "status": "PASS"
+    },
+    {
+      "validator": "12-blind-surface-key-attack",
+      "status": "FAIL"
+    },
+    {
+      "validator": "13-lexical-answer-markers",
+      "status": "PASS"
+    },
+    {
+      "validator": "14-scenario-constraint-density",
+      "status": "PASS"
+    },
+    {
+      "validator": "15-option-axis-coherence",
+      "status": "PASS"
+    },
+    {
+      "validator": "16-readiness-difficulty-parity",
+      "status": "PASS"
+    },
+    {
+      "validator": "17-template-entropy",
+      "status": "PASS"
+    },
+    {
+      "validator": "18-assessment-isolation-attack",
+      "status": "PASS"
+    },
+    {
+      "validator": "19-evidence-freshness-concentration",
+      "status": "PASS"
+    },
+    {
+      "validator": "20-effective-objective-diversity",
+      "status": "PASS"
+    }
+  ]
+}

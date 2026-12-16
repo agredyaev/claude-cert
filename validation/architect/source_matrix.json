@@ -6,7 +6,7 @@
     "conflict": "If current product behavior differs from the exam snapshot, student-facing material must state the difference instead of silently choosing one."
   },
   "foundation": {
-    "scope_source": "ccaf/sources/architect-foundations-exam-guide.pdf",
+    "scope_source": "ccaf/sources/architect-foundations-exam-guide-v1.1.pdf",
     "certification_page": "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification",
     "domains": {
       "1": {
@@ -45,7 +45,9 @@
           "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
           "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
           "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
-          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "https://platform.claude.com/docs/en/api/migration-2026-10-21"
         ]
       },
       "5": {

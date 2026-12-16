@@ -624,7 +624,7 @@ body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Robo
 // inline object literal the parser must chew through before first paint. A
 // practice page and its bank twin name the same content-hashed URL, so the
 // second page of a session reuses the first one's download.
-const BANK_URL = "data/ccaf-readiness-c-en-7523a4383615.json";
+const BANK_URL = "data/ccaf-readiness-c-en-f2049f2e7b90.json";
 // Filled in place by installBank rather than reassigned: every function below
 // closes over this array, and so does the test harnesses' exported view of it.
 const QUESTIONS = [];
@@ -653,7 +653,7 @@ const REPORT_SUBDOMAINS = {"A1": "1.1", "A2": "1.1", "A3": "1.4", "A4": "1.2", "
 const OWN_EXAM_CODE = "CCAR-F";
 const BANK_ONLY = false;
 const FIXED_EXAM = true;
-const T = {"questions": "Questions", "answered": "Answered", "mode_study": "Study", "mode_exam": "Exam", "mode_hint_study": "Solve, explain your reasoning, then reveal the rationale", "mode_hint_exam": "Answers reveal at the end", "prev": "← Prev", "next": "Next →", "finish": "Finish &amp; Review", "finish_confirm": "{n} question(s) are still unanswered and will be scored as incorrect. Finish and see your score?", "back_to_answers": "← Back to my answers", "study_switch_confirm": "Switching to Study reveals the correct answer for every question you have already answered. Continue?", "time_label": "Time", "skip_to_question": "Skip to the question", "answer_recorded": "Answer selected.", "reason_label": "Why is this the best answer?", "reason_placeholder": "State the governing constraint and why the alternatives fail.", "reason_required": "Write a short explanation before revealing the rationale.", "confidence_label": "How confident are you?", "confidence_low": "Low", "confidence_medium": "Medium", "confidence_high": "High", "confidence_required": "Choose a confidence level before revealing the rationale.", "reveal_rationale": "Commit answer & reveal rationale", "question": "Question", "your_answer": "Your answer", "correct": "Correct", "why": "Why", "complete": "Exam Complete", "answered_of": "You answered {a} of {t} questions.", "unanswered": "&#9888; {n} question(s) not answered (counted as incorrect).", "score": "Score", "pass": "PASS", "fail": "FAIL", "by_domain": "Score by domain", "review_wrong": "Review incorrect answers", "all_correct": "Every question correct — outstanding!", "restart": "New attempt — new random draw", "weight": "weight", "threshold_note": "Held-out readiness signal. This form is excluded from normal study and bank browsing; use the official 720 cut score only as a training reference, not a score prediction.", "incorrect": "incorrect", "domain": "Domain", "select_n": "Select {n} responses.", "select_full": "All {n} responses chosen. Deselect one to change your answer.", "not_answered": "Not answered", "incomplete_answer": "incomplete answer", "length_full": "Full · {n}", "length_quick": "Quick · {n}", "length_aria": "Attempt length", "new_set": "New set", "focus_all": "All domains", "focus_label": "Drill one domain", "focus_note": "Domain {d} drill: all {n} questions from this domain, reshuffled every attempt. Switch back to All domains for a full exam draw.", "drill_score": "Domain {d} score", "focus_report": "Score-report focus", "report_note": "Targeted score-report drill: {n} questions with extra weight on weaker reviewed objectives, while retaining coverage across all five domains.", "report_score": "Targeted practice", "new_draw_confirm": "Start a new attempt with a fresh random draw? Your current answers will be cleared.", "draw_note_full": "Held-out readiness form C: {n} unseen questions. Answers reveal only after completion.", "draw_note_quick": "Quick drill: {n} questions drawn at random, weighted across domains — a fresh set every attempt.", "summary_rotate": "This attempt was one random draw of {n} questions from the {bank}-question bank. Start a new attempt for a different set — the questions rotate every time.", "threshold_note_quick": "Pass mark set at {p}/1000. A quick drill draws a shorter random set weighted across domains and scales the score to 1000 the same way; use the full length for a realistic rehearsal.", "misses_btn": "Due reviews · {n}", "misses_label": "Review due weak spots", "misses_empty": "No reviews due", "misses_note": "Spaced review: {n} weak-spot question(s) are due now. Correct retrievals schedule the next review later.", "misses_score": "Spaced-review score", "misses_clear": "Clear my misses", "misses_clear_confirm": "Clear the record of every question you have missed? This also ends the attempt in progress.", "bank_link": "Question bank", "exam_link": "Practice exam", "browse_all": "All topics", "browse_title": "Question bank", "browse_search": "Search questions, options and explanations", "browse_domain": "Filter by domain", "browse_count": "{n} of {bank} questions", "browse_none": "No question matches this filter.", "cluster_note": "{i} of {n} variants of this scenario", "loading": "Loading questions…", "options": "Options", "close": "Close", "jump_to": "Jump to question", "topics": "Topics", "load_failed": "The question bank could not be loaded. Check your connection and reload the page."};
+const T = {"questions": "Questions", "answered": "Answered", "mode_study": "Study", "mode_exam": "Exam", "mode_hint_study": "Solve, explain your reasoning, then reveal the rationale", "mode_hint_exam": "Answers reveal at the end", "prev": "← Prev", "next": "Next →", "finish": "Finish &amp; Review", "finish_confirm": "{n} question(s) are still unanswered and will be scored as incorrect. Finish and see your score?", "back_to_answers": "← Back to my answers", "study_switch_confirm": "Switching to Study reveals the correct answer for every question you have already answered. Continue?", "time_label": "Time", "skip_to_question": "Skip to the question", "answer_recorded": "Answer selected.", "reason_label": "Why is this the best answer?", "reason_placeholder": "State the governing constraint and why the alternatives fail.", "reason_required": "Write a short explanation before revealing the rationale.", "confidence_label": "How confident are you?", "confidence_low": "Low", "confidence_medium": "Medium", "confidence_high": "High", "confidence_required": "Choose a confidence level before revealing the rationale.", "reveal_rationale": "Commit answer & reveal rationale", "question": "Question", "your_answer": "Your answer", "correct": "Correct", "why": "Why", "complete": "Exam Complete", "answered_of": "You answered {a} of {t} questions.", "unanswered": "&#9888; {n} question(s) not answered (counted as incorrect).", "score": "Score", "pass": "PASS", "fail": "FAIL", "by_domain": "Score by domain", "review_wrong": "Review incorrect answers", "all_correct": "Every question correct — outstanding!", "restart": "New attempt — new random draw", "weight": "weight", "threshold_note": "Held-out readiness signal. This form is excluded from normal study and bank browsing. The score is raw accuracy out of 1000, not Anthropic's scaled score. Aim for 85% (51/60) or more on two different unseen forms before booking; this is a heuristic.", "incorrect": "incorrect", "domain": "Domain", "select_n": "Select {n} responses.", "select_full": "All {n} responses chosen. Deselect one to change your answer.", "not_answered": "Not answered", "incomplete_answer": "incomplete answer", "length_full": "Full · {n}", "length_quick": "Quick · {n}", "length_aria": "Attempt length", "new_set": "New set", "focus_all": "All domains", "focus_label": "Drill one domain", "focus_note": "Domain {d} drill: all {n} questions from this domain, reshuffled every attempt. Switch back to All domains for a full exam draw.", "drill_score": "Domain {d} score", "focus_report": "Score-report focus", "report_note": "Targeted score-report drill: {n} questions with extra weight on weaker reviewed objectives, while retaining coverage across all five domains.", "report_score": "Targeted practice", "new_draw_confirm": "Start a new attempt with a fresh random draw? Your current answers will be cleared.", "draw_note_full": "Held-out readiness form C: {n} unseen questions. Answers reveal only after completion.", "draw_note_quick": "Quick drill: {n} questions drawn at random, weighted across domains — a fresh set every attempt.", "summary_rotate": "This attempt was one random draw of {n} questions from the {bank}-question bank. Start a new attempt for a different set — the questions rotate every time.", "threshold_note_quick": "Pass mark set at {p}/1000. A quick drill draws a shorter random set weighted across domains and scales the score to 1000 the same way; use the full length for a realistic rehearsal.", "misses_btn": "Due reviews · {n}", "misses_label": "Review due weak spots", "misses_empty": "No reviews due", "misses_note": "Spaced review: {n} weak-spot question(s) are due now. Correct retrievals schedule the next review later.", "misses_score": "Spaced-review score", "misses_clear": "Clear my misses", "misses_clear_confirm": "Clear the record of every question you have missed? This also ends the attempt in progress.", "bank_link": "Question bank", "exam_link": "Practice exam", "browse_all": "All topics", "browse_title": "Question bank", "browse_search": "Search questions, options and explanations", "browse_domain": "Filter by domain", "browse_count": "{n} of {bank} questions", "browse_none": "No question matches this filter.", "cluster_note": "{i} of {n} variants of this scenario", "loading": "Loading questions…", "options": "Options", "close": "Close", "jump_to": "Jump to question", "topics": "Topics", "load_failed": "The question bank could not be loaded. Check your connection and reload the page."};
 const PASS_PCT = 72;          // per-domain bar coloring threshold (%)
 const PASS_SCORE = 720;  // overall cut score on the 100–1000 scale
 // Questions drawn per domain each attempt. Either a single number applied to
@@ -678,14 +678,16 @@ const REPORT_CLEARED_KEY = "ccaf-score-report-target:cleared";
 // An older payload is dropped, which resets an attempt in progress once.
 const STORE_VERSION = 3;
 // Spaced weak-spot state, namespaced under the page's own store key.
-// n = lifetime misses; the first corrective success schedules a 1-day review,
-// then 3-day and 7-day reviews. A fourth success masters the weak spot.
+// n = lifetime misses. A miss is due immediately. A first-time correct answer
+// with low confidence is also treated as uncertain knowledge and gets a 1-day
+// retrieval. Corrective retrieval then expands to 3-day and 7-day spacing.
 const MISS_KEY = STORE_KEY + ":misses";
 const MISS_VERSION = 2;
 const REVIEW_DAY = 24 * 60 * 60 * 1000;
 const REVIEW_INTERVALS = [0, REVIEW_DAY, 3 * REVIEW_DAY, 7 * REVIEW_DAY];
 const MASTERY_KEY = STORE_KEY + ":mastery";
 const MASTERY_VERSION = 1;
+const DIAGNOSTIC_KEY = STORE_KEY + ":diagnostic";
 
 let persistenceUnavailable = false;
 
@@ -948,8 +950,8 @@ function weightedSample(items, count) {
 }
 
 // Weak-spot work is scheduled retrieval, not an endless list of every past
-// mistake. A miss is due immediately. A corrective success schedules a 1-day
-// review, then 3-day and 7-day reviews. The next success marks it mastered.
+// mistake. Misses are due immediately; low-confidence correct answers are
+// scheduled for a 1-day retrieval instead of being treated as fully stable.
 function confidencePriority(value) {
   return value === "high" ? 2 : value === "medium" ? 1 : 0;
 }
@@ -959,7 +961,8 @@ function missedIds() {
   const now = Date.now();
   const ids = Object.keys(m).filter(id => {
     const item = m[id];
-    return item && item.n > 0 && !item.mastered && (Number(item.due) || 0) <= now && qById(id);
+    return item && (Number(item.n) > 0 || item.uncertain === true) &&
+      !item.mastered && (Number(item.due) || 0) <= now && qById(id);
   });
   ids.sort((a, b) => ((m[a].due || 0) - (m[b].due || 0)) ||
                      (confidencePriority(m[b].confidence) - confidencePriority(m[a].confidence)) ||
@@ -969,12 +972,17 @@ function missedIds() {
   return ids.slice(0, examSize("full", "all"));
 }
 
-// Record one graded item. Every graded answer updates task-statement mastery.
-// Weak-spot scheduling begins only after an actual miss.
+function isBaselineDiagnostic() {
+  return !FIXED_EXAM && state.mode === "exam" && state.length === "quick" && state.focus === "all";
+}
+
+// Record one graded learning item. Baseline diagnostic answers are deliberately
+// excluded: they route study but do not count toward mastery or weak-spot spacing.
 function noteResult(q, ans) {
   if (!q || state.graded[q.id]) return;
   const touched = Array.isArray(ans) ? ans.length > 0 : (ans !== undefined && ans !== null);
   if (!touched) return;
+  if (isBaselineDiagnostic()) return;
   state.graded[q.id] = true;
 
   const correct = isCorrect(q, ans);
@@ -992,6 +1000,7 @@ function noteResult(q, ans) {
       t: now,
       due: now,
       confidence,
+      uncertain: false,
       mastered: false,
     };
   } else if (cur) {
@@ -999,15 +1008,28 @@ function noteResult(q, ans) {
     const baseInterval = REVIEW_INTERVALS[streak] || 0;
     const calibratedInterval = confidence === "low" ? Math.round(baseInterval / 2) : baseInterval;
     m[q.id] = {
-      n: Number(cur.n) || 1,
+      n: Number(cur.n) || 0,
       streak,
       t: now,
       due: streak >= 4 ? 0 : now + calibratedInterval,
       confidence,
+      uncertain: Boolean(cur.uncertain),
       mastered: streak >= 4,
     };
+  } else if (confidence === "low") {
+    // Correct-but-unsure is weak evidence of retention. Schedule delayed
+    // retrieval without misclassifying it as an actual miss.
+    m[q.id] = {
+      n: 0,
+      streak: 1,
+      t: now,
+      due: now + REVIEW_DAY,
+      confidence,
+      uncertain: true,
+      mastered: false,
+    };
   } else {
-    return;   // a first-time correct answer is not a weak spot
+    return;   // first-time medium/high-confidence correct is not a weak spot
   }
   saveMisses(m);
 }
@@ -1277,6 +1299,15 @@ function shuffleOrder() {
     }
     order.push(...(state.focus !== "all" ? ids : ids.slice(0, drawCount(key))));
   });
+  // Preserve the per-domain blueprint draw, but interleave the selected items
+  // for mixed/report attempts so the learner must discriminate between domains
+  // instead of solving one topical block at a time.
+  if (state.focus === "all" || state.focus === "report") {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+  }
   return order;
 }
 function qById(id) { return QUESTIONS.find(q => q.id === id); }
@@ -2070,6 +2101,36 @@ function showSummary(skipConfirm) {
   const total = tally.total, answered = tally.answered, correct = tally.correct;
   const wrong = tally.wrong, unanswered = tally.unanswered;
   const domStat = tally.domStat, wrongByDomain = tally.wrongByDomain;
+  const taskStat = {};
+  active.forEach(q => {
+    const id = String(q.task_id || "");
+    if (!id) return;
+    const row = taskStat[id] = taskStat[id] || {
+      domain: String(q.domain), correct: 0, total: 0,
+    };
+    row.total++;
+    if (isCorrect(q, state.answers[q.id])) row.correct++;
+  });
+  Object.values(taskStat).forEach(row => {
+    row.pct = row.total ? Math.round(row.correct / row.total * 100) : 0;
+  });
+  const diagnostic = isBaselineDiagnostic();
+  if (diagnostic) {
+    writeStored("local", DIAGNOSTIC_KEY, JSON.stringify({
+      v: 1,
+      total,
+      correct,
+      domains: Object.fromEntries(Object.entries(domStat).map(([d, stat]) => [
+        d, {
+          correct: stat.correct,
+          total: stat.total,
+          pct: stat.total ? Math.round(stat.correct / stat.total * 100) : 0,
+        },
+      ])),
+      tasks: taskStat,
+      completedAt: new Date().toISOString(),
+    }));
+  }
 
   const pct = total ? Math.round(correct / total * 100) : 0;
   const score = total ? Math.round(correct / total * 1000) : 0; // scaled to 1000
@@ -2081,6 +2142,17 @@ function showSummary(skipConfirm) {
         d, { correct: s.correct, total: s.total,
              pct: s.total ? Math.round(s.correct / s.total * 100) : 0 },
       ])),
+      tasks: taskStat,
+      completedAt: new Date().toISOString(), elapsed: state.elapsed,
+    }));
+  } else if (state.mode === "exam" && state.length === "full" && state.focus === "all") {
+    writeStored("local", BASE_STORE_KEY + ":mock-result", JSON.stringify({
+      v: 1, score, pct, correct, total, passed,
+      domains: Object.fromEntries(Object.entries(domStat).map(([d, s]) => [
+        d, { correct: s.correct, total: s.total,
+             pct: s.total ? Math.round(s.correct / s.total * 100) : 0 },
+      ])),
+      tasks: taskStat,
       completedAt: new Date().toISOString(), elapsed: state.elapsed,
     }));
   }
@@ -2424,13 +2496,14 @@ function requestedStartPreset() {
     mode: mode === "exam" ? "exam" : (mode === "study" ? "study" : null),
     length: length === "quick" ? "quick" : (length === "full" ? "full" : null),
     focus: null,
+    fresh: params.get("fresh") === "1",
   };
   if (requestedFocus === "all") preset.focus = "all";
   else if (requestedFocus === "misses" && missedIds().length) preset.focus = "misses";
   else if (requestedFocus && QUESTIONS.some(q => String(q.domain) === requestedFocus)) {
     preset.focus = requestedFocus;
   }
-  return preset.mode || preset.length || preset.focus ? preset : null;
+  return preset.mode || preset.length || preset.focus || preset.fresh ? preset : null;
 }
 
 function init() {
@@ -2454,7 +2527,8 @@ function init() {
     return;
   }
   buildFocusOptions();
-  const saved = load();
+  const preset = requestedStartPreset();
+  const saved = preset && preset.fresh ? null : load();
   if (saved) {
     state.answers = saved.answers || {};
     state.reasons = saved.reasons || {};
@@ -2470,7 +2544,6 @@ function init() {
     state.elapsed = saved.elapsed || 0;
     state.current = Math.min(saved.current || 0, state.order.length - 1);
   } else {
-    const preset = requestedStartPreset();
     if (reportScores()) {
       state.focus = "report";
       state.reportSignature = reportScoreSignature();

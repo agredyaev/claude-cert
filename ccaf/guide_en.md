@@ -22,6 +22,16 @@ Use the guide as a reference and reasoning source, not as something to memorize 
 | Passing score | **720** on a 100–1000 scaled score |
 | Scenario draw | **4 of 6** published scenarios per attempt |
 
+## Current-product checkpoint before readiness
+
+The exam-scope source of truth is the **[November 2026 Foundations Exam Guide v1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf)** (unchanged content blueprint from July; registration, identification and support updated). Current Claude documentation is used to resolve implementation details, not to expand the blueprint. Review this compact checkpoint once before a held-out form; do not turn it into a separate memorization course.
+
+- **Session state:** resuming continues one persisted history; forking creates an independent session derived from existing history so the source remains unchanged. In the current Agent SDK this is exposed through session-fork APIs. In the current interactive CLI, `/branch` switches you into a conversation branch, while `/fork` sends a copy to a separate background session.
+- **Loaded instructions:** when behavior differs across machines or sessions, verify which Memory files actually loaded before rewriting `CLAUDE.md`. Current Claude Code exposes that diagnostic through `/context all`; `/memory` is primarily the browse/edit interface for memory locations.
+- **MCP environment expansion:** shared MCP configuration supports `${VAR}` and `${VAR:-default}` forms. The second form supplies an explicit fallback when the environment variable is unset.
+- **CI capability control:** a non-interactive run still has tools unless they are restricted. Use permission policy or flags such as `--disallowedTools` when a pipeline must not have a capability.
+- **Bash permission patterns:** a rule without `*` is an exact command match; `*` matches arbitrary text. `Bash(npm run migrate*)` therefore also matches `npm run migrate-cleanup`.
+- **Interrupted subagents:** if a foreground subagent ultimately ends on a rate-limit, overload, or server error after already producing text, current Claude Code returns the partial text with an explicit cut-off/failure note rather than pretending the task completed.
 ## Official blueprint
 
 | Domain | Weight |
@@ -81,7 +91,7 @@ Use the guide as a reference and reasoning source, not as something to memorize 
 
 ## Official scenario families
 
-The current Exam Guide v1.0 defines six scenarios and draws four per attempt:
+The current Exam Guide v1.1 defines six scenarios and draws four per attempt:
 
 1. Customer Support Agent
 2. Code Generation with Claude Code
@@ -322,10 +332,10 @@ For every scenario, identify these before reading the options:
 ### Key skills:
 - Restrict each subagent’s toolset to what is relevant for its role
 - Replace general tools with constrained alternatives (e.g., `fetch_url` -> `load_document`)
-- Use `tool_choice: "any"` to guarantee a tool call instead of a text answer
+- On models/configurations supporting forced tool choice, use `tool_choice: "any"` to require a tool call on a successful normal response; this does not guarantee schema adherence or successful execution.
 - Force a specific tool to ensure execution order
 
-**Right-size the toolset.** Reliability falls as tools multiply — about 4–5 well-chosen tools per agent beats 18. Scope each subagent to its role plus only a few cross-role utilities; an agent with tools outside its specialization tends to misuse them. Replace a general tool with a constrained one when the constraint is the point (`fetch_url` → `load_document` that rejects non-doc URLs). `tool_choice` then governs selection: `"auto"` lets the model answer in text or call a tool (default), `"any"` forces *some* tool call (guaranteed structured output when several schemas exist), and `{"type":"tool","name":"extract_metadata"}` forces a specific tool to lock an execution order (metadata before enrichment).
+**Right-size the toolset.** Reduce overlapping or unnecessary tools and measure selection reliability; 4–5 versus 18 is an illustrative scenario, not a universal limit. Scope each subagent to its role plus only a few cross-role utilities; an agent with tools outside its specialization tends to misuse them. Replace a general tool with a constrained one when the constraint is the point (`fetch_url` → `load_document` that rejects non-doc URLs). `tool_choice` then governs selection: `"auto"` lets the model answer in text or call a tool (default), `"any"` requires a tool call where supported (not schema conformance by itself), and `{"type":"tool","name":"extract_metadata"}` selects a named tool where supported. Enforce prerequisite completion in application state, not merely by selecting the call.
 
 ## 2.4 Integrating MCP Servers into Claude Code and Agent Workflows
 
@@ -382,14 +392,14 @@ For every scenario, identify these before reading the options:
 
 ## 3.2 Creating and Configuring Custom Slash Commands and Skills
 
-> **Exam snapshot vs current Claude Code.** The CCAR-F Exam Guide v1.0 names both custom slash commands and Skills. Current Claude Code has merged custom commands into Skills: a project Skill lives at `.claude/skills/<name>/SKILL.md` and can be invoked as `/<name>`. Existing Markdown files under `.claude/commands/` still work as a legacy command format, but current documentation recommends Skills for new reusable workflows.
+> **Exam snapshot vs current Claude Code.** The CCAR-F Exam Guide v1.1 names both custom slash commands and Skills. Current Claude Code has merged custom commands into Skills: a project Skill lives at `.claude/skills/<name>/SKILL.md` and can be invoked as `/<name>`. Existing Markdown files under `.claude/commands/` still work as a legacy command format, but current documentation recommends Skills for new reusable workflows.
 
 ### Key knowledge:
 - **Current project workflow:** `.claude/skills/<name>/SKILL.md`, committed with the repository when the team should share it
 - **Current personal workflow:** `~/.claude/skills/<name>/SKILL.md`
 - **Legacy/exam-snapshot format:** `.claude/commands/<name>.md` still creates the same slash-invoked command, but lacks the richer supporting-file structure of a Skill
 - Skill frontmatter can control invocation, tool access, argument hints, and isolated subagent execution
-- `context: fork` isolates verbose work from the main session; `allowed-tools` constrains the capability surface
+- `context: fork` isolates verbose work from the main session; `allowed-tools` pre-approves listed tools; use explicit deny rules or `disallowed-tools` for restrictions
 
 ### Key skills:
 - Prefer a project Skill for a new reusable team workflow; recognize `.claude/commands/` when the exam or an existing repository uses the older format
@@ -472,7 +482,7 @@ Feed the grader the task, the generated output, and explicit **solution criteria
 - Document testing standards and available fixtures in CLAUDE.md to improve test generation quality
 - Include existing test files in context when generating new tests to avoid duplication and keep style consistent
 
-**Non-interactive execution.** `-p`/`--print` runs Claude Code one-shot (stdin in, stdout out) and is the only correct way to run it in a pipeline — it never waits for interactive input. Pair `--output-format json` with `--json-schema` so the structured result lands in a known field you can `jq` and pipe onward; for multi-step jobs, capture the session id from the JSON output and `--resume` it later. `--bare` skips auto-discovery of hooks, skills, plugins, MCP servers, and CLAUDE.md — you get Claude plus only the tools you explicitly allow, which makes CI runs reproducible.
+**Non-interactive execution.** `-p`/`--print` runs Claude Code one-shot (stdin in, stdout out) and is the only correct way to run it in a pipeline — it never waits for interactive input. Pair `--output-format json` with `--json-schema` so the structured result lands in a known field you can `jq` and pipe onward; for multi-step jobs, capture the session id from the JSON output and `--resume` it later. `--bare` skips auto-discovery of hooks, skills, plugins, MCP servers, and CLAUDE.md — built-in tools can still be available. Explicitly restrict capabilities and verify permissions; bare mode alone is not a security boundary.
 
 **Permission modes for unattended runs.** `auto` lets Claude run without prompts while a separate classifier reviews each action for *danger* (deploys, force-pushes, piping downloads to a shell, sending data to external endpoints) — but it does **not** judge correctness, so broken-but-safe code passes. Pair `auto` with a `Stop` hook that runs your tests so correctness is gated too. `don’t ask` auto-denies anything not pre-approved and is right for CI; `bypass permissions` skips all checks and belongs only inside an isolated container or VM.
 
@@ -500,14 +510,14 @@ Feed the grader the task, the generated output, and explicit **solution criteria
 
 **First line, specificity, structure.** The first line carries the most weight: lead with an action verb and the task (“write three paragraphs explaining how solar panels work”), not a hedge (“can you help me with something about solar panels?”). Then be specific in one of two ways — list **attributes** the output should have (length, structure, required elements) for almost any prompt, or list **steps** for a complex problem where you want to force Claude to consider viewpoints it otherwise would not. Wrap large or interpolated content in **XML tags** (`<sales_records>…</sales_records>`, `<doc>…</doc> <instructions>…</instructions>`) so Claude can tell where one block ends and another begins — this matters most when you paste in many pages.
 
-**Temperature.** Temperature (0–1) shapes the sampling distribution: low (≈0.0–0.3) makes output deterministic and is right for **factual Q&A, coding, and data extraction**; high (≈0.8–1.0) widens the token distribution and is right for **brainstorming, creative writing, and marketing**. Raising temperature only *raises the chance* of variety — it does not guarantee it.
+**Sampling settings (legacy only).** Lower temperature on older supported models reduces variability but never guarantees determinism. API version 2026-10-21 removes temperature, top_p and top_k. Use clear criteria, examples, structured outputs and measured evaluations instead. See https://platform.claude.com/docs/en/api/migration-2026-10-21.
 
 **Role via system prompt.** A system prompt sets role and tone (“you are a patient math tutor; give hints, not the answer”) and applies to every turn; without it, Claude defaults to a helpful-but-generic style.
 
 ## 4.2 Using Few-shot Prompting to Improve Output Consistency
 
 ### Key knowledge:
-- Few-shot examples are the most effective method for producing consistently formatted, actionable output
+- Few-shot examples teach desired behavior and ambiguous cases; use Structured Outputs when exact schema conformance is required
 - Few-shot can demonstrate handling of ambiguous cases (tool selection, gaps in test coverage)
 - Few-shot helps the model generalize to new patterns rather than just repeating defaults
 - Few-shot can reduce hallucinations in extraction tasks
@@ -523,23 +533,21 @@ Feed the grader the task, the generated output, and explicit **solution criteria
 ## 4.3 Enforcing Structured Output with `tool_use` and JSON Schemas
 
 ### Key knowledge:
-- `tool_use` with JSON Schemas is the most reliable way to guarantee schema-conformant output and eliminate JSON syntax errors
+- Tool definitions describe input schemas; strict tool use (`strict: true`) enforces schema-valid tool inputs on successful calls. JSON outputs (`output_config.format`) enforce the response schema. Neither guarantees factual correctness.
 - With `tool_choice: "auto"` the model can return text; with `"any"` it must call a tool; forced selection chooses a specific tool
 - Strict JSON Schemas eliminate syntax errors but do not prevent semantic errors (totals don’t add up; values in wrong fields)
 - Schema design: required vs optional fields; enums with “other” plus a detail string for extensibility
 
 ### Key skills:
 - Define extraction tools with JSON Schemas and parse data from `tool_use` results
-- Use `tool_choice: "any"` to guarantee structured output when multiple schemas exist
-- Force a specific tool call: `tool_choice: {"type": "tool", "name": "extract_metadata"}`
+- Where supported, use `tool_choice: "any"` to require a tool call and `strict: true` separately to enforce valid tool arguments
+- Where supported, select a specific tool with `tool_choice: {"type": "tool", "name": "extract_metadata"}`; otherwise orchestrate prerequisites explicitly
 - Make fields optional/nullable when the source may not contain information to avoid fabricating values
 - Use enum values like `"unclear"` and `"other"` plus detail fields for extensible categorization
 
-**`tool_use` + schema is the guide’s recommended path** for structured output: it guarantees syntactically valid JSON and the required shape, and a forced `tool_choice` can guarantee a specific extraction tool runs first. Remember the mechanics: a tool turn returns **multi-block** content (text + `tool_use`), you reply with `tool_result` blocks in a *user* message keyed by `tool_use_id`, and you resend the schemas on the follow-up. Mark fields nullable (`"type": ["string","null"]`) and add `"other"`/`"unclear"` enums so the model returns `null` or “unclear” instead of fabricating — required fields with missing data are what drive hallucination.
+**`tool_use` + schema is the guide’s recommended path** for structured output: strict tool use enforces the argument schema, while supported forced tool choice selects a call. Neither guarantees the application executes the tool successfully; enforce dependent steps after validated results. Remember the mechanics: a tool turn returns **multi-block** content (text + `tool_use`), you reply with `tool_result` blocks in a *user* message keyed by `tool_use_id`, and you resend the schemas on the follow-up. Mark fields nullable (`"type": ["string","null"]`) and add `"other"`/`"unclear"` enums so the model returns `null` or “unclear” instead of fabricating — required non-null fields can pressure the model to invent data; nullable fields allow honest missing values but still require source-grounded checks.
 
-**The course’s API-level alternative (note the conflict).** The prep course also teaches getting raw structured data without a tool: **prefill** an assistant message with the opening delimiter (`` ```json ``) and set the matching closing fence as a **stop sequence**, so Claude emits only the JSON between them. This is the same idea behind “prefill + stop sequences for clean JSON.” The exam guide treats `tool_use` + schema as the *most reliable* method; treat prefill + stop as a lighter alternative for raw-content extraction, not a replacement.
-
-**Assistant prefill to steer, not just to format.** Prefilling `"Coffee is better because"` makes Claude *continue from the end of that string* (you must stitch the prefill and the response together) — useful to force a stance or a format, never to give a complete first sentence.
+ **Legacy prefill vs current API.** Earlier courses describe assistant prefill and stop sequences as formatting aids, not schema guarantees. Assistant prefill is unsupported on current models; use JSON outputs for schema-conformant responses or strict tool use for tool arguments. Check model and API version compatibility. See https://platform.claude.com/docs/en/build-with-claude/structured-outputs and https://platform.claude.com/docs/en/api/errors.
 
 **“Batch tool” ≠ Message Batches API.** A **batch tool** is an application-level tool that groups several operations behind one interface. The **Message Batches API** is an asynchronous API path for processing many independent Messages requests. Do not use one concept as a substitute for the other.
 

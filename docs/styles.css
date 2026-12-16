@@ -1553,6 +1553,38 @@ h1, h2, h3 { text-wrap: balance; }
 .objective-row.is-mastered .objective-status { color: var(--good); }
 .objective-row.is-mastered .objective-text { color: var(--muted); }
 
+.objective-reasoning {
+  grid-column: 2 / -1;
+  margin: 1px 0 3px;
+}
+.objective-reasoning summary {
+  cursor: pointer;
+  color: var(--subtle);
+  font: 600 .68rem/1.4 "JetBrains Mono", ui-monospace, monospace;
+}
+.objective-reasoning[open] summary { color: var(--accent); }
+.objective-reasoning-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 10px 0 2px;
+}
+.objective-reasoning-grid ul {
+  margin: 5px 0 0;
+  padding-left: 17px;
+}
+.objective-reasoning-grid li {
+  margin: 0 0 9px;
+  font-size: .75rem;
+  line-height: 1.45;
+}
+.objective-reasoning-grid li a { color: var(--accent); }
+.objective-reasoning-grid li span {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
 .material-list {
   display: grid;
   border-top: 1px solid var(--border);
@@ -1700,6 +1732,13 @@ h1, h2, h3 { text-wrap: balance; }
   .objective-status {
     grid-column: 2;
     justify-self: start;
+  }
+  .objective-reasoning {
+    grid-column: 2 / -1;
+  }
+  .objective-reasoning-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
   .material-list a {
     grid-template-columns: 1fr;

@@ -533,7 +533,50 @@ async function buildProfessionalCapstone() {
   }
 }
 
-function professionalDashboard(blueprint, lang = 'en') {
+function taskReasoningById(ontology, trackCode) {
+  const out = {};
+  const track = ontology?.tracks?.[trackCode];
+  Object.values(track?.domains || {}).forEach(domain => {
+    (domain.tasks || []).forEach(task => { out[String(task.id)] = task; });
+  });
+  return out;
+}
+
+function objectiveReasoningDetails(task, decisionMap, lang = 'en') {
+  if (!task?.reasoning) return '';
+  const ru = lang === 'ru';
+  const rules = task.reasoning.primary_decision_rules || task.reasoning.decision_rules || [];
+  const traps = task.reasoning.primary_trap_families || task.reasoning.trap_families || [];
+  const ruleRows = rules.map(rule => `
+    <li>
+      <a href="${decisionMap}#${rule.id.toLowerCase()}"><strong>${rule.id} · ${rule.name}</strong></a>
+      <span><b>Decision hinge:</b> ${rule.decision_hinge}</span>
+      <span><b>Failure mode:</b> ${rule.failure_mode}</span>
+    </li>`).join('');
+  const trapRows = traps.map(trap => `
+    <li>
+      <a href="${decisionMap}#${trap.id.toLowerCase()}"><strong>${trap.id} · ${trap.name}</strong></a>
+      <span>${trap.tell}</span>
+    </li>`).join('');
+  const ruleIds = rules.map(rule => rule.id).join(' / ');
+  const trapIds = traps.map(trap => trap.id).join(' / ');
+  return `
+    <details class="objective-reasoning" data-reasoning-task="${task.id}">
+      <summary>Primary Decision Map · ${ruleIds}${trapIds ? ` · ${trapIds}` : ''}</summary>
+      <div class="objective-reasoning-grid">
+        <div>
+          <span class="training-panel-label">${ru ? 'Правила и hinges' : 'Rules and hinges'}</span>
+          <ul>${ruleRows}</ul>
+        </div>
+        <div>
+          <span class="training-panel-label">${ru ? 'Ловушки' : 'Traps'}</span>
+          <ul>${trapRows}</ul>
+        </div>
+      </div>
+    </details>`;
+}
+
+function professionalDashboard(blueprint, ontology, lang = 'en') {
   const ru = lang === 'ru';
   const practice = ru ? 'practical/professional-ru.html' : 'practical/professional-en.html';
   const bank = ru ? 'practical/bank-professional-ru.html' : 'practical/bank-professional-en.html';
@@ -544,15 +587,19 @@ function professionalDashboard(blueprint, lang = 'en') {
   const readinessB = ru ? 'practical/readiness-b-professional-ru.html' : 'practical/readiness-b-professional-en.html';
   const preflight = 'preflight/architect-professional.html';
   const domains = Object.entries(blueprint.domains);
+  const reasoningTasks = taskReasoningById(ontology, 'CCAR-P');
 
   const objectiveMap = domains.map(([id, domain]) => {
     const rows = domain.objectives.map((objective, index) => {
+      const taskId = `${id}.${index + 1}`;
       const key = `${id}|${objective}`;
+      const reasoning = objectiveReasoningDetails(reasoningTasks[taskId], decisionMap, lang);
       return `
-        <li class="objective-row" data-prof-objective-key="${key}">
-          <span class="objective-id">${id}.${index + 1}</span>
+        <li class="objective-row" id="task-professional-${taskId.replace('.', '-')}" data-task-id="${taskId}" data-prof-objective-key="${key}">
+          <span class="objective-id">${taskId}</span>
           <span class="objective-text">${objective}</span>
           <span class="objective-status" aria-live="polite">${ru ? 'не начато' : 'not started'}</span>
+          ${reasoning}
         </li>`;
     }).join('');
     return `
@@ -663,7 +710,7 @@ function professionalDashboard(blueprint, lang = 'en') {
   </main>`;
 }
 
-function trainingDashboard(blueprint, lang = 'en') {
+function trainingDashboard(blueprint, ontology, lang = 'en') {
   const ru = lang === 'ru';
   const practice = ru ? 'practical/ru.html' : 'practical/en.html';
   const bank = ru ? 'practical/bank-ru.html' : 'practical/bank-en.html';
@@ -677,15 +724,19 @@ function trainingDashboard(blueprint, lang = 'en') {
   const professionalGuide = ru ? 'guides/professional-ru.html' : 'guides/professional-en.html';
   const professionalPractice = ru ? 'practical/professional-ru.html' : 'practical/professional-en.html';
   const domains = Object.entries(blueprint.domains);
+  const reasoningTasks = taskReasoningById(ontology, 'CCAR-F');
 
   const objectiveMap = domains.map(([id, domain]) => {
     const rows = domain.objectives.map((objective, index) => {
+      const taskId = `${id}.${index + 1}`;
       const key = `${id}|${objective}`;
+      const reasoning = objectiveReasoningDetails(reasoningTasks[taskId], decisionMap, lang);
       return `
-        <li class="objective-row" data-objective-key="${key}">
-          <span class="objective-id">${id}.${index + 1}</span>
+        <li class="objective-row" id="task-foundation-${taskId.replace('.', '-')}" data-task-id="${taskId}" data-objective-key="${key}">
+          <span class="objective-id">${taskId}</span>
           <span class="objective-text">${objective}</span>
           <span class="objective-status" aria-live="polite">${ru ? 'не начато' : 'not started'}</span>
+          ${reasoning}
         </li>`;
     }).join('');
     return `
@@ -775,6 +826,7 @@ function trainingDashboard(blueprint, lang = 'en') {
       </div>
       <div class="material-list">
         <a href="${guide}"><strong>${ru ? 'Foundation guide' : 'Foundation guide'}</strong><span>${ru ? 'Теория, decision rules, worked examples, domain notes.' : 'Theory, decision rules, worked examples, domain notes.'}</span></a>
+        <a href="practical/scenario-en.html"><strong>${ru ? 'Сценарный экзамен (EN)' : 'Timed scenario exam'}</strong><span>${ru ? '4 из 6 кейсов · 60 связанных вопросов · 120 минут.' : '4 of 6 cases · 60 linked questions · 120 minutes.'}</span></a>
         <a href="${casesHref}"><strong>Scenario cases</strong><span>${ru ? '6 official scenario families · письменное reasoning + rubric.' : '6 official scenario families · written reasoning + rubric.'}</span></a>
         <a href="${labsHref}"><strong>Hands-on labs</strong><span>${ru ? '4 практических задания с acceptance criteria.' : 'Four practical builds with acceptance criteria.'}</span></a>
         <a href="${decisionMap}"><strong>Decision Map</strong><span>${ru ? '18 decision rules + 15 trap families для архитектурного reasoning.' : '18 decision rules + 15 trap families for architecture reasoning.'}</span></a>
@@ -1716,6 +1768,16 @@ async function collectBankHrefs() {
   bankHrefs = map;
 }
 
+async function buildFoundationScenarioExam() {
+  const out = path.join(DOCS, 'practical');
+  await ensureDir(out);
+  const template = await fs.readFile(path.join(ROOT, 'scripts', 'scenario-exam.html'), 'utf8');
+  const data = JSON.parse(await fs.readFile(path.join(ROOT, 'ccaf', 'data', 'scenario_exam.json'), 'utf8'));
+  const payload = JSON.stringify(data).replaceAll('<', '\\u003c');
+  await fs.writeFile(path.join(out, 'scenario-en.html'), template.replace('__SCENARIO_DATA__', () => payload));
+  await fs.copyFile(path.join(ROOT, 'scripts', 'scenario-exam.mjs'), path.join(out, 'scenario-exam.mjs'));
+}
+
 async function copyPracticalTests() {
   const out = path.join(DOCS, 'practical');
   await ensureDir(out);
@@ -1842,29 +1904,30 @@ async function removeRetiredPublicLocales() {
 async function writeIndex() {
   const blueprint = JSON.parse(await fs.readFile(path.join(ROOT, 'ccaf', 'data', 'blueprint.json'), 'utf8'));
   const professionalBlueprint = JSON.parse(await fs.readFile(path.join(ROOT, 'ccap', 'data', 'objectives.json'), 'utf8'));
+  const ontology = JSON.parse(await fs.readFile(path.join(ROOT, 'validation', 'architect', 'knowledge_ontology.json'), 'utf8'));
   await fs.writeFile(path.join(DOCS, 'index.html'), pageShell({
     title: 'CCAR-F · Training',
     lang: 'en',
     baseHref: SITE_BASE_HREF,
-    body: `${header('en', 'ru.html')}${trainingDashboard(blueprint, 'en')}`,
+    body: `${header('en', 'ru.html')}${trainingDashboard(blueprint, ontology, 'en')}`,
   }));
   await fs.writeFile(path.join(DOCS, 'ru.html'), pageShell({
     title: 'CCAR-F · Training · RU',
     lang: 'ru',
     baseHref: SITE_BASE_HREF,
-    body: `${header('ru', 'index.html')}${trainingDashboard(blueprint, 'ru')}`,
+    body: `${header('ru', 'index.html')}${trainingDashboard(blueprint, ontology, 'ru')}`,
   }));
   await fs.writeFile(path.join(DOCS, 'professional.html'), pageShell({
     title: 'CCAR-P · Training',
     lang: 'en',
     baseHref: SITE_BASE_HREF,
-    body: `${header('en', 'professional-ru.html')}${professionalDashboard(professionalBlueprint, 'en')}`,
+    body: `${header('en', 'professional-ru.html')}${professionalDashboard(professionalBlueprint, ontology, 'en')}`,
   }));
   await fs.writeFile(path.join(DOCS, 'professional-ru.html'), pageShell({
     title: 'CCAR-P · Training · RU',
     lang: 'ru',
     baseHref: SITE_BASE_HREF,
-    body: `${header('ru', 'professional.html')}${professionalDashboard(professionalBlueprint, 'ru')}`,
+    body: `${header('ru', 'professional.html')}${professionalDashboard(professionalBlueprint, ontology, 'ru')}`,
   }));
   await fs.writeFile(path.join(DOCS, '.nojekyll'), '');
 }
@@ -1879,6 +1942,7 @@ async function main() {
   await writeIndex();
   await buildGuides();
   await buildFoundationCases();
+  await buildFoundationScenarioExam();
   await buildFoundationLabs();
   await buildDecisionMap();
   await buildProfessionalCapstone();

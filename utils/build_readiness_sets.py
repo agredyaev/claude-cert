@@ -136,6 +136,36 @@ def choose(
     }
 
 
+def preserve_form(
+    seed: str, existing: dict, available: list[dict], targets: dict[str, int],
+) -> dict:
+    """Keep the published assessment membership; recompute descriptive metadata only."""
+    pool = {q["id"]: q for q in available}
+    ids = existing.get("ids", [])
+    if len(ids) != len(set(ids)) or any(qid not in pool for qid in ids):
+        raise SystemExit(f"{seed}: existing form contains duplicate, missing, or previously reserved IDs")
+    selected = [pool[qid] for qid in ids]
+    domains = Counter(str(q["domain"]) for q in selected)
+    objectives = Counter(str(q["task_id"]) for q in selected)
+    expected_objectives = {str(q["task_id"]) for q in available}
+    if dict(domains) != targets or set(objectives) != expected_objectives:
+        raise SystemExit(f"{seed}: existing form no longer matches the blueprint; curate a new version explicitly")
+    mr_count = sum(isinstance(q.get("correct"), list) for q in selected)
+    if not 0 < mr_count < len(selected):
+        raise SystemExit(f"{seed}: existing form must exercise both response formats")
+    return {
+        "version": existing.get("version", 1),
+        "seed": seed,
+        "policy": "held-out; excluded from ordinary study, drills, and bank browsing",
+        "selection": "pinned assessment membership; existing IDs preserved across builds",
+        "items": len(selected),
+        "multiple_response": mr_count,
+        "per_domain": dict(sorted(domains.items())),
+        "per_objective": dict(sorted(objectives.items())),
+        "ids": ids,
+    }
+
+
 def main():
     foundation = load("ccaf/data/imported_en.json") + load("ccaf/data/multi_en.json")
     professional = load("ccap/data/questions.json")
@@ -160,16 +190,22 @@ def main():
         forms = {}
         union = []
         form_names = ("a", "b", "c") if track == "CCAR-F" else ("a", "b")
+        existing = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+        if existing is not None and (existing.get("track") != track or set(existing.get("forms", {})) != set(form_names)):
+            raise SystemExit(f"{track}: invalid existing readiness manifest; curate a new version explicitly")
         for form in form_names:
             reserve = 0
             if track == "CCAR-P":
                 reserve = 6 if form == "a" else 5
-            data = choose(
-                f"{track}:{form}",
-                available,
-                targets,
-                reserve_min_per_objective=reserve,
-            )
+            if existing is not None:
+                data = preserve_form(f"{track}:{form}", existing["forms"][form], available, targets)
+            else:
+                data = choose(
+                    f"{track}:{form}",
+                    available,
+                    targets,
+                    reserve_min_per_objective=reserve,
+                )
             forms[form] = data
             used = set(data["ids"])
             union.extend(data["ids"])
@@ -192,7 +228,8 @@ def main():
                 if track == "CCAR-F"
                 else "two non-overlapping held-out forms; excluded from ordinary study, drills, and bank browsing"
             ),
-            "selection": "deterministic SHA-256 by item id; one item per official objective before fill",
+            "selection": "pinned assessment membership; existing IDs preserved across builds" if existing is not None
+            else "deterministic SHA-256 by item id; one item per official objective before fill",
             "forms": forms,
             "ids": union,
             "training_items_remaining": len(training),

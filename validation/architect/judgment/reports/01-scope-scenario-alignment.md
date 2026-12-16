@@ -12,10 +12,10 @@ Official objective coverage plus Foundation scenario families and Professional e
 
 ~~~json
 {
-  "foundation_training_items": 301,
+  "foundation_training_items": 305,
   "foundation_objectives": 30,
   "foundation_scenario_families": 6,
-  "professional_training_items": 295,
+  "professional_training_items": 299,
   "professional_objectives": 38,
   "professional_capstone_artifacts": 9,
   "professional_stress_tests": 5

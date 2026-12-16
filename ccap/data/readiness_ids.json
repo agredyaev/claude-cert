@@ -2,13 +2,13 @@
   "version": 2,
   "track": "CCAR-P",
   "policy": "two non-overlapping held-out forms; excluded from ordinary study, drills, and bank browsing",
-  "selection": "deterministic SHA-256 by item id; one item per official objective before fill",
+  "selection": "pinned assessment membership; existing IDs preserved across builds",
   "forms": {
     "a": {
       "version": 1,
       "seed": "CCAR-P:a",
       "policy": "held-out; excluded from ordinary study, drills, and bank browsing",
-      "selection": "deterministic SHA-256 by item id; one item per official objective before fill",
+      "selection": "pinned assessment membership; existing IDs preserved across builds",
       "items": 63,
       "multiple_response": 14,
       "per_domain": {
@@ -130,7 +130,7 @@
       "version": 1,
       "seed": "CCAR-P:b",
       "policy": "held-out; excluded from ordinary study, drills, and bank browsing",
-      "selection": "deterministic SHA-256 by item id; one item per official objective before fill",
+      "selection": "pinned assessment membership; existing IDs preserved across builds",
       "items": 63,
       "multiple_response": 17,
       "per_domain": {
@@ -377,7 +377,7 @@
     "p7-023",
     "p7-008"
   ],
-  "training_items_remaining": 295,
+  "training_items_remaining": 299,
   "training_multiple_response": 71,
-  "training_min_per_objective": 5
+  "training_min_per_objective": 6
 }

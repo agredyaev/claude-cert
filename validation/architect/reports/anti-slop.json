@@ -4,61 +4,125 @@
     "Foundation": {
       "findings": [],
       "warnings": [],
-      "review_queue": [],
+      "review_queue": [
+        {
+          "id": "f2-055",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        },
+        {
+          "id": "f3-022",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        },
+        {
+          "id": "f3-064",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        },
+        {
+          "id": "f4-093",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        },
+        {
+          "id": "f5-079",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        }
+      ],
       "metrics": {
-        "questions": 481,
-        "single_choice_questions": 471,
+        "questions": 485,
+        "single_choice_questions": 459,
         "repeated_option_openings": [],
         "repeated_rationale_openings": [],
         "repeated_leadins": [],
         "exact_duplicate_stem_groups": [],
         "lexical_giveaway_items": 0,
-        "absolute_word_wrong": 356,
-        "absolute_word_correct": 87,
-        "absolute_word_wrong_rate": 0.2474,
-        "absolute_word_correct_rate": 0.1758,
-        "correct_wrong_mean_length_ratio": 0.995,
-        "correct_is_longest_rate": 0.3992,
-        "correct_is_shortest_rate": 0.3142,
-        "strong_correct_length_outliers": [],
+        "absolute_word_wrong": 264,
+        "absolute_word_correct": 78,
+        "absolute_word_wrong_rate": 0.1819,
+        "absolute_word_correct_rate": 0.1515,
+        "correct_wrong_mean_length_ratio": 1.006,
+        "correct_is_longest_rate": 0.3725,
+        "correct_is_shortest_rate": 0.3312,
+        "strong_correct_length_outliers": [
+          "f2-055",
+          "f3-022",
+          "f3-064",
+          "f4-093",
+          "f5-079"
+        ],
         "answer_position_counts": {
-          "D": 117,
-          "B": 122,
-          "A": 130,
-          "C": 102
+          "D": 109,
+          "A": 131,
+          "B": 116,
+          "C": 103
         },
         "meta_option_items": [],
-        "review_queue_size": 0
+        "review_queue_size": 5
       }
     },
     "Professional": {
       "findings": [],
       "warnings": [],
-      "review_queue": [],
+      "review_queue": [
+        {
+          "id": "p2-047",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        },
+        {
+          "id": "p5-013",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        },
+        {
+          "id": "p6-040",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        },
+        {
+          "id": "p7-023",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        },
+        {
+          "id": "p7-028",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        }
+      ],
       "metrics": {
-        "questions": 421,
-        "single_choice_questions": 319,
+        "questions": 425,
+        "single_choice_questions": 323,
         "repeated_option_openings": [],
         "repeated_rationale_openings": [],
         "repeated_leadins": [],
         "exact_duplicate_stem_groups": [],
         "lexical_giveaway_items": 0,
-        "absolute_word_wrong": 255,
-        "absolute_word_correct": 81,
-        "absolute_word_wrong_rate": 0.2048,
-        "absolute_word_correct_rate": 0.1326,
-        "correct_wrong_mean_length_ratio": 0.948,
-        "correct_is_longest_rate": 0.3887,
-        "correct_is_shortest_rate": 0.3197,
-        "strong_correct_length_outliers": [],
+        "absolute_word_wrong": 200,
+        "absolute_word_correct": 75,
+        "absolute_word_wrong_rate": 0.1591,
+        "absolute_word_correct_rate": 0.122,
+        "correct_wrong_mean_length_ratio": 0.984,
+        "correct_is_longest_rate": 0.3158,
+        "correct_is_shortest_rate": 0.3344,
+        "strong_correct_length_outliers": [
+          "p2-047",
+          "p5-013",
+          "p6-040",
+          "p7-023",
+          "p7-028"
+        ],
         "answer_position_counts": {
-          "B": 82,
+          "B": 88,
           "A": 82,
-          "D": 78,
-          "C": 77
+          "D": 77,
+          "C": 76
         },
         "meta_option_items": [],
-        "review_queue_size": 0
+        "review_queue_size": 5
       }
     }
   }

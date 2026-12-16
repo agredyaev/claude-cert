@@ -1,9 +1,9 @@
 {
   "foundation": {
-    "source": "ccaf/sources/architect-foundations-exam-guide.pdf",
-    "source_sha256": "9bac07c3e6671e55f6cd0232205340a370e8a13a97e8247237dcb71312bccfc2",
-    "version": "1.0",
-    "effective": "2026-07",
+    "source": "ccaf/sources/architect-foundations-exam-guide-v1.1.pdf",
+    "source_sha256": "d4b17b38f6e82efb6ffca39c7ae51eec47a3ab8efb3288d1a7c2b4c444323e01",
+    "version": "1.1",
+    "effective": "2026-11",
     "code": "CCAR-F",
     "items": 60,
     "minutes": 120,

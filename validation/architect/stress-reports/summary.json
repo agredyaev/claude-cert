@@ -1,0 +1,48 @@
+{
+  "validators": 10,
+  "pass": 9,
+  "warn": 0,
+  "fail": 1,
+  "results": [
+    {
+      "validator": "21-strategy-prior-key-attack",
+      "status": "FAIL"
+    },
+    {
+      "validator": "22-mr-combination-attack",
+      "status": "PASS"
+    },
+    {
+      "validator": "23-objective-key-strategy-concentration",
+      "status": "PASS"
+    },
+    {
+      "validator": "24-objective-operator-diversity",
+      "status": "PASS"
+    },
+    {
+      "validator": "25-boundary-contrast-coverage",
+      "status": "PASS"
+    },
+    {
+      "validator": "26-cross-key-contradiction",
+      "status": "PASS"
+    },
+    {
+      "validator": "27-explanation-option-alignment",
+      "status": "PASS"
+    },
+    {
+      "validator": "28-cross-form-objective-calibration",
+      "status": "PASS"
+    },
+    {
+      "validator": "29-ontology-literal-match-shortcut",
+      "status": "PASS"
+    },
+    {
+      "validator": "30-strategy-reversal-coverage",
+      "status": "PASS"
+    }
+  ]
+}

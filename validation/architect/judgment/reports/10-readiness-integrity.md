@@ -17,13 +17,13 @@ Checks held-out isolation, repeatability, and resistance to readiness-by-familia
     "b",
     "c"
   ],
-  "foundation_training_items": 301,
+  "foundation_training_items": 305,
   "foundation_heldout_union": 180,
   "professional_forms": [
     "a",
     "b"
   ],
-  "professional_training_items": 295,
+  "professional_training_items": 299,
   "professional_heldout_union": 126
 }
 ~~~

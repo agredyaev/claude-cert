@@ -1,0 +1,16 @@
+{
+  "validator": "57-feedback-parroting",
+  "status": "PASS",
+  "summary": "Rejects short distractor feedback that merely restates the wrong option.",
+  "findings": [],
+  "metrics": {
+    "foundation": {
+      "parroting": [],
+      "definition": "wrong explanation <28 words and option/explanation cosine >=0.82"
+    },
+    "professional": {
+      "parroting": [],
+      "definition": "wrong explanation <28 words and option/explanation cosine >=0.82"
+    }
+  }
+}

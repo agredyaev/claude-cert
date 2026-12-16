@@ -260,15 +260,39 @@
     // EN and RU are interface variants over the same English exam content,
     // so progress and weak spots intentionally share one persistence namespace.
     const attempt = readJson('ccaf-exam-en');
+    const diagnostic = readJson('ccaf-exam-en:diagnostic');
+    const mockResult = readJson('ccaf-exam-en:mock-result');
+    const diagnosticWeakTargets = record => {
+      if (!record || record.v !== 1 || !record.tasks) return [];
+      return Object.entries(record.tasks)
+        .filter(([, row]) => row && Number(row.total) > 0 && Number(row.pct || 0) < 100)
+        .map(([taskId, row]) => ({
+          domain: String(row.domain || taskId.split('.')[0]),
+          taskId,
+          correct: Number(row.correct || 0),
+          total: Number(row.total || 0),
+          pct: Number(row.pct || 0),
+        }))
+        .sort((a, b) => a.pct - b.pct || b.total - a.total ||
+          a.taskId.localeCompare(b.taskId, undefined, { numeric: true }));
+    };
     const missRecord = readJson('ccaf-exam-en:misses');
     const missItems = missRecord && (missRecord.v === 1 || missRecord.v === 2) &&
       missRecord.items && typeof missRecord.items === 'object' ? missRecord.items : {};
     const now = Date.now();
-    const missCount = Object.values(missItems).filter(item => {
-      if (!item || Number(item.n) <= 0) return false;
-      if (missRecord && missRecord.v === 1) return true;
-      return !item.mastered && (Number(item.due) || 0) <= now;
+    const weakItems = Object.values(missItems).filter(item =>
+      item && (Number(item.n) > 0 || item.uncertain === true) && !item.mastered
+    );
+    const missCount = weakItems.filter(item => {
+      if (missRecord && missRecord.v === 1) return Number(item.n) > 0;
+      return (Number(item.due) || 0) <= now;
     }).length;
+    // A weak/uncertain answer needs one genuinely delayed successful retrieval
+    // (streak >= 2) before it can support a readiness claim. Later 3/7-day
+    // maintenance remains useful but does not hold the learner back from the exam.
+    const retentionPendingCount = weakItems.filter(item =>
+      (Number(item.streak) || 0) < 2
+    ).length;
 
     const misses = document.getElementById('training-misses');
     if (misses) misses.textContent = String(missCount);
@@ -292,6 +316,32 @@
       masteryState.items && typeof masteryState.items === 'object' ? masteryState.items : {};
     const masteredItems = Object.values(masteryItems).filter(item => item && item.mastered);
     const masteredCount = masteredItems.length;
+    const mockPassed = Boolean(mockResult && mockResult.passed);
+    const mockFailedAt = mockResult && !mockResult.passed && mockResult.completedAt
+      ? Date.parse(mockResult.completedAt) : 0;
+    const mockWeakTask = mockResult && mockResult.tasks
+      ? (Object.entries(mockResult.tasks)
+          .sort((a, b) => Number(a[1].pct || 0) - Number(b[1].pct || 0) ||
+            Number(b[1].total || 0) - Number(a[1].total || 0))[0] || null)
+      : null;
+    const mockWeakTaskId = mockWeakTask ? mockWeakTask[0] : null;
+    const mockWeakTaskRow = mockWeakTaskId
+      ? document.querySelector(`[data-task-id="${mockWeakTaskId}"]`) : null;
+    const mockWeakObjectiveKey = mockWeakTaskRow
+      ? (mockWeakTaskRow.dataset.objectiveKey || mockWeakTaskRow.dataset.profObjectiveKey) : null;
+    const mockWeakDomain = mockWeakTask
+      ? String(mockWeakTask[1].domain)
+      : (mockResult && mockResult.domains
+          ? (Object.entries(mockResult.domains)
+              .sort((a, b) => Number(a[1].pct || 0) - Number(b[1].pct || 0))[0] || [null])[0]
+          : null);
+    const mockTaskItem = mockWeakObjectiveKey ? masteryItems[mockWeakObjectiveKey] : null;
+    const mockRemediated = mockFailedAt > 0 && (
+      mockTaskItem
+        ? Boolean(mockTaskItem.mastered && Number(mockTaskItem.t || 0) > mockFailedAt)
+        : Boolean(mockWeakDomain && Object.values(masteryItems)
+            .some(item => item && item.mastered && String(item.domain) === String(mockWeakDomain) && Number(item.t || 0) > mockFailedAt))
+    );
     const masteredEl = document.getElementById('training-mastered');
     if (masteredEl) masteredEl.textContent = `${masteredCount} / 30`;
 
@@ -401,29 +451,63 @@
         primary.textContent = action;
       }
     };
+    const taskRowForDomain = (domain, unmasteredOnly = true) => {
+      const rows = [...document.querySelectorAll(`[data-task-id^="${domain}."]`)];
+      if (!unmasteredOnly) return rows[0] || null;
+      return rows.find(row => !row.classList.contains('is-mastered')) || rows[0] || null;
+    };
+    const diagnosticPendingTarget = diagnosticWeakTargets(diagnostic).find(target => {
+      const row = document.getElementById(`task-foundation-${target.taskId.replace('.', '-')}`);
+      return row && !row.classList.contains('is-mastered');
+    }) || null;
 
+    const domainWeights = [27, 18, 20, 20, 15];
     const weakestDomainIndex = domainTotals
-      .map((total, index) => ({
-        index,
-        mastered: domainMastered[index],
-        total,
-        attempts: domainAttempts[index],
-        ratio: domainMastered[index] / total,
-      }))
+      .map((total, index) => {
+        const ratio = domainMastered[index] / total;
+        return {
+          index,
+          mastered: domainMastered[index],
+          total,
+          attempts: domainAttempts[index],
+          ratio,
+          weight: domainWeights[index],
+          remainingValue: domainWeights[index] * (1 - ratio),
+        };
+      })
       .filter(item => item.mastered < item.total)
-      .sort((a, b) => a.ratio - b.ratio || b.attempts - a.attempts || a.index - b.index)[0];
+      .sort((a, b) => b.remainingValue - a.remainingValue ||
+        b.attempts - a.attempts || a.index - b.index)[0];
 
     const latestFailedReadiness = [...readinessResults].reverse()
       .find(([, value]) => value && !value.passed);
     const failedAt = latestFailedReadiness && latestFailedReadiness[1].completedAt
       ? Date.parse(latestFailedReadiness[1].completedAt) : 0;
-    const remediationAfterFailure = failedAt > 0 && Object.values(masteryItems)
-      .some(item => item && Number(item.t || 0) > failedAt);
+    const failedTasks = latestFailedReadiness && latestFailedReadiness[1].tasks
+      ? Object.entries(latestFailedReadiness[1].tasks)
+          .sort((a, b) => Number(a[1].pct || 0) - Number(b[1].pct || 0) ||
+            Number(b[1].total || 0) - Number(a[1].total || 0))
+      : [];
+    const readinessWeakTask = failedTasks.length ? failedTasks[0] : null;
+    const readinessWeakTaskId = readinessWeakTask ? readinessWeakTask[0] : null;
+    const readinessWeakTaskRow = readinessWeakTaskId
+      ? document.querySelector(`[data-task-id="${readinessWeakTaskId}"]`) : null;
+    const readinessWeakObjectiveKey = readinessWeakTaskRow
+      ? (readinessWeakTaskRow.dataset.objectiveKey || readinessWeakTaskRow.dataset.profObjectiveKey) : null;
     const failedDomains = latestFailedReadiness && latestFailedReadiness[1].domains
       ? Object.entries(latestFailedReadiness[1].domains)
           .sort((a, b) => Number(a[1].pct || 0) - Number(b[1].pct || 0))
       : [];
-    const readinessWeakDomain = failedDomains.length ? failedDomains[0][0] : null;
+    const readinessWeakDomain = readinessWeakTask
+      ? String(readinessWeakTask[1].domain)
+      : (failedDomains.length ? failedDomains[0][0] : null);
+    const readinessTaskItem = readinessWeakObjectiveKey ? masteryItems[readinessWeakObjectiveKey] : null;
+    const remediationAfterFailure = failedAt > 0 && (
+      readinessTaskItem
+        ? Boolean(readinessTaskItem.mastered && Number(readinessTaskItem.t || 0) > failedAt)
+        : Boolean(readinessWeakDomain && Object.values(masteryItems)
+            .some(item => item && item.mastered && String(item.domain) === String(readinessWeakDomain) && Number(item.t || 0) > failedAt))
+    );
 
     if (missCount > 0) {
       setNext(
@@ -431,27 +515,67 @@
         ru
           ? `Сейчас к повторению ${missCount} вопрос(ов). Сначала восстановите ответ из памяти, затем сравните rationale.`
           : `${missCount} review item${missCount === 1 ? '' : 's'} are due. Retrieve first, then compare the rationale.`,
-        `${practiceHref}?mode=study&focus=misses`,
+        `${practiceHref}?mode=study&focus=misses&fresh=1`,
         ru ? 'Повторить' : 'Review',
       );
-    } else if (!Object.keys(masteryItems).length) {
+    } else if (mockResult && !mockPassed && !mockRemediated) {
+      const domain = mockWeakDomain || '1';
+      const taskRow = mockWeakTaskRow;
+      const taskId = mockWeakTaskId;
+      const taskPct = mockWeakTask ? Number(mockWeakTask[1].pct || 0) : null;
+      setNext(
+        ru ? 'Remediation после full mock' : 'Remediate after full mock',
+        taskId
+          ? (ru
+              ? `Mock: ${mockResult.score} / 1000. Слабейший objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Откройте Decision Map: rule → hinge → failure mode, затем подтвердите mastery на новых study-задачах.`
+              : `Mock: ${mockResult.score} / 1000. Weakest objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Open its Decision Map: rule → hinge → failure mode, then re-establish mastery on new study items.`)
+          : (ru
+              ? `Mock: ${mockResult.score} / 1000. Сначала отработайте weakest domain D${domain}; unseen readiness пока не расходуется.`
+              : `Mock: ${mockResult.score} / 1000. First remediate weakest domain D${domain}; do not consume unseen readiness yet.`),
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
+      );
+    } else if (!Object.keys(masteryItems).length && !diagnostic) {
       setNext(
         ru ? 'Диагностика' : 'Diagnostic',
         ru
-          ? '20 смешанных вопросов без подсказок. Результат нужен только для выбора материала, не как оценка готовности.'
-          : '20 mixed questions with no answer reveal. Use the result only to choose material, not as a readiness score.',
-        `${practiceHref}?mode=exam&length=quick`,
+          ? '20 смешанных вопросов без подсказок. Результат только выбирает первый материал; mastery и интервальные повторы начнутся уже в study mode.'
+          : '20 mixed questions with no answer reveal. The result only chooses the first study target; mastery and spaced review start in study mode.',
+        `${practiceHref}?mode=exam&length=quick&focus=all&fresh=1`,
         ru ? 'Начать' : 'Start',
       );
-    } else if (weakestDomainIndex) {
-      const domain = weakestDomainIndex.index + 1;
+    } else if (diagnosticPendingTarget) {
+      const target = diagnosticPendingTarget;
+      const taskRow = document.getElementById(`task-foundation-${target.taskId.replace('.', '-')}`);
       setNext(
-        ru ? `Домен ${domain}: материал → практика` : `Domain ${domain}: material → practice`,
+        `Diagnostic gap → Task ${target.taskId}: Decision Map`,
         ru
-          ? `Освоено ${weakestDomainIndex.mastered} из ${weakestDomainIndex.total} task statements. Сначала закройте decision rules в материале, затем делайте retrieval drill.`
-          : `${weakestDomainIndex.mastered} of ${weakestDomainIndex.total} task statements mastered. Close the decision-rule gaps in the material, then run a retrieval drill.`,
-        `${guideHref}#domain-${domain}-material`,
-        ru ? 'Материал' : 'Material',
+          ? `Диагностика показала ${target.correct}/${target.total} по ${target.taskId}. Этот objective остаётся в remediation-очереди до mastery: rule → decision hinge → failure mode → новые study-вопросы.`
+          : `Diagnostic was ${target.correct}/${target.total} on ${target.taskId}. Keep this objective in the remediation queue until mastery: rule → decision hinge → failure mode → new study items.`,
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${target.domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
+      );
+    } else if (weakestDomainIndex) {
+      const mockPriority = Boolean(mockResult && !mockPassed && !mockRemediated && mockWeakTaskRow);
+      const domain = mockPriority ? Number(mockWeakDomain || 1) : weakestDomainIndex.index + 1;
+      const coverage = mockPriority
+        ? { mastered: domainMastered[domain - 1], total: domainTotals[domain - 1] }
+        : weakestDomainIndex;
+      const taskRow = mockPriority ? mockWeakTaskRow : taskRowForDomain(domain, true);
+      const taskId = taskRow && taskRow.dataset.taskId;
+      setNext(
+        taskId
+          ? `Task ${taskId}: Decision Map → retrieval`
+          : (ru ? `Домен ${domain}: материал → практика` : `Domain ${domain}: material → practice`),
+        taskId
+          ? (ru
+              ? `Освоено ${coverage.mastered} из ${coverage.total}. Сначала восстановите rule, decision hinge и failure mode для ${taskId}, затем решите новые задачи.`
+              : `${coverage.mastered} of ${coverage.total} mastered. Restudy the rule, decision hinge, and failure mode for ${taskId}, then solve new items.`)
+          : (ru
+              ? `Освоено ${coverage.mastered} из ${coverage.total} task statements. Закройте decision-rule gaps, затем делайте retrieval drill.`
+              : `${coverage.mastered} of ${coverage.total} task statements mastered. Close the decision-rule gaps, then run a retrieval drill.`),
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
       );
     } else if (caseDone < 6) {
       setNext(
@@ -471,6 +595,50 @@
         labsHref,
         ru ? 'Продолжить' : 'Continue',
       );
+    } else if (retentionPendingCount > 0) {
+      setNext(
+        ru ? 'Delayed retrieval checkpoint' : 'Delayed retrieval checkpoint',
+        ru
+          ? `${retentionPendingCount} слабых/неуверенных ответ(ов) ещё не подтверждены повторным извлечением после интервала. Дождитесь следующего due review; скрытую readiness-форму пока не расходуйте.`
+          : `${retentionPendingCount} weak/uncertain item${retentionPendingCount === 1 ? '' : 's'} still need one successful delayed retrieval. Wait for the next due review before consuming an unseen readiness form.`,
+        `${practiceHref}?mode=study&focus=misses&fresh=1`,
+        ru ? 'Повторения' : 'Reviews',
+      );
+    } else if (!mockResult) {
+      setNext(
+        'Full mock · 60',
+        ru
+          ? 'Перед unseen readiness выполните полный training mock. Он должен пройти порог ≥720; результат сохраняется отдельно от diagnostic и mastery.'
+          : 'Before consuming unseen readiness, complete one full training mock. It must clear ≥720; the result is stored separately from diagnostic and mastery.',
+        `${practiceHref}?mode=exam&length=full&focus=all&fresh=1`,
+        ru ? 'Запустить mock' : 'Run mock',
+      );
+    } else if (!mockPassed && !mockRemediated) {
+      const domain = mockWeakDomain || '1';
+      const taskRow = mockWeakTaskRow;
+      const taskId = mockWeakTaskId;
+      const taskPct = mockWeakTask ? Number(mockWeakTask[1].pct || 0) : null;
+      setNext(
+        ru ? 'Remediation после full mock' : 'Remediate after full mock',
+        taskId
+          ? (ru
+              ? `Mock: ${mockResult.score} / 1000. Слабейший objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Откройте Decision Map: rule → hinge → failure mode, затем подтвердите mastery на новых study-задачах.`
+              : `Mock: ${mockResult.score} / 1000. Weakest objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Open its Decision Map: rule → hinge → failure mode, then re-establish mastery on new study items.`)
+          : (ru
+              ? `Mock: ${mockResult.score} / 1000. Сначала отработайте weakest domain D${domain}; unseen readiness пока не расходуется.`
+              : `Mock: ${mockResult.score} / 1000. First remediate weakest domain D${domain}; do not consume unseen readiness yet.`),
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
+      );
+    } else if (!mockPassed) {
+      setNext(
+        ru ? 'Повторить full mock' : 'Retry full mock',
+        ru
+          ? 'После новой study-работы повторите полный mock и подтвердите ≥720 перед held-out readiness.'
+          : 'After new study work, repeat the full mock and demonstrate ≥720 before held-out readiness.',
+        `${practiceHref}?mode=exam&length=full&focus=all&fresh=1`,
+        ru ? 'Повторить mock' : 'Retry mock',
+      );
     } else if (!readinessAResult) {
       setNext(
         'Held-out readiness · A',
@@ -483,14 +651,21 @@
     } else if (!readinessPassed && latestFailedReadiness && !remediationAfterFailure) {
       const form = latestFailedReadiness[0];
       const domain = readinessWeakDomain || '1';
-      const pct = latestFailedReadiness[1].domains?.[domain]?.pct;
+      const domainPct = latestFailedReadiness[1].domains?.[domain]?.pct;
+      const taskRow = readinessWeakTaskRow || taskRowForDomain(domain, false);
+      const taskId = readinessWeakTaskId || (taskRow && taskRow.dataset.taskId);
+      const taskPct = readinessWeakTask ? Number(readinessWeakTask[1].pct || 0) : null;
       setNext(
         ru ? `Remediation после Form ${form}` : `Remediate after Form ${form}`,
-        ru
-          ? `Худший домен: D${domain}${Number.isFinite(pct) ? ` · ${pct}%` : ''}. Сначала решите новые training-задачи и обновите mastery; следующая скрытая форма пока не расходуется.`
-          : `Weakest domain: D${domain}${Number.isFinite(pct) ? ` · ${pct}%` : ''}. Solve new training items and update mastery before consuming the next unseen form.`,
-        `${guideHref}#domain-${domain}-material`,
-        ru ? 'Материал' : 'Material',
+        readinessWeakTask
+          ? (ru
+              ? `Слабейший objective: ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Начните с Decision Map: rule → hinge → failure mode, затем подтвердите mastery на новых training-задачах. Следующая скрытая форма пока не расходуется.`
+              : `Weakest objective: ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Start with its Decision Map: rule → hinge → failure mode, then re-establish mastery on new training items. The next unseen form stays locked.`)
+          : (ru
+              ? `Худший домен: D${domain}${Number.isFinite(domainPct) ? ` · ${domainPct}%` : ''}. Решите новые training-задачи и обновите mastery; следующая скрытая форма пока не расходуется.`
+              : `Weakest domain: D${domain}${Number.isFinite(domainPct) ? ` · ${domainPct}%` : ''}. Solve new training items and update mastery; the next unseen form stays locked.`),
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
       );
     } else if (!readinessPassed && nextUnusedReadiness) {
       const [form, , href] = nextUnusedReadiness;
@@ -503,13 +678,20 @@
         ru ? 'Проверить' : 'Check',
       );
     } else if (!readinessPassed) {
+      const domain = readinessWeakDomain || '1';
+      const taskRow = readinessWeakTaskRow || taskRowForDomain(domain, false);
+      const taskId = readinessWeakTaskId || (taskRow && taskRow.dataset.taskId);
       setNext(
         ru ? 'Продолжить remediation' : 'Continue remediation',
-        ru
-          ? 'Все подготовленные held-out формы использованы без проходного результата. Продолжайте training/labs; для новой независимой проверки нужен новый form.'
-          : 'All prepared held-out forms were used without a passing result. Continue training/labs; a new independent check requires a new form.',
-        `${practiceHref}?mode=study&length=quick`,
-        ru ? 'Практика' : 'Practice',
+        taskId
+          ? (ru
+              ? `Все подготовленные held-out формы использованы без проходного результата. Последняя форма указывает на objective ${taskId}; продолжайте новые training-задачи через его Decision Map. Для новой независимой проверки нужен новый form.`
+              : `All prepared held-out forms were used without a passing result. The latest form points to objective ${taskId}; continue with new training items through its Decision Map. A new independent check requires a new form.`)
+          : (ru
+              ? `Все подготовленные held-out формы использованы без проходного результата. Продолжайте training в D${domain}; для новой независимой проверки нужен новый form.`
+              : `All prepared held-out forms were used without a passing result. Continue training in D${domain}; a new independent check requires a new form.`),
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
       );
     } else if (checked < 10) {
       setNext(
@@ -531,14 +713,15 @@
       );
     }
 
-    const professionalReady = checked === 10 && caseDone === 6 && labDone === 4 && masteredCount === 30 && readinessPassed;
+    const professionalReady = checked === 10 && caseDone === 6 && labDone === 4 &&
+      masteredCount === 30 && mockPassed && readinessPassed && missCount === 0 && retentionPendingCount === 0;
     const professionalStatus = document.getElementById('professional-stage-status');
     if (professionalStatus) {
       professionalStatus.textContent = professionalReady
         ? (ru ? 'Foundation gate завершён.' : 'Foundation gate complete.')
         : (ru
-          ? `Нужно mastery 30 / 30, cases 6 / 6, labs 4 / 4, held-out ≥720 и evidence 10 / 10. Сейчас: ${masteredCount} / 30, ${caseDone} / 6, ${labDone} / 4, ${readinessPassed ? 'held-out PASS' : 'held-out —'}, ${checked} / 10.`
-          : `Requires mastery 30 / 30, cases 6 / 6, labs 4 / 4, held-out ≥720, and evidence 10 / 10. Current: ${masteredCount} / 30, ${caseDone} / 6, ${labDone} / 4, ${readinessPassed ? 'held-out PASS' : 'held-out —'}, ${checked} / 10.`);
+          ? `Нужно mastery 30 / 30, cases 6 / 6, labs 4 / 4, held-out ≥720, evidence 10 / 10 и delayed retrieval для ранее слабых ответов. Сейчас: ${masteredCount} / 30, ${caseDone} / 6, ${labDone} / 4, ${readinessPassed ? 'held-out PASS' : 'held-out —'}, ${checked} / 10, retention pending ${retentionPendingCount}.`
+          : `Requires mastery 30 / 30, cases 6 / 6, labs 4 / 4, held-out ≥720, evidence 10 / 10, and delayed retrieval for prior weak answers. Current: ${masteredCount} / 30, ${caseDone} / 6, ${labDone} / 4, ${readinessPassed ? 'held-out PASS' : 'held-out —'}, ${checked} / 10, retention pending ${retentionPendingCount}.`);
     }
     for (const id of ['professional-workspace-link']) {
       const link = document.getElementById(id);
@@ -607,15 +790,39 @@
     };
 
     const attempt = readJson('ccarp-exam-en');
+    const diagnostic = readJson('ccarp-exam-en:diagnostic');
+    const mockResult = readJson('ccarp-exam-en:mock-result');
+    const diagnosticWeakTargets = record => {
+      if (!record || record.v !== 1 || !record.tasks) return [];
+      return Object.entries(record.tasks)
+        .filter(([, row]) => row && Number(row.total) > 0 && Number(row.pct || 0) < 100)
+        .map(([taskId, row]) => ({
+          domain: String(row.domain || taskId.split('.')[0]),
+          taskId,
+          correct: Number(row.correct || 0),
+          total: Number(row.total || 0),
+          pct: Number(row.pct || 0),
+        }))
+        .sort((a, b) => a.pct - b.pct || b.total - a.total ||
+          a.taskId.localeCompare(b.taskId, undefined, { numeric: true }));
+    };
     const missRecord = readJson('ccarp-exam-en:misses');
     const missItems = missRecord && (missRecord.v === 1 || missRecord.v === 2) &&
       missRecord.items && typeof missRecord.items === 'object' ? missRecord.items : {};
     const now = Date.now();
-    const missCount = Object.values(missItems).filter(item => {
-      if (!item || Number(item.n) <= 0) return false;
-      if (missRecord && missRecord.v === 1) return true;
-      return !item.mastered && (Number(item.due) || 0) <= now;
+    const weakItems = Object.values(missItems).filter(item =>
+      item && (Number(item.n) > 0 || item.uncertain === true) && !item.mastered
+    );
+    const missCount = weakItems.filter(item => {
+      if (missRecord && missRecord.v === 1) return Number(item.n) > 0;
+      return (Number(item.due) || 0) <= now;
     }).length;
+    // A weak/uncertain answer needs one genuinely delayed successful retrieval
+    // (streak >= 2) before it can support a readiness claim. Later 3/7-day
+    // maintenance remains useful but does not hold the learner back from the exam.
+    const retentionPendingCount = weakItems.filter(item =>
+      (Number(item.streak) || 0) < 2
+    ).length;
     const misses = document.getElementById('professional-misses');
     if (misses) misses.textContent = String(missCount);
     const missesCopy = document.getElementById('professional-misses-copy');
@@ -628,6 +835,32 @@
       masteryState.items && typeof masteryState.items === 'object' ? masteryState.items : {};
     const masteredItems = Object.values(masteryItems).filter(item => item && item.mastered);
     const masteredCount = masteredItems.length;
+    const mockPassed = Boolean(mockResult && mockResult.passed);
+    const mockFailedAt = mockResult && !mockResult.passed && mockResult.completedAt
+      ? Date.parse(mockResult.completedAt) : 0;
+    const mockWeakTask = mockResult && mockResult.tasks
+      ? (Object.entries(mockResult.tasks)
+          .sort((a, b) => Number(a[1].pct || 0) - Number(b[1].pct || 0) ||
+            Number(b[1].total || 0) - Number(a[1].total || 0))[0] || null)
+      : null;
+    const mockWeakTaskId = mockWeakTask ? mockWeakTask[0] : null;
+    const mockWeakTaskRow = mockWeakTaskId
+      ? document.querySelector(`[data-task-id="${mockWeakTaskId}"]`) : null;
+    const mockWeakObjectiveKey = mockWeakTaskRow
+      ? (mockWeakTaskRow.dataset.objectiveKey || mockWeakTaskRow.dataset.profObjectiveKey) : null;
+    const mockWeakDomain = mockWeakTask
+      ? String(mockWeakTask[1].domain)
+      : (mockResult && mockResult.domains
+          ? (Object.entries(mockResult.domains)
+              .sort((a, b) => Number(a[1].pct || 0) - Number(b[1].pct || 0))[0] || [null])[0]
+          : null);
+    const mockTaskItem = mockWeakObjectiveKey ? masteryItems[mockWeakObjectiveKey] : null;
+    const mockRemediated = mockFailedAt > 0 && (
+      mockTaskItem
+        ? Boolean(mockTaskItem.mastered && Number(mockTaskItem.t || 0) > mockFailedAt)
+        : Boolean(mockWeakDomain && Object.values(masteryItems)
+            .some(item => item && item.mastered && String(item.domain) === String(mockWeakDomain) && Number(item.t || 0) > mockFailedAt))
+    );
     const masteredEl = document.getElementById('professional-mastered');
     if (masteredEl) masteredEl.textContent = `${masteredCount} / 38`;
 
@@ -687,6 +920,37 @@
       (readinessAResult && readinessAResult.passed) ||
       (readinessBResult && readinessBResult.passed)
     );
+    const latestFailedReadiness = [
+      ['A', readinessAResult],
+      ['B', readinessBResult],
+    ].filter(([, value]) => value && !value.passed).reverse()[0] || null;
+    const failedAt = latestFailedReadiness && latestFailedReadiness[1].completedAt
+      ? Date.parse(latestFailedReadiness[1].completedAt) : 0;
+    const failedTasks = latestFailedReadiness && latestFailedReadiness[1].tasks
+      ? Object.entries(latestFailedReadiness[1].tasks)
+          .sort((a, b) => Number(a[1].pct || 0) - Number(b[1].pct || 0) ||
+            Number(b[1].total || 0) - Number(a[1].total || 0))
+      : [];
+    const readinessWeakTask = failedTasks.length ? failedTasks[0] : null;
+    const readinessWeakTaskId = readinessWeakTask ? readinessWeakTask[0] : null;
+    const readinessWeakTaskRow = readinessWeakTaskId
+      ? document.querySelector(`[data-task-id="${readinessWeakTaskId}"]`) : null;
+    const readinessWeakObjectiveKey = readinessWeakTaskRow
+      ? (readinessWeakTaskRow.dataset.objectiveKey || readinessWeakTaskRow.dataset.profObjectiveKey) : null;
+    const failedDomains = latestFailedReadiness && latestFailedReadiness[1].domains
+      ? Object.entries(latestFailedReadiness[1].domains)
+          .sort((a, b) => Number(a[1].pct || 0) - Number(b[1].pct || 0))
+      : [];
+    const readinessWeakDomain = readinessWeakTask
+      ? String(readinessWeakTask[1].domain)
+      : (failedDomains.length ? failedDomains[0][0] : null);
+    const readinessTaskItem = readinessWeakObjectiveKey ? masteryItems[readinessWeakObjectiveKey] : null;
+    const remediationAfterFailure = failedAt > 0 && (
+      readinessTaskItem
+        ? Boolean(readinessTaskItem.mastered && Number(readinessTaskItem.t || 0) > failedAt)
+        : Boolean(readinessWeakDomain && Object.values(masteryItems)
+            .some(item => item && item.mastered && String(item.domain) === String(readinessWeakDomain) && Number(item.t || 0) > failedAt))
+    );
     const readinessCopy = document.getElementById('professional-readiness-copy');
     if (readinessCopy) {
       const fmt = result => result ? `${result.score} / 1000` : '—';
@@ -699,16 +963,23 @@
     const evidenceCopy = document.getElementById('professional-evidence-copy');
     if (evidenceCopy) evidenceCopy.textContent = `${evidenceCount} / 10`;
 
+    const domainWeights = [17, 13, 19, 16, 14, 14, 7];
     const weakestDomain = domainTotals
-      .map((total, index) => ({
-        index,
-        mastered: domainMastered[index],
-        total,
-        attempts: domainAttempts[index],
-        ratio: domainMastered[index] / total,
-      }))
+      .map((total, index) => {
+        const ratio = domainMastered[index] / total;
+        return {
+          index,
+          mastered: domainMastered[index],
+          total,
+          attempts: domainAttempts[index],
+          ratio,
+          weight: domainWeights[index],
+          remainingValue: domainWeights[index] * (1 - ratio),
+        };
+      })
       .filter(item => item.mastered < item.total)
-      .sort((a, b) => a.ratio - b.ratio || b.attempts - a.attempts || a.index - b.index)[0];
+      .sort((a, b) => b.remainingValue - a.remainingValue ||
+        b.attempts - a.attempts || a.index - b.index)[0];
 
     const nextTitle = document.getElementById('professional-next-title');
     const nextCopy = document.getElementById('professional-next-copy');
@@ -721,6 +992,15 @@
         primary.textContent = action;
       }
     };
+    const taskRowForDomain = (domain, unmasteredOnly = true) => {
+      const rows = [...document.querySelectorAll(`[data-task-id^="${domain}."]`)];
+      if (!unmasteredOnly) return rows[0] || null;
+      return rows.find(row => !row.classList.contains('is-mastered')) || rows[0] || null;
+    };
+    const diagnosticPendingTarget = diagnosticWeakTargets(diagnostic).find(target => {
+      const row = document.getElementById(`task-professional-${target.taskId.replace('.', '-')}`);
+      return row && !row.classList.contains('is-mastered');
+    }) || null;
 
     if (missCount > 0) {
       setNext(
@@ -728,27 +1008,50 @@
         ru
           ? `Сейчас к повторению ${missCount} вопрос(ов). Сначала восстановите решение, затем сравните rationale.`
           : `${missCount} review item${missCount === 1 ? '' : 's'} are due. Retrieve the decision first, then compare the rationale.`,
-        `${practiceHref}?mode=study&focus=misses`,
+        `${practiceHref}?mode=study&focus=misses&fresh=1`,
         ru ? 'Повторить' : 'Review',
       );
-    } else if (!Object.keys(masteryItems).length) {
+    } else if (!Object.keys(masteryItems).length && !diagnostic) {
       setNext(
         'Diagnostic',
         ru
-          ? 'Короткая смешанная попытка без подсказок. Результат нужен для маршрутизации, а не как readiness score.'
-          : 'Short mixed no-reveal attempt. Use it to route study, not as a readiness score.',
-        `${practiceHref}?mode=exam&length=quick`,
+          ? 'Короткая смешанная попытка без подсказок. Она только выбирает первый учебный target; mastery и интервальные повторы начинаются в study mode.'
+          : 'Short mixed no-reveal attempt. It only chooses the first study target; mastery and spaced review begin in study mode.',
+        `${practiceHref}?mode=exam&length=quick&focus=all&fresh=1`,
         ru ? 'Начать' : 'Start',
       );
-    } else if (weakestDomain) {
-      const domain = weakestDomain.index + 1;
+    } else if (diagnosticPendingTarget) {
+      const target = diagnosticPendingTarget;
+      const taskRow = document.getElementById(`task-professional-${target.taskId.replace('.', '-')}`);
       setNext(
-        ru ? `D${domain}: материал → retrieval` : `D${domain}: material → retrieval`,
+        `Diagnostic gap → Task ${target.taskId}: Decision Map`,
         ru
-          ? `Освоено ${weakestDomain.mastered} из ${weakestDomain.total} objectives. Закройте decision rules и решите новые сценарные задачи.`
-          : `${weakestDomain.mastered} of ${weakestDomain.total} objectives mastered. Close the decision-rule gaps, then solve new scenario tasks.`,
-        `${guideHref}#domain-${domain}-material`,
-        ru ? 'Материал' : 'Material',
+          ? `Диагностика показала ${target.correct}/${target.total} по ${target.taskId}. Этот objective остаётся в remediation-очереди до mastery: rule → decision hinge → failure mode → новые сценарии.`
+          : `Diagnostic was ${target.correct}/${target.total} on ${target.taskId}. Keep this objective in the remediation queue until mastery: rule → decision hinge → failure mode → new scenarios.`,
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${target.domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
+      );
+    } else if (weakestDomain) {
+      const mockPriority = Boolean(mockResult && !mockPassed && !mockRemediated && mockWeakTaskRow);
+      const domain = mockPriority ? Number(mockWeakDomain || 1) : weakestDomain.index + 1;
+      const coverage = mockPriority
+        ? { mastered: domainMastered[domain - 1], total: domainTotals[domain - 1] }
+        : weakestDomain;
+      const taskRow = mockPriority ? mockWeakTaskRow : taskRowForDomain(domain, true);
+      const taskId = taskRow && taskRow.dataset.taskId;
+      setNext(
+        taskId
+          ? `Task ${taskId}: Decision Map → retrieval`
+          : (ru ? `D${domain}: материал → retrieval` : `D${domain}: material → retrieval`),
+        taskId
+          ? (ru
+              ? `Освоено ${coverage.mastered} из ${coverage.total}. Восстановите rule, decision hinge и failure mode для ${taskId}, затем решите новые сценарии.`
+              : `${coverage.mastered} of ${coverage.total} mastered. Restudy the rule, decision hinge, and failure mode for ${taskId}, then solve new scenarios.`)
+          : (ru
+              ? `Освоено ${coverage.mastered} из ${coverage.total} objectives. Закройте decision rules и решите новые сценарные задачи.`
+              : `${coverage.mastered} of ${coverage.total} objectives mastered. Close the decision-rule gaps, then solve new scenario tasks.`),
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
       );
     } else if (capstoneEvidenced < 14) {
       setNext(
@@ -759,6 +1062,50 @@
         capstoneHref,
         ru ? 'Продолжить' : 'Continue',
       );
+    } else if (retentionPendingCount > 0) {
+      setNext(
+        'Delayed retrieval checkpoint',
+        ru
+          ? `${retentionPendingCount} слабых/неуверенных ответ(ов) ещё не подтверждены повторным извлечением после интервала. Form A пока не расходуется.`
+          : `${retentionPendingCount} weak/uncertain item${retentionPendingCount === 1 ? '' : 's'} still need one successful delayed retrieval before Form A is consumed.`,
+        `${practiceHref}?mode=study&focus=misses&fresh=1`,
+        ru ? 'Повторения' : 'Reviews',
+      );
+    } else if (!mockResult) {
+      setNext(
+        'Full mock · 63',
+        ru
+          ? 'Перед Form A выполните полный Professional training mock и подтвердите ≥720. Mock не расходует held-out вопросы.'
+          : 'Before Form A, complete one full Professional training mock and demonstrate ≥720. The mock does not consume held-out items.',
+        `${practiceHref}?mode=exam&length=full&focus=all&fresh=1`,
+        ru ? 'Запустить mock' : 'Run mock',
+      );
+    } else if (!mockPassed && !mockRemediated) {
+      const domain = mockWeakDomain || '1';
+      const taskRow = mockWeakTaskRow;
+      const taskId = mockWeakTaskId;
+      const taskPct = mockWeakTask ? Number(mockWeakTask[1].pct || 0) : null;
+      setNext(
+        ru ? 'Remediation после full mock' : 'Remediate after full mock',
+        taskId
+          ? (ru
+              ? `Mock: ${mockResult.score} / 1000. Слабейший objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Откройте Decision Map: rule → hinge → failure mode, затем подтвердите mastery на новых сценариях.`
+              : `Mock: ${mockResult.score} / 1000. Weakest objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Open its Decision Map: rule → hinge → failure mode, then re-establish mastery on new scenarios.`)
+          : (ru
+              ? `Mock: ${mockResult.score} / 1000. Сначала отработайте weakest domain D${domain}; Form A пока не расходуется.`
+              : `Mock: ${mockResult.score} / 1000. First remediate weakest domain D${domain}; do not consume Form A yet.`),
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
+      );
+    } else if (!mockPassed) {
+      setNext(
+        ru ? 'Повторить full mock' : 'Retry full mock',
+        ru
+          ? 'После новой study-работы повторите полный mock и подтвердите ≥720 перед Form A.'
+          : 'After new study work, repeat the full mock and demonstrate ≥720 before Form A.',
+        `${practiceHref}?mode=exam&length=full&focus=all&fresh=1`,
+        ru ? 'Повторить mock' : 'Retry mock',
+      );
     } else if (!readinessAResult) {
       setNext(
         'Held-out readiness A',
@@ -768,29 +1115,58 @@
         readinessAHref,
         ru ? 'Проверить' : 'Check',
       );
+    } else if (!readinessAResult.passed && !readinessBResult && !remediationAfterFailure) {
+      const domain = readinessWeakDomain || '1';
+      const domainPct = readinessAResult.domains?.[domain]?.pct;
+      const taskRow = readinessWeakTaskRow || taskRowForDomain(domain, false);
+      const taskId = readinessWeakTaskId || (taskRow && taskRow.dataset.taskId);
+      const taskPct = readinessWeakTask ? Number(readinessWeakTask[1].pct || 0) : null;
+      const detail = readinessWeakTask
+        ? ((ru ? 'Слабейший objective: ' : 'Weakest objective: ') + taskId +
+            (Number.isFinite(taskPct) ? ' · ' + taskPct + '%' : '') +
+            (ru
+              ? '. Подтвердите mastery именно этого objective на новых training-задачах; Form B пока не расходуется.'
+              : '. Re-establish mastery for this objective on new training items before consuming Form B.'))
+        : ((ru ? 'Слабейший домен: D' : 'Weakest domain: D') + domain +
+            (Number.isFinite(domainPct) ? ' · ' + domainPct + '%' : '') +
+            (ru
+              ? '. Обновите mastery в этом домене; Form B пока не расходуется.'
+              : '. Update mastery in this domain before consuming Form B.'));
+      setNext(
+        ru ? 'Remediation после Form A' : 'Remediate after Form A',
+        detail + (taskId
+          ? (ru
+              ? ` Начните с Decision Map ${taskId}: rule → hinge → failure mode.`
+              : ` Start with Decision Map ${taskId}: rule → hinge → failure mode.`)
+          : ''),
+        taskRow ? `#${taskRow.id}` : guideHref + '#domain-' + domain + '-material',
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
+      );
     } else if (!readinessAResult.passed && !readinessBResult) {
       setNext(
         'Held-out readiness B',
         ru
-          ? 'После remediation используйте вторую непересекающуюся форму. Вопросы из A больше не используются как readiness evidence.'
-          : 'After remediation, use the second non-overlapping form. Form A is now exposed and no longer counts as unseen evidence.',
+          ? 'Remediation подтверждена новой training-работой. Теперь используйте вторую непересекающуюся форму.'
+          : 'Remediation is evidenced by new training work. Now use the second non-overlapping form.',
         readinessBHref,
         ru ? 'Проверить' : 'Check',
       );
     } else if (!readinessPassed) {
-      const latest = readinessBResult || readinessAResult;
-      const domains = (latest && latest.domains) || {};
-      const weakest = Object.entries(domains)
-        .sort((a, b) => Number(a[1].pct || 0) - Number(b[1].pct || 0))[0];
-      const domain = weakest ? weakest[0] : '1';
-      const pct = weakest ? weakest[1].pct : null;
+      const domain = readinessWeakDomain || '1';
+      const taskRow = readinessWeakTaskRow || taskRowForDomain(domain, false);
+      const taskId = readinessWeakTaskId || (taskRow && taskRow.dataset.taskId);
+      const taskPct = readinessWeakTask ? Number(readinessWeakTask[1].pct || 0) : null;
       setNext(
         ru ? 'Дополнительная remediation' : 'Further remediation',
-        ru
-          ? `Обе независимые формы использованы. Слабейший домен: D${domain}${Number.isFinite(pct) ? ` · ${pct}%` : ''}. Возвращайтесь к новым training-задачам; held-out формы не переиспользуются.`
-          : `Both independent forms are now exposed. Weakest domain: D${domain}${Number.isFinite(pct) ? ` · ${pct}%` : ''}. Return to new training items; held-out forms are not recycled.`,
-        `${guideHref}#domain-${domain}-material`,
-        ru ? 'Материал' : 'Material',
+        taskId
+          ? (ru
+              ? `Обе независимые формы использованы. Последняя форма указывает на objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Возвращайтесь к его Decision Map и новым training-задачам; held-out формы не переиспользуются.`
+              : `Both independent forms are now exposed. The latest form points to objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Return to its Decision Map and new training items; held-out forms are not recycled.`)
+          : (ru
+              ? `Обе независимые формы использованы. Продолжайте training в D${domain}; held-out формы не переиспользуются.`
+              : `Both independent forms are now exposed. Continue training in D${domain}; held-out forms are not recycled.`),
+        taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
+        taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
       );
     } else if (evidenceCount < 10) {
       setNext(
@@ -812,8 +1188,8 @@
       );
     }
 
-    const ready = masteredCount === 38 && capstoneEvidenced === 14 &&
-      readinessPassed && evidenceCount === 10;
+    const ready = masteredCount === 38 && capstoneEvidenced === 14 && mockPassed &&
+      readinessPassed && evidenceCount === 10 && missCount === 0 && retentionPendingCount === 0;
     const readyStatus = document.getElementById('professional-ready-status');
     const readyDetail = document.getElementById('professional-ready-detail');
     if (readyStatus) readyStatus.textContent = ready
@@ -1071,3 +1447,12 @@
     }).catch(() => {});
   });
 })();
+
+function revealTargetedReasoning() {
+  if (!location.hash) return;
+  const target = document.querySelector(location.hash);
+  const details = target && target.querySelector && target.querySelector('.objective-reasoning');
+  if (details) details.open = true;
+}
+window.addEventListener('hashchange', revealTargetedReasoning);
+requestAnimationFrame(revealTargetedReasoning);
