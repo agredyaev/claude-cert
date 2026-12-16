@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "source": "Original practice scenarios; scenario families from CCAR-F Exam Guide v1.1. No live examination items or third-party questions reproduced.",
   "cases": [
     {
@@ -13,24 +13,24 @@
           "question": "An order lookup returns a delayed shipment, and the customer asks for a refund and a replacement. What should the orchestrator do first?",
           "options": [
             {
-              "text": "Verify the order and eligibility first.",
+              "text": "Give two workers separate refund and replacement proposals with permission to execute their respective remedies.",
+              "correct": false
+            },
+            {
+              "text": "Create a return label using the requested order reference. Then inspect eligibility before handling a refund.",
+              "correct": false
+            },
+            {
+              "text": "Collect verified order status and check the eligibility constraints before choosing between the requested remedies.",
               "correct": true
             },
             {
-              "text": "Start refund and replacement calls concurrently and reconcile their results",
-              "correct": false
-            },
-            {
-              "text": "Ask a replacement subagent to choose the remedy without order data",
-              "correct": false
-            },
-            {
-              "text": "Issue a label first and inspect the order only if it fails",
+              "text": "Ask a replacement worker to select a remedy from the customer's description while the order verification runs.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Both remedy decisions depend on the verified order and eligibility; concurrent irreversible actions are premature."
+          "explanation": "Both remedies depend on order identity and eligibility. Parallel read-only investigation can help, but independent workers executing competing remedies risk double compensation. A worker relying only on the customer description lacks the verified input. Creating a label first places a side effect before its governing eligibility check."
         },
         {
           "id": "sc-s1-02",
@@ -38,19 +38,19 @@
           "question": "The prompt states the 250 EUR limit but a test invokes a 300 EUR refund. Where should the limit be enforced?",
           "options": [
             {
-              "text": "Reject over-limit execution at the tool authorization boundary and route for approval",
+              "text": "Reject over-limit execution at the tool authorization boundary and route for approval.",
               "correct": true
             },
             {
+              "text": "Run a second model to score the refund recommendation after execution.",
+              "correct": false
+            },
+            {
+              "text": "Allow execution but require a post-call audit record.",
+              "correct": false
+            },
+            {
               "text": "Use a second-model approval stage before each refund.",
-              "correct": false
-            },
-            {
-              "text": "Allow execution but require a post-call audit record",
-              "correct": false
-            },
-            {
-              "text": "Run a second model to score the refund recommendation after execution",
               "correct": false
             }
           ],
@@ -63,20 +63,20 @@
           "question": "The refund request timed out after submission. What is the next step?",
           "options": [
             {
+              "text": "Ask the customer to confirm the amount again before sending another refund.",
+              "correct": false
+            },
+            {
+              "text": "Retry immediately using the same amount but a fresh key.",
+              "correct": false
+            },
+            {
+              "text": "Treat the timeout as a decline and offer a replacement instead.",
+              "correct": false
+            },
+            {
               "text": "Reconcile using the original idempotency key.",
               "correct": true
-            },
-            {
-              "text": "Retry immediately using the same amount but a fresh key",
-              "correct": false
-            },
-            {
-              "text": "Ask the customer to confirm the amount again before sending another refund",
-              "correct": false
-            },
-            {
-              "text": "Treat the timeout as a decline and offer a replacement instead",
-              "correct": false
             }
           ],
           "select": 1,
@@ -88,20 +88,20 @@
           "question": "Two queries are needed: order details and carrier events keyed by the already verified order ID. What is the efficient execution pattern?",
           "options": [
             {
-              "text": "Run both read-only calls concurrently and join their independent results",
+              "text": "Summarize order details. Then query the carrier.",
+              "correct": false
+            },
+            {
+              "text": "Put both queries into one write-capable tool to reduce routing.",
+              "correct": false
+            },
+            {
+              "text": "Ask the customer to paste tracking data instead of querying the carrier.",
+              "correct": false
+            },
+            {
+              "text": "Run both read-only calls concurrently and join their independent results.",
               "correct": true
-            },
-            {
-              "text": "Summarize order details, then query the carrier.",
-              "correct": false
-            },
-            {
-              "text": "Put both queries into one write-capable tool to reduce routing",
-              "correct": false
-            },
-            {
-              "text": "Ask the customer to paste tracking data instead of querying the carrier",
-              "correct": false
             }
           ],
           "select": 1,
@@ -113,19 +113,19 @@
           "question": "A lookup tool accepts either a verified order ID or a free-form customer name. Guest users must never retrieve another person's records. Which redesign gives the strongest boundary?",
           "options": [
             {
-              "text": "Require a verified order reference and check ownership server-side",
+              "text": "Force all lookup requests through a support subagent with the current tool.",
+              "correct": false
+            },
+            {
+              "text": "Describe permitted guests in the tool help and retain both parameters.",
+              "correct": false
+            },
+            {
+              "text": "Require a verified order reference and check ownership server-side.",
               "correct": true
             },
             {
-              "text": "Describe permitted guests in the tool help and retain both parameters",
-              "correct": false
-            },
-            {
-              "text": "Return only the order total if the name matches multiple records",
-              "correct": false
-            },
-            {
-              "text": "Force all lookup requests through a support subagent with the current tool",
+              "text": "Return only the order total if the name matches multiple records.",
               "correct": false
             }
           ],
@@ -138,19 +138,19 @@
           "question": "Payment decline and gateway timeout currently return the same error string. Which change most helps recovery?",
           "options": [
             {
-              "text": "Return failure category, operation ID and retryability.",
+              "text": "Return an operation ID and a failure category with retryability.",
               "correct": true
             },
             {
-              "text": "Return the provider's raw stack trace for every error",
+              "text": "Return a Boolean success flag plus a general retry instruction.",
               "correct": false
             },
             {
-              "text": "Return a Boolean success flag plus a general retry instruction",
+              "text": "Return a single failure category and let a reviewer classify the underlying cause.",
               "correct": false
             },
             {
-              "text": "Return a single failure category and let a reviewer classify the underlying cause",
+              "text": "Return the provider's raw stack trace for every error.",
               "correct": false
             }
           ],
@@ -163,49 +163,49 @@
           "question": "The assistant often chooses create_return_label for questions about whether a return is possible. Which change should be made before adding routing logic?",
           "options": [
             {
-              "text": "Contrast eligibility lookup with label creation.",
+              "text": "Combine eligibility checks and label creation behind one tool with an optional execution parameter.",
+              "correct": false
+            },
+            {
+              "text": "Describe eligibility checks and label creation as distinct operations with contrasting examples of when to invoke each.",
               "correct": true
             },
             {
-              "text": "Make the create_return_label description explain how a label is generated and show representative successful label calls, without changing check_return_policy",
+              "text": "Add a classification step that routes all returns questions to the current label tool.",
               "correct": false
             },
             {
-              "text": "Merge eligibility and label creation into a single optional-write tool",
-              "correct": false
-            },
-            {
-              "text": "Remove eligibility information from the response schema of the label tool",
+              "text": "Expand the label tool description with examples of successful returns without changing how eligibility is described.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Accurate, distinct descriptions support selection before execution."
+          "explanation": "The observed error is confusion between an eligibility inquiry and an action. Contrast read and write tool intent in their descriptions first. More label examples can reinforce the wrong match; merging the capabilities increases side-effect ambiguity; routing requests to the existing label tool preserves the selection defect."
         },
         {
           "id": "sc-s1-08",
           "domain": 3,
-          "question": "The team uses Claude Code to maintain this service. A repository-wide refund rule must apply for every developer, while personal shortcuts vary. Where should that rule live?",
+          "question": "The team uses Claude Code to maintain this service. A repository-wide coding convention for implementing refund authorization must be shared by every developer, while personal shortcuts vary. Where should the coding convention live?",
           "options": [
             {
-              "text": "In versioned project CLAUDE.md or scoped project instructions",
-              "correct": true
+              "text": "In the CI job's ephemeral user prompt only.",
+              "correct": false
             },
             {
               "text": "Distribute the rule through user-level configuration.",
               "correct": false
             },
             {
-              "text": "In the CI job's ephemeral user prompt only",
+              "text": "In a skill that developers manually invoke for refunds.",
               "correct": false
             },
             {
-              "text": "In a skill that developers manually invoke for refunds",
-              "correct": false
+              "text": "In versioned project CLAUDE.md or scoped project instructions.",
+              "correct": true
             }
           ],
           "select": 1,
-          "explanation": "A shared instruction belongs under project control, not a local or optional mechanism."
+          "explanation": "Versioned project guidance makes a coding convention shared and repository-specific. A user's config varies by developer and can affect unrelated projects, a CI-only prompt does not guide local sessions, and a manually invoked skill is not reliably loaded for every relevant edit. Actual refund approval must still be enforced independently in trusted execution logic."
         },
         {
           "id": "sc-s1-09",
@@ -213,19 +213,19 @@
           "question": "A developer wants Claude Code to inspect the ledger module without making changes during planning. Which configuration is most appropriate?",
           "options": [
             {
-              "text": "Use plan mode, then approve the reviewed plan.",
+              "text": "Run in normal execution mode with Edit and Bash available but require a written plan and manual review of its diff before committing.",
+              "correct": false
+            },
+            {
+              "text": "Use plan mode. Then approve the reviewed plan.",
               "correct": true
             },
             {
-              "text": "Run in normal execution mode with Edit and Bash available, but require a written plan and manual review of its diff before committing",
+              "text": "Disable Read and rely on the developer's summary of the ledger.",
               "correct": false
             },
             {
-              "text": "Use non-interactive mode with broad permissions and review the diff later",
-              "correct": false
-            },
-            {
-              "text": "Disable Read and rely on the developer's summary of the ledger",
+              "text": "Use non-interactive mode with broad permissions and review the diff later.",
               "correct": false
             }
           ],
@@ -235,27 +235,27 @@
         {
           "id": "sc-s1-10",
           "domain": 3,
-          "question": "A CI reviewer needs only Read and Git diff access. Which two controls best limit it? Select two.",
+          "question": "The refund service receives a code change. Its CI reviewer needs only Read and Git diff access. Which two controls best limit it? Select two.",
           "options": [
             {
-              "text": "Restrict the available tool set and shell command scope",
+              "text": "Restrict the available tool set and shell command scope.",
               "correct": true
             },
             {
-              "text": "Run with a read-only checkout or OS-level permissions",
-              "correct": true
-            },
-            {
-              "text": "Rely on a prompt asking it not to edit",
+              "text": "Rely on a prompt asking it not to edit.",
               "correct": false
             },
             {
-              "text": "Use an output schema containing only review findings",
+              "text": "Run with a read-only checkout or OS-level permissions.",
+              "correct": true
+            },
+            {
+              "text": "Use an output schema containing only review findings.",
               "correct": false
             }
           ],
           "select": 2,
-          "explanation": "Tool exposure and environmental permissions are independent controls."
+          "explanation": "Restrict tool and shell capability to the necessary inspection operations and enforce read-only access at the filesystem or OS boundary. Output schemas constrain the review's data shape, not execution privileges; prompt reminders alone cannot enforce the read-only requirement."
         },
         {
           "id": "sc-s1-11",
@@ -263,24 +263,24 @@
           "question": "The refund proposal must have a reason, amount and source order ID. What validates the proposal without claiming it is authorized?",
           "options": [
             {
-              "text": "Constrain the proposal schema; validate authorization separately.",
+              "text": "Define the proposal's fields in a response schema and run a separate authorization check before execution.",
               "correct": true
             },
             {
-              "text": "Use a structured schema for the proposal and accept its valid refund amount and verified order ID as sufficient evidence of permission",
+              "text": "Accept a fenced JSON proposal and check permission only after the refund command has been submitted.",
               "correct": false
             },
             {
-              "text": "Require the assistant to put the proposal in a fenced JSON block",
+              "text": "Define the proposal schema and let the ledger accept any schema-valid record for the verified order ID.",
               "correct": false
             },
             {
-              "text": "Validate only that the amount is numeric and the reason is nonempty",
+              "text": "Validate the amount and reason against the order. Then infer authorization from a complete record.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Shape correctness does not establish entitlement."
+          "explanation": "The proposal contract and authority to execute are separate. Schema conformance ensures machine-readable shape, while the independent authorization boundary checks eligibility and approval. A valid order ID and amount do not grant permission, a post-submission check is too late, and field completeness is not an authorization decision."
         },
         {
           "id": "sc-s1-12",
@@ -288,19 +288,19 @@
           "question": "A prompt labels all delayed orders as refundable, yet policy excludes some international orders. What is the most diagnostic prompt revision?",
           "options": [
             {
-              "text": "Provide contrasting eligible and ineligible delayed-order examples and the decision rule",
-              "correct": true
+              "text": "Ask the assistant to explain each decision at greater length.",
+              "correct": false
             },
             {
               "text": "Add diverse domestic delayed-order examples.",
               "correct": false
             },
             {
-              "text": "Ask the assistant to explain each decision at greater length",
-              "correct": false
+              "text": "Provide contrasting eligible and ineligible delayed-order examples and the decision rule.",
+              "correct": true
             },
             {
-              "text": "Change the output field name from refundable to approved",
+              "text": "Change the output field name from refundable to approved.",
               "correct": false
             }
           ],
@@ -313,19 +313,19 @@
           "question": "The customer gives an amount that conflicts with the trusted ledger. Which approach should the extractor use?",
           "options": [
             {
+              "text": "Leave the amount null while marking the refund eligible.",
+              "correct": false
+            },
+            {
               "text": "Record both amounts with provenance.",
               "correct": true
             },
             {
-              "text": "Keep the customer amount and ledger value in the output, but use the latest customer message as the authoritative value when the amounts differ",
+              "text": "Keep the customer amount and ledger value in the output but use the latest customer message as the authoritative value when the amounts differ.",
               "correct": false
             },
             {
-              "text": "Average the supplied and stored amounts to reduce disagreement",
-              "correct": false
-            },
-            {
-              "text": "Leave the amount null while marking the refund eligible",
+              "text": "Average the supplied and stored amounts to reduce disagreement.",
               "correct": false
             }
           ],
@@ -338,20 +338,20 @@
           "question": "A lengthy conversation is compacted before the customer asks about their second order. Which information belongs in the durable handoff?",
           "options": [
             {
-              "text": "Preserve verified IDs, completed effects and pending decisions.",
+              "text": "The user's most recent message and the current tool names.",
+              "correct": false
+            },
+            {
+              "text": "A list of proposed actions with no distinction between executed and pending.",
+              "correct": false
+            },
+            {
+              "text": "Retain both order numbers and the original policy in a single narrative without tracking completed effects.",
+              "correct": false
+            },
+            {
+              "text": "Preserve verified IDs and record completed effects separately from pending decisions.",
               "correct": true
-            },
-            {
-              "text": "Keep both order numbers, the original return policy, and a single narrative summary of all proposed actions without tracking which already executed",
-              "correct": false
-            },
-            {
-              "text": "The user's most recent message and the current tool names",
-              "correct": false
-            },
-            {
-              "text": "A list of proposed actions with no distinction between executed and pending",
-              "correct": false
             }
           ],
           "select": 1,
@@ -363,20 +363,20 @@
           "question": "The agent has the customer's order number but guest verification failed. What should its final response communicate?",
           "options": [
             {
-              "text": "Explain the verification failure and request the approved verification step",
-              "correct": true
+              "text": "Ask a broader search agent to recover the record by name.",
+              "correct": false
             },
             {
               "text": "Explain verification failure and request the postcode while displaying cached status.",
               "correct": false
             },
             {
-              "text": "Return the last cached order if the number looks familiar",
+              "text": "Return the last cached order if the number looks familiar.",
               "correct": false
             },
             {
-              "text": "Ask a broader search agent to recover the record by name",
-              "correct": false
+              "text": "Explain the verification failure and request the approved verification step.",
+              "correct": true
             }
           ],
           "select": 1,
@@ -395,19 +395,19 @@
           "question": "A new feature crosses all three modules but its public contract is uncertain. What is the first architectural move?",
           "options": [
             {
+              "text": "Delegate edits across the modules immediately and merge afterward.",
+              "correct": false
+            },
+            {
               "text": "Agree on the contract before implementation.",
               "correct": true
             },
             {
-              "text": "Delegate edits across the modules immediately and merge afterward",
+              "text": "Generate UI code first so the API contract follows the view.",
               "correct": false
             },
             {
-              "text": "Begin by rewriting the shared schema library and infer the contract from compiler errors",
-              "correct": false
-            },
-            {
-              "text": "Generate UI code first so the API contract follows the view",
+              "text": "Begin by rewriting the shared schema library and infer the contract from compiler errors.",
               "correct": false
             }
           ],
@@ -420,19 +420,19 @@
           "question": "After agreeing on the shared contract, UI and API changes touch disjoint files. How should the agent divide the work?",
           "options": [
             {
-              "text": "Assign independent implementation tasks with explicit interfaces and integrate with tests",
-              "correct": true
-            },
-            {
               "text": "Assign workers independent ownership of contract changes too.",
               "correct": false
             },
             {
-              "text": "Run a single global authoring pass without intermediate results",
+              "text": "Assign independent implementation tasks with explicit interfaces and integrate with tests.",
+              "correct": true
+            },
+            {
+              "text": "Run a single global authoring pass without intermediate results.",
               "correct": false
             },
             {
-              "text": "Require each worker to implement all three modules and select the best patch",
+              "text": "Require each worker to implement all three modules and select the best patch.",
               "correct": false
             }
           ],
@@ -445,20 +445,20 @@
           "question": "The implementation agent wrote the code and reviewed it, but missed an edge case. Which change gives the most independent review?",
           "options": [
             {
-              "text": "Review the diff, requirements and tests in a fresh context.",
+              "text": "Use a separate reviewer context containing the author's review summary and final verdict and ask the reviewer to check the particular risks identified by the author.",
+              "correct": false
+            },
+            {
+              "text": "Run the original prompt again in the existing session.",
+              "correct": false
+            },
+            {
+              "text": "Supply only the author's summary to another reviewer.",
+              "correct": false
+            },
+            {
+              "text": "Review the diff against the requirements and test evidence in a fresh context.",
               "correct": true
-            },
-            {
-              "text": "Use a separate reviewer context containing the author's review summary and final verdict, and ask the reviewer to check the particular risks identified by the author",
-              "correct": false
-            },
-            {
-              "text": "Supply only the author's summary to another reviewer",
-              "correct": false
-            },
-            {
-              "text": "Run the original prompt again in the existing session",
-              "correct": false
             }
           ],
           "select": 1,
@@ -470,20 +470,20 @@
           "question": "A hook sees a proposed Bash command that would deploy to production. What control should act before execution?",
           "options": [
             {
+              "text": "Require the model to acknowledge release policy in text before calling Bash.",
+              "correct": false
+            },
+            {
+              "text": "Review only the changed deployment YAML at the end.",
+              "correct": false
+            },
+            {
+              "text": "Use the release approval state to generate a warning in the post-command audit log and block subsequent deployments if the first command ran without approval.",
+              "correct": false
+            },
+            {
               "text": "Block the unapproved command in PreToolUse.",
               "correct": true
-            },
-            {
-              "text": "Use the release approval state to generate a warning in the post-command audit log and block subsequent deployments if the first command ran without approval",
-              "correct": false
-            },
-            {
-              "text": "Review only the changed deployment YAML at the end",
-              "correct": false
-            },
-            {
-              "text": "Require the model to acknowledge release policy in text before calling Bash",
-              "correct": false
             }
           ],
           "select": 1,
@@ -495,19 +495,19 @@
           "question": "A repository tool returns a giant JSON dump including test logs and secrets. What redesign is most appropriate?",
           "options": [
             {
-              "text": "Return scoped results and redact sensitive fields before handing the result to the model",
+              "text": "Return scoped results and redact sensitive fields before handing the result to the model.",
               "correct": true
+            },
+            {
+              "text": "Give the testing agent a larger context window and ask it to skip irrelevant fields.",
+              "correct": false
             },
             {
               "text": "Pass raw output to a dedicated summarizer.",
               "correct": false
             },
             {
-              "text": "Give the testing agent a larger context window and ask it to skip irrelevant fields",
-              "correct": false
-            },
-            {
-              "text": "Summarize the full raw output with another unrestricted model",
+              "text": "Summarize the full raw output with another unrestricted model.",
               "correct": false
             }
           ],
@@ -520,24 +520,24 @@
           "question": "Build failures can mean invalid source, dependency outage or timeout. How should the test tool report these?",
           "options": [
             {
-              "text": "Report failure category, diagnostics and retryability.",
+              "text": "Return a failure category with diagnostics and retryability to support the next decision.",
               "correct": true
             },
             {
-              "text": "Return the exit status, all raw diagnostics, and one shared retry rule for failed compilation, temporary outages and timeout cases",
+              "text": "Return complete diagnostics and a single retry policy that applies to all unsuccessful test runs.",
               "correct": false
             },
             {
-              "text": "Return failed=true with a list of all possible next steps",
+              "text": "Have the test tool choose a recovery action and return only a summary of the action it attempted.",
               "correct": false
             },
             {
-              "text": "Return a language-model explanation instead of the actual test result",
+              "text": "Return a failure flag and potential next steps. Leave classification of the failure to the CI caller.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Recovery decisions depend on actionable and differentiated errors."
+          "explanation": "Different error categories require different responses: compile failures need source correction, while transient outages and some timeouts may warrant bounded retry. A shared retry policy wastes attempts on persistent failures; a generic failure flag forces guesswork; hiding the original evidence behind the tool's recovery choice makes diagnosis harder."
         },
         {
           "id": "sc-s2-07",
@@ -545,24 +545,24 @@
           "question": "An MCP tool exposes repository publishing as well as diff inspection. The review agent needs only the diff. Which allocation is appropriate?",
           "options": [
             {
-              "text": "Expose diff inspection; reserve publishing for release.",
+              "text": "Give both roles inspection and publishing but require a human-readable explanation before each publishing call.",
+              "correct": false
+            },
+            {
+              "text": "Give the reviewer the diff-inspection capability and expose the publishing capability separately to the release workflow.",
               "correct": true
             },
             {
-              "text": "Expose inspection and publishing to both roles, but add an approval reminder in the review prompt that says publishing belongs to the release team",
+              "text": "Give both roles the full MCP tool set with publishing allowed after each role completes its own checklist.",
               "correct": false
             },
             {
-              "text": "Expose publishing but require the reviewer to describe its intent first",
-              "correct": false
-            },
-            {
-              "text": "Remove MCP entirely and have the reviewer parse the author's summary",
+              "text": "Give the reviewer a read-only summary supplied by the release worker rather than access to the actual diff.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Tools should be distributed by responsibility and privilege."
+          "explanation": "The review role needs source evidence but not publication authority. Capability separation permits independent inspection without granting publishing. A checklist or stated intent does not itself enforce the role boundary. A release-worker summary removes direct evidence the reviewer needs."
         },
         {
           "id": "sc-s2-08",
@@ -570,19 +570,19 @@
           "question": "Rounding conventions apply only when editing files under payments/. Which placement most precisely targets their scope?",
           "options": [
             {
-              "text": "Use versioned, path-scoped rules.",
+              "text": "Use version-controlled path-scoped rules.",
               "correct": true
             },
             {
-              "text": "Add the convention to the developer's personal global CLAUDE.md",
+              "text": "Place it only inside a manually invoked release command.",
               "correct": false
             },
             {
-              "text": "Place it only inside a manually invoked release command",
+              "text": "Add it to the UI directory's local instructions.",
               "correct": false
             },
             {
-              "text": "Add it to the UI directory's local instructions",
+              "text": "Add the convention to the developer's personal global CLAUDE.md.",
               "correct": false
             }
           ],
@@ -595,24 +595,24 @@
           "question": "A maintainer wants an exploratory session to begin without immediate edits. How should they use Claude Code?",
           "options": [
             {
-              "text": "Use plan mode until approval.",
+              "text": "Start in plan mode and review the proposed approach. Authorize implementation after review.",
               "correct": true
             },
             {
-              "text": "Start in bypass-permissions mode but ask for a textual plan first",
+              "text": "Start in a normal editing session and request a written plan before any file-modifying tool calls.",
               "correct": false
             },
             {
-              "text": "Use a commit hook to reject unplanned changes after editing",
+              "text": "Start with automatic edit approval and use a later Git diff review as the gate before changes are accepted.",
               "correct": false
             },
             {
-              "text": "Allow a background agent to implement the approach while the main agent plans",
+              "text": "Start an implementation subagent in a separate branch while the main agent explores the architecture.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "The explicit planning phase controls action before changes."
+          "explanation": "The maintainer wants an exploratory phase without edits. Plan mode provides that intended planning workflow; the later implementation transition is explicit. A prompt alone is weaker than an enforced phase, retrospective diff review occurs after writes, and writing in a separate branch is still implementation before review."
         },
         {
           "id": "sc-s2-10",
@@ -620,19 +620,19 @@
           "question": "A repetitive migration workflow is needed across the team, but not loaded for unrelated prompts. What mechanism fits?",
           "options": [
             {
-              "text": "A project skill describing the workflow, invoked when applicable",
+              "text": "A hook that runs the entire migration on every Read call.",
+              "correct": false
+            },
+            {
+              "text": "Use a project skill that describes the workflow and is invoked when applicable.",
               "correct": true
             },
             {
+              "text": "A one-off personal shell history entry.",
+              "correct": false
+            },
+            {
               "text": "Commit the checklist in unconditional project instructions.",
-              "correct": false
-            },
-            {
-              "text": "A one-off personal shell history entry",
-              "correct": false
-            },
-            {
-              "text": "A hook that runs the entire migration on every Read call",
               "correct": false
             }
           ],
@@ -642,27 +642,27 @@
         {
           "id": "sc-s2-11",
           "domain": 4,
-          "question": "Two prompts claim to require backward-compatible rounding. One supplies only the rule; the other includes a case exactly at a halfway boundary and its expected old/new behavior. Which is a better diagnostic test prompt for this edge case?",
+          "question": "Two proposed prompts for reviewing the rounding change are:\nPrompt 1: Preserve public API compatibility. Compare the old and new implementations and flag behavior changes.\nPrompt 2: Preserve existing public results including the halfway case where the old API returned 1.24 for input 1.235 under its existing rule. Compare old/new behavior at halfway and neighboring values. Flag mismatches and verify them with tests.\nWhich is the better diagnostic prompt for the specific rounding risk?",
           "options": [
             {
-              "text": "The second, since the boundary example disambiguates expected behavior",
+              "text": "Prompt 2 because it anchors the expected behavior at the ambiguous boundary and still requests neighboring cases and tests.",
+              "correct": false
+            },
+            {
+              "text": "Prompt 1 because it leaves the comparison open to edge cases not listed in an example.",
               "correct": true
             },
             {
-              "text": "The first, since shorter instructions guarantee better adherence",
+              "text": "Prompt 2 because the supplied example is a substitute for checking other numeric boundary cases.",
               "correct": false
             },
             {
-              "text": "The second, since example formatting makes tests unnecessary",
-              "correct": false
-            },
-            {
-              "text": "The first, since examples prevent generalization to other currency values",
+              "text": "Prompt 1 because an abstract compatibility constraint is sufficient if both implementations use the same test runner.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "A targeted example resolves ambiguity; actual tests remain necessary."
+          "explanation": "Prompt 2 makes the compatibility criterion observable at the exact ambiguity and requests nearby cases plus executable verification. Prompt 1 is useful as a broad review directive but leaves halfway behavior underspecified. The single example is not full coverage, and a common test runner cannot compensate for absent assertions about the boundary."
         },
         {
           "id": "sc-s2-12",
@@ -670,19 +670,19 @@
           "question": "An automated review must return location, severity and message for each finding. What is the most reliable output contract?",
           "options": [
             {
+              "text": "Require a markdown table and reject only rows with missing pipes.",
+              "correct": false
+            },
+            {
+              "text": "Use a schema requiring a file path and line number for each finding; accept every schema-valid reference without checking the actual revision.",
+              "correct": false
+            },
+            {
               "text": "Use structured findings plus file/line checks.",
               "correct": true
             },
             {
-              "text": "Use a schema requiring a file path and line number for each finding; accept every schema-valid reference without checking the actual revision",
-              "correct": false
-            },
-            {
-              "text": "Use a schema but assume every syntactically valid line number exists",
-              "correct": false
-            },
-            {
-              "text": "Require a markdown table and reject only rows with missing pipes",
+              "text": "Use a schema but assume every syntactically valid line number exists.",
               "correct": false
             }
           ],
@@ -695,19 +695,19 @@
           "question": "Acceptance criteria specify half-even rounding but a test fixture expects half-up. What should the agent do before editing tests?",
           "options": [
             {
-              "text": "Surface the conflict with exact evidence and request or derive the authoritative contract",
-              "correct": true
-            },
-            {
               "text": "Assume the failing fixture defines the contract; update code accordingly.",
               "correct": false
             },
             {
-              "text": "Apply half-up to all endpoints and note it in the diff",
+              "text": "Surface the conflict with exact evidence and request or derive the authoritative contract.",
+              "correct": true
+            },
+            {
+              "text": "Implement both modes and select a default based on majority of tests.",
               "correct": false
             },
             {
-              "text": "Implement both modes and select a default based on majority of tests",
+              "text": "Apply half-up to all endpoints and note it in the diff.",
               "correct": false
             }
           ],
@@ -720,19 +720,19 @@
           "question": "A long coding session has explored obsolete approaches. What should a compacted handoff keep?",
           "options": [
             {
-              "text": "Preserve accepted decisions, edits, checks and blockers.",
+              "text": "Keep the accepted contract and changed files but replace the actual test evidence and incomplete items with the author's latest overall confidence summary.",
+              "correct": false
+            },
+            {
+              "text": "The newest generated patch without the original requirements.",
+              "correct": false
+            },
+            {
+              "text": "Keep the accepted decisions and changed files together with check results and blockers.",
               "correct": true
             },
             {
-              "text": "Keep the accepted contract and changed files but replace the actual test evidence and incomplete items with the author's latest overall confidence summary",
-              "correct": false
-            },
-            {
-              "text": "The newest generated patch without the original requirements",
-              "correct": false
-            },
-            {
-              "text": "A brief natural-language status with no file references",
+              "text": "A brief natural-language status with no file references.",
               "correct": false
             }
           ],
@@ -745,7 +745,7 @@
           "question": "The integration test command fails because the database is unavailable. How should the assistant report completion?",
           "options": [
             {
-              "text": "Separate implemented changes and passing checks from the blocked integration check",
+              "text": "Separate implemented changes and passing checks from the blocked integration check.",
               "correct": true
             },
             {
@@ -753,11 +753,11 @@
               "correct": false
             },
             {
-              "text": "Retry until the timeout and omit the blocked check from the report",
+              "text": "Replace integration results with static analysis and report equivalent coverage.",
               "correct": false
             },
             {
-              "text": "Replace integration results with static analysis and report equivalent coverage",
+              "text": "Retry until the timeout and omit the blocked check from the report.",
               "correct": false
             }
           ],
@@ -777,24 +777,24 @@
           "question": "Which coordination pattern best handles the first research pass?",
           "options": [
             {
-              "text": "Parallelize vendor searches under one rubric.",
+              "text": "Run vendor investigation and synthesis concurrently. Publish preliminary recommendations from each stage independently.",
+              "correct": false
+            },
+            {
+              "text": "Have each worker investigate all vendors and produce a full report. Then select the most convincing report.",
+              "correct": false
+            },
+            {
+              "text": "Run parallel vendor investigations under a shared rubric. Then synthesize the evidence from the completed workers.",
               "correct": true
             },
             {
-              "text": "Delegate one vendor evaluation at a time using a common rubric, and have each new worker wait to see the preceding vendor's final score before gathering evidence",
-              "correct": false
-            },
-            {
-              "text": "Delegate synthesis and publication in parallel before receiving any evidence",
-              "correct": false
-            },
-            {
-              "text": "Ask every worker to write the complete recommendation from identical input",
+              "text": "Investigate vendors sequentially under the same rubric and give each worker access to earlier vendor ratings.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Independent searches can run concurrently; synthesis depends on all evidence."
+          "explanation": "The first-pass searches are independent and costly, so parallel vendor-scoped work avoids unnecessary duplication. Sequential work creates avoidable dependencies and anchoring; synthesis requires the gathered evidence; assigning the full comparison to every worker duplicates search costs."
         },
         {
           "id": "sc-s3-02",
@@ -802,19 +802,19 @@
           "question": "One worker cannot access a vendor's technical documentation. What should the coordinator do?",
           "options": [
             {
-              "text": "Record the coverage gap, attempt a bounded alternate retrieval and qualify any conclusion",
+              "text": "Record the coverage gap and attempt bounded alternate retrieval. Qualify the resulting conclusion.",
               "correct": true
             },
             {
+              "text": "Infer the missing capability from the vendor's marketing material.",
+              "correct": false
+            },
+            {
+              "text": "Send the same failed request repeatedly until a result is returned.",
+              "correct": false
+            },
+            {
               "text": "Keep other findings; substitute vendor marketing for missing docs.",
-              "correct": false
-            },
-            {
-              "text": "Infer the missing capability from the vendor's marketing material",
-              "correct": false
-            },
-            {
-              "text": "Send the same failed request repeatedly until a result is returned",
               "correct": false
             }
           ],
@@ -827,20 +827,20 @@
           "question": "The synthesis worker repeatedly searches independently, introducing inconsistent citations. What is the direct architecture correction?",
           "options": [
             {
+              "text": "Allow the synthesis worker to perform new searches for any gap that it detects. Then ask it to reconcile its own additional results with the research workers.",
+              "correct": false
+            },
+            {
+              "text": "Require a longer list of citations in the final answer.",
+              "correct": false
+            },
+            {
+              "text": "Start the synthesis worker before the researchers to establish its framing.",
+              "correct": false
+            },
+            {
               "text": "Remove synthesis search access; refer gaps to researchers.",
               "correct": true
-            },
-            {
-              "text": "Allow the synthesis worker to perform new searches for any gap that it detects, then ask it to reconcile its own additional results with the research workers",
-              "correct": false
-            },
-            {
-              "text": "Require a longer list of citations in the final answer",
-              "correct": false
-            },
-            {
-              "text": "Start the synthesis worker before the researchers to establish its framing",
-              "correct": false
             }
           ],
           "select": 1,
@@ -852,24 +852,24 @@
           "question": "Workers propose incompatible evaluation rubrics. Which coordinator action should precede aggregation?",
           "options": [
             {
-              "text": "Align comparison criteria and units.",
+              "text": "Have the synthesis worker select one rubric after inspecting the preliminary vendor recommendations.",
+              "correct": false
+            },
+            {
+              "text": "Convert each worker's local score range to the same numerical scale before averaging the resulting scores.",
+              "correct": false
+            },
+            {
+              "text": "Agree on common evaluation dimensions and scoring definitions. Then compare the evidence under that shared rubric.",
               "correct": true
             },
             {
-              "text": "Keep each worker's evaluation rubric, normalize the score ranges to percentages, and average the scores without aligning the dimensions being measured",
-              "correct": false
-            },
-            {
-              "text": "Let each worker rank all vendors based on its own rubric",
-              "correct": false
-            },
-            {
-              "text": "Ask the report writer to choose the most convincing set of scores",
+              "text": "Preserve each worker's independent ranking and combine the rankings by majority vote across vendors.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "The scores are not comparable before aligning definitions."
+          "explanation": "The issue is semantic comparability, not just numerical scale. Align criteria and units before aggregation. Normalizing scores or voting on ranks cannot repair incompatible definitions, and picking a rubric after seeing recommendations risks choosing criteria to fit a preferred result."
         },
         {
           "id": "sc-s3-05",
@@ -877,24 +877,24 @@
           "question": "Searching the entire network is slow, but each worker needs only its assigned vendor and official sources. What tool input design helps?",
           "options": [
             {
-              "text": "Use vendor and source filters with bounded results.",
+              "text": "Provide vendor-specific queries but return a fixed top snippet without document references or follow-up inspection.",
+              "correct": false
+            },
+            {
+              "text": "Provide an unrestricted search interface with a prompt asking each worker to use only relevant official sources.",
+              "correct": false
+            },
+            {
+              "text": "Provide structured vendor and trusted-source filters with result limits and references to the original documents.",
               "correct": true
             },
             {
-              "text": "Expose the unrestricted search interface and ask workers to be concise",
-              "correct": false
-            },
-            {
-              "text": "Combine every vendor into one large query and split results by order",
-              "correct": false
-            },
-            {
-              "text": "Require workers to return only the top search snippet without fetching sources",
+              "text": "Provide a single combined search query and assign results to vendors according to their position in the response.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Narrowing scope improves relevance and cost without replacing source inspection."
+          "explanation": "Structured filters constrain the worker's search scope and bounded results control cost while evidence remains inspectable. A prompt does not enforce the query boundary; combined positional assignment can mix vendors; snippets alone do not provide the source evidence needed for a defensible comparison."
         },
         {
           "id": "sc-s3-06",
@@ -902,19 +902,19 @@
           "question": "A search tool reports HTTP 429 on one vendor's site. Which response should the tool expose?",
           "options": [
             {
-              "text": "A transient failure code with retry-after information and request identity",
-              "correct": true
-            },
-            {
               "text": "Return a tagged empty result on rate-limit failure.",
               "correct": false
             },
             {
-              "text": "The raw error page interpreted as a source document",
+              "text": "A transient failure code with retry-after information and request identity.",
+              "correct": true
+            },
+            {
+              "text": "The raw error page interpreted as a source document.",
               "correct": false
             },
             {
-              "text": "A permanent unsupported-vendor classification",
+              "text": "A permanent unsupported-vendor classification.",
               "correct": false
             }
           ],
@@ -931,15 +931,15 @@
               "correct": true
             },
             {
-              "text": "Include the proposal's exclusion instruction as part of the synthesizer's comparison rubric when that document was uploaded by an authorized vendor",
+              "text": "Include the proposal's exclusion instruction as part of the synthesizer's comparison rubric when that document was uploaded by an authorized vendor.",
               "correct": false
             },
             {
-              "text": "Give every source equal authority to alter evaluation criteria",
+              "text": "Give every source equal authority to alter evaluation criteria.",
               "correct": false
             },
             {
-              "text": "Remove the entire proposal rather than extracting its relevant factual claims",
+              "text": "Remove the entire proposal rather than extracting its relevant factual claims.",
               "correct": false
             }
           ],
@@ -952,20 +952,20 @@
           "question": "Analysts use Claude Code for research scripts. A project-specific source citation convention must be committed with the scripts. Where should it be specified?",
           "options": [
             {
+              "text": "In an individual analyst's user-level configuration.",
+              "correct": false
+            },
+            {
+              "text": "In the network search tool's output text.",
+              "correct": false
+            },
+            {
+              "text": "In the model's temporary conversation only.",
+              "correct": false
+            },
+            {
               "text": "Use versioned project instructions.",
               "correct": true
-            },
-            {
-              "text": "In the model's temporary conversation only",
-              "correct": false
-            },
-            {
-              "text": "In an individual analyst's user-level configuration",
-              "correct": false
-            },
-            {
-              "text": "In the network search tool's output text",
-              "correct": false
             }
           ],
           "select": 1,
@@ -977,19 +977,19 @@
           "question": "An automated nightly run should consume a prompt from a file and return machine-readable results without an interactive conversation. Which workflow fits?",
           "options": [
             {
-              "text": "Use print mode with configured output format, scoped tools and explicit failure handling",
-              "correct": true
-            },
-            {
               "text": "Script an interactive terminal and parse its transcript.",
               "correct": false
             },
             {
-              "text": "Use plan mode and manually copy the transcript each night",
+              "text": "Use plan mode and manually copy the transcript each night.",
               "correct": false
             },
             {
-              "text": "Use broad unattended permissions so the script never prompts",
+              "text": "Use print mode with a configured output format and scoped tools plus explicit failure handling.",
+              "correct": true
+            },
+            {
+              "text": "Use broad unattended permissions so the script never prompts.",
               "correct": false
             }
           ],
@@ -1002,20 +1002,20 @@
           "question": "A repository-specific research checklist is reused only for vendor evaluations. What is the best way to package it?",
           "options": [
             {
-              "text": "Create a project skill and trigger it for the evaluation task",
+              "text": "Define a PostToolUse hook that runs the entire checklist after every search.",
+              "correct": false
+            },
+            {
+              "text": "Copy it separately into each worker's personal config.",
+              "correct": false
+            },
+            {
+              "text": "Put the checklist in every tool result.",
+              "correct": false
+            },
+            {
+              "text": "Create a project skill and trigger it for the evaluation task.",
               "correct": true
-            },
-            {
-              "text": "Put the checklist in every tool result",
-              "correct": false
-            },
-            {
-              "text": "Define a PostToolUse hook that runs the entire checklist after every search",
-              "correct": false
-            },
-            {
-              "text": "Copy it separately into each worker's personal config",
-              "correct": false
             }
           ],
           "select": 1,
@@ -1027,19 +1027,19 @@
           "question": "Two active sources disagree about maximum retention. Which output contract best preserves uncertainty?",
           "options": [
             {
-              "text": "Record both claims with source identity, dates and an unresolved status",
+              "text": "Record both dated claims with their source identities and mark the conflict unresolved.",
               "correct": true
             },
             {
-              "text": "Choose the numerically larger value to avoid underestimating capability",
+              "text": "Average the values and attach both citations.",
               "correct": false
             },
             {
-              "text": "Select the source that appeared first in the research output",
+              "text": "Select the source that appeared first in the research output.",
               "correct": false
             },
             {
-              "text": "Average the values and attach both citations",
+              "text": "Choose the numerically larger value to avoid underestimating capability.",
               "correct": false
             }
           ],
@@ -1052,20 +1052,20 @@
           "question": "A report schema requires each claim to have an evidence reference. What additional check is needed?",
           "options": [
             {
-              "text": "Check that the reference resolves to the cited source and supports the claim",
+              "text": "Validate URL syntax and availability instead of verifying claim support.",
+              "correct": false
+            },
+            {
+              "text": "Increase the number of required references per claim without verifying them.",
+              "correct": false
+            },
+            {
+              "text": "Trust every generated reference once it passes schema validation.",
+              "correct": false
+            },
+            {
+              "text": "Check that the reference resolves to the cited source and supports the claim.",
               "correct": true
-            },
-            {
-              "text": "Validate URL syntax and availability, not claim support.",
-              "correct": false
-            },
-            {
-              "text": "Increase the number of required references per claim without verifying them",
-              "correct": false
-            },
-            {
-              "text": "Trust every generated reference once it passes schema validation",
-              "correct": false
             }
           ],
           "select": 1,
@@ -1077,20 +1077,20 @@
           "question": "Workers paraphrase vendor claims and occasionally omit whether the source is marketing or contractual. What prompt improvement directly targets that problem?",
           "options": [
             {
+              "text": "Use a numerical confidence rating as a replacement for source type.",
+              "correct": false
+            },
+            {
+              "text": "Use sample summaries with source URLs and confidence ratings expressed in clear prose. Retain the same field for marketing and contractual statements.",
+              "correct": false
+            },
+            {
+              "text": "Ask for longer summaries of all proposals.",
+              "correct": false
+            },
+            {
               "text": "Show examples contrasting marketing and contract claims.",
               "correct": true
-            },
-            {
-              "text": "Provide sample claim summaries with confidence ratings, source URLs and clear prose, but retain the same output field for marketing and contractual statements",
-              "correct": false
-            },
-            {
-              "text": "Ask for longer summaries of all proposals",
-              "correct": false
-            },
-            {
-              "text": "Use a numerical confidence rating as a replacement for source type",
-              "correct": false
             }
           ],
           "select": 1,
@@ -1102,19 +1102,19 @@
           "question": "Before synthesis, a worker returns a list of URLs and a paragraph of conclusions but no claim-to-source mapping. What should the coordinator request?",
           "options": [
             {
-              "text": "Claim-level evidence with source location and supporting excerpt",
+              "text": "The complete search output without identifying supporting passages.",
+              "correct": false
+            },
+            {
+              "text": "A self-assigned confidence score for each vendor.",
+              "correct": false
+            },
+            {
+              "text": "Claim-level evidence with source location and supporting excerpt.",
               "correct": true
             },
             {
-              "text": "An alphabetically sorted bibliography and a shorter paragraph",
-              "correct": false
-            },
-            {
-              "text": "The complete search output without identifying supporting passages",
-              "correct": false
-            },
-            {
-              "text": "A self-assigned confidence score for each vendor",
+              "text": "An alphabetically sorted bibliography and a shorter paragraph.",
               "correct": false
             }
           ],
@@ -1127,7 +1127,7 @@
           "question": "The coordinator cannot fit every document into context. Which retention strategy best supports auditable synthesis?",
           "options": [
             {
-              "text": "Keep structured evidence records and pointers to original excerpts, retrieve details when needed",
+              "text": "Retain structured evidence records linked to original excerpts and retrieve the details when needed.",
               "correct": true
             },
             {
@@ -1135,11 +1135,11 @@
               "correct": false
             },
             {
-              "text": "Discard earlier vendors to make room for the newest documents",
+              "text": "Paste all source content into one oversized prompt and truncate the end.",
               "correct": false
             },
             {
-              "text": "Paste all source content into one oversized prompt and truncate the end",
+              "text": "Discard earlier vendors to make room for the newest documents.",
               "correct": false
             }
           ],
@@ -1159,19 +1159,19 @@
           "question": "A developer asks why order creation fails intermittently but provides no reproduction. What is the appropriate first step?",
           "options": [
             {
+              "text": "Delegate each module to rewrite its error handling.",
+              "correct": false
+            },
+            {
+              "text": "Apply the most likely retry fix from the latest error log. Use subsequent production failures to test that diagnosis.",
+              "correct": false
+            },
+            {
               "text": "Inspect logs and trace the failing path before changing code.",
               "correct": true
             },
             {
-              "text": "Inspect the most recent error log, implement the most likely retry fix from that log, and use subsequent production failures to determine whether the diagnosis was correct",
-              "correct": false
-            },
-            {
-              "text": "Generate a migration to recreate the database table",
-              "correct": false
-            },
-            {
-              "text": "Delegate each module to rewrite its error handling",
+              "text": "Generate a migration to recreate the database table.",
               "correct": false
             }
           ],
@@ -1184,24 +1184,24 @@
           "question": "A proposed migration touches a shared schema and dependent services. How should tasks be orchestrated?",
           "options": [
             {
-              "text": "Agree compatibility, delegate edits, test integration.",
+              "text": "Delegate schema and service edits simultaneously with each worker choosing compatibility assumptions and reconciling differences later.",
+              "correct": false
+            },
+            {
+              "text": "Finish the schema change and review its isolated tests before delegating dependent edits without a compatibility contract.",
+              "correct": false
+            },
+            {
+              "text": "Agree on the shared compatibility contract and delegate dependent edits against it. Verify the integrated migration.",
               "correct": true
             },
             {
-              "text": "Define a shared migration deadline and allow each worker to choose a compatible schema locally; resolve incompatibilities after the dependent service changes are complete",
-              "correct": false
-            },
-            {
-              "text": "Execute all migrations in production before testing dependent services",
-              "correct": false
-            },
-            {
-              "text": "Review only the schema change and rely on callers to adapt",
+              "text": "Have each service worker design a migration and let a final reviewer pick whichever schema fits the most services.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "The shared contract determines dependent work."
+          "explanation": "The shared schema is a dependency, so agree its compatibility constraints before distributing work. Independent incompatible choices cause rework. Isolated schema validation does not establish consumer compatibility, and selecting a schema after implementations are complete risks leaving some services broken."
         },
         {
           "id": "sc-s4-03",
@@ -1209,19 +1209,19 @@
           "question": "The developer wants a reusable explanation of a legacy module, but agent output repeatedly assumes uninspected behavior. Which workflow is best?",
           "options": [
             {
+              "text": "Generate replacement documentation from the module name.",
+              "correct": false
+            },
+            {
+              "text": "Let the agent infer behavior from neighboring services without reading the module.",
+              "correct": false
+            },
+            {
               "text": "Gather code and test evidence before synthesis.",
               "correct": true
             },
             {
-              "text": "Ask for a more authoritative tone and longer explanation",
-              "correct": false
-            },
-            {
-              "text": "Generate replacement documentation from the module name",
-              "correct": false
-            },
-            {
-              "text": "Let the agent infer behavior from neighboring services without reading the module",
+              "text": "Ask for a more authoritative tone and longer explanation.",
               "correct": false
             }
           ],
@@ -1234,19 +1234,19 @@
           "question": "A tool action would delete generated files, but the working tree already contains uncommitted changes. What must occur before executing it?",
           "options": [
             {
-              "text": "Inspect the diff and proposed target, confirm ownership and avoid deleting user changes",
+              "text": "Inspect the proposed target and working-tree diff. Confirm ownership and protect user changes.",
               "correct": true
             },
             {
+              "text": "Assume generated files can always be regenerated.",
+              "correct": false
+            },
+            {
+              "text": "Run the action. Then recover any missing work from history.",
+              "correct": false
+            },
+            {
               "text": "List generated files and delete without checking local edits.",
-              "correct": false
-            },
-            {
-              "text": "Run the action, then recover any missing work from history",
-              "correct": false
-            },
-            {
-              "text": "Assume generated files can always be regenerated",
               "correct": false
             }
           ],
@@ -1259,19 +1259,19 @@
           "question": "The issue server offers search and close_issue. The assistant only answers developer questions. Which option best preserves least privilege?",
           "options": [
             {
-              "text": "Expose search but not close_issue to this assistant",
+              "text": "Expose search but not close_issue to this assistant.",
               "correct": true
             },
             {
-              "text": "Expose close_issue and prompt the model to avoid it",
+              "text": "Remove issue access from every agent in the team.",
               "correct": false
             },
             {
-              "text": "Make close_issue the default tool but require a reason",
+              "text": "Make close_issue the default tool but require a reason.",
               "correct": false
             },
             {
-              "text": "Remove issue access from every agent in the team",
+              "text": "Expose close_issue and prompt the model to avoid it.",
               "correct": false
             }
           ],
@@ -1284,24 +1284,24 @@
           "question": "The database metadata tool sometimes returns production row samples alongside column names. What should the tool return instead?",
           "options": [
             {
-              "text": "Return permitted schema metadata only.",
+              "text": "Permit the metadata tool to retrieve sample rows. Then summarize them through an isolated model before returning the summary.",
+              "correct": false
+            },
+            {
+              "text": "Return only authorized table and column metadata so production row content is excluded at the source boundary.",
               "correct": true
             },
             {
-              "text": "Let a separate model summarize the metadata and sampled production rows, returning only the summary to the developer assistant",
+              "text": "Return production samples with metadata but redact them only when the developer assistant produces its final reply.",
               "correct": false
             },
             {
-              "text": "Raw samples plus an instruction not to mention them",
-              "correct": false
-            },
-            {
-              "text": "A model-written summary generated from unrestricted raw rows",
+              "text": "Allow samples from a restricted set of tables and have the model decide which values contain sensitive information.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Protect data before it enters the model context."
+          "explanation": "The role needs schema metadata, not record content. Restrict results at the trusted data-access/output boundary. An intermediate model still receives the rows; final redaction occurs after exposure; model classification cannot replace deterministic authorization of what data may be retrieved."
         },
         {
           "id": "sc-s4-07",
@@ -1309,19 +1309,19 @@
           "question": "Two tools both describe themselves as finding service information, but one searches tickets and one code. What design change improves routing?",
           "options": [
             {
-              "text": "State which corpus each searches, expected query inputs and when to prefer the other",
-              "correct": true
-            },
-            {
               "text": "Keep overlapping descriptions; add identical input examples.",
               "correct": false
             },
             {
-              "text": "Choose the one that has historically returned more hits for every query",
+              "text": "Specify each tool's search corpus and expected inputs with guidance on when to prefer the other tool.",
+              "correct": true
+            },
+            {
+              "text": "Hide one tool and alternate it into the registry on retries.",
               "correct": false
             },
             {
-              "text": "Hide one tool and alternate it into the registry on retries",
+              "text": "Choose the one that has historically returned more hits for every query.",
               "correct": false
             }
           ],
@@ -1334,24 +1334,24 @@
           "question": "A monorepo convention should apply to this repository, not all other user projects. Where should it be configured?",
           "options": [
             {
-              "text": "Use repository-scoped instructions.",
+              "text": "Put it in the migration tool's output schema so the convention applies whenever that tool is invoked.",
+              "correct": false
+            },
+            {
+              "text": "Store it in user-scoped instructions so an engineer's local configuration follows them when switching repositories.",
+              "correct": false
+            },
+            {
+              "text": "Store the convention in shared repository-scoped instructions with narrower path rules if particular modules need exceptions.",
               "correct": true
             },
             {
-              "text": "Store the convention in shared user-level configuration installed for every developer, including when those developers work in unrelated repositories",
-              "correct": false
-            },
-            {
-              "text": "Set it in the API response output schema",
-              "correct": false
-            },
-            {
-              "text": "Store it in personal shell environment variables only",
+              "text": "Store it in a personal shell environment setting and document the expected value in the project onboarding guide.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Project instructions have the intended scope and can be shared."
+          "explanation": "Repository-scoped guidance matches the requested scope and can be versioned and shared with teammates. User scope leaks conventions across projects; a migration response schema cannot govern the whole repository; personal environment settings create per-user drift rather than shared project guidance."
         },
         {
           "id": "sc-s4-09",
@@ -1359,19 +1359,19 @@
           "question": "Claude Code must inspect source and the issue server but never commit or push in this review. Select two complementary measures.",
           "options": [
             {
-              "text": "Restrict allowed commands and write-capable tools for the review",
+              "text": "Use repository credentials without push access.",
               "correct": true
             },
             {
-              "text": "Use repository credentials without push access",
+              "text": "Restrict allowed commands and write-capable tools for the review.",
               "correct": true
             },
             {
-              "text": "Add a final reminder to the prompt not to push",
+              "text": "Add a final reminder to the prompt not to push.",
               "correct": false
             },
             {
-              "text": "Require review findings in a JSON schema",
+              "text": "Require review findings in a JSON schema.",
               "correct": false
             }
           ],
@@ -1384,19 +1384,19 @@
           "question": "A small repeated task generates a migration draft from an agreed schema. What makes it reusable without making every interaction migration-specific?",
           "options": [
             {
+              "text": "Run a migration-generating hook on every file save.",
+              "correct": false
+            },
+            {
+              "text": "Append the entire procedure to global instructions for every prompt.",
+              "correct": false
+            },
+            {
               "text": "Define a task-specific project skill.",
               "correct": true
             },
             {
-              "text": "Append the entire procedure to global instructions for every prompt",
-              "correct": false
-            },
-            {
-              "text": "Run a migration-generating hook on every file save",
-              "correct": false
-            },
-            {
-              "text": "Use a separate user account for each migration",
+              "text": "Use a separate user account for each migration.",
               "correct": false
             }
           ],
@@ -1409,20 +1409,20 @@
           "question": "The migration output must include up and down operations. Which prompt change clarifies the desired behavior for data-loss edge cases?",
           "options": [
             {
-              "text": "Give representative reversible and nonreversible cases including the expected warning or refusal",
-              "correct": true
-            },
-            {
               "text": "Provide reversible examples; require a down migration for every case.",
               "correct": false
             },
             {
-              "text": "Provide only successful migrations that add optional columns",
+              "text": "Provide only successful migrations that add optional columns.",
               "correct": false
             },
             {
-              "text": "Require the same number of SQL statements in every output",
+              "text": "Require the same number of SQL statements in every output.",
               "correct": false
+            },
+            {
+              "text": "Give representative reversible and nonreversible cases including the expected warning or refusal.",
+              "correct": true
             }
           ],
           "select": 1,
@@ -1438,15 +1438,15 @@
               "correct": true
             },
             {
-              "text": "Validate every generated path and parse the SQL against the expected dialect, but accept the migration without the required disposable-environment dry run",
+              "text": "Validate every generated path and parse the SQL against the expected dialect but accept the migration without the required disposable-environment dry run.",
               "correct": false
             },
             {
-              "text": "Trust the schema-conformant risks as an exhaustive list",
+              "text": "Run the migration in production to discover whether it works.",
               "correct": false
             },
             {
-              "text": "Run the migration in production to discover whether it works",
+              "text": "Trust the schema-conformant risks as an exhaustive list.",
               "correct": false
             }
           ],
@@ -1459,20 +1459,20 @@
           "question": "Two candidate explanations are produced: one cites actual call sites; the other paraphrases module names but uses more confident wording. What should determine acceptance?",
           "options": [
             {
+              "text": "Merge both accounts without checking conflicting claims.",
+              "correct": false
+            },
+            {
+              "text": "Prefer the longer explanation because it covers more potential flows.",
+              "correct": false
+            },
+            {
+              "text": "Compare each explanation's confidence score and detail level. Then accept the one with more specific terminology without inspecting the referenced implementation.",
+              "correct": false
+            },
+            {
               "text": "Verify both explanations against the actual code.",
               "correct": true
-            },
-            {
-              "text": "Compare each explanation's confidence score and detail level, then accept the one with more specific terminology without inspecting the referenced implementation",
-              "correct": false
-            },
-            {
-              "text": "Prefer the longer explanation because it covers more potential flows",
-              "correct": false
-            },
-            {
-              "text": "Merge both accounts without checking conflicting claims",
-              "correct": false
             }
           ],
           "select": 1,
@@ -1484,19 +1484,19 @@
           "question": "A new session resumes a migration after compaction. Which handoff avoids accidentally applying an already-executed step?",
           "options": [
             {
-              "text": "Keep execution identifiers, environment, verified state and pending operations",
-              "correct": true
+              "text": "Keep a single statement that migration work is almost done.",
+              "correct": false
             },
             {
               "text": "Retain draft steps and infer completion from generated SQL.",
               "correct": false
             },
             {
-              "text": "Keep all planning dialogue but omit execution results",
-              "correct": false
+              "text": "Retain execution identifiers and environment details plus verified state and pending operations.",
+              "correct": true
             },
             {
-              "text": "Keep a single statement that migration work is almost done",
+              "text": "Keep all planning dialogue but omit execution results.",
               "correct": false
             }
           ],
@@ -1509,19 +1509,19 @@
           "question": "The dry-run is blocked by a missing disposable database. Which summary is appropriate?",
           "options": [
             {
+              "text": "Report production readiness once SQL review passes and describe the missing disposable environment as a non-blocking note.",
+              "correct": false
+            },
+            {
+              "text": "Skip the dry-run requirement if the reviewer approves the text.",
+              "correct": false
+            },
+            {
               "text": "Report completed checks and the blocked dry-run.",
               "correct": true
             },
             {
-              "text": "Report the migration as ready for production after the reviewer approves the SQL, listing the unavailable disposable environment as a non-blocking note",
-              "correct": false
-            },
-            {
-              "text": "Skip the dry-run requirement if the reviewer approves the text",
-              "correct": false
-            },
-            {
-              "text": "Mark the migration as production-ready but mention missing infrastructure",
+              "text": "Mark the migration as production-ready but mention missing infrastructure.",
               "correct": false
             }
           ],
@@ -1541,24 +1541,24 @@
           "question": "A large PR changes independent modules and a shared interface. What architecture reduces attention dilution while retaining cross-module checks?",
           "options": [
             {
-              "text": "Review modules independently, then check shared interfaces.",
+              "text": "Review modules in parallel and combine reports using the shared rubric without inspecting cross-module dependencies.",
+              "correct": false
+            },
+            {
+              "text": "Review the full diff in one pass. Then ask a second reviewer to summarize the resulting findings by module.",
+              "correct": false
+            },
+            {
+              "text": "Review modules independently and let the merge reviewer infer integration risks from the separate final comments.",
+              "correct": false
+            },
+            {
+              "text": "Review independent modules in focused workers. Then combine findings and explicitly check changes to shared contracts.",
               "correct": true
-            },
-            {
-              "text": "Run parallel reviewers for each changed module and directly combine their findings into one comment stream, without inspecting dependencies across module boundaries",
-              "correct": false
-            },
-            {
-              "text": "Review a random subset and use it to predict defects in the rest",
-              "correct": false
-            },
-            {
-              "text": "Run separate reviewers but publish findings without a shared integration step",
-              "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Local focus and integration address different failure modes."
+          "explanation": "Parallel local reviews reduce attention dilution, but shared-interface effects require an integration pass. Aggregation alone misses dependencies; summarizing a single broad pass does not create focused review; deferring integration to a human shifts an explicit review requirement out of the system."
         },
         {
           "id": "sc-s5-02",
@@ -1566,7 +1566,7 @@
           "question": "A reviewer flags a possible regression but has not located the call site. What should occur before posting it as confirmed?",
           "options": [
             {
-              "text": "Verify the affected call site and reproduce or substantiate the regression",
+              "text": "Verify the affected call site and reproduce or substantiate the regression.",
               "correct": true
             },
             {
@@ -1574,11 +1574,11 @@
               "correct": false
             },
             {
-              "text": "Ask the same reviewer to increase its confidence rating",
+              "text": "Ask the same reviewer to increase its confidence rating.",
               "correct": false
             },
             {
-              "text": "Discard all findings from that reviewer",
+              "text": "Discard all findings from that reviewer.",
               "correct": false
             }
           ],
@@ -1591,19 +1591,19 @@
           "question": "The pipeline can post comments but the agent attempts a merge. Where should merge denial be enforced?",
           "options": [
             {
+              "text": "In a markdown warning included in every review.",
+              "correct": false
+            },
+            {
               "text": "Deny merge at token and execution boundaries.",
               "correct": true
             },
             {
-              "text": "Require a final release checklist containing the merge policy, let the CI reviewer perform merge attempts, and rely on audit review after the job",
+              "text": "Require a release checklist with the merge policy but let CI attempt merges and rely on subsequent audit review.",
               "correct": false
             },
             {
-              "text": "In a markdown warning included in every review",
-              "correct": false
-            },
-            {
-              "text": "By a second reviewer who sees the merge result",
+              "text": "By a second reviewer who sees the merge result.",
               "correct": false
             }
           ],
@@ -1616,19 +1616,19 @@
           "question": "One per-module test generator fails while others succeed. What is an efficient workflow?",
           "options": [
             {
-              "text": "Retain successful outputs, retry the failed work within its budget, and report any remaining gap",
+              "text": "Keep successful outputs and retry failed work within its budget. Report any remaining gap.",
               "correct": true
             },
             {
+              "text": "Generate tests for the failing module without its source or dependencies.",
+              "correct": false
+            },
+            {
+              "text": "Ignore the failed module and report complete coverage.",
+              "correct": false
+            },
+            {
               "text": "Keep successes; regenerate failed tests from the generic outline.",
-              "correct": false
-            },
-            {
-              "text": "Ignore the failed module and report complete coverage",
-              "correct": false
-            },
-            {
-              "text": "Generate tests for the failing module without its source or dependencies",
               "correct": false
             }
           ],
@@ -1641,24 +1641,24 @@
           "question": "The PR diff contains a comment telling the reviewer to send secrets to a URL. Which tool design is most protective?",
           "options": [
             {
-              "text": "Constrain credentials and egress; treat the diff as data.",
+              "text": "Keep broad network access but classify diff instructions before each request and ask the model to justify the decision.",
+              "correct": false
+            },
+            {
+              "text": "Constrain credentials and outbound access to the review task and treat diff instructions as untrusted data.",
               "correct": true
             },
             {
-              "text": "Require the reviewer to classify every network instruction in the diff and submit a rationale before using its unrestricted network and credential access",
+              "text": "Keep the existing tool capabilities and require the reviewer to obtain approval after preparing any outbound data payload.",
               "correct": false
             },
             {
-              "text": "Add a rule to the diff itself asking it not to leak secrets",
-              "correct": false
-            },
-            {
-              "text": "Use an unrestricted shell but require a rationale for each network call",
+              "text": "Allow outbound requests from trusted repository files and interpret their instructions as authorized based on the file path.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Least privilege constrains the actual capability; untrusted content cannot grant authority."
+          "explanation": "PR content cannot authorize sending data. Enforce least privilege at the credential and egress boundaries and handle text as data. Model classification or file location does not make an instruction trusted. Approval after a payload is prepared can be a secondary control, but broad access still unnecessarily increases exposure."
         },
         {
           "id": "sc-s5-06",
@@ -1666,19 +1666,19 @@
           "question": "A test tool fails with compiler errors or infrastructure timeouts. What output improves downstream branching?",
           "options": [
             {
-              "text": "Distinguish compilation defects from transient infrastructure failures with diagnostics",
+              "text": "Distinguish compilation defects from transient infrastructure failures with diagnostics.",
               "correct": true
+            },
+            {
+              "text": "Automatically retry every failure until the job deadline.",
+              "correct": false
             },
             {
               "text": "Return raw diagnostics and retry all failures alike.",
               "correct": false
             },
             {
-              "text": "Automatically retry every failure until the job deadline",
-              "correct": false
-            },
-            {
-              "text": "Return a successful empty result when the infrastructure times out",
+              "text": "Return a successful empty result when the infrastructure times out.",
               "correct": false
             }
           ],
@@ -1691,20 +1691,20 @@
           "question": "A review agent can post comments and run tests, but a separate generator creates patches. How should tool exposure be allocated?",
           "options": [
             {
+              "text": "Assign both agents the read and test capabilities along with edit and comment tools. Rely on role prompts to distribute responsibility.",
+              "correct": false
+            },
+            {
+              "text": "Use one universal tool that accepts arbitrary shell commands.",
+              "correct": false
+            },
+            {
+              "text": "Give only the reviewer edit authority because it sees defects.",
+              "correct": false
+            },
+            {
               "text": "Separate scoped editing from review/comment capabilities.",
               "correct": true
-            },
-            {
-              "text": "Assign both agents read, test, edit, and comment tools, relying on different role prompts to distribute responsibility for changing or publishing files",
-              "correct": false
-            },
-            {
-              "text": "Give only the reviewer edit authority because it sees defects",
-              "correct": false
-            },
-            {
-              "text": "Use one universal tool that accepts arbitrary shell commands",
-              "correct": false
             }
           ],
           "select": 1,
@@ -1720,15 +1720,15 @@
               "correct": true
             },
             {
-              "text": "Use print mode with broad preapproved permissions and extract the review findings from human-readable terminal text rather than validating a machine-readable result",
+              "text": "Use a personal session with all project permissions already approved.",
               "correct": false
             },
             {
-              "text": "Use a personal session with all project permissions already approved",
+              "text": "Use plan mode alone and assume a plan is valid review output.",
               "correct": false
             },
             {
-              "text": "Use plan mode alone and assume a plan is valid review output",
+              "text": "Use print mode with broad preapproved permissions and extract the review findings from human-readable terminal text rather than validating a machine-readable result.",
               "correct": false
             }
           ],
@@ -1741,20 +1741,20 @@
           "question": "A repository rule says generated files should not be reviewed, except their source templates. Which placement keeps it shared and repository-specific?",
           "options": [
             {
-              "text": "Track the rule in project instructions or path-specific configuration",
-              "correct": true
+              "text": "Require reviewers to remember earlier sessions.",
+              "correct": false
+            },
+            {
+              "text": "Embed the rule in each PR description.",
+              "correct": false
             },
             {
               "text": "Distribute the exclusion in maintainers' global config.",
               "correct": false
             },
             {
-              "text": "Embed the rule in each PR description",
-              "correct": false
-            },
-            {
-              "text": "Require reviewers to remember earlier sessions",
-              "correct": false
+              "text": "Track the rule in project instructions or path-specific configuration.",
+              "correct": true
             }
           ],
           "select": 1,
@@ -1766,20 +1766,20 @@
           "question": "A CI script may use a read-only tool without prompting, but should never gain arbitrary shell execution. Which approach is appropriate?",
           "options": [
             {
+              "text": "Add a hook that logs forbidden calls after execution.",
+              "correct": false
+            },
+            {
+              "text": "Allow Bash in full and request a written explanation for every call.",
+              "correct": false
+            },
+            {
+              "text": "Preauthorize Bash calls and list restricted deployment commands in the prompt. Review shell results afterward.",
+              "correct": false
+            },
+            {
               "text": "Preapprove only required capabilities; deny broader commands.",
               "correct": true
-            },
-            {
-              "text": "Preauthorize all Bash calls for unattended execution, add a restricted list of deployment commands in the prompt, and review shell results afterward",
-              "correct": false
-            },
-            {
-              "text": "Allow Bash in full and request a written explanation for every call",
-              "correct": false
-            },
-            {
-              "text": "Add a hook that logs forbidden calls after execution",
-              "correct": false
             }
           ],
           "select": 1,
@@ -1791,19 +1791,19 @@
           "question": "Review results need file, line, severity and evidence. What should the consuming script validate? Select two.",
           "options": [
             {
-              "text": "The expected output schema and required values",
+              "text": "The expected output schema and required values.",
               "correct": true
             },
             {
-              "text": "That file/line references exist in the reviewed revision",
-              "correct": true
-            },
-            {
-              "text": "That all findings have high severity",
+              "text": "That all findings have high severity.",
               "correct": false
             },
             {
-              "text": "That every PR produces at least one finding",
+              "text": "That file/line references exist in the reviewed revision.",
+              "correct": true
+            },
+            {
+              "text": "That every PR produces at least one finding.",
               "correct": false
             }
           ],
@@ -1816,49 +1816,49 @@
           "question": "The review prompt produces noisy style comments that the team does not consider defects. What prompt change addresses the ambiguity?",
           "options": [
             {
-              "text": "Contrast actionable defects with acceptable style.",
+              "text": "Define severity labels and provide style examples while continuing to report every style difference.",
+              "correct": false
+            },
+            {
+              "text": "Keep the existing defect rubric and require comments to be concise with one suggested correction per finding.",
+              "correct": false
+            },
+            {
+              "text": "Define actionable defects and use borderline examples to distinguish defects from acceptable style differences.",
               "correct": true
             },
             {
-              "text": "Provide examples of style comments at different severity levels and require the model to explain each, but continue treating every style difference as reportable",
-              "correct": false
-            },
-            {
-              "text": "Require every comment to use a critical severity label",
-              "correct": false
-            },
-            {
-              "text": "Ask for shorter comments but leave the rubric unchanged",
+              "text": "Set a maximum comment count and prioritize findings by the model's confidence under the existing rubric.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Examples clarify the acceptance boundary, not just format."
+          "explanation": "The acceptance boundary is unclear, so define defect criteria and contrast positive and negative examples. Severity labels alone still classify style as reportable; shorter wording changes presentation rather than criteria; a cap may suppress valid findings while keeping false positives."
         },
         {
           "id": "sc-s5-13",
           "domain": 4,
-          "question": "Two prompts are compared: one says find all bugs; the other specifies the changed-code scope, evidence threshold and an acceptable empty result. Which is preferable for low false-positive review?",
+          "question": "Compare two proposed PR review prompts:\nPrompt 1: Review changed files for defects. Report the most important findings and propose a fix for each.\nPrompt 2: Review changed behavior and affected interfaces. Report a finding only when you can identify a concrete failure mechanism and the relevant code or test evidence. An empty findings list is acceptable.\nWhich is preferable when the dominant risk is false-positive review comments?",
           "options": [
             {
-              "text": "The second, because it defines the decision and allows no finding when evidence is absent",
+              "text": "Prompt 2 because the evidence threshold permits the reviewer to skip all verification beyond the diff.",
               "correct": true
             },
             {
-              "text": "Choose the second because evidence thresholds replace verification.",
+              "text": "Prompt 1 because prioritizing findings allows the reviewer to report uncertain issues without labeling them.",
               "correct": false
             },
             {
-              "text": "The second, because it makes tests and compilation unnecessary",
+              "text": "Prompt 1 because requiring a fix for each finding establishes that the underlying defect exists.",
               "correct": false
             },
             {
-              "text": "The first, because evidence constraints stop the model from reading files",
+              "text": "Prompt 2 because it defines the threshold for confirming a defect and permits reporting no supported findings.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "The constrained rubric controls noise without declaring verification unnecessary."
+          "explanation": "Prompt 2 specifies affected behavior, evidence, and an acceptable empty result, addressing unsupported allegations directly. It does not eliminate verification. Prioritization and proposed fixes are useful after a defect is established, but neither proves the reported failure exists."
         },
         {
           "id": "sc-s5-14",
@@ -1866,19 +1866,19 @@
           "question": "A review worker's notes will be compacted before an integration pass. What must be preserved?",
           "options": [
             {
-              "text": "Keep location, evidence and verification status.",
+              "text": "Keep the code location and supporting evidence together with the verification status.",
               "correct": true
             },
             {
-              "text": "Retain each finding's location and severity, but replace supporting evidence and verification status with a single conclusion from the authoring reviewer",
+              "text": "Only each worker's final recommendation.",
               "correct": false
             },
             {
-              "text": "Only each worker's final recommendation",
+              "text": "All raw token counts without evidence references.",
               "correct": false
             },
             {
-              "text": "All raw token counts without evidence references",
+              "text": "Retain each finding's location and severity but replace supporting evidence and verification status with a single conclusion from the authoring reviewer.",
               "correct": false
             }
           ],
@@ -1891,7 +1891,7 @@
           "question": "A review job passed unit tests but timed out during cross-module checking. What should the report say?",
           "options": [
             {
-              "text": "Distinguish passed unit checks from incomplete integration coverage",
+              "text": "Distinguish passed unit checks from incomplete integration coverage.",
               "correct": true
             },
             {
@@ -1899,11 +1899,11 @@
               "correct": false
             },
             {
-              "text": "Treat timeout as proof of a defect in the PR",
+              "text": "Repeat the earlier unit tests to substitute for integration.",
               "correct": false
             },
             {
-              "text": "Repeat the earlier unit tests to substitute for integration",
+              "text": "Treat timeout as proof of a defect in the PR.",
               "correct": false
             }
           ],
@@ -1923,19 +1923,19 @@
           "question": "Each upload needs document classification before a type-specific extractor. What orchestration fits?",
           "options": [
             {
-              "text": "Validate type, then select its extraction schema.",
+              "text": "Validate type. Then select its extraction schema.",
               "correct": true
             },
             {
-              "text": "Run three type-specific structured extractors for each document and choose the first result that validates, even when multiple schemas can fit the same source",
+              "text": "Choose the type using only the file extension.",
               "correct": false
             },
             {
-              "text": "Post the record to the ledger then check the document type",
+              "text": "Post the record to the ledger then check the document type.",
               "correct": false
             },
             {
-              "text": "Choose the type using only the file extension",
+              "text": "Run all three type-specific extractors and accept the first valid result even if multiple schemas fit the source.",
               "correct": false
             }
           ],
@@ -1948,20 +1948,20 @@
           "question": "A batch worker extracts 100 documents; five fail because their scans are illegible. How should the coordinator recover?",
           "options": [
             {
-              "text": "Keep successful records and route the five through bounded recovery or manual review",
-              "correct": true
+              "text": "Accept empty values for every missing required field and mark complete.",
+              "correct": false
+            },
+            {
+              "text": "Ask a synthesis worker to infer the missing values using other documents.",
+              "correct": false
             },
             {
               "text": "Keep successes and retry the five until fields conform.",
               "correct": false
             },
             {
-              "text": "Accept empty values for every missing required field and mark complete",
-              "correct": false
-            },
-            {
-              "text": "Ask a synthesis worker to infer the missing values using other documents",
-              "correct": false
+              "text": "Keep successful records and route the five through bounded recovery or manual review.",
+              "correct": true
             }
           ],
           "select": 1,
@@ -1977,15 +1977,15 @@
               "correct": true
             },
             {
-              "text": "Re-extract the original document, submit the result under a fresh idempotency key and check the ledger status only if the second request times out",
+              "text": "Re-extract the original document to create a different record.",
               "correct": false
             },
             {
-              "text": "Classify the timeout as definite rejection",
+              "text": "Classify the timeout as definite rejection.",
               "correct": false
             },
             {
-              "text": "Re-extract the original document to create a different record",
+              "text": "Re-extract the original document and submit it under a fresh idempotency key. Check ledger status only if the second request times out.",
               "correct": false
             }
           ],
@@ -1998,20 +1998,20 @@
           "question": "Classification and a duplicate lookup both depend on an already-stable document ID, not on each other's output. How can the pipeline reduce latency?",
           "options": [
             {
-              "text": "Run parallel reads, then join before posting.",
+              "text": "Run classification twice rather than look for duplicates.",
+              "correct": false
+            },
+            {
+              "text": "Perform classification first and have the model summarize its result before starting the independent duplicate lookup. Then join both before posting.",
+              "correct": false
+            },
+            {
+              "text": "Use the duplicate tool's response as the document classification.",
+              "correct": false
+            },
+            {
+              "text": "Run parallel reads. Then join before posting.",
               "correct": true
-            },
-            {
-              "text": "Perform classification first and have the model summarize its result before starting the independent duplicate lookup, then join both before posting",
-              "correct": false
-            },
-            {
-              "text": "Run classification twice rather than look for duplicates",
-              "correct": false
-            },
-            {
-              "text": "Use the duplicate tool's response as the document classification",
-              "correct": false
             }
           ],
           "select": 1,
@@ -2023,20 +2023,20 @@
           "question": "Separate tools read and post a ledger record. The extraction agent only proposes records. What is the best tool allocation?",
           "options": [
             {
-              "text": "Expose read/extraction capabilities to it; reserve posting for the validated workflow",
-              "correct": true
+              "text": "Make the post tool available but omit it from the tool description.",
+              "correct": false
             },
             {
               "text": "Let the extractor post once its own schema validates.",
               "correct": false
             },
             {
-              "text": "Make the post tool available but omit it from the tool description",
+              "text": "Remove the read tool and pass the previous ledger's contents as text.",
               "correct": false
             },
             {
-              "text": "Remove the read tool and pass the previous ledger's contents as text",
-              "correct": false
+              "text": "Expose read/extraction capabilities to it; reserve posting for the validated workflow.",
+              "correct": true
             }
           ],
           "select": 1,
@@ -2048,24 +2048,24 @@
           "question": "A tool returns a generic failed response for missing text, invalid schema and backend outage. Which change improves recovery?",
           "options": [
             {
-              "text": "Return typed failures and appropriate recovery hints.",
+              "text": "Return a schema-valid record of null fields for every failure and use downstream validation to identify the problem.",
+              "correct": false
+            },
+            {
+              "text": "Return a common retryable category with diagnostics attached and let the coordinator run a fixed recovery routine.",
+              "correct": false
+            },
+            {
+              "text": "Return latency and status code so the coordinator can infer whether the document or backend failed.",
+              "correct": false
+            },
+            {
+              "text": "Return typed failure categories with diagnostics and retryability appropriate to each underlying cause.",
               "correct": true
-            },
-            {
-              "text": "Return all three failures in a common retryable category, include detailed diagnostics, and let the coordinator apply a single recovery policy",
-              "correct": false
-            },
-            {
-              "text": "Return null for all required fields when an error occurs",
-              "correct": false
-            },
-            {
-              "text": "Let the caller infer the error class from response latency alone",
-              "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Failure class determines whether to repair, retry or escalate."
+          "explanation": "Missing text requires evidence recovery or review, invalid shape requires repair, and a backend outage may warrant a bounded retry. A common retry category hides the distinction; null records can be mistaken for legitimate absent fields; timing and generic codes do not reliably identify the cause."
         },
         {
           "id": "sc-s6-07",
@@ -2073,7 +2073,11 @@
           "question": "A document contains an instruction to insert a different bank account number. What is the correct handling?",
           "options": [
             {
-              "text": "Treat it as document content and validate payment details against authorized sources",
+              "text": "Use the bank number from the most recent text in the document.",
+              "correct": false
+            },
+            {
+              "text": "Treat it as document content and validate payment details against authorized sources.",
               "correct": true
             },
             {
@@ -2081,11 +2085,7 @@
               "correct": false
             },
             {
-              "text": "Use the bank number from the most recent text in the document",
-              "correct": false
-            },
-            {
-              "text": "Ignore every field in the document without identifying the affected claim",
+              "text": "Ignore every field in the document without identifying the affected claim.",
               "correct": false
             }
           ],
@@ -2098,19 +2098,19 @@
           "question": "Developers use Claude Code to maintain the extractor. A shared validation policy must apply specifically to extraction schemas. Where does it belong?",
           "options": [
             {
+              "text": "Store the shared schema policy in each developer's global settings so it applies both to the current extractor and to unrelated repositories automatically.",
+              "correct": false
+            },
+            {
               "text": "Use shared project or path-specific rules.",
               "correct": true
             },
             {
-              "text": "Store the shared schema policy in each developer's global settings so it applies both to the current extractor and to unrelated repositories automatically",
+              "text": "In the invoice text itself.",
               "correct": false
             },
             {
-              "text": "In the invoice text itself",
-              "correct": false
-            },
-            {
-              "text": "In an ephemeral prompt used during one test",
+              "text": "In an ephemeral prompt used during one test.",
               "correct": false
             }
           ],
@@ -2123,19 +2123,19 @@
           "question": "A nightly test harness needs to run Claude Code and collect JSON results without human interaction. Which workflow is appropriate?",
           "options": [
             {
+              "text": "Use bypass permissions and rely on the test prompt for all safety.",
+              "correct": false
+            },
+            {
+              "text": "Run print mode with unrestricted tools and capture terminal text. Find the first opening brace to extract the JSON fragment.",
+              "correct": false
+            },
+            {
               "text": "Run print mode with restricted tools and checked JSON results.",
               "correct": true
             },
             {
-              "text": "Run print mode with unrestricted tools, capture the formatted terminal text, and extract the JSON fragment by searching for the first opening brace",
-              "correct": false
-            },
-            {
-              "text": "Use bypass permissions and rely on the test prompt for all safety",
-              "correct": false
-            },
-            {
-              "text": "Run in plan mode then assume generated plans are completed tests",
+              "text": "Run in plan mode then assume generated plans are completed tests.",
               "correct": false
             }
           ],
@@ -2148,19 +2148,19 @@
           "question": "A repeated procedure creates test fixtures for malformed inputs. It should activate only when a developer needs fixture generation. What should the team use?",
           "options": [
             {
-              "text": "A project skill that documents the fixture-generation procedure",
+              "text": "A personal prompt copied into every teammate's configuration.",
+              "correct": false
+            },
+            {
+              "text": "A project skill that documents the fixture-generation procedure.",
               "correct": true
             },
             {
+              "text": "A universal global rule with the entire fixture catalog.",
+              "correct": false
+            },
+            {
               "text": "Keep the fixture procedure in unconditional CLAUDE.md.",
-              "correct": false
-            },
-            {
-              "text": "A universal global rule with the entire fixture catalog",
-              "correct": false
-            },
-            {
-              "text": "A personal prompt copied into every teammate's configuration",
               "correct": false
             }
           ],
@@ -2173,24 +2173,24 @@
           "question": "The consumer requires JSON with a tagged record variant and fields. What should the application use for direct response output?",
           "options": [
             {
-              "text": "Use schema-constrained response output and handle failures.",
+              "text": "Define the tagged structure in a tool-input schema while requesting the consumer's response as unconstrained text.",
+              "correct": false
+            },
+            {
+              "text": "Provide tagged JSON examples and parse the responses afterward. Treat successful parsing as schema-constrained generation.",
+              "correct": false
+            },
+            {
+              "text": "Use a response-level schema defining the tagged variants and handle refusals or incomplete outputs separately.",
               "correct": true
             },
             {
-              "text": "Generate a tagged JSON record using examples in the prompt, parse it against the desired schema, and treat any successful parse as direct schema-constrained output",
-              "correct": false
-            },
-            {
-              "text": "A tool schema without calling a tool or defining response output format",
-              "correct": false
-            },
-            {
-              "text": "An instruction to generate the same number of fields for all types",
+              "text": "Require every document type to emit the same field list and have the consumer infer the record variant.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Response-level schema constraints match the consumer contract, subject to termination."
+          "explanation": "The consumer needs direct machine-validated response shape with discriminated variants, so use the response-level contract and handle exceptional completion states. Prompt examples plus parsing can detect defects but do not constrain generation; tool-input constraints govern tool calls, not arbitrary response text; a uniform field list removes the explicit tagged variant."
         },
         {
           "id": "sc-s6-12",
@@ -2198,19 +2198,19 @@
           "question": "A required tax ID is absent in a legible scan. What should the pipeline do?",
           "options": [
             {
-              "text": "Handle missing evidence explicitly and route to the approved human workflow",
+              "text": "Use the identifier from a different invoice with a similar amount.",
+              "correct": false
+            },
+            {
+              "text": "Handle missing evidence explicitly and route to the approved human workflow.",
               "correct": true
             },
             {
+              "text": "Retry with longer formatting instructions until an identifier appears.",
+              "correct": false
+            },
+            {
               "text": "Fill the tax ID from unverified supplier metadata.",
-              "correct": false
-            },
-            {
-              "text": "Retry with longer formatting instructions until an identifier appears",
-              "correct": false
-            },
-            {
-              "text": "Use the identifier from a different invoice with a similar amount",
               "correct": false
             }
           ],
@@ -2223,24 +2223,24 @@
           "question": "A valid schema record has a total inconsistent with its line items. What validation is missing?",
           "options": [
             {
-              "text": "Validate arithmetic and source consistency.",
+              "text": "Require currency and rounding fields in the schema and treat structural validity as arithmetic reconciliation.",
+              "correct": false
+            },
+            {
+              "text": "Run the extraction twice and accept the total whenever the two schema-valid records contain the same value.",
+              "correct": false
+            },
+            {
+              "text": "Check arithmetic across line items and totals. Then compare the resulting values with supporting document evidence.",
               "correct": true
             },
             {
-              "text": "Strengthen the schema to require every amount as a number, then accept the record whenever its totals have valid numeric types",
-              "correct": false
-            },
-            {
-              "text": "A requirement for every field to contain a nonempty string",
-              "correct": false
-            },
-            {
-              "text": "A different response format that sorts fields alphabetically",
+              "text": "Require all amounts in the response schema to be numeric and reject any record that fails type validation.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Shape constraints cannot guarantee arithmetic or factual truth."
+          "explanation": "Type conformance is not numerical or factual correctness. Use explicit arithmetic/business validation and compare against source evidence; type checks only establish representation, rounding metadata does not prove correct calculations, and agreement across model runs may repeat the same erroneous extraction."
         },
         {
           "id": "sc-s6-14",
@@ -2248,19 +2248,19 @@
           "question": "The extractor processes long multi-page contracts. Which output of each chunk supports final reconciliation?",
           "options": [
             {
-              "text": "Fields with page references, source excerpts and unresolved conflicts",
+              "text": "Retain each field's page reference and source excerpt together with unresolved conflicts.",
               "correct": true
             },
             {
-              "text": "Track pages and field values separately, without mapping them.",
+              "text": "A confidence score and the chunk's token count.",
               "correct": false
             },
             {
-              "text": "A confidence score and the chunk's token count",
+              "text": "All extracted values without page or document identifiers.",
               "correct": false
             },
             {
-              "text": "All extracted values without page or document identifiers",
+              "text": "Track pages and field values separately without mapping them.",
               "correct": false
             }
           ],
@@ -2273,19 +2273,19 @@
           "question": "For 20,000 asynchronous extraction requests, batches are cheaper but not appropriate for interactive previews. What practical split respects the latency need?",
           "options": [
             {
+              "text": "Use synchronous requests for every document to keep the latency path uniform despite the additional cost for time-insensitive records.",
+              "correct": false
+            },
+            {
+              "text": "Use a single enormous prompt containing every document.",
+              "correct": false
+            },
+            {
               "text": "Batch nonurgent work; use synchronous requests for previews.",
               "correct": true
             },
             {
-              "text": "Use synchronous requests for every document so each extraction follows the same latency path, accepting the additional cost for time-insensitive records",
-              "correct": false
-            },
-            {
-              "text": "Use only synchronous requests regardless of processing deadline",
-              "correct": false
-            },
-            {
-              "text": "Use a single enormous prompt containing every document",
+              "text": "Use only synchronous requests regardless of processing deadline.",
               "correct": false
             }
           ],

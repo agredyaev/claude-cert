@@ -14,6 +14,44 @@ export function newAttempt(data, rng = Math.random, now = Date.now()) {
   }));
   return {version:data.version,cases,started:now,deadline:now+DURATION_MS,answers:{},marks:{},index:0,submitted:false};
 }
+export function isExpired(attempt, now = Date.now()) {
+  return !attempt.submitted && now >= attempt.deadline;
+}
+export function restoreAttempt(data, serialized) {
+  // Browser persistence is untrusted: reject stale or corrupt records rather
+  // than render missing questions or reinterpret old option indices.
+  let a;
+  try { a=JSON.parse(serialized); } catch { return null; }
+  const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  if(!record(a)||a.version!==data.version||!Array.isArray(a.cases)||a.cases.length!==4||
+     !Number.isSafeInteger(a.started)||a.deadline!==a.started+DURATION_MS||
+     typeof a.submitted!=='boolean'||!record(a.answers)||!record(a.marks)||
+     (a.submitted&&(!Number.isSafeInteger(a.finished)||a.finished<a.started)))return null;
+  const seenCases=new Set(), questions=new Map();
+  for(const c of a.cases){
+    if(!record(c)||seenCases.has(c.id)||!Array.isArray(c.items))return null;
+    const source=data.cases.find(x=>x.id===c.id);
+    if(!source||c.items.length!==source.items.length)return null;
+    seenCases.add(c.id);
+    for(const [i,it] of c.items.entries()){
+      const q=source.items[i];
+      if(!record(it)||it.id!==q.id||questions.has(it.id)||!Array.isArray(it.order)||
+         it.order.length!==q.options.length||new Set(it.order).size!==it.order.length||
+         !it.order.every(x=>Number.isInteger(x)&&x>=0&&x<q.options.length))return null;
+      questions.set(q.id,q);
+    }
+  }
+  if(!Number.isInteger(a.index)||a.index<0||a.index>=questions.size)return null;
+  for(const [id,chosen] of Object.entries(a.answers)){
+    const q=questions.get(id);
+    if(!q||!Array.isArray(chosen)||chosen.length>q.select||new Set(chosen).size!==chosen.length||
+       !chosen.every(i=>Number.isInteger(i)&&i>=0&&i<q.options.length))return null;
+  }
+  for(const [id,marked] of Object.entries(a.marks)){
+    if(!questions.has(id)||typeof marked!=='boolean')return null;
+  }
+  return a;
+}
 export function flatten(data, attempt) {
   return attempt.cases.flatMap(c => {
     const source = data.cases.find(x => x.id === c.id);
@@ -37,7 +75,7 @@ function boot() {
   const el = id => document.getElementById(id);
   const key = 'ccaf-scenario-exam-v'+data.version;
   let attempt;
-  try { attempt=JSON.parse(localStorage.getItem(key)); if(attempt?.version!==data.version) attempt=null; } catch { attempt=null; }
+  try { attempt=restoreAttempt(data,localStorage.getItem(key)); } catch { attempt=null; }
   const save = () => { try { localStorage.setItem(key,JSON.stringify(attempt)); } catch { /* private browsing */ } };
   const make = (tag,text,klass) => {const e=document.createElement(tag);if(text!=null)e.textContent=text;if(klass)e.className=klass;return e;};
   const intro=el('intro'), exam=el('exam'), results=el('results');
@@ -46,8 +84,14 @@ function boot() {
     intro.hidden=!!attempt; exam.hidden=!attempt||attempt.submitted; results.hidden=!attempt||!attempt.submitted;
     if(!attempt)return;
     if(attempt.submitted){showResults();return;}
-    if(Date.now()>=attempt.deadline){submit();return;}
-    render(); tick(); clearInterval(timer);timer=setInterval(tick,1000);
+    if(isExpired(attempt)){submit();return;}
+    render(); tick(); clearInterval(timer);
+    if(!attempt.submitted)timer=setInterval(tick,1000);
+  }
+  function active() {
+    if(!attempt||attempt.submitted)return false;
+    if(isExpired(attempt)){submit();return false;}
+    return true;
   }
   function tick() {
     if(!attempt||attempt.submitted){clearInterval(timer);return;}
@@ -68,6 +112,7 @@ function boot() {
       const label=make('label',null,'choice'), input=make('input');
       input.type=q.select===1?'radio':'checkbox';input.name=q.id;input.checked=current.includes(i);
       input.addEventListener('change',()=>{
+        if(!active())return;
         const prior=attempt.answers[q.id]||[];
         if(q.select===1)attempt.answers[q.id]=[i];
         else if(input.checked){if(prior.length>=q.select){input.checked=false;return;}attempt.answers[q.id]=[...prior,i];}
@@ -76,7 +121,7 @@ function boot() {
       });
       label.append(input,make('span',q.options[i].text));el('choices').append(label);
     }
-    el('mark').checked=!!attempt.marks[q.id];el('mark').onchange=()=>{attempt.marks[q.id]=el('mark').checked;save();renderNav();};
+    el('mark').checked=!!attempt.marks[q.id];el('mark').onchange=()=>{if(!active())return;attempt.marks[q.id]=el('mark').checked;save();renderNav();};
     el('prev').disabled=attempt.index===0;el('next').disabled=attempt.index===items.length-1;
     renderNav();
   }
@@ -89,7 +134,7 @@ function boot() {
       if(done)b.classList.add('answered');if(attempt.marks[q.id])b.classList.add('marked');
       if(i===attempt.index)b.setAttribute('aria-current','step');
       b.setAttribute('aria-label','Question '+(i+1)+(done?', answered':'')+(attempt.marks[q.id]?', marked':''));
-      b.onclick=()=>{attempt.index=i;save();render();};nav.append(b);
+      b.onclick=()=>{if(!active())return;attempt.index=i;save();render();};nav.append(b);
     }
     el('answered').textContent=answered+' / '+items.length+' answered';
   }
@@ -105,9 +150,9 @@ function boot() {
     }
   }
   el('start').onclick=()=>{attempt=newAttempt(data);save();show();};
-  el('prev').onclick=()=>{attempt.index--;save();render();};
-  el('next').onclick=()=>{attempt.index++;save();render();};
-  el('submit').onclick=()=>{const n=flatten(data,attempt).filter(({q})=>(attempt.answers[q.id]||[]).length!==q.select).length;if(confirm(n?'Submit with '+n+' incomplete questions?':'Submit this attempt?'))submit();};
+  el('prev').onclick=()=>{if(!active()||attempt.index===0)return;attempt.index--;save();render();};
+  el('next').onclick=()=>{if(!active()||attempt.index===flatten(data,attempt).length-1)return;attempt.index++;save();render();};
+  el('submit').onclick=()=>{if(!active())return;const n=flatten(data,attempt).filter(({q})=>(attempt.answers[q.id]||[]).length!==q.select).length;if(confirm(n?'Submit with '+n+' incomplete questions?':'Submit this attempt?')&&active())submit();};
   el('restart').onclick=()=>{if(confirm('Start a new attempt? The previous result will be replaced.')){attempt=null;try{localStorage.removeItem(key);}catch{}show();}};
   show();
 }

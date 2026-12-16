@@ -62,6 +62,11 @@ jobs:
       - name: Build the Architect knowledge ontology
         run: python3 utils/build_knowledge_ontology.py
 
+      - name: Report cross-objective and scenario content diagnostics
+        run: |
+          python3 validation/architect/audit_training_generalization.py
+          python3 validation/architect/audit_scenario_content.py
+
       - name: Run the ten Architect validation lenses
         run: python3 validation/architect/validate_course.py
 
