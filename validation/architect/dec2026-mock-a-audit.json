@@ -1,5 +1,5 @@
 {
-  "form_sha256": "acdc650d2eb6619eb5c781fa061c5999004d5b6c885ba58db21a94b144fb87e7",
+  "form_sha256": "cb48cdb197780dce429e90b40889268868c3e33a8994a8e71b412c8b83e534c5",
   "checks": {
     "blueprint": {
       "pass": true,
@@ -112,7 +112,7 @@
     "cue_legacy_train_surface": {
       "pass": true,
       "details": {
-        "accuracy": 0.2828,
+        "accuracy": 0.2992,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
@@ -139,7 +139,7 @@
     "cue_dec_diagnostic_surface": {
       "pass": true,
       "details": {
-        "accuracy": 0.25,
+        "accuracy": 0.2664,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
@@ -184,7 +184,7 @@
     "cue_stem_overlap": {
       "pass": true,
       "details": {
-        "accuracy": 0.2801,
+        "accuracy": 0.3046,
         "ceiling": 0.39,
         "chance": 0.25,
         "n": 61
