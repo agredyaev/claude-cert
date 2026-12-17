@@ -17,7 +17,7 @@
         "letter": "B",
         "text": "additionalContext, because it provides a way to add extra information that overrides the original tool output.",
         "correct": false,
-        "explanation": "additionalContext merely appends extra information to the existing tool output without replacing it. To fully override and normalize the output, you must use updatedToolOutput (or updatedMCPToolOutput for MCP-specific hooks), which completely replaces the original result."
+        "explanation": "additionalContext adds information alongside the original result, which remains intact. A replacement needs the PostToolUse output field that changes the result Claude sees."
       },
       {
         "letter": "C",
@@ -389,9 +389,9 @@
     "options": [
       {
         "letter": "A",
-        "text": "Use an asynchronous PreToolUse callback for the audit side effect, without making audit receipt a tool-permission prerequisite.",
+        "text": "Start audit delivery in the background from PreToolUse and immediately return the SDK’s async hook output.",
         "correct": true,
-        "explanation": "An asynchronous PreToolUse callback can dispatch the audit work and let the tool proceed while the external service responds. Delivery remains best effort because the tool call does not wait for confirmation."
+        "explanation": "Return async output promptly without awaiting delivery. An async callback that waits for the audit service still delays the tool. A background dispatch makes the delivery best effort."
       },
       {
         "letter": "B",
@@ -688,32 +688,32 @@
     "domain": 1,
     "task_id": "1.3",
     "objective": "Configure subagent invocation, context passing, and spawning",
-    "situation": "During a design review, an engineer says: \"Let's just resume the analysis session twice, once for the caching approach and once for the queueing approach, so we get two independent explorations.\" A colleague objects.",
-    "question": "What is the correct concern with this plan, given how resume and fork differ?",
+    "situation": "A coordinator has reviewed a service outage. It needs two independent read-only subagents to evaluate a caching approach and a queueing approach against the same latency target and failure evidence. Neither worker should receive the unrelated customer details in the coordinator conversation or see the other worker's conclusions before reporting.",
+    "question": "How should the coordinator invoke the two subagents?",
     "options": [
       {
         "letter": "A",
-        "text": "Resume twice using the original session ID. Each resume receives the same original history unless the application explicitly merges results.",
+        "text": "Invoke each agent with its assigned approach and repository path, relying on the parent conversation to supply the outage constraints.",
         "correct": false,
-        "explanation": "Resume extends the identified conversation rather than branching it. Use a fork when the explorations must start independently."
+        "explanation": "A normal subagent invocation does not automatically inherit the parent conversation. The workers may find the repository but miss the incident evidence and shared latency target."
       },
       {
         "letter": "B",
-        "text": "Resuming quietly discards all prior tool results before continuing, so neither the caching nor the queueing exploration would retain the original analysis",
+        "text": "Invoke one agent for caching, then resume that agent with the queueing prompt so the second evaluation builds on the first.",
         "correct": false,
-        "explanation": "Resume continues the persisted conversation and can use prior tool results. Compaction can affect how much detail is available in active context, but resume does not itself discard all prior tool results."
+        "explanation": "Resuming the first worker preserves its prior conclusions and therefore undermines the required independence. Separate invocations can use the same deliberately selected inputs."
       },
       {
         "letter": "C",
-        "text": "Resume and fork behave identically in this scenario, so the colleague's objection is unfounded and either call sequence produces two independent explorations",
+        "text": "Give both agents a copy of the complete conversation and their assigned approach so neither can miss any of the outage details.",
         "correct": false,
-        "explanation": "Resume and fork are fundamentally different: resume continues the same session linearly, while fork creates a divergent copy. Using resume twice would produce serial, not independent, explorations, making the colleague's concern valid."
+        "explanation": "The full conversation contains unrelated customer details. Sharing it violates the stated data boundary even if the two invocations are otherwise independent."
       },
       {
         "letter": "D",
-        "text": "Use forks for independent branches. Repeated resume calls extend one shared session history.",
+        "text": "Start separate invocations with the assigned approach, shared sanitized outage evidence and latency target, and a common reporting format.",
         "correct": true,
-        "explanation": "Resume continues the same persisted conversation history, so a second exploration inherits the first exploration's added turns. Forking copies the existing conversation into a new session identity while leaving the source history unchanged, which is the semantic difference the scenario depends on."
+        "explanation": "Explicit, scoped handoffs make both workers evaluate comparable evidence without inheriting the entire parent conversation or the other worker's conclusions. Independent contexts and a shared reporting contract allow the coordinator to compare the results."
       }
     ],
     "correct": "D",
@@ -1053,9 +1053,9 @@
       },
       {
         "letter": "D",
-        "text": "Use one PreToolUse hook to normalize the amount and check the threshold before allowing the call.",
+        "text": "Use one PreToolUse hook to normalize and validate the amount, then return the checked arguments in updatedInput.",
         "correct": true,
-        "explanation": "A single pre-action hook keeps normalization and threshold enforcement in one ordered control boundary. Splitting the logic across independent hooks can make the check observe an unnormalized input or depend on non-guaranteed hook interaction."
+        "explanation": "Parse the amount and deny invalid or out-of-policy values before execution. When the call may continue, return the complete updatedInput with the checked normalized amount so the tool receives what was validated."
       }
     ],
     "correct": "D",
@@ -1106,7 +1106,7 @@
     "domain": 1,
     "task_id": "1.4",
     "objective": "Implement multi-step workflows with enforcement and handoff patterns",
-    "situation": "A refund workflow requires that process_refund always be called with the exact customer_id captured by an earlier verified get_customer call, never a value the model retypes from the conversation. A PreToolUse hook already blocks the call when no verified ID exists in session state.",
+    "situation": "A refund workflow requires that process_refund always be called with the exact customer_id captured by an earlier verified get_customer call, never a value the model retypes from the conversation. A PreToolUse hook already blocks the call when no verified ID exists in session state. This application uses Manual permission mode and a trusted settings hook.",
     "question": "What should the hook do once a verified ID is present, to prevent the model from substituting a different ID string?",
     "options": [
       {
@@ -1131,7 +1131,7 @@
         "letter": "D",
         "text": "Return updatedInput that overwrites customer_id with the verified value from session state, and let the call continue through the intended permission flow.",
         "correct": true,
-        "explanation": "Return updatedInput with the verified customer_id and preserve the other valid arguments. Omitting permissionDecision lets the modified request go through the normal permission evaluation."
+        "explanation": "Return the complete updatedInput object with the verified customer_id and the other intended arguments. In the stated setup, the modified call proceeds through normal permission checks."
       }
     ],
     "correct": "D",
@@ -2251,9 +2251,9 @@
     "options": [
       {
         "letter": "A",
-        "text": "Filesystem-based subagents stored in .claude/agents, since only these support persistent shared state fully",
+        "text": "Use reusable filesystem-based subagents and let the coordinator assign tasks and relay intermediate findings.",
         "correct": false,
-        "explanation": "Storing a subagent definition in .claude/agents controls reusable configuration, not the coordination topology. Current Claude Code can make some named agents addressable, but ordinary subagent delegation still does not by itself provide the shared task-list/self-coordination contract requested here."
+        "explanation": "A reusable subagent definition controls configuration. Coordinator-relayed messages are suitable for centralized delegation, but they do not provide the requested team-level shared task list and direct peer coordination."
       },
       {
         "letter": "B",
@@ -2263,7 +2263,7 @@
       },
       {
         "letter": "C",
-        "text": "Use a peer/team topology with shared task state and direct inter-agent messaging, supervised by a lead that still owns the overall goal.",
+        "text": "Use a lead-managed agent team with a shared task list and direct peer messaging.",
         "correct": true,
         "explanation": "A team topology directly matches the requested contract: independent contexts, a shared task list, direct teammate messaging, and a lead that coordinates and synthesizes. Current Claude Code implements this as experimental agent teams; the durable architectural discriminator is shared peer coordination rather than merely spawning focused subagents."
       },
@@ -2365,25 +2365,25 @@
     "options": [
       {
         "letter": "A",
-        "text": "Stop at the turn cap and treat the cap as successful completion.",
+        "text": "Treat arrival at the configured turn cap as a successful completion signal.",
         "correct": false,
         "explanation": "A turn cap is a safety bound, not evidence that the task is complete. It can stop unfinished work and cannot distinguish success from an exhausted budget."
       },
       {
         "letter": "B",
-        "text": "Stop when the assistant returns no tool request.",
+        "text": "Treat a response without a tool request as evidence the task is complete.",
         "correct": false,
         "explanation": "A response without a tool request can still be a clarification, refusal, or incomplete answer. The absence of a tool call does not establish that the support task was completed."
       },
       {
         "letter": "C",
-        "text": "Stop when the assistant emits a custom completion phrase.",
+        "text": "Stop and mark success when the assistant emits the requested completion phrase.",
         "correct": false,
         "explanation": "A custom completion phrase still depends on the text the model emits. Structured task status with application-side checks makes the decision independent of the model's wording."
       },
       {
         "letter": "D",
-        "text": "Require a structured task status that the application validates against completion criteria, and enforce a hard turn cap.",
+        "text": "Validate structured task status against completion criteria and enforce a turn cap.",
         "correct": true,
         "explanation": "Use the API stop reason to handle the current turn, and use validated task status to decide whether the workflow succeeded. For example, end_turn means Claude finished generating a response, which could be a clarification. Treat hitting the cap as incomplete or escalate according to the workflow."
       }
@@ -2982,7 +2982,7 @@
     "options": [
       {
         "letter": "A",
-        "text": "Run the tool locally after normal authorization checks. Keep the assistant's tool-use message and append a user message starting with a tool_result block whose tool_use_id matches the request. Send the full updated history.",
+        "text": "Execute the authorized call and send its matching tool_result in a user message after the assistant call.",
         "correct": true,
         "explanation": "The next stateless request needs the assistant message containing the tool use followed immediately by the user message containing its matching result. The tool_use_id associates the observation with the call."
       },
@@ -4295,7 +4295,7 @@
         "letter": "A",
         "text": "Commit the server in the project's .mcp.json and require each contributor to review and approve the project-scoped server before Claude Code connects to it.",
         "correct": true,
-        "explanation": "A checked-in .mcp.json gives each contributor the same server definition. An ordinary interactive session prompts the contributor to approve the project-scoped server before using it. To enforce this onboarding requirement, do not start the session in bypassPermissions mode with skipDangerousModePermissionPrompt enabled. Non-interactive claude -p and Agent SDK sessions cannot show the server approval prompt and need separate configuration if the same boundary is required."
+        "explanation": "A checked-in .mcp.json shares the definition. Leave the project server pending until each contributor approves it in an interactive session, without inherited or prepopulated approval. A bypass permission configuration can skip review, and headless sessions cannot show the interactive approval prompt."
       },
       {
         "letter": "B",
@@ -4427,7 +4427,7 @@
         "letter": "D",
         "text": "A parse failure, because Claude Code requires every referenced environment variable to be set even when a default is supplied",
         "correct": false,
-        "explanation": "The default handles the unset variable here. Without a default, Claude Code reports an unresolved-variable configuration error for the affected entry."
+        "explanation": "The variable is unset, but the explicit fallback supplies a value for the stdio argument. The server receives us-east-1, so this substitution does not prevent launch."
       }
     ],
     "correct": "A",
@@ -5374,7 +5374,7 @@
         "letter": "B",
         "text": "Add a detailed description to each enrichment tool stating that they require metadata fields only extract_metadata can provide, and keep tool_choice set to auto throughout the conversation.",
         "correct": false,
-        "explanation": "Adding detailed descriptions and relying on auto is exactly the type of nudge that has already proven unreliable in the team's tests. Description changes may influence the model but do not guarantee the required ordering, whereas forced tool_choice enforces it directly."
+        "explanation": "Descriptions can communicate the dependency. With tool_choice auto, Claude can still choose an enrichment tool or return text on the metadata turn."
       },
       {
         "letter": "C",
@@ -5670,13 +5670,13 @@
     "options": [
       {
         "letter": "A",
-        "text": "For subagent 2, the coordinator should ignore the reported permission error and mark the folder complete, since most files were indexed successfully, and for subagent 3, the coordinator should also mark its folder complete because no error was reported.",
+        "text": "Mark the second folder complete with a warning and mark the third complete because no failure was reported.",
         "correct": false,
         "explanation": "The second folder has a known gap. Missing output also does not verify the third folder’s coverage, so neither should be marked complete."
       },
       {
         "letter": "B",
-        "text": "The coordinator should treat both subagent 2 and subagent 3 identically by retrying files with permission errors, assuming subagent 3's crash was also due to a permission issue on some file, since that is the most common cause of non-completion in such tasks.",
+        "text": "Treat both folders as permission failures and rerun only the files for which a permission error was recorded.",
         "correct": false,
         "explanation": "Assuming a crash with no output was caused by a permission error is speculative and unfounded; crashes can stem from many root causes. Guessing without evidence risks misdirecting recovery efforts and may not resolve the actual issue."
       },
@@ -5688,7 +5688,7 @@
       },
       {
         "letter": "D",
-        "text": "Discard both folders’ progress and blindly restart both indexing jobs.",
+        "text": "Restart both folders from scratch and discard the second folder’s confirmed partial results.",
         "correct": false,
         "explanation": "The second folder provides confirmed results and a targeted error. Reconciliation for the third folder avoids replaying writes whose status is unknown."
       }
@@ -5900,23 +5900,23 @@
         "letter": "A",
         "text": "Return isError: true for each connection reset, then report the migration as failed so the coordinator can decide whether to retry.",
         "correct": false,
-        "explanation": "The first two tool calls failed and should return tool errors. The delegated migration later completed, so reporting final failure could cause the coordinator to repeat successful work."
+        "explanation": "The first two tool calls failed and should return tool errors. The delegated migration later completed, so reporting final failure would misrepresent the result and could cause duplicate work."
       },
       {
         "letter": "B",
         "text": "Return isError: true for each connection reset, then report only the extract and transform steps as complete.",
         "correct": false,
-        "explanation": "The tool should report the failed calls, and the final handoff should include all three completed steps. Omitting the successful load makes the migration appear incomplete."
+        "explanation": "Omitting the successful load would misrepresent completion because the final retry actually loaded the migrated data."
       },
       {
         "letter": "C",
         "text": "Return isError: true with an authentication error category, then ask the coordinator to obtain new database credentials.",
         "correct": false,
-        "explanation": "The scenario identifies the resets as transient connection failures. They provide no evidence that the credentials expired, and the load succeeded with the existing credentials."
+        "explanation": "The known connection resets do not indicate bad credentials. Calling them authentication errors would send the coordinator toward an unsupported recovery action."
       },
       {
         "letter": "D",
-        "text": "Return isError: true with a retryable connection-reset category for each failed call, then report the migration as complete.",
+        "text": "Return isError: true with application-defined retry guidance for each reset, then report the migration as complete.",
         "correct": true,
         "explanation": "MCP uses isError to mark the individual tool failure. An application-defined category can describe the reset and indicate that the approved retry policy applies. After the load succeeds, the subagent should return a successful migration summary. It can include recovered retries if useful for operations."
       }
@@ -5931,32 +5931,32 @@
     "domain": 2,
     "task_id": "2.3",
     "objective": "Distribute tools appropriately across agents and configure tool choice",
-    "situation": "A data-pipeline monitoring agent uses a Claude model and configuration that support forced tool choice. The downstream automation accepts exactly one structured action call from a completed response. The available tools are acknowledge_alert, escalate_alert, and suppress_alert. The application handles refusals and truncated responses separately.",
-    "question": "Which tool_choice configuration requires exactly one action-tool call during normal response generation?",
+    "situation": "An incident router has three mutually exclusive action tools. The automation rejects prose and parallel calls, so it can process only a single dispatch decision. The model supports forced selection, and the caller handles interrupted responses.",
+    "question": "Which policy produces one model-selected action on a completed response?",
     "options": [
       {
         "letter": "A",
-        "text": "Leaving tool_choice unset while adding a system prompt instruction to \"always respond with a tool call\"",
+        "text": "Enable type auto with disable_parallel_tool_use and explain the dispatch expectation in the prompt.",
         "correct": false,
-        "explanation": "Leaving tool_choice unset defaults to \"auto\" and relies on prompt wording alone, which is not a guarantee; the model can still ignore the instruction and reply in text."
+        "explanation": "Disabling parallel use under auto limits the count to at most one. A text response remains valid, so the caller may receive no action."
       },
       {
         "letter": "B",
-        "text": "{\"type\": \"any\", \"disable_parallel_tool_use\": true}, since it requires one of the provided tools and disables multiple tool calls in the same response",
+        "text": "Enable type any with disable_parallel_tool_use so the model selects a single action.",
         "correct": true,
-        "explanation": "On the stated compatible model, type any requires a tool call, and disable_parallel_tool_use: true limits the response to one call. The model still selects the action. The caller should only route a complete tool call to downstream automation."
+        "explanation": "On the compatible model, any requires a tool call and disabling parallel use makes the count exactly one. The model retains the choice of action."
       },
       {
         "letter": "C",
-        "text": "{\"type\": \"auto\"}, since it is the default and applies whenever any tools are present in the request",
+        "text": "Enable type any and leave parallel tool use enabled for the response.",
         "correct": false,
-        "explanation": "\"auto\" is the default behavior and explicitly allows the model to respond directly in text when it judges a tool call unnecessary, which does not meet the requirement to always produce a structured action."
+        "explanation": "Requiring a tool call addresses the risk of prose, but parallel use allows multiple actions, which the router rejects."
       },
       {
         "letter": "D",
-        "text": "{\"type\": \"none\"}, since it disables prose generation and forces structured output by default",
+        "text": "Name acknowledge_alert as the forced action and disable parallel tool use.",
         "correct": false,
-        "explanation": "\"none\" prevents any tool calls at all, which directly violates the downstream requirement for an action-tool call."
+        "explanation": "A named choice can enforce one call, but it always selects acknowledgment. It removes the router’s required choice among action types."
       }
     ],
     "correct": "B",
@@ -6134,13 +6134,13 @@
         "letter": "B",
         "text": "Return isError: true for both cases and tell the agent to keep retrying periodically in case an order or customer record appears later.",
         "correct": false,
-        "explanation": "A customer with zero orders is a valid successful response, not an error. A nonexistent customer ID is also not transient; retrying will not make the ID appear if it is invalid. The correct distinction is empty success versus not_found_error."
+        "explanation": "The existing customer with no orders is an empty success. The supplied ID that matches no customer violates the tool precondition, so the error content should identify the unknown ID and request correction."
       },
       {
         "letter": "C",
         "text": "The zero-orders case returns isError: false with an empty order array. The nonexistent-ID case returns isError: true with content explaining that the customer ID was not found and should be corrected.",
         "correct": true,
-        "explanation": "An existing customer can have an empty history. A missing ID violates this tool’s precondition, so the tool reports a recoverable error with instructions to correct it."
+        "explanation": "An existing customer can have an empty history. A supplied ID that matches no customer violates this tool’s precondition, so it returns isError: true with actionable content."
       },
       {
         "letter": "D",
@@ -6486,9 +6486,9 @@
       },
       {
         "letter": "D",
-        "text": "Return a human-readable description that the room is already booked. Keep machine error metadata separate.",
+        "text": "Return isError: true with content identifying the room and time conflict and suggesting a different slot.",
         "correct": true,
-        "explanation": "MCP tool-error content is intentionally model-visible. A clear description of the scheduling conflict lets the model explain the failure and propose a different time without parsing stack traces or depending on non-standard category fields."
+        "explanation": "The MCP isError flag marks the tool failure. The content supplies the room, time and available recovery action the model can communicate."
       }
     ],
     "correct": "D",
@@ -6964,7 +6964,7 @@
         "letter": "A",
         "text": "Return a successful tool result whose text says the refund was denied, leaving isError unset or false.",
         "correct": false,
-        "explanation": "The refund operation failed. Returning isError: true signals the tool failure directly and gives the model the policy reason it needs to explain the denial."
+        "explanation": "The text explains the policy denial, but the result still signals tool success. Leaving isError unset or false obscures the difference between rejection and a completed refund."
       },
       {
         "letter": "B",
@@ -7976,7 +7976,7 @@
         "letter": "B",
         "text": "Add the personal preference to the shared Skill as an optional formatting section and let teammates override that section in their own sessions.",
         "correct": false,
-        "explanation": "A personal preference would become project policy and create ambiguity for every teammate. Shared artifacts should contain shared behavior."
+        "explanation": "Even optional guidance in the shared skill exposes the developer’s preference to teammates. Use a user-scoped instruction for the private preference while retaining the shared skill."
       },
       {
         "letter": "C",
@@ -8234,13 +8234,13 @@
     "options": [
       {
         "letter": "A",
-        "text": "When Claude edits the matching Go handler.",
+        "text": "When Claude edits the Go handler whose path matches the rule.",
         "correct": true,
         "explanation": "The path-scoped rule applies when Claude accesses matching files, including through Edit. The earlier README read does not match the glob."
       },
       {
         "letter": "B",
-        "text": "At session startup, because the rule file is under .claude/rules.",
+        "text": "At session startup when Claude discovers the project rule.",
         "correct": false,
         "explanation": "A rule with paths is scoped to the matching file access. Simply storing it under .claude/rules does not make it an unconditional startup instruction."
       },
@@ -8252,7 +8252,7 @@
       },
       {
         "letter": "D",
-        "text": "When Claude first reads README.md, because both files are in the same project.",
+        "text": "When Claude reads README.md within the same project.",
         "correct": false,
         "explanation": "Project membership alone does not match src/handlers/**/*.go. README.md falls outside the rule’s path."
       }
@@ -9442,7 +9442,7 @@
       },
       {
         "letter": "C",
-        "text": "Isolate the broad exploration in a read-oriented subagent or separate context, return the confirmed target and evidence. Then execute the narrow edit directly with focused verification.",
+        "text": "Isolate exploration in a read-oriented subagent, return the confirmed target and evidence, then make the narrow edit and verify it.",
         "correct": true,
         "explanation": "The boundary follows uncertainty: exploration benefits from context isolation, while the final edit no longer needs broad planning. The handoff preserves only the evidence required for safe implementation."
       },
@@ -11686,7 +11686,7 @@
     "task_id": "4.3",
     "objective": "Enforce structured output using tool use and JSON schemas",
     "situation": "Assume the selected model and thinking configuration support forced tool choice. An engineering team is deciding whether to expose one single extract_document tool with a very large schema covering invoices, receipts, and purchase orders in one combined structure, or three separate smaller tools (extract_invoice, extract_receipt, extract_purchase_order) selected via tool_choice: \"any\" based on document content. Users upload one document at a time and document type varies per upload.",
-    "question": "Which design better matches the intended use of tool_choice: \"any\" for extraction?",
+    "question": "Which design lets Claude choose exactly one document-specific tool schema for each upload?",
     "options": [
       {
         "letter": "A",
@@ -11698,7 +11698,7 @@
         "letter": "B",
         "text": "One combined extraction tool with a single schema for all document types, because tool_choice: \"any\" requires exactly one tool to be registered in the tools array for the model to invoke the extraction logic correctly and clearly.",
         "correct": false,
-        "explanation": "The any mode can select among several registered tools. One call is enforced by disabling parallel tool use in that selection configuration."
+        "explanation": "The any mode can select among several registered tools. Using one combined tool removes tool-level selection among the separate schemas requested here."
       },
       {
         "letter": "C",
@@ -11710,7 +11710,7 @@
         "letter": "D",
         "text": "One combined extraction tool with a unified schema for invoices, receipts, and purchase orders, where tool_choice: \"any\" selects that single tool and ensures consistent field naming across all document types without schema conflicts.",
         "correct": false,
-        "explanation": "A combined schema can be viable, but the stated large schema adds unrelated fields to each upload and removes tool-based selection among document types."
+        "explanation": "A combined schema can be viable for a different requirement. It exposes one tool contract, so Claude cannot select one of the separate document-type tools needed here."
       }
     ],
     "correct": "A",
@@ -12961,7 +12961,7 @@
         "letter": "B",
         "text": "As a schema syntax error, since the two numeric fields disagree with each other despite both matching their declared types here",
         "correct": false,
-        "explanation": "A schema syntax error means a value violates its declared type or required structure; here both fields are individually well-formed, so the disagreement is semantic, not syntactic."
+        "explanation": "Neither numeric value violates the schema. Their disagreement violates the application’s arithmetic rule, which is a semantic consistency failure."
       },
       {
         "letter": "C",
@@ -13307,7 +13307,7 @@
       },
       {
         "letter": "C",
-        "text": "Use strict tool use to enforce the input schema when Claude calls the tool.",
+        "text": "Use strict tool use to validate arguments against the input schema.",
         "correct": true,
         "explanation": "With strict: true, tool names and inputs are constrained to the declared schema rather than merely requested in prose. The application must still handle documented exceptional termination states rather than assuming every API response contains a valid tool call."
       },
@@ -13377,7 +13377,7 @@
       },
       {
         "letter": "B",
-        "text": "Record the specific rule or pattern identifier so the team can compare dismissal rates by trigger and tune rules that dismissals suggest are too noisy.",
+        "text": "Record the rule identifier and compare dismissals by trigger to locate noisy rules.",
         "correct": true,
         "explanation": "A stable identifier lets analysts group findings by the trigger that produced them and compare dismissed findings with total findings for each trigger. A broad category combines multiple rules and can hide which ones merit tuning."
       },
@@ -14211,7 +14211,7 @@
     "domain": 4,
     "task_id": "4.3",
     "objective": "Enforce structured output using tool use and JSON schemas",
-    "situation": "A metadata-tagging pipeline uses a model that supports both adaptive thinking and forced tool choice. Two requirements are hard requirements: Claude must be able to reason about ambiguous documents before the tagging decision, and every document must ultimately produce a tag_document tool call. The team tries to satisfy both in one request by forcing tag_document.",
+    "situation": "A metadata-tagging pipeline uses a model that supports both adaptive thinking and forced tool choice. Two requirements are hard requirements: Claude must be able to reason about ambiguous documents before the tagging decision, and each successfully processed document must produce a tag_document tool call. The team tries to satisfy both in one request by forcing tag_document.",
     "question": "What should the architect conclude?",
     "options": [
       {
@@ -14558,7 +14558,7 @@
     "options": [
       {
         "letter": "A",
-        "text": "Include the study's publication year and the actual observation period alongside each estimate. Mark the observation period as unknown if the study does not report it.",
+        "text": "Record the observation period and publication year alongside each estimate, marking unknown periods explicitly.",
         "correct": true,
         "explanation": "The observation period tells the coordinator when the estimate applies. The publication year identifies when the study appeared and can differ from the observation dates. Matching periods makes comparison possible, but the coordinator still needs to check whether the estimates use comparable measurements and methods."
       },

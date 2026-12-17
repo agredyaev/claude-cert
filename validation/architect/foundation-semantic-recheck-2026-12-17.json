@@ -1,0 +1,4449 @@
+{
+  "scope": "Independent AI sessions; blind answers self-attested before editorial key disclosure; not human or psychometric evidence.",
+  "source_commit": "68fe6a9",
+  "rotation": 1,
+  "source_sha256": {
+    "ccaf/data/imported_en.json": "a3f20e450412171a51f4be0093d55823912ee80a9bce014d8074a2b8c834dc68",
+    "ccaf/data/multi_en.json": "9fb079c10dee812b525bf2f34e51a52b7a2a88eb3405b010abb3c33f35121658"
+  },
+  "n_expected": 174,
+  "n_reviewed": 174,
+  "n_key_agrees": 174,
+  "n_clear": 158,
+  "n_open": 16,
+  "missing_batches": [],
+  "invalid_batches": [],
+  "reviewed_items": [
+    {
+      "id": "f3-017",
+      "number": 1,
+      "item_sha256": "e4035e579fb6a955c0a7e6511c83fa007fc3ec93b2459c2c5268480014da6961",
+      "blind_sha256": "fab425e514c7b22aa14de0136f7ee9928d91a451bc090fa9790beb878741a908",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-001",
+      "number": 25,
+      "item_sha256": "1dd8ddca190baaaea1834e20b9952b67e579e3a5115708f39116b506941dafb9",
+      "blind_sha256": "cb94f732bfe1ba38d2e34377d60e2978a4922969f93d2b2441d6a6f2097467c3",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-006",
+      "number": 67,
+      "item_sha256": "a4d677fd2b541febe10915008c169a3b4df8dacf9c309df1f9f54926a0858875",
+      "blind_sha256": "2cf17e2f52133a26103b50c9392a9981b1bdd7963167a538cb8fa5a64f611a89",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-009",
+      "number": 73,
+      "item_sha256": "3447d66412da79f5c9725adbdb26d90ea5910e9e39fe9e3ac80e7ca1b76122c1",
+      "blind_sha256": "bdcbd97ef063a2a0608ee064cc573a7eefc52cf77a492cf533fe789fd31285f8",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-071",
+      "number": 79,
+      "item_sha256": "a699c3c72548924af637e51f488ad02aa2c4a816dfa7e737010e73b1e9922e4e",
+      "blind_sha256": "ca3ec0d803c338e0ec7d647cb7a7c43c38ef52cf4b2dde67d39414d590695028",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-034",
+      "number": 91,
+      "item_sha256": "61b4a20db65620a504f6d877dc2bc0b1aa0ba852efbd18ac4a81b036c2aa5c6d",
+      "blind_sha256": "190f9f202ef9d36533a50d855ec71c1e14e019ea3caf6a059557ef51fa51b1be",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-022",
+      "number": 103,
+      "item_sha256": "b9da03101b096890562e1ffcfc28df1b2d917f5785bf5de4c296d683b4c656b9",
+      "blind_sha256": "05eac8de28a01b5cb1099cac14d5045b51bdf250c2dc6b86c41fb331066759d8",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-007",
+      "number": 145,
+      "item_sha256": "794866d450f0620560bba354f5702dc561ee0f60e7399aa38f75928e70f25f0f",
+      "blind_sha256": "4343c1ff97957c3de5af43eced4832147dc09f019b2dd49beaf4879aa2bd3ce5",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-062",
+      "number": 3,
+      "item_sha256": "288e683124a3c6a8a4074d8cc66dea581b58d2cebcc216c0ffb85ae85e5bef78",
+      "blind_sha256": "49e1273f32dd9627317affd7cf3922362440064dd442ee9d08aa1753d7680188",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-064",
+      "number": 9,
+      "item_sha256": "bcb442cbe8aba742b54541f65c39c702b3bdaf4d57cb3f8104268701c31068fa",
+      "blind_sha256": "580067be30ac5f51f554f724e82cd663d00262243efc19ad9c48cc52fa89f196",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-014",
+      "number": 21,
+      "item_sha256": "853129a3defd920d2771373ea4807eb2479d4f5a02865ab86c60f81a9b0b9cf3",
+      "blind_sha256": "2f306c9f69c2885d43096d0366dcaf735e647c7196f167832626a945f186181f",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-031",
+      "number": 27,
+      "item_sha256": "906e22365bd9ba012a622e8452ab7c7abf397b657b66758def9ed20ff14574c4",
+      "blind_sha256": "305210755379477adba1d3648fd74bdb840bd6c0ab7b2ae4ffc680cbebc13697",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-010",
+      "number": 39,
+      "item_sha256": "8a34a3404a34b99cbaacb8693d6016ddc6d49434a9256a5b64e033e5f64582be",
+      "blind_sha256": "508cbe0e83dd67351ef0a46f1c8d2c6932bc9f35d70db36f89a2bfe670fb8d5c",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-100",
+      "number": 51,
+      "item_sha256": "830354fc19e56e116ff7c08a0d31d5bdb5bf8ca210d4af1f116f6c5f1fe3bf6e",
+      "blind_sha256": "775dcec5eadb97d2b3d99731beff1d29b170427e15b3ae8a99d0a56e810c133f",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-101",
+      "number": 63,
+      "item_sha256": "bd99bd4088b415789cb2529113bcb6c581b1bbdfab9c3c99b4b8d4406e6f775f",
+      "blind_sha256": "92cca7edb91393e70fe07a5d0fb7b16e38f5177fe192d24a3e111f1c2c2e288b",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-058",
+      "number": 69,
+      "item_sha256": "547004193f4d56a06865dfb3a9eb1b584e33237b63f3ebc8a56e2cfb2d594e79",
+      "blind_sha256": "332227447df8a4432df65fa107aa431fee55b3429a860d750b98a90640316bb4",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-024",
+      "number": 4,
+      "item_sha256": "f411939638f240742797cab859875616760d87550dece303e8eda1ce9d65ca63",
+      "blind_sha256": "f40569752a6981c7b5f34dad973e61fef31d22ddf0c260ff9d0f7518fe87dfbb",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "A unified schema can also be used with forced any; the stem should say the design goal is to select exactly one type-specific schema, rather than asking which design best matches the intended use of any without specifying that goal.",
+      "editorial_issue": "The stem asks about the intended use of forced any without stating the architectural goal pursued by the key. D also truthfully uses any with a single combined tool, which the rationale recognizes as viable.",
+      "proposal": "State that the team wants Claude to select the matching schema from separate document-type schemas and make exactly one tool call per upload. In D's rationale explain that a single combined tool cannot provide tool-level selection among distinct schemas. https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    },
+    {
+      "id": "f5-049",
+      "number": 28,
+      "item_sha256": "b4b8edb2d808765749c3cceea9894144371ed1a02165480561aa757561b6c73e",
+      "blind_sha256": "04e55e0fdfa887231dee3bf53999237bc6aa7391672820d4b3886becab4a07af",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-004",
+      "number": 34,
+      "item_sha256": "372a40e95a1bbe5a03206b72a885a6d75bfa2969c32861e590f78f627e172a5b",
+      "blind_sha256": "89beb773e5700b468d32900244e0bfe8adbc85f82185b5970f57c2f64c35095c",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-037",
+      "number": 76,
+      "item_sha256": "ecbc93f02e92347994e7102e5f2e23f017ee991aa31e14b8a6fb3dbf31b248c1",
+      "blind_sha256": "d3be18179798c818de2a402f3461e149ffcfb27be878f64d79cf97f4a76e973d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-059",
+      "number": 94,
+      "item_sha256": "c8eb8b96a1b164b228cbb9c0df08cc9550c2a800368f5d0ccf00166af574365a",
+      "blind_sha256": "abfffd5b98728db4a435686c8ca141863e354ac615ff3450bb38dc1355a9d019",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-092",
+      "number": 106,
+      "item_sha256": "8b92b2af5cc1a623977787d67783b37765222c8ca79b73fd5062ea96b8a064ce",
+      "blind_sha256": "f104ee9a377e517a5d6253fc013a4339a00b1e5a1372af6ed290ae243af93a71",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-070",
+      "number": 112,
+      "item_sha256": "cf19397f5d80440b27fc8230804b607c7684053dc606002ec19c460f648b3c13",
+      "blind_sha256": "db50437f094420ecad4a87de9f4860543190ccf42aff0cf1feeaa1955058fe0f",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-060",
+      "number": 124,
+      "item_sha256": "2819e95c7e8761bedabe65df3324e1d75476b657c8df27c4d0df3fc041dcdd24",
+      "blind_sha256": "133d28a364ef022e8468c622bbd5700258ec78e23e4c60021f46e261f0e2e5d1",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-049",
+      "number": 6,
+      "item_sha256": "4117b178a7e12a5e1dbdb19b89676af18132be4905606db780274aa1f0f02064",
+      "blind_sha256": "fba568248587f8d9aa2d7e3f5001d2c2b9877ac2603f84a0cc3e23f0917529cb",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-021",
+      "number": 18,
+      "item_sha256": "1c108bd413ef2e7a8e8e469b250a26e2ccf90f03803825e42478debad8836527",
+      "blind_sha256": "5b73898ccf6ab4cff3eeb932cd97d81a4260373594d3ab432defd150621caa12",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-025",
+      "number": 24,
+      "item_sha256": "c97c622457edcc859f7b6d0c404cec9389dbe7d27ac787248866b3613720e006",
+      "blind_sha256": "15bdd6193cc6ae64be948bac8ed9b3cce3daaa13639f4c97bfdb4a969e1d7a16",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-084",
+      "number": 54,
+      "item_sha256": "d5163a606996fabe852ebae0fffb12d2f4c87478700baf6578972d854e7beca1",
+      "blind_sha256": "719a1a13dffbf9f4930561825725255ec782edc04a2da60abe7394feddf47427",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-082",
+      "number": 60,
+      "item_sha256": "a49d39e68c117bb972af9c2d2bc5ca38bc3ad40acfb3baf9d48c0111688262d6",
+      "blind_sha256": "178bb200bf037b2b6880f0473862d28f9cfb3617bea5041cfe257bbb857ee868",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-018",
+      "number": 66,
+      "item_sha256": "2c910023b871bf207fdadb9aacbde4cf80e290a0d41dead82b934ab727a10281",
+      "blind_sha256": "222909ed086a01f9f35e27add55c78d533308b482960e9117fc37ac0ecfaaf72",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-061",
+      "number": 78,
+      "item_sha256": "44a9bcf7cb7af4dd4d4874caf5b9890b6ee07c2685600c41bd09107f4b3c170a",
+      "blind_sha256": "a08d41b47e27dab7f0a1b7e51a77c13febb8d72610bf84ada773fa373aaa6d6d",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "The keyed answer never names the MCP tool-error signal. A readable scheduling error delivered as ordinary success content would not preserve the failure semantics, and 'keep machine error metadata separate' does not specify how to mark the error.",
+      "proposal": "Change the keyed option to 'Return isError: true with model-visible content that identifies the booked room and requested time and suggests choosing another slot.' In its rationale distinguish the MCP error flag from the human-readable content."
+    },
+    {
+      "id": "f1-098",
+      "number": 102,
+      "item_sha256": "6c8875a62264f80773a99c79e7efef9079fc450913fddc55a0302cd0d5f814f3",
+      "blind_sha256": "22895af42b0b4053933ffcc2a2e342a7b702f633434f8ca51014817e11785d8b",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-030",
+      "number": 14,
+      "item_sha256": "558714c95acab5fd7fccdc9a798221e998db7b88969b1388d2d007bad2418e9b",
+      "blind_sha256": "dad37168d29654db878e279e57d656482359ca0d112362f3f613e332d036adfd",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-077",
+      "number": 32,
+      "item_sha256": "97b039a9f43d7c7b4fecd67bad7730998dd0b82d26ca768ce744fda8f928a6d0",
+      "blind_sha256": "8da24aba6a2caf938715d190054f9114b91528eaa56ad4dd3e7366455e8cb403",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-076",
+      "number": 38,
+      "item_sha256": "009056a72b118c46995e2c36e387cfcbef602854600f8174fadd0a81da92ff51",
+      "blind_sha256": "ad536bbe578a669d0b6353eb22a7d4427abb4bb3f9fff05cb61da8401e44c9a7",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-001",
+      "number": 50,
+      "item_sha256": "e896ec8800e59998231f731da1986a3256116e98b066aef999b28cfc53ab6e88",
+      "blind_sha256": "142be9e097aff1de480e874b4bbc5944eb547ddbb0f7a367070d9dd6823decf5",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-058",
+      "number": 92,
+      "item_sha256": "c32192c914b56d3b4b3bd902646b0b80815e2a26f81f8a6534bb4dd3d27284a2",
+      "blind_sha256": "d43d42c8067819eea61fdc226f71747b33cf5683e54335c95ef0e1eecbf141a1",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-027",
+      "number": 98,
+      "item_sha256": "ced9f416d679e13be2229623c01d79ed2c8a83f889045c9d3e77a4a2c7b95673",
+      "blind_sha256": "06e0825ffdca1b79a14ef3f70061f053d09b62441af3ddb2644db2794046daf4",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-089",
+      "number": 140,
+      "item_sha256": "0a2d2c4df55157ee49f4cc06647a17c89391d231417470424720ad8a76fa0b8a",
+      "blind_sha256": "2874e7dc3dc2660de03caece9beefdb25a91c681f9eba4e40c2bd6c8e91b1c80",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-075",
+      "number": 146,
+      "item_sha256": "bc4cedbd12befc262d91c48f46948f53c12a91e60aa5c2fb860057e7373f4d96",
+      "blind_sha256": "80a537728a3d16af9dde3421d02b98edd46d7fa70a3f664d09c8e0675ff58482",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-052",
+      "number": 35,
+      "item_sha256": "dc56f3fcc1ad092e2de0d71f170c26b52b4671355599fd6d009373c5a126978e",
+      "blind_sha256": "e889ea3d4d3b01e3744f5b616dbad740fcbfe64fb345c7ea89bb0b1b359a81ce",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "Rationale C calls a supplied unknown ID 'missing', and D labels the outcome not_found_error even though no such application code is defined by the stem or required by MCP.",
+      "proposal": "Say 'a supplied ID that matches no customer' in C. In D say 'empty success for the existing customer and isError: true with a not-found explanation for the unknown ID.'"
+    },
+    {
+      "id": "f2-064",
+      "number": 53,
+      "item_sha256": "b7f4d17361cbef8aa67d4b5507628156c2df3430e127dc2cf7d5e54bbeea75eb",
+      "blind_sha256": "d6a43fcac56a6e8f2efaceee27d437f405cbafd9ea468a155a47fdeded2ff6cb",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-046",
+      "number": 65,
+      "item_sha256": "04ed34054518cc182a8d2f8eb7b0ca62044d2ee4c0a5aaadc1e30e05ab343188",
+      "blind_sha256": "17f1574e90690823d83821ead1470774a688bc9aeb51cbc68708f30847d1b21c",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-040",
+      "number": 95,
+      "item_sha256": "43f2e815fca05a88f2ef248d013768e71d015791ecd0ca40e2faa464c80fdb8e",
+      "blind_sha256": "fbcfd661d6ff31aaac069dc1f083aa2520315dafd87b87c0610ce86770d0b997",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-056",
+      "number": 131,
+      "item_sha256": "227e44f9688900ff62485cbed601c1fab11f8f2211902b26f48284b20cb79850",
+      "blind_sha256": "24b789b8631e6b19a21f3404aaaae57f7b9167827128ba19a82b45e9fe954f7f",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-008",
+      "number": 149,
+      "item_sha256": "0688c8d4b0d4c3c8de94ca8c64d0cfb326253f85544d9e1ccf55587ec597f678",
+      "blind_sha256": "73d872b1e7d8475c2c3ea88f35e90a74c175cac00f375418162630a636b09d8d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-004",
+      "number": 161,
+      "item_sha256": "1fdf0ac99c5a7d069377c3a059dffbcbbd3e305c8b6a39351433a8dc9dba22ac",
+      "blind_sha256": "efb5af5c1864fb43302e1e6de2162b91fce0976c9b51043419380d743906134b",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "Rationale D mentions bypassPermissions but leaves out explicit preapproval settings that may already apply, including user, managed, and CLI-supplied settings. These can defeat the required individual server review even on first launch.",
+      "proposal": "Specify that the rollout leaves the server unapproved until the contributor acts, with no inherited or checked-in enableAllProjectMcpServers/enabledMcpjsonServers approval for this server. Keep the existing bypass and interactive-mode caveats. See https://code.claude.com/docs/en/mcp#project-server-approvals-and-workspace-trust."
+    },
+    {
+      "id": "f3-051",
+      "number": 209,
+      "item_sha256": "c80dfe42bc6e9c85f4e6cb062770fb052aa8a937cb0fcb93e7236f4f66205841",
+      "blind_sha256": "2a4689ba65be703e93299a0d949af996821fd01df88d778692f5a51810067dba",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-048",
+      "number": 81,
+      "item_sha256": "d2ee4208fb20bf1bcd67f4a225d83d1901e18febc49d8a2dfe360ab319a71360",
+      "blind_sha256": "3f494f28545b5686dd9997362f3234e235b84b4ccbae36baa701b209079949ed",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-036",
+      "number": 99,
+      "item_sha256": "765646089b1ca67bfe10602de7833fbdfec6ed002fb33b286356608bc13d3c1b",
+      "blind_sha256": "ec72eeb87c27b9720c341b479170e753bb68bbe5031f2f6a9e79d0e392821c2b",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-003",
+      "number": 105,
+      "item_sha256": "c19aa69a6369d261989f93688e9a2325cee69d6c3f4db898250164e7ed6b95a6",
+      "blind_sha256": "5ab04f922b4a874e11cbbc72f0dbf9f04e2b785d62eb830a413fd44ed9bfa616",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-015",
+      "number": 111,
+      "item_sha256": "1fa9c06c2813a6101b4473d6ee585173eb6583793035aa34bdacdcfab61da354",
+      "blind_sha256": "909d79a7a792a29f3c7e1b491c7818c375ced47eaf665e891288c1b97fab3421",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-044",
+      "number": 141,
+      "item_sha256": "b7c2af9e3ce74ef602ff06093eb5cbf0cc3ba1fad13b0e84037243d598d8ec67",
+      "blind_sha256": "c274ead6b034567538fa22c9e5cef88f0beeb77fcf5b693ce359935b21fb5874",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-013",
+      "number": 207,
+      "item_sha256": "6cc518cfd7fde6e62ea81357d3299fdb801a03f0e735fb3e87adc90e7f935770",
+      "blind_sha256": "173a0ca1b897932ec5d4625fcc7ebfe28cf64caf358946569a678256603f4e28",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-036",
+      "number": 225,
+      "item_sha256": "650d3a2915f25ac83b33e8af349388b775b86ac004fc31c4b422bab6ab1956e5",
+      "blind_sha256": "dc81e0dbabe7208df416d34fdd035543a2e1f20784803bab41a329ef89a9fb43",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-032",
+      "number": 231,
+      "item_sha256": "da080bba68f853bb4d3b95bea82d5aaf409caa534fbf0d2c9b0dfc2fe02be7de",
+      "blind_sha256": "431d10c0d22125d51807daba944e7979dacf603d16084b21a1771263bb8dd590",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "Distractor C's rationale says the proposed description changes have already proven unreliable in this team's tests. The stem describes the misordering but does not say the team previously tried these descriptions.",
+      "proposal": "Explain that descriptions can communicate the dependency, but tool_choice auto still allows an enrichment tool or a text response on the metadata turn. Named forced choice enforces the selection."
+    },
+    {
+      "id": "f2-050",
+      "number": 108,
+      "item_sha256": "d1a6debf979bddb8c547fc2bda0bc19338df30775211798a6805991320eeba41",
+      "blind_sha256": "719e740de90699381d76aa66ccf5ddf0fd9a7dde369304e3c9885852331694b7",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-013",
+      "number": 114,
+      "item_sha256": "272f0b39caaf4fd73fae0911889d7ee7bf4be7fa920ed25bf69dedf5a0f0515b",
+      "blind_sha256": "5b9ee53c4d3a0c7ef5044b268c730bab31df8707f87909037c6526e74c14099b",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-007",
+      "number": 120,
+      "item_sha256": "d511ae31ebb0d8107ed05008165fa03eab177a956b20d6a8e6afa086f4ed41df",
+      "blind_sha256": "a095d7f1f3491199fb80155be6b702c9246f3097d529354d0bb468614a297bb7",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "Rationale A says a configured variable without a default is an unresolved-variable configuration error for the affected entry. Current Claude Code documentation says an unset variable without a default is warned about and passed through as the literal unexpanded reference in this stdio configuration.",
+      "proposal": "Say 'The explicit fallback handles the unset variable here. Without a fallback in this stdio argument, Claude Code warns about the missing variable and leaves the reference unexpanded.'"
+    },
+    {
+      "id": "f1-049",
+      "number": 126,
+      "item_sha256": "466e41759248c609170798869a80ae8f22a7c0f5bd73d006a8b91e53e44296b8",
+      "blind_sha256": "077e8401c5552b362d1d3520c835e314554bde3f5eb26bcdd313946384138789",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-007",
+      "number": 132,
+      "item_sha256": "5c8e780abdf18d538d5fc6d1da007ef03b32f435259b998b266be4a5818be076",
+      "blind_sha256": "9cf2bb22c0478776c5329abefa2d689b80d8774acc01a9a436e1f2b76730153e",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-070",
+      "number": 156,
+      "item_sha256": "de834a45e3931e81996cd31d1de679dc0c2fd6cc081db0f42f9c0a35e4e4ec0d",
+      "blind_sha256": "dcf0c8c45e14978355ace0a55cb21e7568e8a1575558b092cda605ab58108adf",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-002",
+      "number": 168,
+      "item_sha256": "d66c8f53c2deaceef8f156d16d505e132c077290386d5ff06e2b347e56d71295",
+      "blind_sha256": "609caf3e5163b41564f64f6f0a6037bd4d9022d0161661545b06761d0c66d880",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-050",
+      "number": 192,
+      "item_sha256": "19e4f6a385afd033a16de1b893737867e320304fac07fdaf29770be2d5018596",
+      "blind_sha256": "7c3c20e33bf2dedd46af62850ed7059795dd377d6003b572aec7be2d8e790a18",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-049",
+      "number": 148,
+      "item_sha256": "a6317bf61c0e9f818bd9c6b4b16f2e0e6c959c62601e294028c75b514ae2685b",
+      "blind_sha256": "6ae498812f0fc9e66748e2c077a5f92d47eeb74c833f507fc4e0128b3ad17193",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-044",
+      "number": 154,
+      "item_sha256": "380d61ac302297275dc670bd753e27c091142700ad90edacd4333b38c29c53cc",
+      "blind_sha256": "4a896ffd5622d6ce46e928fae816a4c5593bd14650c042ce5de1b552f98578d2",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-093",
+      "number": 166,
+      "item_sha256": "9659cc51723c9198a842f748d274f7a25e4ce508c5f7696261dd07fb4fc8ca63",
+      "blind_sha256": "18555ab9b100d0be5c377ffc872a8bd7b97d4c6ed65af3d231664c17354fa710",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-091",
+      "number": 184,
+      "item_sha256": "d97b323756668e2a7be3f0d0dde6155dd2846c52fbd069e7717077781611eefe",
+      "blind_sha256": "f2ae0a8708967daeb3db2a3d9e1acea50c481cc8c06976864c4f0c9a60e86061",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-081",
+      "number": 196,
+      "item_sha256": "080594b3554fbe82a21cf5fb4f98623f10393a993d12217ced663fcf3a8ed866",
+      "blind_sha256": "7f7141b088f6b8386ce41ab6dbae85ce82eb946ef979afd931128eae25517cd6",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-007",
+      "number": 202,
+      "item_sha256": "638667dccee48c831959461b80580c3a2cbe7817b04ce488ae3de98e982be094",
+      "blind_sha256": "a67df568110b190d58f1b614412b63a23b1a4489d86e53e81f5c9297b33c0e8c",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-097",
+      "number": 214,
+      "item_sha256": "827574f1aec37e1a5c472d304be92c2fdfa2f13f00dd5a147a2db33b37605648",
+      "blind_sha256": "613c51d1c30e80f74a1e9e6ee4affb31a5d71f61554c3b7776617dd8d2a735ac",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-088",
+      "number": 238,
+      "item_sha256": "129cc900f8ea5a7c28d9ce63a712e7353a3f804c93e442fa6837d976089c0d8c",
+      "blind_sha256": "befaeac3fcf6672a9e0a0d6b5707dd2d25066db8c5db8e9333fb69d0ff9604a2",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-020",
+      "number": 157,
+      "item_sha256": "6ff65016bdde257a029656a00c4cc15fb4af8d09595a8de0ee9d9449b5a804df",
+      "blind_sha256": "19b321b9770a6e26d06900a7f26389890b9eaa6e1ea3a647450c3c1e30511b7d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-040",
+      "number": 175,
+      "item_sha256": "615ba9b31f0a8bb9ec14aa402c242ac5a5a737c99fc8d902b8e58da8eabd15eb",
+      "blind_sha256": "b80cc8adf4ced675596b2e10a20a8a3974f4073cd1c759d8a2a81a23f4828bc4",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-017",
+      "number": 181,
+      "item_sha256": "1f6e04a3214e58058bd7cbe628465bf76ff16eeb2f4d4094cc2b4d26982b2f19",
+      "blind_sha256": "9072aee250ba490ab195ce74b31a831c2e1addf28d1455c6871aaabd4b71766a",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-025",
+      "number": 187,
+      "item_sha256": "3d53e13f70f54f5ad0e3dc95951f48567d108bd47d017caf43ba1288fe823e2e",
+      "blind_sha256": "eb8317e7d46513c0c3c81755b3ab90565f6a5f0875f15d89a4276f41a29dab6d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-071",
+      "number": 229,
+      "item_sha256": "c9bc60ead7ce4679ca3b98f90547b481ed8750921a9bd2154d925aaa7fd70854",
+      "blind_sha256": "c4dca55961acac55738c121071903bb62c8bc7e306909e3328a5ce75b0b8afd9",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-046",
+      "number": 235,
+      "item_sha256": "7686750065bb9225b2c3132f27e27abb919670cb1710a0d4853c1bb68bf4c96e",
+      "blind_sha256": "6924b605fcadc4afe4f6c74842efffbc83753e84776310a7e4f08f119581914a",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "The retryability category is application-defined, so the wording should avoid implying a standardized MCP retryable field.",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-028",
+      "number": 271,
+      "item_sha256": "117f8c7d309ff26df40fd15546a26052342f22f548e282a105c879c33e9da53d",
+      "blind_sha256": "db51e0efa20761dd6f5833cbfde2569cc3a50de6fb00d815478fd9c07dde042c",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-026",
+      "number": 307,
+      "item_sha256": "032034912081858974dfd564ff6699546321ab5d34d7afe2ee1b120c744e0a42",
+      "blind_sha256": "5ce98d7ad14c961a4da59f70363c33474832fd59ecc822d4460f5d060a7a3426",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-033",
+      "number": 158,
+      "item_sha256": "43512cd8387072af762f6f2769868a72db922bc537d02b688077be05e0263329",
+      "blind_sha256": "5495f606f46eacc9c67769cc2a50dd87fd6f608c565c37bf25afc2f5f1a833a2",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-060",
+      "number": 164,
+      "item_sha256": "938582ebd0ad03e18e17ad4337d2b3f442b2e471e526b4c1940e4d968ae64dab",
+      "blind_sha256": "73258e8e8ff02af3727a7b5c847f72b3f25f8cb030006edc8ffad9c477c6a1c1",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-042",
+      "number": 194,
+      "item_sha256": "f46574217af5e49fe2c5baad8441a0bf5866d65cd868f497adcd9596c8c4a658",
+      "blind_sha256": "8f954f1b37f26a39a2128e19346775d1d88bce4067058af4955190ae8ae2a3c4",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-057",
+      "number": 206,
+      "item_sha256": "c9c61680c0faf3614b127b31d28e4b2a6c1f8d0fe65b49ab240ff9bd1773bdce",
+      "blind_sha256": "9c67338c0221400f1309e2118a48f71d9d824db8a3047203c017a7a98f82dba9",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "The explanation for C defines a schema syntax error as a value violating its declared type or required structure. That would be an instance validation failure, while malformed syntax concerns the schema or JSON itself.",
+      "proposal": "Replace C's explanation with: 'Both returned values are valid against the schema. Their disagreement violates an application-level arithmetic rule, so it is a semantic consistency failure.'"
+    },
+    {
+      "id": "f2-001",
+      "number": 212,
+      "item_sha256": "414011bcef2e7ae414a13c29c11f9b5ca154b593a6680e797916017aa0009725",
+      "blind_sha256": "6a0f25f93bcfca231270e3d8ab516608bd4ac964534912f5281272f290d5e18a",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-035",
+      "number": 236,
+      "item_sha256": "d70e6ed7d1112ece918ba3ef29432b8f009c33197645786318f11c543560fc6a",
+      "blind_sha256": "fccc98d4aa42e57df7709e3361366266b51e42d28a91f021619465f876c94612",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-012",
+      "number": 260,
+      "item_sha256": "82ffdfac08e558fc8256db3da7c40b55c332febf374834d465a85f00fb88b784",
+      "blind_sha256": "8e9f5595488408e0cdb96b7d5c2427d21b0d94737ddc987963d0a8001d20135f",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-026",
+      "number": 272,
+      "item_sha256": "988d2918cd724fd86de8c195cdeb5ea75cb6ae7b09f432b110e4d572fcd6a14c",
+      "blind_sha256": "2212c1d5ab9c6e10896eea28f07eb8a5522b96e5475d9645cdf11619fff836c0",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-067",
+      "number": 198,
+      "item_sha256": "72a60d3952a6922b9aeab9e19c396bb86bcad679b5db55a3f9d2f66dea99173a",
+      "blind_sha256": "142ff7134ae882c43fbfa029af6ceeb03b173f94f0d1812139f33106719c0c1d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-093",
+      "number": 258,
+      "item_sha256": "56e3df1c2dd168b708732f5436806819490df1b311fb72914c594a0ed728f18f",
+      "blind_sha256": "73bc773fff4676c716321586e0e006cc935396b0593fdad9555c14f7a8fb3002",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-065",
+      "number": 276,
+      "item_sha256": "85b449a98699a600818456f3b26b6c272fec7c0bd94a1fd7ed66a76c7a23ad9a",
+      "blind_sha256": "6e2832845eac246144019d3582c5c629356fd0bd976d8e8175f69858d7cb08ae",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-063",
+      "number": 300,
+      "item_sha256": "4164acfc24d8eefba9b0e1d2badc85ae4652a1f64e3f8dfdb266b947b4285451",
+      "blind_sha256": "a44509530e2485c68b1e3b2b0424ddf794602164421cff2909b825fdfd9de3ee",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-079",
+      "number": 312,
+      "item_sha256": "a893c0b7507168550cb98267d026f97928d60bcaa7b9a751c73b8b41ef6c0a6f",
+      "blind_sha256": "a0434dcc6f678e84589e35422909800771745c80eef109dfddb49a20d2f6eeda",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-030",
+      "number": 330,
+      "item_sha256": "8394b10fd96561fe9fd11ecfecceae55096ee9d603b52bb1aa56cc26531585e1",
+      "blind_sha256": "98cb111055d85ba1be48fb89c497ea66c891d2c15d9d514770a8696465b99d6a",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-035",
+      "number": 342,
+      "item_sha256": "ac2d30937a4d9484d2866ce3db9d8cdc6ecccb116d8e2fbe46be17a254cd46ed",
+      "blind_sha256": "ed902c89ebb50da237c87a0736775302b2dfec49e2733c47e78f247995bc790d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-032",
+      "number": 348,
+      "item_sha256": "e9571e3ebf45bd506ba7ff0a8f6983f4cd30d936735c7fdee96e4e27d38fa419",
+      "blind_sha256": "11696c5e60fc162aac21c490cd81ea0d4b300ada7cf32f6e4e038a673f6908d3",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-070",
+      "number": 244,
+      "item_sha256": "f32febb84582449cacedb933cdf79cb4348ed93501b75dc741e6f11842047afa",
+      "blind_sha256": "3af101579d7de48319445f97087d7fc34bbd7cc5a27931c0652ec412f859fbe6",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-012",
+      "number": 250,
+      "item_sha256": "f959c01207cdf24fe41a76f3a90aa9604e95f4f463ed63088e5b7b964e40514a",
+      "blind_sha256": "68d63cf040cb75aefeb288ce29fd2a42675c87982f503026d40a8b3fccf2682f",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-094",
+      "number": 280,
+      "item_sha256": "2b82909306eb76611434a45ded5d7ac6f9c709595e4bb5790748a49cf0a9bedd",
+      "blind_sha256": "4bfd871b17a41a4a73b7b2f5b56d443fd306d4d8257742b2b0d0fed302f3233b",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-041",
+      "number": 328,
+      "item_sha256": "442d105d828c482e769f6bc30d8aee6a63dbc3c89e4f9560a3cb894db847672a",
+      "blind_sha256": "3bb5e1e4969f6b210f1895c780d7c54edfe5efb83b39bb4d8affeb67f1614a56",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-048",
+      "number": 334,
+      "item_sha256": "7118791be1f7db2cf6193b2169bc61e72505eff596d1646fc00bd936e7feb17b",
+      "blind_sha256": "8b95b38b32946e7775f6b541ebe6fcb281950613b0ec612440f5d55d4a788003",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-066",
+      "number": 346,
+      "item_sha256": "b42831e37daf312d5269b41b040a74f82cdd4767290bd6d3c9bc0c2e9e5ac81d",
+      "blind_sha256": "d0c0fa678fd42a08f9b4d6c48f65a96c8ae781a91c986cd5580c6eea61ec02e3",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-030",
+      "number": 358,
+      "item_sha256": "85b1beef76756926f5c8fb276702a524ea825381a9bd777dd99c861b76bf3ed5",
+      "blind_sha256": "ef5ea2e2da75a38d09447f519c2053ad1844913c6fc988d17c6c9491d228e02c",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "The key's rationale recommends omitting permissionDecision without specifying a compatible permission mode or hook scope. Claude Code documents that auto mode can deny a changed call, and on some configurations can drop updatedInput, undermining the stated invariant that a model-supplied ID never reaches the tool.",
+      "proposal": "Scope the scenario to Manual mode and a trusted settings hook, and say that updatedInput replaces the full argument object, so retain every other intended argument. If retaining an unconditional cross-mode guarantee, enforce the verified ID again at the tool boundary. https://code.claude.com/docs/en/hooks#pretooluse-updatedinput-in-auto-mode"
+    },
+    {
+      "id": "f3-052",
+      "number": 370,
+      "item_sha256": "28ac1588a0f6e77e435da1191bf709e73e6ad3b6271a538c0230acf10287a98d",
+      "blind_sha256": "4c39e52e9902c786d33c1bc9995ac56513d8f9fe22eb074b7b73c441677424db",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-029",
+      "number": 245,
+      "item_sha256": "ff8a967ee69b1e02a4a763f9e1dfcd4f22120a2fcb3530e0ffa6195c123adabf",
+      "blind_sha256": "d60b1264c8362fb8abda23e2c1794f103266c20dbc98a131acb0b3f5cb60fa3d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-005",
+      "number": 269,
+      "item_sha256": "e727f096a7eba5b08476b55f1ebb408cb2f24868c1cfab70d35fd9bd5010b3fc",
+      "blind_sha256": "edf991142832fa7f2eb52a4e8c03ab906fe07da5e39391c9534295715ccbf2c4",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-042",
+      "number": 287,
+      "item_sha256": "911ca595dadb2aabd7de3e67dde2bf6fd49f20afebeee3d947ae0f87855441fc",
+      "blind_sha256": "879840fe062e82f972234f107d577867e5fa7b8addd00f53891f78491f77bd49",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-055",
+      "number": 305,
+      "item_sha256": "0cbf80fa1432f82af724cf950a4e3fa49ba059bbea7a87090ef2fdd62d646f65",
+      "blind_sha256": "9f8cf75cae884d026e6f9c4ca6a2d733b550068a07fb58752f4f1323fe3c2f39",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-043",
+      "number": 317,
+      "item_sha256": "4a24e0960ddc96bebca6b581653a1b42e7455cb705ac1e68ce4309a103346927",
+      "blind_sha256": "8194c806ee15ecf4e57a42c9f07acdbc60f116fd7df82540fe7cceaa791055aa",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-074",
+      "number": 335,
+      "item_sha256": "7610b6a684de95433a13c4be7353864ffb729b3ed74c8592b4eae4bb95dc52ef",
+      "blind_sha256": "da85d764cd2cfcdc4d6ddb1618fcefd3c38ff3dd9f9bae904128fc448c4414c0",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "Rationale C describes the keyed isError: true approach even though C actually returns a success-shaped response with isError unset or false.",
+      "proposal": "Explain that the prose gives the policy reason, but the result still signals tool success at the MCP result level, so the model cannot use isError to distinguish the failed refund from a completed one."
+    },
+    {
+      "id": "f3-091",
+      "number": 341,
+      "item_sha256": "3ce549f97a3e6636cceec0de8066984e6057e73775d8677936222f72c66182d0",
+      "blind_sha256": "53aafcd824b24e7deb8fff27237adee751bed32f3f28aca67a53a2e6b37c734c",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-069",
+      "number": 365,
+      "item_sha256": "6bf0d1d928bfc7d7057df804135b520062fd80eacd1156de6f34a3c8ce23d66a",
+      "blind_sha256": "9922716ee115189b04e1ede968692f51b9a5ab6439cba07956c8549ea52dbd1d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-052",
+      "number": 273,
+      "item_sha256": "c7ce9c464a845dbc377d005984100f312c00b34aa1478a9ffe3ce408e529a7f0",
+      "blind_sha256": "cfb46ec18e53b30f09518febf2e380b826c122ac8953f7bb5a5553067a3cc2ba",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-085",
+      "number": 297,
+      "item_sha256": "a3555c363d8b346534dd73ea1796058e8389bb327bcedf63ea98165b33713df8",
+      "blind_sha256": "7b9fffe92ca699726ec58884f7d61e6e77dce54a57fa726e192610fd24691733",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-020",
+      "number": 327,
+      "item_sha256": "2a87bab01c1922c664dc855ff5f8507b3938d8cf4ec0dd3d1520994a7466b2f8",
+      "blind_sha256": "97a2ad50a2a5f25e2c31263f491bd8635c21c85d5646722130b9f5b4ce63c4a6",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-010",
+      "number": 333,
+      "item_sha256": "d927907a445688abfdf79ea3b05c840e8ae015255ddcc873f29b87c39113aaf0",
+      "blind_sha256": "17e5e1b1f62264281f77a2cd0e1ef235a0e7794ab678127ef4b128d4d4dd8bdc",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-005",
+      "number": 357,
+      "item_sha256": "02254ecea7edf88a762352bf6249d73e78ad8557d9b14b44f5bdf77c0c31b4ee",
+      "blind_sha256": "d6d7e6d1268985186a20a5ff25f8989ed4e5dac4afa96a5c9a531ba7d2c4ce0e",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-104",
+      "number": 369,
+      "item_sha256": "3bc87c4b3585c0a2206562c75b22eee6afc1d0b83d3e001cf49905b1dddb3a72",
+      "blind_sha256": "996321cb38b68b045cf3ab8e2951c469571cea49f5d9def91a8c0f3efe42e813",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-028",
+      "number": 405,
+      "item_sha256": "4ec58d39218bebb400b261a939cf4f262cc2ec4ea547e60676e7744decc9d578",
+      "blind_sha256": "b9f92b3368e8480ed0cdb9c8b217f13a37d717dc7909c177b55d9b477c46a002",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-047",
+      "number": 411,
+      "item_sha256": "26e1bf739ff5086ec9ab04f905118e524c825e663439d848441296deaf12e41a",
+      "blind_sha256": "b45e7fa7990ef000811b3ac12026ceb8279ee2cf9cf2777ff7f309c7449d5d47",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-047",
+      "number": 290,
+      "item_sha256": "5daeae6aaf88e3b80909708498ff9749d0daee49557f35817bdd9ec31630a1da",
+      "blind_sha256": "5d900d3851f4b69a558e1e782bd0231833c71d0faf7a57ff2d189afa95b931a7",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-062",
+      "number": 308,
+      "item_sha256": "e5126dd133a8f586b211bfc72ee8d6d1f106906a0b03d4b5282df12be350645c",
+      "blind_sha256": "b81f45bb9f9f8ccfe130c28ea974ff72c82b8db2611f9efa5202b529b376d7ef",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-033",
+      "number": 320,
+      "item_sha256": "1a6be7cef5aaab1049bbdce26f0fbd3f72b2670099666d0423d945076073b33c",
+      "blind_sha256": "209c5254adc646e53040b01e15680173769a097fe0deb02e9dd781537620bc4e",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-028",
+      "number": 338,
+      "item_sha256": "e0dd92f30c472857fb5e296a210d65baea04a9a14f55445602212cdf632c29df",
+      "blind_sha256": "f4f9b0933d83a4720c7bac085834bc1b4d8c9fe8be97ffe591e817c8369280b6",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-013",
+      "number": 344,
+      "item_sha256": "b533617229406aa07ad83b97753a2cdbec50ac6ca8c9e9e2aa03ceda6466677a",
+      "blind_sha256": "2b18478b2aa2ad0dcd73daf4ef07bdd9475578f2f1250bf900ad4e59de6ca0ca",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-093",
+      "number": 350,
+      "item_sha256": "8d9d71afa0e43779e2c2a815db324b47925160aa490f01762339a0bc64e4b146",
+      "blind_sha256": "07d2a0fc1f9b037dd8577b1a5cee90b830fc84f583cf78f989300a5ab0bc50e6",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-068",
+      "number": 374,
+      "item_sha256": "7be22f529a5d027b3fa62611910dcc4c4ff3b3885e367531c15579ae17556f4c",
+      "blind_sha256": "083b08e02dce0ceddcd4962d54935b2c45c352b5555456440a610a3564a55101",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-039",
+      "number": 386,
+      "item_sha256": "194b9ade2c269ca1a2d6c0c28a1534d451369b9704e060e7f43b8164e3883147",
+      "blind_sha256": "cf69c0bb4cb7ea6ffbb131bacbee2f2a16b43191e48320bbc9cee1185c830939",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-066",
+      "number": 319,
+      "item_sha256": "818a120edc54dfe8c0a81c6d90fd88176f39af1def315172ce84a82b7b188188",
+      "blind_sha256": "f38781f4bbaf5cc9e46a94e69072359a50b03c74a50dbf84da7db70983d835b6",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-069",
+      "number": 325,
+      "item_sha256": "cc6d466dffb78ff8bbddb2153bca902357cdbb0e2589956b0404995780945416",
+      "blind_sha256": "ce2cd17aceb9b3f8750d4297e0a8aec188049449a1582b7986eceb18cd264d1b",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-006",
+      "number": 373,
+      "item_sha256": "cd26c034ba387a26e124ab7434ef8609a5d884282a9e3dda3a5b96ca55c72858",
+      "blind_sha256": "33b796f23a0fe2b57633c9e7744f60418eb6689983f2f1dd3a4dd79460838d82",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-011",
+      "number": 397,
+      "item_sha256": "36adca144c1c69c50df45de9b8a39aba8495064917478c7365a7e0747d27b27c",
+      "blind_sha256": "9a7907a52c654647d251b3d4d0946d89b02207c5a004e0ccdd855c6b9fb31d9f",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "An asynchronous callback declaration alone does not make the hook nonblocking. Specify returning async output promptly without awaiting audit delivery.",
+      "editorial_issue": "The keyed answer and rationale say to use an asynchronous callback, but Agent SDK callbacks can be async functions and still block normal progression if they await the audit request before returning. The question asks for the hook output pattern, which the answer no longer names.",
+      "proposal": "Specify an Agent SDK PreToolUse hook that starts audit delivery in the background and immediately returns async output ({ async: true } in TypeScript or {\"async_\": true} in Python). Explain that awaiting the receipt before returning would still delay the tool. See https://code.claude.com/docs/en/agent-sdk/hooks."
+    },
+    {
+      "id": "f2-035",
+      "number": 403,
+      "item_sha256": "db8e71047e2dd7d70ddac51bdd865ad272b940af4bcfd1de3ed5788218bc7614",
+      "blind_sha256": "17a7b7df42b497e6234fe600881454fc3170f10f064df87e54cf3825a4eea217",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-107",
+      "number": 415,
+      "item_sha256": "564e8702ccfa3863dd6ef8f8340e23ec7c17793efcce165715cd52e79a58013d",
+      "blind_sha256": "bc08b8afebb32e29d3450fb7fe6f682c38582f7ebc84bd12b48f34c332e4342e",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-095",
+      "number": 427,
+      "item_sha256": "5c386be217101b33d82f968f800db2b88cbf1ee8d1eac466b4f065ff13b6e724",
+      "blind_sha256": "87ac9c0a279f61d459bb6cc2414d30f2388e3ff0ce03a170938e63602c0fb155",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-095",
+      "number": 439,
+      "item_sha256": "b67c76ca2a31a00c3b9afb9717e13605dc2a89c569212906158b785f509ce090",
+      "blind_sha256": "05755491a0ac78faaa57e9fdaf39571064b2a256aa0bd02b34ab4a318a7e8049",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-005",
+      "number": 366,
+      "item_sha256": "add502e936f0207b15fc352d5175c2205641c5fa366f0dc4a8866c4e23278e24",
+      "blind_sha256": "086460ed9873e5ef5e66fd5fd0753341e1a71c48802083f44796322740689217",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-054",
+      "number": 378,
+      "item_sha256": "e03139bb32572b95135dafbad2c5b94e4e29de8681df2db28591fd7f59dba5f8",
+      "blind_sha256": "667473295b58265159db20b00f52752aa976dd15fd1463cf416cfcd1da1e6a54",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-059",
+      "number": 414,
+      "item_sha256": "de0d35e55a0393b80307e36f3a220d2e63d83c17d3c0fdc2bbaa78a1225cfc2f",
+      "blind_sha256": "3fb12524de6c670c99e77fac45e62fd2cce1d43a6c2599d87dc538ecbcfa01b0",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-099",
+      "number": 420,
+      "item_sha256": "27db24ed803632bb80c6cc0eda622ebf5806fb60c90d7ebd9577a5bd4d47233a",
+      "blind_sha256": "997d3173dbfc982b75b8a1eecf6087893fdbe2fb9f04b0785e57209081b08802",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-089",
+      "number": 438,
+      "item_sha256": "ac2fd286a25d1336e2a2733879ae84e61b409946a81a884d98839dc38d0351b8",
+      "blind_sha256": "3aaf8b3a54051767c6827661ec88163061dbc0e29187e39ae964e611b8521769",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-050",
+      "number": 444,
+      "item_sha256": "6b206618b74cbf95eb15501a3092da8dcf4fc9b7b797d92200e6f4adfacf0643",
+      "blind_sha256": "e14b547ca4cbc6c7ecb5c1c769837bd7a6ec57a2d565fa14686682767bc52722",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-079",
+      "number": 450,
+      "item_sha256": "156edcc3b495bec8922365280d62d1a499bd442344b4aa36bae691759cd6b8cc",
+      "blind_sha256": "0718ce14a775ba1b7f40beb2ad5bebe467c58fdb6ca2cf12ea69188d641ff04a",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-009",
+      "number": 456,
+      "item_sha256": "9bffc19c7f3843088aece27397a6f83488887889ffde3bb6d00e77c7c70ac9c4",
+      "blind_sha256": "d0b13db8210256a8c5815a275d8cb312ae71136837820b0f72bf6d550ebd2fba",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-073",
+      "number": 382,
+      "item_sha256": "d0e3619a28bacb9f835a063489feb86aa435b7006528e88e51b8f1c991c593e4",
+      "blind_sha256": "b70d2aefceeb7da3720ef58fc0379f8440086ae629a248e80ad42cae928f1f76",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-016",
+      "number": 388,
+      "item_sha256": "a5559c2a386ef291fc88e5721c5643fe12e9c268dedf1c936b92020d17118683",
+      "blind_sha256": "2c4857e774cd0fe63ddf5c6aa579b72176a34a70181755d719f599efc5c5dbb0",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-057",
+      "number": 394,
+      "item_sha256": "dec7cc4429016661048ad73a9e9db776bc48245bb9681cadd593dfec45e7d51d",
+      "blind_sha256": "7680fe511080ad7b33a7a0e8043f88c907dcb98a347c1cc22d330e474efbc6a9",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-062",
+      "number": 400,
+      "item_sha256": "45066ea7b7ff50810770f2c3edd1fc71e869c5905115291f9e01cf49e0f88d4d",
+      "blind_sha256": "ac8eff4585fc46b8ffbd702c2a33273b77469c8b378e9120bcf9f9d5d992845e",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-055",
+      "number": 406,
+      "item_sha256": "ea7dfe14e1db062402024a00c5dda70fb21a5a92be66b324cfd91d0d4133705e",
+      "blind_sha256": "87f2af49ac7729652a8c71b1ab31e5af3d503dd6208575c6623af919678d0f26",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "mr2-001",
+      "number": 412,
+      "item_sha256": "14d3dc264e54bc5f0c59097bfa2680d108014ec8b31e61482d506d0c7003e751",
+      "blind_sha256": "1413d59d32c4b3f34e9cd3faaf98bc6e763623ee4ce326910b7aa10eb19bbb23",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-052",
+      "number": 424,
+      "item_sha256": "6f30a857461af6ca3aa1e76c1416aaf17c1e8a4c4648ea367c8976c2c0ec75c8",
+      "blind_sha256": "ce42a87b39c81e9953dd992d50cc487ddf120f89ad3d9b64f8d65549f12885fb",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-034",
+      "number": 436,
+      "item_sha256": "0425e853290ffc01903f31da07876e5ba2c50ef4319c88ac073efe7aabfa75f7",
+      "blind_sha256": "b2da710baf4b8c6ec82dc0c8444238606dc6d26d2c5d9091bce165de1e2886bd",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-028",
+      "number": 401,
+      "item_sha256": "a49dfb32ff17c21c78843057c999c1fc73ea5df8f52abe4895b13c718a91401a",
+      "blind_sha256": "fbba51e4917e587335273f311d51e08cd09a685af818a6fef9e7630b0b378e90",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "Keyed rationale D does not say how the normalized amount actually reaches process_payment. A hook could check a converted local value and still pass the original string if its output omits updatedInput.",
+      "proposal": "State that the hook parses the amount, denies invalid or out-of-policy values, and returns a complete updatedInput containing the checked normalized amount when the call may continue. See https://code.claude.com/docs/en/agent-sdk/hooks#modify-tool-input."
+    },
+    {
+      "id": "f3-023",
+      "number": 449,
+      "item_sha256": "ae73fba4d8bf2377a1338544f3bc25cb0c47e6f6beb692f10cc0d268713f13a2",
+      "blind_sha256": "7d82d6256826d985d1ad88069bccdd67b0c072f5ee67cbbf253c6279c73a050b",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "Rationale C calls an explicitly optional formatting section mandatory project policy. Its actual defect is that recording the preference in the shared skill exposes a private preference even if teammates can override it.",
+      "proposal": "Explain that the shared optional section exposes developer-specific guidance to teammates and fails the privacy requirement. The repository skill can remain shared while user-scoped instructions carry personal formatting."
+    },
+    {
+      "id": "f5-083",
+      "number": 461,
+      "item_sha256": "42b336bded1984fb8da505ae02ef880db72b68fa39783bef77f72d5645401251",
+      "blind_sha256": "7b23cf07da06e942749bb96652559b643ee6da4037121b8cf90f4e7fcbbd0085",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-063",
+      "number": 473,
+      "item_sha256": "8183bf997f4af1dbed120e4bf0575cc2210f02f1b8265335e26a5231bf6badbe",
+      "blind_sha256": "275bd62ca37c068f40e6356d7291c94b2de681d9ba583d20f9a6eb3b548b8941",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-019",
+      "number": 479,
+      "item_sha256": "ee3913150c5cba860656089faa9c4b36b486813887cb8feaaff73457667f9f77",
+      "blind_sha256": "326f8ba3b7ca1ae67573256d6afa546acd495726ae6b3209fea6d3fd3bb8b3b1",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "The item is classified under objective 1.3, which concerns subagent invocation, context passing, and spawning, but the question tests ordinary session resumption and branching.",
+      "proposal": "Classify the item under 1.7 Manage session state, resumption, and forking. If retaining the rationale's sequential wording, make explicit that the second resume occurs after the first exploration finishes."
+    },
+    {
+      "id": "f5-087",
+      "number": 485,
+      "item_sha256": "79508b63fed7cf6956ab82f57602bef52731b4753665217bd50203312156cd7c",
+      "blind_sha256": "80e9ba5ef2e157b4eb6580246734b79aecb4a33e2bb044735fc5680c429cbadd",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-048",
+      "number": 404,
+      "item_sha256": "8e4703cb29b3c74fdeb52ffbcc79480da035355cc32ec86fd7eed8933c44f083",
+      "blind_sha256": "aba322696dc5bc589d2bc451aeb7ebab89c7354501008dacb6907e119a0adf9d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-023",
+      "number": 410,
+      "item_sha256": "31ee5f96fb24d2e84ee650b0cbcaeef725c0c30ff031a698b1c378f329ea5698",
+      "blind_sha256": "57a930e158d4c86d9a39dcdc62c164a44c72e57a8afd7d3241d18765750c8811",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-090",
+      "number": 422,
+      "item_sha256": "fa4029fbf8b88fb1b868f5cfcf0ecb930f3a7f2c439f01e5643e4a580283c950",
+      "blind_sha256": "d7263a15c958e5cbd40b5a435c4758fdbc23f051193dba82593f7adc7862010f",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "The term 'every document must ultimately produce' needs a separate failure policy if it includes failed, refused, or truncated responses.",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-078",
+      "number": 452,
+      "item_sha256": "3b46bb2686ed2b969f5a332922b35f26546392b71490949e24a07e06dddf89ba",
+      "blind_sha256": "7e972d825a7dd045cb54ec40807c387c3f78ab213055aaf48048842854a443b6",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-040",
+      "number": 464,
+      "item_sha256": "9d5c00780ec6da54d574ee14293eace89a04c2ec30a07863417b2f6aa7e98630",
+      "blind_sha256": "82bb89920c6c534293548b79502237e98f32f3e38365d4ea9b5fdacba302ff63",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-063",
+      "number": 476,
+      "item_sha256": "1ae72423fc3dcab1b470ca9897de458af48ef66c9c5517c09a330be7c34771a3",
+      "blind_sha256": "6104db6b712747e17e024283a2930e7da6e9efdfab5a8302fec32c2f451a7520",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-039",
+      "number": 442,
+      "item_sha256": "c9353448367f07985045efbdb30d311dfc139a15bed8831177d4a288424bee43",
+      "blind_sha256": "616cb54ffe987a2e14e0d3b3856d1725e095dd62f7e9aba2e20797b7715332b1",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-001",
+      "number": 448,
+      "item_sha256": "7bc179d6217adf84302f492fb9c2d961c0ee28c3929963e922b30620f76483b6",
+      "blind_sha256": "8fa4e0dc5d2eef94b1e750f5e5105e4ea00b1664fb96dc3619ede35d7d36b269",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "A's rationale describes additionalContext as appending information to the existing tool output. The reference says it adds context alongside the tool result, leaving the result itself intact.",
+      "proposal": "Say that additionalContext adds a separate note to Claude's context alongside the unchanged result. Use updatedToolOutput to replace the result. https://code.claude.com/docs/en/hooks#posttooluse"
+    },
+    {
+      "id": "f3-010",
+      "number": 466,
+      "item_sha256": "7b84b3fcf1902ea08d4069b05a3326de70484e612ee903ead4a47e566d393ed1",
+      "blind_sha256": "eb4bf7e3c04bf2f2431e07446ab1108d93e3757e72735dc3011671f152c9914d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-054",
+      "number": 472,
+      "item_sha256": "d321ce746caf3b76a3794193c3ae6e601992f053c2e5a75f81946e609b1a1439",
+      "blind_sha256": "d5fc55c7087b2ff9eb4bb00275bf3d10901110ebfe211e304027c862ce3e7b96",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-081",
+      "number": 445,
+      "item_sha256": "cc8847af7f3e2b1b637ccccd5078a15b0096cb080d4138e739330f7ba746d337",
+      "blind_sha256": "72af4cc015ca5af3ac73ab37de441b1d350934cc8fddb21ac2f0399aac0b83cd",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-037",
+      "number": 447,
+      "item_sha256": "3379df77b81afdfe734ac0c0dae4ebc100d8cb7e4006432595434bcbaaf57d59",
+      "blind_sha256": "28e5d7fb8cfb3ff374f63fddf5a331f395d71f3a2893c72d716dee62696be3a9",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-016",
+      "number": 459,
+      "item_sha256": "e3f895145418eb19e94e8f0be8f1fe47cad416bee305f6a3a0ce229130c890fe",
+      "blind_sha256": "cdf03d29876b71f27d13d79a80804c93c3c9017d3478ab7ad6356b1afdba1e0d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-053",
+      "number": 465,
+      "item_sha256": "1cc487ed0586113cd115ac97812fa45993d675e6fc5190309c18dedd7897d315",
+      "blind_sha256": "3b1e429d60aad89ce8b7574737ac802d069f72f7a1e740ebb4e2bc7f0ef521d8",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-068",
+      "number": 462,
+      "item_sha256": "b0a82d6d0333262dbd93e5e5d091ddec851622a065604836a0870ce91af9bac3",
+      "blind_sha256": "c98d8baf9ede6c32950b8ed083ec105b355dd969063173d98ba9f2d64c7ce049",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-051",
+      "number": 474,
+      "item_sha256": "d853e1e1513eb69cb3ae904d960cb9662109a76d05a703a3973b25cffbeeaf81",
+      "blind_sha256": "7eb95f475af39730d2a3e3e81fc72d0193b2b72d3bedf546f08ef3edae04f12b",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    }
+  ],
+  "receipts": {
+    "2-1": {
+      "blind": {
+        "batch": "2-1",
+        "packet_sha256": "e8ef550e65ca67ccee8dab4e14f97c516f7f471e72d5bd6bc17d83b28c6336d9",
+        "reviewer": "Foundation AI reviewer 2",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "1": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Executable examples establish the intended rounding and discount order before implementation, then expose deviations consistently as Claude iterates on the function.",
+            "issue": "none"
+          },
+          "25": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Forced any permits semantic selection among the registered tools, and disabling parallel use constrains a successful response to exactly one call.",
+            "issue": "none"
+          },
+          "67": {
+            "selected": [
+              "B"
+            ],
+            "reason": "A required action enum makes the selected operation explicit while preserving the existing registered tool name and defining distinct outputs for callers.",
+            "issue": "none"
+          },
+          "73": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The high-score errors show that the threshold lacks demonstrated predictive value for correctness, so empirical evaluation is needed before trusting those scores.",
+            "issue": "none"
+          },
+          "79": {
+            "selected": [
+              "B"
+            ],
+            "reason": "User-level rules on the developer's machine persist personal instructions across repositories without adding those preferences to any project's tracked source.",
+            "issue": "none"
+          },
+          "91": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Manual extended thinking rejects forced any and named tool selection, so reasoning and mandatory invocation require configurations appropriate to their different constraints.",
+            "issue": "none"
+          },
+          "103": {
+            "selected": [
+              "D"
+            ],
+            "reason": "An expired credential prevented evidence collection, but the worker's success status led the coordinator to interpret missing evidence as completed coverage.",
+            "issue": "none"
+          },
+          "145": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A schema can constrain the fields and allowed labels but cannot compare the selected transaction type to the meaning of the source statement.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "2-1",
+        "packet_sha256": "9e5c868252eb37b95251a9d364ef9f9d39238ec995140d2a66af03b9b694588b",
+        "reviewer": "Foundation AI reviewer 2",
+        "answers": {
+          "1": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "25": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "67": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "73": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "79": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "91": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "103": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "145": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "4-1": {
+      "blind": {
+        "batch": "4-1",
+        "packet_sha256": "798df0e3d63bdffe772ebba690638c0d0a332540af3f1d2c625bf35e516ceb59",
+        "reviewer": "Foundation AI reviewer 4",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "3": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Comparing the files active in each session can isolate differences caused by user, local, or project instruction loading.",
+            "issue": "none"
+          },
+          "9": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Resuming a session reloads conversational state, while prior on-disk bytes must be restored separately from a versioned or checkpointed copy.",
+            "issue": "none"
+          },
+          "21": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A description that explains when semantic lookup improves on text search gives Claude a concrete reason to select the specialized tool.",
+            "issue": "none"
+          },
+          "27": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Publication dates and methodological context let the coordinator assess both recency and comparability before choosing a market estimate.",
+            "issue": "none"
+          },
+          "39": {
+            "selected": [
+              "A"
+            ],
+            "reason": "The handler rejects the same empty identifier every time, so the error should direct the caller to correct the input.",
+            "issue": "none"
+          },
+          "51": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The next request omitted evidence of the preceding tool exchange, leaving Claude without the earlier file contents or result.",
+            "issue": "none"
+          },
+          "63": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A fresh worker needs the coordinator to supply the earlier provider decision through the delegation prompt or another accessible artifact.",
+            "issue": "none"
+          },
+          "69": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Repeated extraction cannot make a correctly transcribed set of values reconcile when their inconsistency comes from the source document.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "4-1",
+        "packet_sha256": "f59026e53573bd0fb9faffd331f47c93e49321a8aecd2b6297a6cf4fe5261bd0",
+        "reviewer": "Foundation AI reviewer 4",
+        "answers": {
+          "3": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "9": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "21": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "27": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "39": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "51": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "63": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "69": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "5-1": {
+      "blind": {
+        "batch": "5-1",
+        "packet_sha256": "57d7249f9e77a22bb6abdd9ec7faf6cef7bc53464aa04eee1a8855b34a7f0034",
+        "reviewer": "Foundation AI reviewer 5",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "4": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Forced any allows Claude to select the matching specialized tool, and disabling parallel use restricts the response to a single tool call.",
+            "issue": "A unified schema can also be used with forced any; the stem should say the design goal is to select exactly one type-specific schema, rather than asking which design best matches the intended use of any without specifying that goal."
+          },
+          "28": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Per-price citations and dates give the orchestrator evidence to compare the sources and assess which reported price applies to the relevant period.",
+            "issue": "none"
+          },
+          "34": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The urgent class needs a dedicated synchronous path, while delay-tolerant routine work can use asynchronous batch discounts under its own latency tracking.",
+            "issue": "none"
+          },
+          "76": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A separate subagent needs the actual research evidence and references made available explicitly so it can synthesize findings without relying on hidden context.",
+            "issue": "none"
+          },
+          "94": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The qualifier does not specify evidence or impact thresholds, so it leaves the judgment that created the original false positives largely unchanged.",
+            "issue": "none"
+          },
+          "106": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Separate Agent calls run in isolated contexts, while resuming the earlier instance intentionally brings its recorded history into the continued work.",
+            "issue": "none"
+          },
+          "112": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The description should identify what the tool can retrieve and expressly rule out the private data that the model has requested incorrectly.",
+            "issue": "none"
+          },
+          "124": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Storing every matched path in an artifact preserves the coverage-audit input while giving the coordinator only a compact pointer and count.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "5-1",
+        "packet_sha256": "f651880b1d825d684b6c9530b137c13a4067ad464f7f3d9e1f1a534448ad53f6",
+        "reviewer": "Foundation AI reviewer 5",
+        "answers": {
+          "4": {
+            "status": "revise",
+            "issue": "The stem asks about the intended use of forced any without stating the architectural goal pursued by the key. D also truthfully uses any with a single combined tool, which the rationale recognizes as viable.",
+            "proposal": "State that the team wants Claude to select the matching schema from separate document-type schemas and make exactly one tool call per upload. In D's rationale explain that a single combined tool cannot provide tool-level selection among distinct schemas. https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+          },
+          "28": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "34": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "76": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "94": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "106": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "112": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "124": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "1-1": {
+      "blind": {
+        "batch": "1-1",
+        "packet_sha256": "a41b8678172e2bde44952e96a0d9d85dadf879310ed4f460c255cf907c708051",
+        "reviewer": "Foundation AI reviewer 1",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "6": {
+            "selected": [
+              "A"
+            ],
+            "reason": "A reviewed Jira connector can cover standard issue operations, while the proprietary deployment interface requires integration against the actual internal workflow.",
+            "issue": "none"
+          },
+          "18": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Prompt Y defines concrete conditions reviewers can verify against code and limits detection to the two categories included in the evaluation.",
+            "issue": "none"
+          },
+          "24": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The exact input-output pair demonstrates the required month-first interpretation and gives Claude a concrete example to implement and test.",
+            "issue": "none"
+          },
+          "54": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Sharing all three independent failures together gives Claude the available evidence in one round and retains verification across the entire suite.",
+            "issue": "none"
+          },
+          "60": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Explicit inclusion and exclusion criteria define the category boundary directly, replacing subjective confidence with criteria reviewers can check.",
+            "issue": "none"
+          },
+          "66": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The import reuses the shared repository conventions from AGENTS.md while leaving a separate place for Claude-specific instructions.",
+            "issue": "none"
+          },
+          "78": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A readable explanation gives the model the actual room and time conflict, and separate metadata lets the application handle the error programmatically.",
+            "issue": "none"
+          },
+          "102": {
+            "selected": [
+              "B"
+            ],
+            "reason": "This handoff includes the verified customer and duplicate authorization, the unresolved hold, the outstanding approval, and the proposed action.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "1-1",
+        "packet_sha256": "fd2e80fc353852ed767aacb74f8903655bf0d053a38123804c80ff8c783ec1e2",
+        "reviewer": "Foundation AI reviewer 1",
+        "answers": {
+          "6": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "18": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "24": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "54": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "60": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "66": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "78": {
+            "status": "revise",
+            "issue": "The keyed answer never names the MCP tool-error signal. A readable scheduling error delivered as ordinary success content would not preserve the failure semantics, and 'keep machine error metadata separate' does not specify how to mark the error.",
+            "proposal": "Change the keyed option to 'Return isError: true with model-visible content that identifies the booked room and requested time and suggests choosing another slot.' In its rationale distinguish the MCP error flag from the human-readable content."
+          },
+          "102": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "3-1": {
+      "blind": {
+        "batch": "3-1",
+        "packet_sha256": "f8c3a4895208e4e77347a71e991be9b922c104d08fe881336bfa59fbdcccd068",
+        "reviewer": "Foundation AI reviewer 3",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "14": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Edit on the matching nested Go file triggers the path-scoped rule, whereas README does not match.",
+            "issue": "none"
+          },
+          "32": {
+            "selected": [
+              "A"
+            ],
+            "reason": "The complete final answer satisfies the request and the controller can stop once all workflow obligations are cleared.",
+            "issue": "none"
+          },
+          "38": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Scanner image quality can shift error rates and score calibration, so evaluation must use representative new-scanner inputs.",
+            "issue": "none"
+          },
+          "50": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The recursive glob matches the required filename suffix both inside src and in test directories elsewhere.",
+            "issue": "none"
+          },
+          "92": {
+            "selected": [
+              "A"
+            ],
+            "reason": "The two deduplication failures share an implementation root cause, while malformed JSON requires investigation of a different path.",
+            "issue": "none"
+          },
+          "98": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Extra reasoning in the generation conversation still inherits its earlier framing, assumptions, and design decisions.",
+            "issue": "none"
+          },
+          "140": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Explicit ambiguous and unstated statuses preserve uncertainty while retaining the actual jurisdiction value when the text establishes it.",
+            "issue": "none"
+          },
+          "146": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Persisted outputs from finished workers remain available after the crash, so only missing investigations need to be resumed.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "3-1",
+        "packet_sha256": "03abff603131f3c522155ad83f5c512f05410b1e5f2312e665a9a2fc7d59a421",
+        "reviewer": "Foundation AI reviewer 3",
+        "answers": {
+          "14": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "32": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "38": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "50": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "92": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "98": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "140": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "146": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "6-1": {
+      "blind": {
+        "batch": "6-1",
+        "packet_sha256": "e9444bbf363126b730ce7c6c4c17f9dcfd0c16e3ba8e05e22fbb7059f7de5ec9",
+        "reviewer": "Foundation AI reviewer 6",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "35": {
+            "selected": [
+              "C"
+            ],
+            "reason": "An existing customer with no orders has a valid empty result, while an unknown ID violates this tool's contract.",
+            "issue": "none"
+          },
+          "53": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The Edit tool matches exact text, so surrounding structure provides a unique literal anchor that excludes the unrelated occurrence.",
+            "issue": "none"
+          },
+          "65": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The numeric value satisfies the schema, but grounding the actual denomination requires comparing the extraction against the source evidence.",
+            "issue": "none"
+          },
+          "95": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Contrasting worked examples illustrate how propagation evidence changes the verdict despite both handlers having the same syntactic breadth.",
+            "issue": "none"
+          },
+          "131": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Exact facts and per-issue state address retention and separation, while filtered outputs and key findings reduce buried evidence.",
+            "issue": "none"
+          },
+          "149": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The next user message should return both synchronous observations in separate blocks, with each ID pointing to its own call.",
+            "issue": "none"
+          },
+          "161": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The repository supplies one shared project definition, and interactive per-project approval prevents connection until the contributor reviews it.",
+            "issue": "none"
+          },
+          "209": {
+            "selected": [
+              "A"
+            ],
+            "reason": "A canonical artifact maintains one source of truth while repository-scoped rule loading keeps the policy limited to relevant projects.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "6-1",
+        "packet_sha256": "d3259e36db2e718915adea5c9701ebe9ba24bcb4feed0c472ac994e35409f8b7",
+        "reviewer": "Foundation AI reviewer 6",
+        "answers": {
+          "35": {
+            "status": "revise",
+            "issue": "Rationale C calls a supplied unknown ID 'missing', and D labels the outcome not_found_error even though no such application code is defined by the stem or required by MCP.",
+            "proposal": "Say 'a supplied ID that matches no customer' in C. In D say 'empty success for the existing customer and isError: true with a not-found explanation for the unknown ID.'"
+          },
+          "53": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "65": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "95": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "131": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "149": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "161": {
+            "status": "revise",
+            "issue": "Rationale D mentions bypassPermissions but leaves out explicit preapproval settings that may already apply, including user, managed, and CLI-supplied settings. These can defeat the required individual server review even on first launch.",
+            "proposal": "Specify that the rollout leaves the server unapproved until the contributor acts, with no inherited or checked-in enableAllProjectMcpServers/enabledMcpjsonServers approval for this server. Keep the existing bypass and interactive-mode caveats. See https://code.claude.com/docs/en/mcp#project-server-approvals-and-workspace-trust."
+          },
+          "209": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "4-2": {
+      "blind": {
+        "batch": "4-2",
+        "packet_sha256": "cf8062bc65254db50ebd73265d7374a70a69720d41bc2c2a3607d0deb0432445",
+        "reviewer": "Foundation AI reviewer 4",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "81": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Consistent worked outputs visibly demonstrate four distinct fields and their placement, addressing both omissions and merged issue and fix text.",
+            "issue": "none"
+          },
+          "99": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Persisting current discoveries before compaction gives subsequent turns a durable reference even if compression removes the initial tool results.",
+            "issue": "none"
+          },
+          "105": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Interactive replies need low latency, whereas asynchronous Message Batches may take far longer than a live chat can tolerate.",
+            "issue": "none"
+          },
+          "111": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Passing both conflicting figures with provenance preserves the evidence and gives the coordinator enough context to reconcile the sources.",
+            "issue": "none"
+          },
+          "141": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The API returns requests for these client tools, so the application executes the integrations and returns the matching tool result blocks.",
+            "issue": "none"
+          },
+          "207": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Developers encounter every category in one stream, so repeated noisy style reports can reduce confidence in otherwise precise findings.",
+            "issue": "none"
+          },
+          "225": {
+            "selected": [
+              "B"
+            ],
+            "reason": "A Python glob limits candidate files, while multiline mode and a spanning expression let Grep match a wrapped class header.",
+            "issue": "none"
+          },
+          "231": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Forcing the named metadata tool selects it without removing the enrichment definitions, and subsequent requests can loosen tool choice.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "4-2",
+        "packet_sha256": "c9cfa9cdf2c9d5839e8e27ae19534fc21445e06ee53491ed819e8566f1955496",
+        "reviewer": "Foundation AI reviewer 4",
+        "answers": {
+          "81": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "99": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "105": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "111": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "141": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "207": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "225": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "231": {
+            "status": "revise",
+            "issue": "Distractor C's rationale says the proposed description changes have already proven unreliable in this team's tests. The stem describes the misordering but does not say the team previously tried these descriptions.",
+            "proposal": "Explain that descriptions can communicate the dependency, but tool_choice auto still allows an enrichment tool or a text response on the metadata turn. Named forced choice enforces the selection."
+          }
+        }
+      }
+    },
+    "1-2": {
+      "blind": {
+        "batch": "1-2",
+        "packet_sha256": "c6a53edc9b54bae4a03022c4129d105517e4d8951b42271d73eb45d08f8ebb5f",
+        "reviewer": "Foundation AI reviewer 1",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "108": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The retries have exhausted the stated local budget, so the coordinator needs the actual timeout and the scope of incomplete translation.",
+            "issue": "none"
+          },
+          "114": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The subagents have no dependencies on each other, so concurrent calls reduce waiting before the coordinator can synthesize their results.",
+            "issue": "none"
+          },
+          "120": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The environment expansion syntax supplies us-east-1 when API_REGION is unset, and expansion is supported in stdio args.",
+            "issue": "none"
+          },
+          "126": {
+            "selected": [
+              "A"
+            ],
+            "reason": "The captured ID identifies the intended persisted transcript, whereas continue selects a recent conversation for the new working directory.",
+            "issue": "none"
+          },
+          "132": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A floor gives rare document types enough representation, and allocation of remaining reviews can reflect production exposure or business risk.",
+            "issue": "none"
+          },
+          "156": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The coordinator can retain potentially useful findings and assess follow-up needs when the crash and incomplete scan coverage are explicit.",
+            "issue": "none"
+          },
+          "168": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Separating the preliminary single-study finding from corroborated findings preserves its provenance and avoids implying the two have comparable evidentiary support.",
+            "issue": "none"
+          },
+          "192": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Resuming into a fork preserves the accumulated analysis while allowing the OAuth2 work to proceed under a separate session identifier.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "1-2",
+        "packet_sha256": "ccfc661ad33ac16ef464e1992267b2707379d824e0f2b89ac11c93aaa316bde3",
+        "reviewer": "Foundation AI reviewer 1",
+        "answers": {
+          "108": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "114": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "120": {
+            "status": "revise",
+            "issue": "Rationale A says a configured variable without a default is an unresolved-variable configuration error for the affected entry. Current Claude Code documentation says an unset variable without a default is warned about and passed through as the literal unexpanded reference in this stdio configuration.",
+            "proposal": "Say 'The explicit fallback handles the unset variable here. Without a fallback in this stdio argument, Claude Code warns about the missing variable and leaves the reference unexpanded.'"
+          },
+          "126": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "132": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "156": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "168": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "192": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "5-2": {
+      "blind": {
+        "batch": "5-2",
+        "packet_sha256": "943ef119b7b55eb9dd74241f032771b4e964c14f6f418c69a45b6498645fb7dd",
+        "reviewer": "Foundation AI reviewer 5",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "148": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Per-item identifiers allow the system to retain successes, reconcile returned statuses, and retry transient failures without duplicating already completed work.",
+            "issue": "none"
+          },
+          "154": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The workload exceeds the request limit for one batch, and serialized batch size can force further partitioning before reaching that limit.",
+            "issue": "none"
+          },
+          "166": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Recording the actual period measured with each number lets the coordinator recognize that the observations do not describe the same timeframe.",
+            "issue": "none"
+          },
+          "184": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Durable worker checkpoints and a coordinator manifest preserve recoverable progress and give the resumed run explicit places to recover unfinished work.",
+            "issue": "none"
+          },
+          "196": {
+            "selected": [
+              "A"
+            ],
+            "reason": "A structured pattern identifier ties dismissals to the code construct that triggered them and can be aggregated consistently across review runs.",
+            "issue": "none"
+          },
+          "202": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Both checks and their order are stable, so choosing the order dynamically adds execution complexity without solving a stated workflow need.",
+            "issue": "none"
+          },
+          "214": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The exact MCP server prefix plus the remaining tool name matches all billing tools while excluding inventories and unrelated built-in tool names.",
+            "issue": "none"
+          },
+          "238": {
+            "selected": [
+              "C"
+            ],
+            "reason": "End_turn says the current response finished naturally, so a tool loop should return control instead of automatically submitting another model request.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "5-2",
+        "packet_sha256": "fd6866ba35a6701bccfa1627569a2a306112180f958e11554e1e02e410d85461",
+        "reviewer": "Foundation AI reviewer 5",
+        "answers": {
+          "148": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "154": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "166": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "184": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "196": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "202": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "214": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "238": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "2-2": {
+      "blind": {
+        "batch": "2-2",
+        "packet_sha256": "ed9187973bd041af09125b20decaf20e07ba62df0437fd4958124f94580c36cb",
+        "reviewer": "Foundation AI reviewer 2",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "157": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Explicitly identifying support levels preserves the difference between the broadly approved precedent and an untested assertion from one lower-court opinion.",
+            "issue": "none"
+          },
+          "175": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The second worker returned known completed work and a known gap, while the third worker's committed side effects must be reconciled before retry.",
+            "issue": "none"
+          },
+          "181": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Complete component and test path listings can be matched using the established naming convention, so content inspection cannot add relevant pairing evidence.",
+            "issue": "none"
+          },
+          "187": {
+            "selected": [
+              "C"
+            ],
+            "reason": "An independent calculation from the receipt components can reveal a plausible but incorrect printed total that otherwise satisfies the numeric schema.",
+            "issue": "none"
+          },
+          "229": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A policy-accepted identifier resolves which account the dispute concerns before the agent risks taking action against a different customer's record.",
+            "issue": "none"
+          },
+          "235": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Each failed tool call should identify the transient connection error, while the eventual success means the migration itself should be reported complete.",
+            "issue": "The retryability category is application-defined, so the wording should avoid implying a standardized MCP retryable field."
+          },
+          "271": {
+            "selected": [
+              "B"
+            ],
+            "reason": "A distinct verification pass can reconsider candidate findings against the stated criteria and remove unsupported claims introduced during initial generation.",
+            "issue": "none"
+          },
+          "307": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The expired results identify the specific unprocessed requests by custom ID, so submitting those original request payloads again avoids repeating completed work.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "2-2",
+        "packet_sha256": "87cb6750174d30887516d988889ad190ef5ff181fa430e19784684694c5ad159",
+        "reviewer": "Foundation AI reviewer 2",
+        "answers": {
+          "157": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "175": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "181": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "187": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "229": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "235": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "271": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "307": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "3-2": {
+      "blind": {
+        "batch": "3-2",
+        "packet_sha256": "b34a53fd68823626d0328181b8114fec9b1e70bdd684bbe3860f0901a19bcc2c",
+        "reviewer": "Foundation AI reviewer 3",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "158": {
+            "selected": [
+              "A"
+            ],
+            "reason": "The timeout prevented a catalog answer and permits bounded retry, whereas a successful empty lookup establishes no match.",
+            "issue": "none"
+          },
+          "164": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Named tool choice forces parse_resume on the compatible configuration and documented forced tool output starts at the call.",
+            "issue": "none"
+          },
+          "194": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Native schema-constrained output plus explicit validation gives CI a machine-readable verdict without treating contract failure as clean.",
+            "issue": "none"
+          },
+          "206": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Both numbers are structurally valid but violate the document's arithmetic invariant, which application code should verify deterministically.",
+            "issue": "none"
+          },
+          "212": {
+            "selected": [
+              "A"
+            ],
+            "reason": "A well-formed request is refused because the account is under an unchanged legal-hold policy, a business-rule condition.",
+            "issue": "none"
+          },
+          "236": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The available policy provides neither explicit coverage nor exclusion for recall work, so an authoritative reviewer must resolve it.",
+            "issue": "none"
+          },
+          "260": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Prerequisites discovered per database require dynamic planning and ordering, which a fixed universal five-step chain cannot express.",
+            "issue": "none"
+          },
+          "272": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Without print mode the CLI opens an interactive session, consistent with verified startup and the observed input wait.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "3-2",
+        "packet_sha256": "10b73e743369cc7741fe8beec3510fd329772e5c794d82104a82182f6f4ace96",
+        "reviewer": "Foundation AI reviewer 3",
+        "answers": {
+          "158": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "164": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "194": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "206": {
+            "status": "revise",
+            "issue": "The explanation for C defines a schema syntax error as a value violating its declared type or required structure. That would be an instance validation failure, while malformed syntax concerns the schema or JSON itself.",
+            "proposal": "Replace C's explanation with: 'Both returned values are valid against the schema. Their disagreement violates an application-level arithmetic rule, so it is a semantic consistency failure.'"
+          },
+          "212": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "236": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "260": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "272": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "1-3": {
+      "blind": {
+        "batch": "1-3",
+        "packet_sha256": "1c3330a51b758b60cb21793d75f98c5c9d872a5d047817d9463758cb0e9b3ba1",
+        "reviewer": "Foundation AI reviewer 1",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "198": {
+            "selected": [
+              "D"
+            ],
+            "reason": "An optional numeric field lets the model represent absence, while provenance distinguishes stated or source-estimated figures from unknown values.",
+            "issue": "none"
+          },
+          "258": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A skill can defer loading the compliance reference body until invocation and still make it available for the exceptional tasks that need it.",
+            "issue": "none"
+          },
+          "276": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Session-management APIs can enumerate stored sessions and read the selected history without starting the interactive picker or resuming a session.",
+            "issue": "none"
+          },
+          "300": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A discriminating tag makes the schema branches mutually exclusive and lets one constrained response carry the matching validated record shape.",
+            "issue": "none"
+          },
+          "312": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The stateless API needs the assistant tool call and its matching user tool result in the updated request history to continue.",
+            "issue": "none"
+          },
+          "330": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Few-shot examples show that embedded sentences are valid evidence and directly address the failure despite the full document being available.",
+            "issue": "none"
+          },
+          "342": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Both exact failure reports and the test command let Claude work on the separate defects together and verify them in the next run.",
+            "issue": "none"
+          },
+          "348": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Optionality and nullability let the extractor represent a missing phone number directly while preserving string formatting for an observed number.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "1-3",
+        "packet_sha256": "76bb387fd3a8b2315c00ae7b9ac04a22643f20ddea5c8498f784da4ae7f9ec55",
+        "reviewer": "Foundation AI reviewer 1",
+        "answers": {
+          "198": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "258": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "276": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "300": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "312": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "330": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "342": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "348": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "5-3": {
+      "blind": {
+        "batch": "5-3",
+        "packet_sha256": "9de6a96e889eea864774589831127c57a658521e73cb67dca54602143bfba88e",
+        "reviewer": "Foundation AI reviewer 5",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "244": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Managed guidance supplies the organization-wide instructions, while independently enforced permissions, settings, or hooks place hard action limits outside the model's prompt adherence.",
+            "issue": "none"
+          },
+          "250": {
+            "selected": [
+              "B"
+            ],
+            "reason": "User-scoped skills provide a personal reusable slash command across projects without placing any files or ignore rules into teammates' repositories.",
+            "issue": "none"
+          },
+          "280": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The repository supplies an established migration pattern and the change has no open design decisions, so implement it directly and verify the affected paths.",
+            "issue": "none"
+          },
+          "328": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Automatic delegation uses the description to choose when to invoke the agent, while the detailed prompt directs work after the agent starts.",
+            "issue": "none"
+          },
+          "334": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Starting conversions before mapping usage and agreeing on one transformation allows different approaches to emerge as individual files expose local details.",
+            "issue": "none"
+          },
+          "346": {
+            "selected": [
+              "A"
+            ],
+            "reason": "A denial from one applicable PreToolUse hook blocks execution despite other hooks allowing the call or returning no permission decision.",
+            "issue": "none"
+          },
+          "358": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Replacing customer_id with the trusted session value at the pre-execution boundary prevents the model's supplied identifier from reaching the refund tool.",
+            "issue": "none"
+          },
+          "370": {
+            "selected": [
+              "B"
+            ],
+            "reason": "An isolated read-only review stage can inspect the repository without inheriting mutation or deployment authority from a separate privileged CI job.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "5-3",
+        "packet_sha256": "344a0b360e027380efaf12bf1b21c9cc4aba207182c9bb15e4ddb9158083fc0b",
+        "reviewer": "Foundation AI reviewer 5",
+        "answers": {
+          "244": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "250": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "280": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "328": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "334": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "346": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "358": {
+            "status": "revise",
+            "issue": "The key's rationale recommends omitting permissionDecision without specifying a compatible permission mode or hook scope. Claude Code documents that auto mode can deny a changed call, and on some configurations can drop updatedInput, undermining the stated invariant that a model-supplied ID never reaches the tool.",
+            "proposal": "Scope the scenario to Manual mode and a trusted settings hook, and say that updatedInput replaces the full argument object, so retain every other intended argument. If retaining an unconditional cross-mode guarantee, enforce the verified ID again at the tool boundary. https://code.claude.com/docs/en/hooks#pretooluse-updatedinput-in-auto-mode"
+          },
+          "370": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "6-2": {
+      "blind": {
+        "batch": "6-2",
+        "packet_sha256": "01be760ec61be22b14d4a12dd7b72ad4a19567d43b493271882c98630e709ff7",
+        "reviewer": "Foundation AI reviewer 6",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "245": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A sequence fully covered by policy can proceed with the available tools, and step count alone supplies no escalation condition.",
+            "issue": "none"
+          },
+          "269": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Demonstrating the exact two known failures reinforces the expected normalization where ordinary examples and current instructions have fallen short.",
+            "issue": "none"
+          },
+          "287": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The earlier correct answer establishes access to the evidence, and a durable scratchpad protects the finding against later compaction loss.",
+            "issue": "none"
+          },
+          "305": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The pipeline needs a blocking online verdict, and the asynchronous batch completion schedule is incompatible with that latency target.",
+            "issue": "none"
+          },
+          "317": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The argument hint advertises the expected input in autocomplete without imposing validation or changing how the command is invoked.",
+            "issue": "none"
+          },
+          "335": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The structured tool error records failure and explains the fixed policy condition, preventing pointless retries of the same request.",
+            "issue": "none"
+          },
+          "341": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Markdown renders the exact path visibly within an inline code span, and the import processor skips those spans.",
+            "issue": "none"
+          },
+          "365": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A concise project baseline preserves shared guidance, while path-scoped rules bring specialized material into context only where relevant.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "6-2",
+        "packet_sha256": "dbe58cf4134663654e87140a78ec9f793a9bdac59dbe43787f083232af492bc3",
+        "reviewer": "Foundation AI reviewer 6",
+        "answers": {
+          "245": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "269": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "287": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "305": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "317": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "335": {
+            "status": "revise",
+            "issue": "Rationale C describes the keyed isError: true approach even though C actually returns a success-shaped response with isError unset or false.",
+            "proposal": "Explain that the prose gives the policy reason, but the result still signals tool success at the MCP result level, so the model cannot use isError to distinguish the failed refund from a completed one."
+          },
+          "341": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "365": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "4-3": {
+      "blind": {
+        "batch": "4-3",
+        "packet_sha256": "60990f281c0bf5e81f54ab781d5fa81604bae229a761505452c983fde6e044f9",
+        "reviewer": "Foundation AI reviewer 4",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "273": {
+            "selected": [
+              "B"
+            ],
+            "reason": "A pre-execution check on the qualified refund tool gates the actual amount through an authorized reviewer before money moves.",
+            "issue": "none"
+          },
+          "297": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Issue-specific records keep the amount, status, and identifiers tied to their own threads so later replies can reference the right issue.",
+            "issue": "none"
+          },
+          "327": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Providing previous findings in the new request lets Claude compare its discoveries against already posted comments and omit repeats.",
+            "issue": "none"
+          },
+          "333": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A pre-hook can run even if the lookup later fails, and registering hooks cannot impose an order on separate tool calls.",
+            "issue": "none"
+          },
+          "357": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Publication years establish recency, while explicit observation periods determine whether the figures reflect overlapping or different underlying measurements.",
+            "issue": "none"
+          },
+          "369": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Resuming the existing ID preserves the analysis, and configuring a larger limit on the next query lets the investigation continue.",
+            "issue": "none"
+          },
+          "405": {
+            "selected": [
+              "B"
+            ],
+            "reason": "An explicit empty collection reports a successful query with zero matches, preserving the distinction between an empty result and a failure.",
+            "issue": "none"
+          },
+          "411": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The any tool choice requires a tool, and disabling parallel use constrains a normal response to one action call.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "4-3",
+        "packet_sha256": "32fca8c885a248ed15e2d64be2bd4c9acb0fae6fb53c07a5621e4db685076669",
+        "reviewer": "Foundation AI reviewer 4",
+        "answers": {
+          "273": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "297": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "327": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "333": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "357": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "369": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "405": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "411": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "3-3": {
+      "blind": {
+        "batch": "3-3",
+        "packet_sha256": "f48b41fdf1da120b44235b10403e5e51bd7561084c5eb97117952763bd7f1c57",
+        "reviewer": "Foundation AI reviewer 3",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "290": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Persisting the exact allergy and requested date outside repeated summarization preserves critical details for later turns.",
+            "issue": "none"
+          },
+          "308": {
+            "selected": [
+              "B"
+            ],
+            "reason": "A generic failure omits the cause and usable work that would let the coordinator select a recovery path.",
+            "issue": "none"
+          },
+          "320": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The matcher selects by fully qualified tool name; the typed callback input exposes the category argument for inspection.",
+            "issue": "none"
+          },
+          "338": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Writing expected behavior tests first makes failures concrete and guides successive implementation corrections against stable criteria.",
+            "issue": "none"
+          },
+          "344": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A full-file indentation rewrite fits a single Write operation since Claude has already read the current file.",
+            "issue": "none"
+          },
+          "350": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Discovery must establish the impact radius before edits, then related callers can be analyzed and synthesized together.",
+            "issue": "none"
+          },
+          "374": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Grep returns actual identifier matches within scoped source files so the engineer can review contents before changing them.",
+            "issue": "none"
+          },
+          "386": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Mapping dependencies and priorities first lets a test plan evolve with newly discovered relationships in the legacy codebase.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "3-3",
+        "packet_sha256": "4608afbb1d56439a2c3702542712f126c6307deeeaeeee726e05444a29782608",
+        "reviewer": "Foundation AI reviewer 3",
+        "answers": {
+          "290": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "308": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "320": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "338": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "344": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "350": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "374": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "386": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "2-3": {
+      "blind": {
+        "batch": "2-3",
+        "packet_sha256": "faf2e9961d0487418dc29165648167f8c22ebea5a6c64df9decd2a993d0d0fc6",
+        "reviewer": "Foundation AI reviewer 2",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "319": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Strict tool use constrains the generated arguments to the declared schema on completed tool calls, providing enforcement beyond prompt wording alone.",
+            "issue": "none"
+          },
+          "325": {
+            "selected": [
+              "C",
+              "D"
+            ],
+            "reason": "The scope defines what production failures qualify, while the evidence requirement establishes reachability, failure behavior, and propagation before the reviewer reports them.",
+            "issue": "none"
+          },
+          "373": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Launching each delegated check without waiting for another's result lets the independent subagents overlap instead of forcing the coordinator into serial execution.",
+            "issue": "none"
+          },
+          "397": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A background audit side effect can return control immediately while leaving normal tool permissions independent of whether the external service acknowledges receipt.",
+            "issue": "An asynchronous callback declaration alone does not make the hook nonblocking. Specify returning async output promptly without awaiting audit delivery."
+          },
+          "403": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Reading the full file supplies all statements and surrounding content, and writing the complete revision applies the reorganization in one mutation.",
+            "issue": "none"
+          },
+          "415": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The strict reviewer's AgentDefinition can specify its own stronger model without changing the model configuration for the coordinating agent's other work.",
+            "issue": "none"
+          },
+          "427": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Restricting the reviewer's tools to Read and Grep grants file analysis while withholding editing capability, independently of the wider coordinator tool set.",
+            "issue": "none"
+          },
+          "439": {
+            "selected": [
+              "D"
+            ],
+            "reason": "An explicit disallowed tools flag removes Bash for this invocation, whereas supplying the diff through standard input only changes its data source.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "2-3",
+        "packet_sha256": "f28a43f1aeccd7bd6d3996927765215106452b486257f86c0425ede7ebb43692",
+        "reviewer": "Foundation AI reviewer 2",
+        "answers": {
+          "319": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "325": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "373": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "397": {
+            "status": "revise",
+            "issue": "The keyed answer and rationale say to use an asynchronous callback, but Agent SDK callbacks can be async functions and still block normal progression if they await the audit request before returning. The question asks for the hook output pattern, which the answer no longer names.",
+            "proposal": "Specify an Agent SDK PreToolUse hook that starts audit delivery in the background and immediately returns async output ({ async: true } in TypeScript or {\"async_\": true} in Python). Explain that awaiting the receipt before returning would still delay the tool. See https://code.claude.com/docs/en/agent-sdk/hooks."
+          },
+          "403": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "415": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "427": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "439": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "1-4": {
+      "blind": {
+        "batch": "1-4",
+        "packet_sha256": "a0bb0bb451298e8f14060ca2c33e17872c24b6024d6bb704f31910614f84d526",
+        "reviewer": "Foundation AI reviewer 1",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "366": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Examples of both buried evidence and true absence teach the extractor when to populate the field and when null is appropriate.",
+            "issue": "none"
+          },
+          "378": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Explicit boundaries around examples distinguish their input and output text from the live request while preserving the demonstrations themselves.",
+            "issue": "none"
+          },
+          "414": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Distinct names and descriptions clarify routing while keeping text and PDF actions as separately grantable tool capabilities for callers.",
+            "issue": "none"
+          },
+          "420": {
+            "selected": [
+              "A"
+            ],
+            "reason": "The first summary can omit evidence at integration points, so direct inspection of related source files is necessary to compare interactions.",
+            "issue": "none"
+          },
+          "438": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Quarter and filing dates give each observation its time basis, allowing the report to preserve the stable run and the higher value.",
+            "issue": "none"
+          },
+          "444": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Worked outputs demonstrate exact field order and required fields within the existing prompt, directly addressing inconsistent formatting across runs.",
+            "issue": "none"
+          },
+          "450": {
+            "selected": [
+              "B"
+            ],
+            "reason": "A shared path-scoped rule applies one set of instructions across matching migrations without attaching those conventions to unrelated files.",
+            "issue": "none"
+          },
+          "456": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Continuing to deny deterministically blocks the refund, while a more specific reason tells the agent which limit applies and names the escalation tool.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "1-4",
+        "packet_sha256": "26bbf67904a88f6924a35132589f786733a4a9b4ac0ab92d3a6d73225f98d7d4",
+        "reviewer": "Foundation AI reviewer 1",
+        "answers": {
+          "366": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "378": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "414": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "420": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "438": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "444": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "450": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "456": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "5-4": {
+      "blind": {
+        "batch": "5-4",
+        "packet_sha256": "ef024e4bf9b6a699f9adea5fdef804ffd7dc40fc11f0eca727e40187b1e57f40",
+        "reviewer": "Foundation AI reviewer 5",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "382": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Examples can teach the extractor to preserve a source-supported approximation while declining to invent a numeric dosage when the amount is indeterminate.",
+            "issue": "none"
+          },
+          "388": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The workload tolerates asynchronous completion and per-item identifiers let the team retain successful results while retrying the individual items that need recovery.",
+            "issue": "none"
+          },
+          "394": {
+            "selected": [
+              "B"
+            ],
+            "reason": "A resource can supply a scoped read-only catalog directly in the prompt so Claude already knows which issues warrant individual tool calls.",
+            "issue": "none"
+          },
+          "400": {
+            "selected": [
+              "A"
+            ],
+            "reason": "A generic error leaves the model without evidence about what happened or when another attempt could reasonably succeed, encouraging repeated guesses.",
+            "issue": "none"
+          },
+          "406": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Presenting the shared-timer problem together communicates the dependency, while identifying the log-level change as independent avoids forcing an unnecessary coupled implementation.",
+            "issue": "none"
+          },
+          "412": {
+            "selected": [
+              "A",
+              "E"
+            ],
+            "reason": "Distinct identifier contracts and concrete contrasting examples show both which kinds of requests belong to each tool and how to handle confusing cases.",
+            "issue": "none"
+          },
+          "424": {
+            "selected": [
+              "A"
+            ],
+            "reason": "The report should preserve the two successful findings and make the third source gap explicit so readers can judge the comparison's coverage.",
+            "issue": "none"
+          },
+          "436": {
+            "selected": [
+              "B"
+            ],
+            "reason": "A personal skill directory explains both cross-project availability for the original developer and the absence of a shared definition for the teammate.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "5-4",
+        "packet_sha256": "a210223687b235c38a7724decab86a5364e50c5521342f53f3697701fcd176bf",
+        "reviewer": "Foundation AI reviewer 5",
+        "answers": {
+          "382": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "388": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "394": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "400": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "406": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "412": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "424": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "436": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "6-3": {
+      "blind": {
+        "batch": "6-3",
+        "packet_sha256": "1cff09aa6be9d3bf8e520083623cbfbd12dc329f36d141ab026c4413031e5f91",
+        "reviewer": "Foundation AI reviewer 6",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "401": {
+            "selected": [
+              "D"
+            ],
+            "reason": "One pre-execution hook validates the exact normalized value it will pass to the tool without relying on callback ordering.",
+            "issue": "none"
+          },
+          "449": {
+            "selected": [
+              "B"
+            ],
+            "reason": "User-scoped guidance preserves private preferences while the original project-owned Skill remains the invoked source and receives repository updates.",
+            "issue": "none"
+          },
+          "461": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Nothing in the documented policy authorizes or prohibits stacking, so the agent should pass that discretionary decision to a human.",
+            "issue": "none"
+          },
+          "473": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Validated structured completion supplies an explicit success condition, and the turn cap prevents an endless loop without declaring success.",
+            "issue": "none"
+          },
+          "479": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Forking gives each exploration its own session ID and shared starting history, while normal resume continues the existing session.",
+            "issue": "none"
+          },
+          "485": {
+            "selected": [
+              "A"
+            ],
+            "reason": "An ordinary stateless request can use only the conversational content that was submitted, so the omitted preference cannot be recovered.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "6-3",
+        "packet_sha256": "d66185529a962920286b5c8522b34aa7e7daaa0df9eff28fdd432460c61130e6",
+        "reviewer": "Foundation AI reviewer 6",
+        "answers": {
+          "401": {
+            "status": "revise",
+            "issue": "Keyed rationale D does not say how the normalized amount actually reaches process_payment. A hook could check a converted local value and still pass the original string if its output omits updatedInput.",
+            "proposal": "State that the hook parses the amount, denies invalid or out-of-policy values, and returns a complete updatedInput containing the checked normalized amount when the call may continue. See https://code.claude.com/docs/en/agent-sdk/hooks#modify-tool-input."
+          },
+          "449": {
+            "status": "revise",
+            "issue": "Rationale C calls an explicitly optional formatting section mandatory project policy. Its actual defect is that recording the preference in the shared skill exposes a private preference even if teammates can override it.",
+            "proposal": "Explain that the shared optional section exposes developer-specific guidance to teammates and fails the privacy requirement. The repository skill can remain shared while user-scoped instructions carry personal formatting."
+          },
+          "461": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "473": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "479": {
+            "status": "revise",
+            "issue": "The item is classified under objective 1.3, which concerns subagent invocation, context passing, and spawning, but the question tests ordinary session resumption and branching.",
+            "proposal": "Classify the item under 1.7 Manage session state, resumption, and forking. If retaining the rationale's sequential wording, make explicit that the second resume occurs after the first exploration finishes."
+          },
+          "485": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "3-4": {
+      "blind": {
+        "batch": "3-4",
+        "packet_sha256": "b76abcc87e180cfc220d4d2393742803cc461eaff57b20f4857c53b879056e83",
+        "reviewer": "Foundation AI reviewer 3",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "404": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The documented foreground Agent behavior preserves text already generated and identifies that the subagent ended before completion.",
+            "issue": "none"
+          },
+          "410": {
+            "selected": [
+              "A"
+            ],
+            "reason": "The worker handles bounded local retries, then passes actionable failure details to the coordinator for global recovery choices.",
+            "issue": "none"
+          },
+          "422": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Separating the reasoning request from the forced-call request preserves pre-decision thinking and guarantees tagging during normal generation.",
+            "issue": "The term 'every document must ultimately produce' needs a separate failure policy if it includes failed, refused, or truncated responses."
+          },
+          "452": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Worked input and output examples clarify otherwise ambiguous conversion rules and become executable checks for iterative refinement.",
+            "issue": "none"
+          },
+          "464": {
+            "selected": [
+              "B"
+            ],
+            "reason": "An explicit blocking failure policy turns thrown exceptions or invalid hook outputs into denial before the guarded refund executes.",
+            "issue": "none"
+          },
+          "476": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Distinct tool responsibilities and decision boundaries guide selection, while conformant examples clarify complex parameters when needed.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "3-4",
+        "packet_sha256": "df3c0ec052d527b8926facc9bdc5882676f77bf45b1c7271f14edfbce8fbef05",
+        "reviewer": "Foundation AI reviewer 3",
+        "answers": {
+          "404": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "410": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "422": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "452": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "464": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "476": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "5-5": {
+      "blind": {
+        "batch": "5-5",
+        "packet_sha256": "a929f600d7d8a90c3542ed49cc43b4b220becb231861f45d5f343a34aa96b385",
+        "reviewer": "Foundation AI reviewer 5",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "442": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Recursive globs cover nested directories and brace expansion combines both source extensions in one entry while preserving a separate TypeScript-only library rule.",
+            "issue": "none"
+          },
+          "448": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The general output replacement field can handle both built-in and MCP tools, while the older MCP-specific field cannot replace a built-in result.",
+            "issue": "none"
+          },
+          "466": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Reviewing in the implementation context carries forward initial interpretations and blind spots, while a fresh reviewer can evaluate those assumptions independently.",
+            "issue": "none"
+          },
+          "472": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The overlapping descriptions are the direct source of ambiguity, so identifying each tool's scope and typical requests changes selection without adding architecture.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "5-5",
+        "packet_sha256": "3c702b46467960b0fca1c9a5a0412bd433824ac73b0a8f0a2c2f3c060d67ee4f",
+        "reviewer": "Foundation AI reviewer 5",
+        "answers": {
+          "442": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "448": {
+            "status": "revise",
+            "issue": "A's rationale describes additionalContext as appending information to the existing tool output. The reference says it adds context alongside the tool result, leaving the result itself intact.",
+            "proposal": "Say that additionalContext adds a separate note to Claude's context alongside the unchanged result. Use updatedToolOutput to replace the result. https://code.claude.com/docs/en/hooks#posttooluse"
+          },
+          "466": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "472": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "2-4": {
+      "blind": {
+        "batch": "2-4",
+        "packet_sha256": "8381daeb50135191cf0d67a7881f83474bfe155db2164c6ecf9039702c53a10b",
+        "reviewer": "Foundation AI reviewer 2",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "445": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Focused file passes reduce context pressure while a targeted integration review retains the ability to identify failures that span changed files.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "2-4",
+        "packet_sha256": "07075996b5fccb0a166679a2d8b790a453e33c3f7d0a0b7bf0f164c0d3f8c03e",
+        "reviewer": "Foundation AI reviewer 2",
+        "answers": {
+          "445": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "4-4": {
+      "blind": {
+        "batch": "4-4",
+        "packet_sha256": "94cb141617e89c285bdb0fafd5b33f2ee22493348b5ee230da1b93ea96295538",
+        "reviewer": "Foundation AI reviewer 4",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "447": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Requiring a tool call while disabling parallel tool use leaves Claude free to choose one of the mutually exclusive labels.",
+            "issue": "none"
+          },
+          "459": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Recoverable and permanent errors need different responses, so a generic failure gives the agent too little information to choose appropriately.",
+            "issue": "none"
+          },
+          "465": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The paths frontmatter accepts the recursive Terraform subtree glob, which matches files in that directory without including unrelated trees.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "4-4",
+        "packet_sha256": "136c71e94d91a388683429014c0051ba3fc3a7e6e820359f5eb4e4f4d7ea6486",
+        "reviewer": "Foundation AI reviewer 4",
+        "answers": {
+          "447": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "459": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "465": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "1-5": {
+      "blind": {
+        "batch": "1-5",
+        "packet_sha256": "4550740f1a49892e76810b5325103a9143e93ed3f324cc6d69962c59615b0750",
+        "reviewer": "Foundation AI reviewer 1",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "462": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A stable trigger identifier lets the team compare dismissal rates within broad categories and identify specific signals that need tuning.",
+            "issue": "none"
+          },
+          "474": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Multiline mode enables patterns spanning newlines, and the pattern itself must accommodate whitespace or other syntax separating the phrase fragments.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "1-5",
+        "packet_sha256": "ac889da1d91099759a7574a00027ebc1e219a86fb2c73c24fd313bf621cc7339",
+        "reviewer": "Foundation AI reviewer 1",
+        "answers": {
+          "462": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "474": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    }
+  }
+}
