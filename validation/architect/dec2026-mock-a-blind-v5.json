@@ -1,0 +1,620 @@
+{
+  "form_sha256": "acdc650d2eb6619eb5c781fa061c5999004d5b6c885ba58db21a94b144fb87e7",
+  "review_kind": "Blind AI panel; flagged issues retained; not a human or psychometric study",
+  "reviews": [
+    {
+      "form_sha256": "acdc650d2eb6619eb5c781fa061c5999004d5b6c885ba58db21a94b144fb87e7",
+      "reviewer": "AI blind reviewer 1",
+      "independence_attestation": "I did not author the form or see its key before answering.",
+      "answers": {
+        "1": {
+          "selected": [
+            "B"
+          ],
+          "reason": "MCP lets the three independent assistants use one discoverable tool protocol supporting structured output and, when implemented over protected HTTP, scoped authorization on users' behalf. See https://modelcontextprotocol.io/specification/2025-11-25/server/tools and https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization .",
+          "issue": "none"
+        },
+        "2": {
+          "selected": [
+            "A"
+          ],
+          "reason": "Legal review cannot start correctly before the price worker produces validated supplier identifiers; branch-specific retries preserve completed work and independent branches remain parallel.",
+          "issue": "none"
+        },
+        "3": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Once the authenticated tenant disappears at the enqueue boundary, UUID and text cannot establish access rights; preserving verified tenant context and enforcing it before index retrieval prevent unauthorized reads.",
+          "issue": "none"
+        },
+        "4": {
+          "selected": [
+            "A"
+          ],
+          "reason": "The requested remedy and actual tribunal judgment are different facts, so separate fields and an explicit pending judgment preserve both without inventing a decision.",
+          "issue": "none"
+        },
+        "5": {
+          "selected": [
+            "B"
+          ],
+          "reason": "Only Y is explicitly established to offer private database access and a self-hosted runtime; operations has accepted persistence and isolation responsibilities. The deployment responsibilities are consistent with https://code.claude.com/docs/en/agent-sdk/hosting .",
+          "issue": "B is best on the stated facts, but the constraint that the database cannot be exposed externally could mean only that its own network endpoint must remain private. Under that interpretation, A could be feasible if a secure public application gateway mediates private database operations without exposing the database itself. Explicitly forbid external database access mediated by gateways or state that no such gateway is permitted; if replica access is also prohibited or insufficient, clarify that to remove D as a hypothetical architecture."
+        },
+        "6": {
+          "selected": [
+            "C"
+          ],
+          "reason": "An atomic quota check and increment at the application service prevents both sessions from spending the same remaining coupon while allowing independent account operations to continue concurrently.",
+          "issue": "none"
+        },
+        "7": {
+          "selected": [
+            "D"
+          ],
+          "reason": "M alone achieves correctness at least 97%, p95 latency below 1.8 seconds and cost below $0.010; H fails accuracy, L latency, and cascade cost.",
+          "issue": "none"
+        },
+        "8": {
+          "selected": [
+            "D"
+          ],
+          "reason": "Role-specific grants remove the test capability from the reader and give the builder only its required test operation; the scoped command should enforce the read-only workspace constraint, not provide unrestricted shell access. See https://code.claude.com/docs/en/sub-agents .",
+          "issue": "none"
+        },
+        "9": {
+          "selected": [
+            "C",
+            "D"
+          ],
+          "reason": "Deleting transient inputs addresses indefinite debug retention, while scoped identities prevent cross-tenant access and protected administrative logs supply evidence of configuration changes; regional inference is already correct.",
+          "issue": "none"
+        },
+        "10": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Retrieval successfully found D12 and generation declined appropriately after the stale authorization cache removed it; refreshing membership and testing both access outcomes addresses the actual fault.",
+          "issue": "none"
+        },
+        "11": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Durable operation identifiers and a reconciliation procedure using the source transaction lookup let the recovery owner determine what actually committed before safely retrying writes.",
+          "issue": "none"
+        },
+        "12": {
+          "selected": [
+            "D"
+          ],
+          "reason": "The measured classifier can route hard charts to the stronger model and easy records to the cheaper one; evaluating routing mistakes, downstream accuracy and total cost tests whether the arrangement stays within budget.",
+          "issue": "none"
+        },
+        "13": {
+          "selected": [
+            "C"
+          ],
+          "reason": "The investigation needs adaptive log queries because paths are unknown in advance; a bounded agent can select evidence-dependent read-only actions and culminate in a source-linked report. See https://www.anthropic.com/research/building-effective-agents .",
+          "issue": "none"
+        },
+        "14": {
+          "selected": [
+            "C",
+            "D"
+          ],
+          "reason": "Checkpointing exact hashes and unresolved hypotheses restores evidence lost in summarized history; reserving higher effort for cross-source synthesis uses the measured quality benefit within the cost limit. See https://platform.claude.com/docs/en/build-with-claude/effort and https://platform.claude.com/docs/en/build-with-claude/compaction .",
+          "issue": "none"
+        }
+      },
+      "item_sha256_by_number": {
+        "1": "c303b94ec8de156094212a5c66a8caa84cfb492530bdd21a4079cd6967aa0f53",
+        "2": "a54e07c35aee3466d7e31230779db1fbcda65e4bea7fee9cf2d080036be4c9b0",
+        "3": "5aee07d6ba8ec1d2c1131b2ff33566978250fba5facf326eebfb0bb5b5a1d764",
+        "4": "79c7dcfe166a96517089007597c04380d27119b0491d9c89543c491f0a8cd576",
+        "5": "3d9ce72eca54632dd74a79eca296fa5eb9164c6c3b85119493d0510f9f45b029",
+        "6": "b83d3cb9bc2395bb6bae89d00c540c3ff4ceb367d34369f9544b695ff95cff65",
+        "7": "1aa0e1df06a83cfbaff7c2dbc63975a6ca6cdf6bb4252107bf5dd6715157273e",
+        "8": "5bd37ad56861cb6409cc7c5226d899b93b573e0ef36c2a21347e1bf627ff1f29",
+        "9": "99810bc1290739a30c95970e7b4ee60497f6c9ad74172aa8e289999893da57f4",
+        "10": "c67a30649be6e43ab122f53ce95c6668c57f7344c32eb25366865c75cb25e369",
+        "11": "bd7752b549c58bee219480a8830c76709a72ebae4e13d5e98fece8312e88a636",
+        "12": "38c9623a219345b921ebddfec34423f0a358ceb5c3aeae5d6baf325dd824f713",
+        "13": "f55714a0b670dcb88926c8116251f092bab3f79ab7a476882fafe9b9289cea68",
+        "14": "3a21afa08dc7bf5dc949982cc0fc75b55b15d824d269ccf99ebc8a818536d4a2"
+      }
+    },
+    {
+      "form_sha256": "acdc650d2eb6619eb5c781fa061c5999004d5b6c885ba58db21a94b144fb87e7",
+      "reviewer": "AI blind reviewer 2",
+      "independence_attestation": "I did not author the form or see its key before answering.",
+      "answers": {
+        "15": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Class-specific recall and the fraction of routine tickets escalated directly measure the two acceptance thresholds; stratification ensures meaningful urgent-class evaluation despite its 2% prevalence.",
+          "issue": "D is mathematically sufficient if the enriched class proportion is known (as it normally would be in a labeled evaluation): routine false-positive rate equals one minus (accuracy minus urgent prevalence times urgent recall) divided by routine prevalence. C is much more transparent, but specify that both rates must be reported directly or replace D's metrics to eliminate this defensible interpretation."
+        },
+        "16": {
+          "selected": [
+            "A"
+          ],
+          "reason": "One-second retries despite a 30-second requested wait amplify overload; bounded concurrency and jitter address synchronized retry bursts while preserving safe read-only retry behavior. Official reference confirms honoring the retry wait and spreading traffic: https://platform.claude.com/docs/en/api/rate-limits",
+          "issue": "none"
+        },
+        "17": {
+          "selected": [
+            "D"
+          ],
+          "reason": "A synchronous PreToolUse policy can inspect the actual proposed Bash input and deny unsafe commands before execution while letting the fixed safe build proceed through ordinary permissions; a post-execution log cannot prevent damage. https://code.claude.com/docs/en/agent-sdk/hooks",
+          "issue": "The premise that permission settings already forbid destructive shell commands conflicts with the destructive execution if a configured deny rule actually matches that command; matching deny rules independently block execution, even when a hook allows it. Clarify that only the application policy forbids the operation, or that specific deny patterns missed the actual command, rather than suggesting the post-execution hook caused an otherwise effective deny rule to fail. https://code.claude.com/docs/en/agent-sdk/permissions"
+        },
+        "18": {
+          "selected": [
+            "A"
+          ],
+          "reason": "The matched evaluation isolates the group descriptor rather than data quality or label errors, so measurement and mitigation should target the descriptor-induced decision difference using matched cases.",
+          "issue": "none"
+        },
+        "19": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Review the exact immutable skill revision and permit only the local reads and fixed linter required for the legitimate review; prevent unnecessary network egress so a malicious instruction cannot transmit snippets. https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+          "issue": "none"
+        },
+        "20": {
+          "selected": [
+            "B"
+          ],
+          "reason": "Allow only centrally vetted releases to change capabilities and restrict the write-enabled connector to the one authorized team; a marketplace signature alone cannot establish that the additional access is authorized. Official organizational plugin administration supports current-version control and group-specific access: https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization",
+          "issue": "none"
+        },
+        "21": {
+          "selected": [
+            "D",
+            "E"
+          ],
+          "reason": "Human-calibrated relevance scoring corrects sensitivity to irrelevant prose; testing previously unseen pairs with identical substantive content but different verbosity independently evaluates whether the correction generalizes.",
+          "issue": "none"
+        },
+        "22": {
+          "selected": [
+            "D"
+          ],
+          "reason": "The customer export is mandatory, so success must depend on receipt of that output rather than a worker count. Retrying only the missing export preserves the already successful dataset and validation results.",
+          "issue": "C is also defensible if restarting the workflow is safe and no latency or recomputation constraint has been stated. D is more efficient under independently retryable branches, but the stem does not explicitly establish safe selective retry, stable inputs, or an efficiency requirement. Add those constraints to distinguish C."
+        },
+        "23": {
+          "selected": [
+            "A"
+          ],
+          "reason": "The agent only needs identifiers, statuses and short excerpts in subsequent context; links to externally preserved raw evidence maintain reproducibility without repeatedly sending the unused bulk output.",
+          "issue": "none"
+        },
+        "24": {
+          "selected": [
+            "A",
+            "C"
+          ],
+          "reason": "Connector status and evidence age reveal the timeout and stale fallback at the dependency boundary; rejection attribution measures the specific downstream customer harm that existing schema and latency telemetry miss.",
+          "issue": "none"
+        },
+        "25": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Negative-path tests covering failed and interrupted executions reproduce the incident mechanism and verify that the assistant does not infer a successful test run from partial output.",
+          "issue": "none"
+        },
+        "26": {
+          "selected": [
+            "D"
+          ],
+          "reason": "The notification service should derive its destination from trusted shipment data rather than accept an address proposed by Claude; this enforces authorized disclosure even if an injected document bypasses a content filter. https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+          "issue": "none"
+        },
+        "27": {
+          "selected": [
+            "C"
+          ],
+          "reason": "The approval binds deletion to set A at revision 12, whereas execution would affect different targets at a different revision; verify both and stop rather than exceed the granted authorization.",
+          "issue": "none"
+        },
+        "28": {
+          "selected": [
+            "D"
+          ],
+          "reason": "The complete handbook fits measured latency and cost budgets and preserves distant cross-chapter evidence without maintaining an index; repeating a stable prefix can additionally benefit from prompt caching. https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "issue": "none"
+        }
+      },
+      "item_sha256_by_number": {
+        "15": "117c9a7c4ad644649c9c30793b9aacdf56b0fff8fddcd43017c5c3343cdcdfe0",
+        "16": "59ba4c1ac99fc51a5d4767b29cada8640db2213d1a86efd07cd34a8b45d82cbb",
+        "17": "575455d30b0fefe32f40581b5d82c6f23a804e67d8ad23229dda5d62539b7908",
+        "18": "956b297034ce7912135fc1bd8ec9848f9964dec3f0486a3e4ebcf9915681cdd7",
+        "19": "6608a17cea7977ed3c88567c829b2a1f6d320ea8e2abc2a13e5bb063928085ef",
+        "20": "ef76eeac284cfa1311c9231fded47d2392ad143914a7992b772f2be887e936d7",
+        "21": "e7f84fd0d39aca261fc437ba4e4fd08c4c97ff8aa5e9e7909aa9b23c6ffa4b24",
+        "22": "89bd4558e97921b77e1c45bdd4d8a3c76184eccbbbd031117117a380251e8c44",
+        "23": "fa5d6c52b1fe5414f966fbe0d35391770778c31c4378a73f26c2a42b583aa263",
+        "24": "caed02ab3c43867c68d6dc143cd266967c7a6f8c93a186ddb284a05c402957a9",
+        "25": "d69c5c9164606c4bd110da852e7879d0bc7538268f16f2b6f96af53c53021904",
+        "26": "ef2bdece6c713653e7f0ca19c1dab32a31eab19529ef2a5383a4950a2f982260",
+        "27": "9d0897c1c94c72aa2a10729f63011c80a51dd4e16657bebe2a3063d1f84b943e",
+        "28": "85b283c1393a54e1d20e9c98a9f787ad1cc82acabeda18e35566278c77f998d1"
+      }
+    },
+    {
+      "form_sha256": "acdc650d2eb6619eb5c781fa061c5999004d5b6c885ba58db21a94b144fb87e7",
+      "reviewer": "AI blind reviewer 3",
+      "independence_attestation": "I did not author the form or see its key before answering.",
+      "answers": {
+        "29": {
+          "selected": [
+            "A"
+          ],
+          "reason": "Holding the two response texts constant while changing or masking model labels isolates the label's influence from answer phrasing and quality.",
+          "issue": "none"
+        },
+        "30": {
+          "selected": [
+            "D"
+          ],
+          "reason": "Matching qualification profiles corrects the observed imbalance in skills while applying one rubric to comparable candidates, allowing the study to isolate regional score differences from that composition confound.",
+          "issue": "none"
+        },
+        "31": {
+          "selected": [
+            "B"
+          ],
+          "reason": "Checking whether the cited claim retains the source's decisive condition detects the missing notice requirement even when the answer has high lexical similarity and cites the right section.",
+          "issue": "none"
+        },
+        "32": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Seven failed side-effect workflows violate a hard release constraint despite equivalent aggregate quality; fix duplicate-execution safeguards and exercise them in the sandbox before retirement. Anthropic likewise recommends replacement testing before retirement: https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "issue": "none"
+        },
+        "33": {
+          "selected": [
+            "B"
+          ],
+          "reason": "The deterministic authenticated calculation already has a typed interface; direct calls and supported batching avoid repeated discovery, orchestration, and model inference overhead across forty calculations.",
+          "issue": "none"
+        },
+        "34": {
+          "selected": [
+            "A"
+          ],
+          "reason": "Routine reversible work can proceed under standing authorization, while the actual transmitted wire must match explicitly signed amount and beneficiary parameters; session approval, thresholds and post-hoc audits cannot substitute.",
+          "issue": "none"
+        },
+        "35": {
+          "selected": [
+            "B"
+          ],
+          "reason": "The paired frozen cases expose both retrieval configurations to identical case difficulty and time distribution with other settings controlled, separating configuration effects from the original sample confounds.",
+          "issue": "none"
+        },
+        "36": {
+          "selected": [
+            "B",
+            "E"
+          ],
+          "reason": "Least-privilege read and test capabilities prevent general-purpose execution; a deny-before-execution parameter check blocks unsafe calls without waiting for an absent operator. Claude Code documents permission controls and PreToolUse blocking: https://code.claude.com/docs/en/permissions and https://code.claude.com/docs/en/hooks",
+          "issue": "none"
+        },
+        "37": {
+          "selected": [
+            "C"
+          ],
+          "reason": "A versioned plugin packages the skill, specialist agent and hooks for consistent delivery; managed security policy can make required controls non-optional across teams without fixing their rubrics. Claude Code documents both mechanisms: https://code.claude.com/docs/en/plugins/overview and https://code.claude.com/docs/en/hooks",
+          "issue": "none"
+        },
+        "38": {
+          "selected": [
+            "D"
+          ],
+          "reason": "The observed grounding score and retrieval gaps contradict an unconditional factual guarantee; evidence verification plus explicit handling of unsupported claims creates a measurable publishing requirement and auditable workflow.",
+          "issue": "none"
+        },
+        "39": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Model quality already passes, but the customer's replay and fine-grained trace requirements remain unverified; compare actual demonstrations of those capabilities and ownership costs before choosing either approved runtime. Managed Agents event and observability interfaces exist, but documentation alone is not evidence that required replay or retention works: https://platform.claude.com/docs/en/managed-agents/events-and-streaming and https://platform.claude.com/docs/en/managed-agents/session-observability",
+          "issue": "none"
+        },
+        "40": {
+          "selected": [
+            "A",
+            "D"
+          ],
+          "reason": "Selecting the namespace exclusively from the authenticated identity eliminates tenant-parameter substitution, and atomic conditional creation on the logical report key prevents concurrent replacement or repeated creation of an already-published name.",
+          "issue": "none"
+        },
+        "41": {
+          "selected": [
+            "B"
+          ],
+          "reason": "An actionable quota runbook specifies bounded retries, the responsible dependency, load shedding and approved escalation paths to restore service under queue growth; dashboards alone cannot guide response. Claude API rate-limit behavior is documented at https://platform.claude.com/docs/en/api/rate-limits",
+          "issue": "none"
+        },
+        "42": {
+          "selected": [
+            "A"
+          ],
+          "reason": "With 117 typically unused tools, on-demand loading directly removes irrelevant definitions from initial model context and therefore reduces model input tokens while preserving room for diagnostic evidence; caching a full prefix does not shrink context. Claude documents this distinction and notes full schemas still travel in the API tools array: https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context and https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+          "issue": "Potential ambiguity: D also reduces context occupancy and input token volume by compressing descriptions, even though A more directly handles unused schemas. Wording asks which change 'targets both' rather than which most directly excludes the mostly unused schemas. Specify that the goal is to remove unused tool definitions from model context, or ask which change most directly addresses the measured source of occupancy. Also clarify 'input' means model context/input tokens rather than HTTP request payload, since deferred schemas remain in the latter."
+        }
+      },
+      "item_sha256_by_number": {
+        "29": "2804c45f0230944ab8c70b17924f0cf8262364d281d9c935946d57e89dee7a4a",
+        "30": "2283378f6f6265ec67cdf4abc51f31d37d3b4aef2904888d50150931e1805c30",
+        "31": "aceca8dfe86af23819a01f6a650c04e9bef72d7d867e8ec4d7473a1404fd365b",
+        "32": "633289400b803d91d7bc02a1374501db553888d3957829f0d92a95ff6bf2f531",
+        "33": "486c552adb05a808de1dcc7df2140fca17dcb347ccd05b0189db7fdaf7b6dd1b",
+        "34": "09750d129cd3698486aae40cd353fdefa0f2d00f5c741a492b128f60f44b81cd",
+        "35": "3d7ad0d8a38ad8e4484ee0903adb1d63210f09c48be145e4eae8fd05ca901206",
+        "36": "3ec1d59cb8eb21b69d4ba7219bf1b0784df09ff2ca8c635a42c04c81a58ddcf3",
+        "37": "627bb7d418bdcba620f832c6e595560985fc4893eade2d3a1ea732ada15eaa8d",
+        "38": "9ce75e740a502410ec836ab3d6126f2e5925e7276a7b37e39760344f2723b2a9",
+        "39": "54b1e7d156b78e7f5254e41f5c2ab1a332a3bec7ddca19caaa082e422a364205",
+        "40": "f95c8e3ad5381fbb9c1e459126c6795ab6a80b23aca0c35c49f4d6cbc8a9317b",
+        "41": "0d38b440ae430f1d257a82828a3bd55628bbdf54688f4153bc264419a5b70e66",
+        "42": "57e76ebf5fe74c81e2ae11ac7637c3159a60e30d335f06e11b41aa8c9ca12b3c"
+      }
+    },
+    {
+      "form_sha256": "acdc650d2eb6619eb5c781fa061c5999004d5b6c885ba58db21a94b144fb87e7",
+      "reviewer": "AI blind reviewer 4",
+      "independence_attestation": "I did not author the form or see its key before answering.",
+      "answers": {
+        "43": {
+          "selected": [
+            "B"
+          ],
+          "reason": "Automating the high-accuracy attachment classification and reversible drafting targets 80% of current work time, while retaining the adjuster's mandatory signature on irreversible releases.",
+          "issue": "C is also literally a reduction in time without changing legal accountability (automating the 45% drafting portion). Make the objective maximize time savings or explicitly cover both low-risk tasks; B is best under that interpretation."
+        },
+        "44": {
+          "selected": [
+            "C"
+          ],
+          "reason": "All eight small definitions are routinely needed, and discovery already violates p95; a stable complete tool prefix avoids that extra round trip and benefits from the observed cache reuse. Anthropic documents caching static tool definitions at https://platform.claude.com/docs/en/build-with-claude/prompt-caching.",
+          "issue": "none"
+        },
+        "45": {
+          "selected": [
+            "C"
+          ],
+          "reason": "The normal HTTP success code masks a zero-row retrieval; tracking evidence availability and retrieval outcomes per tenant and connector reveals the specific failing dependency.",
+          "issue": "none"
+        },
+        "46": {
+          "selected": [
+            "D"
+          ],
+          "reason": "Six calls for each of 150 messages produce 900 source calls per minute; selective routing eliminates most unnecessary calls, while recording actual source references retains audit evidence.",
+          "issue": "The quota scope is ambiguous: if each source independently permits 600 calls/min, fan-out sends just 150 calls/min to each, so the claimed scaling failure does not follow. Explicitly specify a shared aggregate quota of 600 calls/min."
+        },
+        "47": {
+          "selected": [
+            "B"
+          ],
+          "reason": "A gate measuring unauthorized identifier disclosure separately from material-decision recall assesses each contractual requirement directly against the corresponding labeled cases instead of hiding one failure in an average.",
+          "issue": "none"
+        },
+        "48": {
+          "selected": [
+            "D"
+          ],
+          "reason": "Use Claude JSON structured outputs to enforce the supported record schema and reduce malformed-array rework; separately assess classification correctness since structural validity does not establish semantic accuracy. Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs.",
+          "issue": "none"
+        },
+        "49": {
+          "selected": [
+            "B"
+          ],
+          "reason": "Acknowledgment can be prompt even for the 18% requiring another department, while separate measured resolution commitments reflect the different processing paths without suppressing manual cases.",
+          "issue": "none"
+        },
+        "50": {
+          "selected": [
+            "C"
+          ],
+          "reason": "The 8,000 stable policy tokens must precede variable customer content, with caching at the stable policy boundary, because changing earlier content changes the cumulative cache prefix. Source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.",
+          "issue": "none"
+        },
+        "51": {
+          "selected": [
+            "B"
+          ],
+          "reason": "Iterative authorized queries can use findings to choose follow-up filters against current operational records without exporting the 200-million-record corpus or exceeding the investigation's time budget.",
+          "issue": "none"
+        },
+        "52": {
+          "selected": [
+            "C"
+          ],
+          "reason": "The shorter output reduces the measured generation bottleneck and alone meets both numerical constraints, with 94.7% above the quality floor and 3.8 seconds below budget.",
+          "issue": "none"
+        },
+        "53": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Hybrid retrieval addresses the missing exact references and its measured 93% accuracy exceeds 92% while 2.5 seconds meets the expressly inclusive latency ceiling.",
+          "issue": "none"
+        },
+        "54": {
+          "selected": [
+            "B"
+          ],
+          "reason": "Verify the authenticated principal's membership before fetching any document and restrict backend authority to the correct tenant; redaction cannot prevent an already unauthorized read. Source: https://api-security.owasp.org/editions/2019/en/0xa1-broken-object-level-authorization/.",
+          "issue": "none"
+        },
+        "55": {
+          "selected": [
+            "B",
+            "E"
+          ],
+          "reason": "Stop exposing bearer secrets and invalidate those already leaked, so logged copies cannot authorize future requests. B must receive a token intended for B and carrying its required delegated read privilege; shared issuer and transport encryption are insufficient. Sources: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization ; https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html ; https://www.rfc-editor.org/rfc/rfc7009.",
+          "issue": "none"
+        },
+        "56": {
+          "selected": [
+            "B"
+          ],
+          "reason": "Configuration A avoids 160 manual minutes at $16 and p95 2.8 seconds; only A and D meet the stated numerical cost and p95 constraints, and A avoids more time.",
+          "issue": "The stem's 'hard limits ... 3.0 s per batch request' could mean a maximum on each request; p95 alone cannot establish that bound. Explicitly make the hard latency threshold a p95 ceiling (or supply measured maximum latency)."
+        }
+      },
+      "item_sha256_by_number": {
+        "43": "8bf09e68c2f33e38436440d5231c6ca5e6a6d3c332b6867583e3852b3764d112",
+        "44": "8ad82b05a359338c8db8625c491b9839a416847e2227260e35ebb81a0f3ce395",
+        "45": "40b66d1c697a6310578a4a16108cb8878636c99e960b05fd42bac7f7009e37ad",
+        "46": "11ae47e5c3227c7b59b1b6f7b3fc4f3890d4ff860356514bab718e4cdea148b1",
+        "47": "d31924675249a9b9b3ecc5bc1479bb58e73aa4666120cb7b756868045412fd93",
+        "48": "18fb794644cd393c041137ef4125b6f834b37bddb8f89fbe062f8d37c14bcdfc",
+        "49": "9a0168953b865ef825f26580fcec30bb66da2422ffc09fb998933aa5dd564c9a",
+        "50": "495ae3bc707be1754605d4ccbc340d0ca089b293ee44e75478e84d73a2d211ad",
+        "51": "a6d94cfc7de64eecfa1033f5c71621c5503bdcc27de428698ccee30ba21252ab",
+        "52": "b85051ca09134d3e347073e18f36f3300d70d13a651b33eee36a5d7cdfa7e190",
+        "53": "968fbbb674a48ebc210852d4d4517eb59061755bcb123ce3675112dcf426e804",
+        "54": "3e8ba6783f076b2de16fe3322b10d50b60830024889822e20362126f470d79db",
+        "55": "1270e06e6083615e703092cbfae9bfc79cb5f2e6b5d8731dbd7876b66146f21f",
+        "56": "d585373730977270231e64bf91f6dc1cea7b24a4a52899ac7e7af96d6f220e7a"
+      }
+    },
+    {
+      "form_sha256": "acdc650d2eb6619eb5c781fa061c5999004d5b6c885ba58db21a94b144fb87e7",
+      "reviewer": "AI blind reviewer 5",
+      "independence_attestation": "I did not author the form or see its key before answering.",
+      "answers": {
+        "57": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Independent acceptance cases anchored in the pre-refactor authorization contract can expose behavioral changes that a self-referential test oracle would conceal.",
+          "issue": "none"
+        },
+        "58": {
+          "selected": [
+            "C"
+          ],
+          "reason": "The demonstrated shared-credential vulnerability exposes every tenant and has the highest security severity, whereas the quantified runaway spend is capped.",
+          "issue": "none"
+        },
+        "59": {
+          "selected": [
+            "C"
+          ],
+          "reason": "The private connector is a binding requirement, so compare staying with A against a controlled proxy for B and explicitly identify accountable owners and remaining exposure.",
+          "issue": "none"
+        },
+        "60": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Higher reasoning effort improved the actual dependency-ordering failure slice within budget; the output shape is already correct and additional examples did not help. Claude effort guidance supports tuning effort and evaluating the workload: https://platform.claude.com/docs/en/build-with-claude/effort",
+          "issue": "none"
+        },
+        "61": {
+          "selected": [
+            "D"
+          ],
+          "reason": "Arbitrary dependency startup execution can compromise environment credentials directly, so vetting and credential isolation address the demonstrated security exposure before noncritical timeouts. Least-privilege and sandboxing guidance: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+          "issue": "none"
+        },
+        "62": {
+          "selected": [
+            "D"
+          ],
+          "reason": "A scheduled workflow respects the known ordering, ledger joins, approval and cutoff, while a shared skill packages exception interpretation across six departments. Claude Skills documentation confirms reusable domain procedures: https://platform.claude.com/docs/en/managed-agents/skills",
+          "issue": "none"
+        },
+        "63": {
+          "selected": [
+            "C"
+          ],
+          "reason": "Reuse persisted successful work and retry only eligible unfinished work, cutting excess calls per completed ticket instead of merely reducing the price of each repeated call.",
+          "issue": "none"
+        },
+        "64": {
+          "selected": [
+            "A"
+          ],
+          "reason": "Restrict the available capabilities to necessary reads, enforcing their scope, and avoid sending unused tool definitions through on-demand discovery. Claude tool search supports deferred loading: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool ; least-privilege guidance: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+          "issue": "none"
+        },
+        "65": {
+          "selected": [
+            "D"
+          ],
+          "reason": "The aggregate target obscures a file-type regression whose acceptability is unresolved, so hold canary expansion and evaluate that slice against rollback criteria.",
+          "issue": "none"
+        },
+        "66": {
+          "selected": [
+            "B"
+          ],
+          "reason": "HTTP success does not prove a streamed report completed; require a successful terminal event and validate the assembled report before releasing it downstream. Claude documents error events after HTTP 200: https://platform.claude.com/docs/en/api/handle-errors and stream sequencing: https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "issue": "none"
+        },
+        "67": {
+          "selected": [
+            "A",
+            "E"
+          ],
+          "reason": "Only internal drafts and the existing-page fixed-template acknowledgement have explicit preauthorization; ownership, resolution and severity updates cross the commander's retained approval boundary.",
+          "issue": "none"
+        },
+        "68": {
+          "selected": [
+            "A",
+            "D"
+          ],
+          "reason": "Untrusted web content belongs in tool results rather than privileged instructions, while actual deployment access must be revoked to contain a successful injection. Both controls independently follow Claude's guidance: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+          "issue": "none"
+        },
+        "69": {
+          "selected": [
+            "D"
+          ],
+          "reason": "Correlated per-request queue, retrieval and generation spans isolate the stage driving high-percentile latency rather than merely confirming the existing end-to-end tail symptom.",
+          "issue": "none"
+        },
+        "70": {
+          "selected": [
+            "A"
+          ],
+          "reason": "Assuming comparable target-volume pilots, A and D meet both the accuracy and reviewer-hours limits; A has the smaller daily cost, $190 versus $230.",
+          "issue": "The stem gives 10,000 files/day as a binding throughput requirement but does not explicitly say each pilot reaches that volume or that its metrics were measured at that volume. If A cannot achieve throughput and D can, D becomes feasible instead. Clarify that all pilot metrics are evaluated at 10,000 files/day and all four support that throughput."
+        }
+      },
+      "item_sha256_by_number": {
+        "57": "eb8c9b42e42b6a175afe72e20f0d6020562f024a13deb4554e2d1aed6b853b47",
+        "58": "ac5e1f395a72bc85a14a5b26e8bc798718cd5d2f90118838a1ab3143c06566d3",
+        "59": "9074b68ccf4cac65e59c8ec51d3ff78cd2dd17adee4fc63e83b09b9574b0ea9e",
+        "60": "c14001e3666a3b7d2c23f9f68a40bef4f00d582b945b450ef3d8ffaa37e7d98b",
+        "61": "58df340e5324ac2192aedccf5d7fce9bc0c63c7072585c4ca166746d3f11d339",
+        "62": "d015763b0ff837b353f0b3b419123a7c5e9a4c2216bd831705ca7263902bdc43",
+        "63": "71aa7377902d49636dd831b1029bcae7cdcb8326e3db5d2b8bb3436b5d6e7d76",
+        "64": "d7b458f1ab3c0acaa3a2bb65d8e3ab97744c80d6065c2d60f4991d74a2dd6207",
+        "65": "13e03627aaa6ded62b6c3654740a757063cf226d7a7afe72c14ba4a6878f2165",
+        "66": "4e5701065207d7f097a87ec0fb962fa8339c743720ab69d31ddd22252446ee30",
+        "67": "2ab7e711f37aae92da7db1f92c74e3e1ef3bb638d3732392a33264a4001bc38d",
+        "68": "856d619a7d1632e7fd5461221610f7f74f9563ae00761d41152c8de3871ab117",
+        "69": "c28a7e5f66089d85eae80274e769c7c3fc7f66aed4c469420508d39eee433275",
+        "70": "0d0994f6a3cc270db212a2dc21b68458ae81ded98778e861f8d0cf64fbc58355"
+      }
+    }
+  ]
+}

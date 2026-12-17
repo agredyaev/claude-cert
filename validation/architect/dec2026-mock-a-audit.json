@@ -1,5 +1,5 @@
 {
-  "form_sha256": "102e1b8d1a2f7c173930f7e2d71a7976b2302332319d0f7ffff9a2e003789955",
+  "form_sha256": "acdc650d2eb6619eb5c781fa061c5999004d5b6c885ba58db21a94b144fb87e7",
   "checks": {
     "blueprint": {
       "pass": true,
@@ -103,70 +103,70 @@
       "pass": true,
       "details": {
         "pairs": 34895,
-        "max_jaccard": 0.2292,
-        "max_shingle": 0.0,
+        "max_jaccard": 0.3208,
+        "max_shingle": 0.0345,
         "severe": [],
         "suspicious": []
       }
     },
     "cue_legacy_train_surface": {
-      "pass": false,
+      "pass": true,
       "details": {
-        "accuracy": 0.4713,
+        "accuracy": 0.2828,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
       }
     },
     "cue_legacy_train_options_only": {
-      "pass": false,
+      "pass": true,
       "details": {
-        "accuracy": 0.4631,
+        "accuracy": 0.2418,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
       }
     },
     "cue_legacy_train_mr_options_only": {
-      "pass": false,
+      "pass": true,
       "details": {
-        "accuracy": 0.2222,
+        "accuracy": 0.0,
         "ceiling": 0.2,
         "chance": 0.1,
         "n": 9
       }
     },
     "cue_dec_diagnostic_surface": {
-      "pass": false,
+      "pass": true,
       "details": {
-        "accuracy": 0.5041,
+        "accuracy": 0.25,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
       }
     },
     "cue_dec_diagnostic_options_only": {
-      "pass": false,
+      "pass": true,
       "details": {
-        "accuracy": 0.5369,
+        "accuracy": 0.2254,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
       }
     },
     "cue_dec_diagnostic_mr_options_only": {
-      "pass": false,
+      "pass": true,
       "details": {
-        "accuracy": 0.2778,
+        "accuracy": 0.0,
         "ceiling": 0.2,
         "chance": 0.1,
         "n": 9
       }
     },
     "cue_longest": {
-      "pass": false,
+      "pass": true,
       "details": {
-        "accuracy": 0.4139,
+        "accuracy": 0.2254,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
@@ -175,7 +175,7 @@
     "cue_shortest": {
       "pass": true,
       "details": {
-        "accuracy": 0.1325,
+        "accuracy": 0.2746,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
@@ -184,7 +184,7 @@
     "cue_stem_overlap": {
       "pass": true,
       "details": {
-        "accuracy": 0.306,
+        "accuracy": 0.2801,
         "ceiling": 0.39,
         "chance": 0.25,
         "n": 61
@@ -197,16 +197,9 @@
       ]
     }
   },
-  "passed": 10,
+  "passed": 17,
   "total": 18,
   "failed": [
-    "cue_legacy_train_surface",
-    "cue_legacy_train_options_only",
-    "cue_legacy_train_mr_options_only",
-    "cue_dec_diagnostic_surface",
-    "cue_dec_diagnostic_options_only",
-    "cue_dec_diagnostic_mr_options_only",
-    "cue_longest",
     "independent_blind_review"
   ],
   "review_status": "No valid independent review receipt; actual-exam calibration not performed.",

@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 5,
   "blueprint": "blueprint_dec2026.json",
   "purpose": "Original timed practice form; not official or calibrated, no live items. Source links are concept references, not validation by Anthropic. Separate from 39-skill diagnostic.",
   "items": [
@@ -58,24 +58,24 @@
       ],
       "options": [
         {
-          "text": "Partition workers by model size; retain the queue envelope.",
+          "text": "Dedicate worker pools to tenants selected by the request UUID.",
           "correct": false,
-          "explanation": "Worker scaling cannot restore the missing tenant authorization context."
+          "explanation": "Isolated pools help only if the routing key is authenticated; the queue currently lacks that claim."
         },
         {
-          "text": "Attach tenant claims to queued jobs; enforce scoped retrieval.",
+          "text": "Transmit the verified tenant through the queue and authorize index reads.",
           "correct": true,
-          "explanation": "This preserves the authenticated identity at the first boundary that loses it and protects retrieval."
+          "explanation": "The authenticated claim survives the missing boundary and constrains document access."
         },
         {
-          "text": "Apply tenant filtering after generation; retain the queue envelope.",
+          "text": "Apply tenant access checks to generated answers at the authenticated portal.",
           "correct": false,
-          "explanation": "Sensitive material has already reached the worker and could influence output."
+          "explanation": "The portal check occurs after unauthorized documents reached the processing worker."
         },
         {
-          "text": "Infer tenant scope from the query; enrich index metadata.",
+          "text": "Infer a tenant partition from query metadata and constrain index reads.",
           "correct": false,
-          "explanation": "A natural-language query is not an authoritative tenant identity."
+          "explanation": "Metadata derived from user input does not establish trusted tenant membership."
         }
       ]
     },
@@ -96,24 +96,24 @@
       ],
       "options": [
         {
-          "text": "Use agentic exploration to conduct and coordinate the reconciliation.",
+          "text": "Run a planning agent to select and order each reconciliation step.",
           "correct": false,
-          "explanation": "Flexible orchestration adds uncertainty to a process whose sequence is known."
+          "explanation": "This gives the model discretion over a fixed procedure and adds unnecessary risk."
         },
         {
           "text": "Use retrieval-backed chat to guide department-led ledger checks.",
           "correct": false,
-          "explanation": "It preserves manual control but fails to automate the prescribed sequence."
+          "explanation": "This supports the narrative work but leaves prescribed checks and sequencing manual."
         },
         {
-          "text": "Use competing ledger agents and reconcile their decisions by vote.",
+          "text": "Run ledger-specific agents that reconcile discrepancies through a final vote.",
           "correct": false,
-          "explanation": "Voting does not implement the deterministic joins or required sign-off."
+          "explanation": "Independent agent judgment and voting do not implement deterministic joins or sign-off."
         },
         {
-          "text": "Use a scheduled workflow and shared skill for exception analysis.",
+          "text": "Run a scheduled workflow with a reusable skill for exception analysis.",
           "correct": true,
-          "explanation": "The workflow guarantees ordering and the skill packages the judgment that genuinely needs Claude."
+          "explanation": "The workflow enforces the known order while the packaged skill handles narrative interpretation."
         }
       ]
     },
@@ -134,24 +134,24 @@
       ],
       "options": [
         {
-          "text": "Validate supplier identifiers first; launch the dependent legal branch afterward.",
+          "text": "Gate legal review on validated identifiers and retry branches independently.",
           "correct": true,
-          "explanation": "The dependency becomes explicit; only genuinely independent work can proceed concurrently."
+          "explanation": "This honors the real dependency and retains completed work when a later branch fails."
         },
         {
-          "text": "Launch both branches first; reconcile supplier identifiers during synthesis.",
+          "text": "Start parallel review with provisional identifiers and reconcile them during synthesis.",
           "correct": false,
-          "explanation": "The legal branch may already have evaluated the wrong entity before synthesis."
+          "explanation": "The legal branch may already have evaluated a different entity before reconciliation."
         },
         {
-          "text": "Sequence every branch; repeat the entire workflow after failure.",
+          "text": "Serialize the entire investigation and restart from research after failure.",
           "correct": false,
-          "explanation": "This resolves ordering but sacrifices unrelated concurrency and repeats completed work."
+          "explanation": "Serialization respects ordering but unnecessarily repeats completed or independent work."
         },
         {
-          "text": "Expand legal context; launch the dependent branch with the request.",
+          "text": "Preload the procurement request and launch both branches with shared context.",
           "correct": false,
-          "explanation": "More context does not create supplier identifiers that are not yet available."
+          "explanation": "The preliminary request cannot supply supplier identifiers not produced yet."
         }
       ]
     },
@@ -236,8 +236,8 @@
       "domain": 1,
       "task_id": "1.1",
       "skill": "Human/Claude delegation",
-      "situation": "A technical support assistant proposes knowledge articles and sends routine notifications. Publishing to a public incident status page changes the company's external commitments; internal drafts are reversible. The helpdesk has a staffed incident commander but wants fewer approval requests.",
-      "question": "Which TWO actions should be handled automatically in this design?",
+      "situation": "An incident assistant has preauthorization to create internal drafts and issue a fixed-template public acknowledgement to the existing incident page. The incident commander retains approval of public severity and resolution claims and any change to underlying incident records. The automation must choose two tasks to execute without additional sign-off.",
+      "question": "Which TWO tasks fall within the delegated authority?",
       "select": 2,
       "scored": true,
       "sources": [
@@ -248,29 +248,29 @@
       ],
       "options": [
         {
-          "text": "Publish the verified incident commander’s draft resolution statement to the status page.",
+          "text": "Publish a revised public severity field from the approved rubric.",
           "correct": false,
-          "explanation": "An existing draft is not approval to publish an external commitment."
+          "explanation": "The rubric assists classification, but public severity changes remain a commander-approved decision."
         },
         {
-          "text": "Draft a proposed knowledge article from verified incident notes.",
+          "text": "Create an internal knowledge-article draft from the incident evidence.",
           "correct": true,
-          "explanation": "The generated article remains a reversible draft and incurs no external commitment."
+          "explanation": "Draft creation is explicitly preauthorized and does not change externally committed facts."
         },
         {
-          "text": "Set an external severity rating using the predefined severity rubric.",
+          "text": "Update internal incident ownership using a validated routing rule.",
           "correct": false,
-          "explanation": "A rubric informs the decision but does not transfer external accountability from the incident commander."
+          "explanation": "Despite being internal, the change to underlying incident records is outside the stated preauthorization."
         },
         {
-          "text": "Send a fixed-format internal notice to the incident team's channel.",
+          "text": "Post the preapproved acknowledgement using the fixed public template.",
           "correct": true,
-          "explanation": "Routine notification remains inside the authorized internal communication path."
+          "explanation": "The limited external acknowledgement is within the explicitly delegated scope."
         },
         {
-          "text": "Close the incident after automatic validation of recovery-monitor results.",
+          "text": "Mark incident resolution pending using the latest monitoring evidence.",
           "correct": false,
-          "explanation": "Recovery evidence is useful but closure for subscribers remains an external commitment."
+          "explanation": "A changed public resolution claim is retained by the commander even when evidence suggests it."
         }
       ]
     },
@@ -291,24 +291,24 @@
       ],
       "options": [
         {
-          "text": "Scale generation capacity; retain the fan-out and source references.",
+          "text": "Raise model concurrency while preserving all source calls and citations.",
           "correct": false,
-          "explanation": "600 calls per minute is still exceeded by 900 unconditional source calls."
+          "explanation": "The measured source quota binds at 900 calls per minute, not model capacity."
         },
         {
-          "text": "Merge each source response into a shared audit text record.",
+          "text": "Batch source results into one audit record and preserve six-source fan-out.",
           "correct": false,
-          "explanation": "This leaves the quota pressure and loses claim-level source provenance."
+          "explanation": "Combining outputs does not reduce the count of upstream source calls."
         },
         {
-          "text": "Cache exact-question results; retain six-source fan-out on misses.",
+          "text": "Cache complete answers for repeated questions and retain fan-out on misses.",
           "correct": false,
-          "explanation": "This helps repeated exact queries but cannot guarantee quota compliance at target traffic."
+          "explanation": "Exact-hit caching can help repeat traffic but does not manage source requests for new questions."
         },
         {
-          "text": "Route by source need; record selected sources and retrieval results.",
+          "text": "Route requests to relevant sources and preserve retrieval references for audit.",
           "correct": true,
-          "explanation": "Routing cuts unnecessary calls while preserving the audit evidence of actual retrieval."
+          "explanation": "This reduces unnecessary source calls and preserves the provenance of the selected evidence."
         }
       ]
     },
@@ -329,24 +329,24 @@
       ],
       "options": [
         {
-          "text": "Use a prescribed query workflow and summarize the resulting evidence.",
+          "text": "Use a fixed query workflow with a linked-evidence synthesis stage.",
           "correct": false,
-          "explanation": "Fixed steps cannot adapt to unknown signals and may exhaust the wrong evidence."
+          "explanation": "The fixed queries cannot adapt to unknown incident paths and varied signals."
         },
         {
-          "text": "Use a bounded agentic investigation and synthesize linked evidence.",
+          "text": "Use bounded agentic search with a source-linked synthesis stage.",
           "correct": true,
-          "explanation": "The variable exploration benefits from adaptive tool selection within a controlled budget."
+          "explanation": "Adaptive read-only exploration matches the variable investigation while retaining a budget and provenance."
         },
         {
-          "text": "Use a fixed recent-log context and request a diagnostic report.",
+          "text": "Use cached log context with a linked-evidence synthesis stage.",
           "correct": false,
-          "explanation": "A static summary cannot retrieve missing details from unfamiliar incident paths."
+          "explanation": "A fixed snapshot cannot provide missing evidence from investigation-specific follow-up queries."
         },
         {
-          "text": "Use an investigation skill as the runtime and enforcement mechanism.",
+          "text": "Use a shared investigation skill as the sole runtime and budget control.",
           "correct": false,
-          "explanation": "A skill packages behavior but does not itself enforce the budget or tool boundary."
+          "explanation": "A skill packages behavior but does not independently enforce tool and budget constraints."
         }
       ]
     },
@@ -367,24 +367,24 @@
       ],
       "options": [
         {
-          "text": "Measure branch latency and finish when two workers succeed.",
+          "text": "Require two successful branches and log any missing mandatory outputs.",
           "correct": false,
-          "explanation": "Latency and quorum do not establish completeness of mandatory records."
+          "explanation": "The quorum still reports completion even when a required branch failed."
         },
         {
-          "text": "Restart the entire workflow and require all workers to succeed.",
+          "text": "Require all branch outputs and restart the entire workflow after errors.",
           "correct": false,
-          "explanation": "Whole-run retry may recover but duplicates work already completed by A and B."
+          "explanation": "This enforces completeness at the cost of repeating work that already succeeded."
         },
         {
-          "text": "Track required branch outputs and recover missing mandatory results.",
+          "text": "Require mandatory branch outputs and retry only the incomplete export.",
           "correct": true,
-          "explanation": "The dependency contract makes incomplete mandatory evidence visible and enables targeted recovery."
+          "explanation": "This prevents false completion and recovers the failed branch without repeating valid results."
         },
         {
-          "text": "Represent absent branch results as empty and complete the report.",
+          "text": "Return a partial report with absent mandatory exports represented as empty.",
           "correct": false,
-          "explanation": "An empty result and a timed-out mandatory branch have different meanings."
+          "explanation": "The missing data is not evidence that the underlying records are empty."
         }
       ]
     },
@@ -443,24 +443,24 @@
       ],
       "options": [
         {
-          "text": "Select managed execution based on the successful model-quality pilot.",
+          "text": "Compare runtime model quality and migrate to the lower-cost candidate.",
           "correct": false,
-          "explanation": "Model quality does not demonstrate session replay or trace retention."
+          "explanation": "Model quality and cost do not establish event replay or trace accessibility."
         },
         {
-          "text": "Select self-hosted execution based on expected managed-session limitations.",
+          "text": "Compare hosting ownership and retain the runtime with the strongest ownership boundary.",
           "correct": false,
-          "explanation": "The scenario provides no evidence that the required replay is impossible."
+          "explanation": "Ownership is relevant but the new replay and tracing requirements remain unverified."
         },
         {
-          "text": "Extend prototype trace retention and retain existing replay assumptions.",
+          "text": "Extend prototype trace retention and assume retained traces support replay.",
           "correct": false,
-          "explanation": "Retention alone does not establish that the specified replay workflow works."
+          "explanation": "Retention is not proof of reconstructing or replaying the required execution events."
         },
         {
-          "text": "Compare tested replay and custody capabilities with runtime ownership costs.",
+          "text": "Compare demonstrated replay and trace access plus runtime ownership costs.",
           "correct": true,
-          "explanation": "Runtime selection must depend on validated capabilities rather than model quality or hosting preference."
+          "explanation": "This tests the new capabilities and makes the runtime trade-off explicit."
         }
       ]
     },
@@ -469,8 +469,8 @@
       "domain": 1,
       "task_id": "1.2",
       "skill": "End-to-end architecture assessment",
-      "situation": "A regulated report process uses a shared output bucket reached through an authenticated application. The report generator writes objects under caller-supplied path names. Load tests pass, but two tenants can submit the same path and one report overwrites the other. The bucket supports conditional creation and tenant-scoped permissions.",
-      "question": "Which TWO controls directly address the overwrite and isolation defects?",
+      "situation": "A report worker receives tenant identity in an authenticated session claim and also receives an optional tenant parameter in the request. An audit records both cross-tenant replacement and duplicate concurrent publication of reports under an existing name. Reports must be immutable after first publication. The storage API supports tenant-bound namespaces, conditional create and object versioning.",
+      "question": "Which TWO changes together enforce the required write invariant?",
       "select": 2,
       "scored": false,
       "sources": [
@@ -481,29 +481,29 @@
       ],
       "options": [
         {
-          "text": "Derive the report object namespace from the authenticated tenant.",
+          "text": "Require the authenticated claim to determine the destination namespace.",
           "correct": true,
-          "explanation": "Trusted identity constrains which tenant owns and may receive the report."
+          "explanation": "The server-side claim prevents the caller from selecting another tenant's write namespace."
         },
         {
-          "text": "Enforce tenant authorization when issuing report download URLs.",
+          "text": "Require tenant authorization before serving published report download URLs.",
           "correct": false,
-          "explanation": "Protecting reads does not prevent untrusted write paths or cross-tenant replacement."
+          "explanation": "Access checks on downloads do not constrain the earlier write or replacement path."
         },
         {
-          "text": "Enable object versioning for all report output bucket paths.",
+          "text": "Require object versioning on all report namespaces before publication.",
           "correct": false,
-          "explanation": "Versioning retains prior versions but does not prevent replacement of the current object or unauthorized writes."
+          "explanation": "Versioning preserves old versions but allows a new current version under the same name."
         },
         {
-          "text": "Generate a fresh object identifier for every network retry.",
+          "text": "Require per-attempt unique suffixes on all report publication retries.",
           "correct": false,
-          "explanation": "Retry-specific names can avoid some collisions but do not enforce tenant isolation or conditional creation."
+          "explanation": "Unique retry names can prevent collision but produce duplicate publications and do not enforce immutability under the intended report key."
         },
         {
-          "text": "Require conditional creation for report objects and surface conflicts.",
+          "text": "Require conditional creation on the logical report object key.",
           "correct": true,
-          "explanation": "Atomic conditional creation prevents replacement and makes existing-object conflicts observable."
+          "explanation": "An atomic create-if-absent condition prevents replacing a committed immutable object."
         }
       ]
     },
@@ -562,24 +562,24 @@
       ],
       "options": [
         {
-          "text": "Require one brief decision sentence with concise supporting evidence.",
+          "text": "Define a decision brief with one remedy-or-judgment field plus evidence.",
           "correct": false,
-          "explanation": "A length rule does not distinguish the legal outcome from a request."
+          "explanation": "A shared field still conflates requested relief with the actual judgment."
         },
         {
-          "text": "Require a judgment field with a best-effort outcome estimate.",
+          "text": "Define a judgment field with a best-effort estimate and supporting evidence.",
           "correct": false,
-          "explanation": "This forces an inference even when the outcome remains unknown."
+          "explanation": "Requiring an estimated outcome creates unsupported judgments when a case remains pending."
         },
         {
-          "text": "Require remedy and outcome confidence ratings in one decision brief.",
+          "text": "Define remedy and judgment confidence ratings in one narrative brief.",
           "correct": false,
-          "explanation": "Confidence does not specify which category a statement represents."
+          "explanation": "Confidence scores do not establish whether the outcome was requested or actually decided."
         },
         {
-          "text": "Require separate remedy and judgment fields with a pending status.",
+          "text": "Define separate remedy and judgment fields with an explicit pending state.",
           "correct": true,
-          "explanation": "The revised contract makes the two concepts distinct and permits missing judgment evidence."
+          "explanation": "Separate fields distinguish the concepts and a pending state preserves legitimate absence."
         }
       ]
     },
@@ -604,24 +604,24 @@
       ],
       "options": [
         {
-          "text": "Use schema-constrained generation and measure classification accuracy.",
+          "text": "Constrain generation to the JSON schema and test classification semantics.",
           "correct": true,
-          "explanation": "Schema-constrained generation addresses malformed shape but is not a guarantee of correct classification."
+          "explanation": "Schema enforcement directly targets malformed arrays while semantic accuracy remains a separate property."
         },
         {
-          "text": "Increase reasoning effort and evaluate free-form JSON compliance.",
+          "text": "Increase reasoning effort and test array conformance after generation.",
           "correct": false,
-          "explanation": "More reasoning can increase cost and does not enforce the output schema."
+          "explanation": "Effort can improve reasoning but cannot enforce the structural contract."
         },
         {
-          "text": "Add representative array examples and measure formatting success.",
+          "text": "Add representative array examples and test conformance on new records.",
           "correct": false,
-          "explanation": "Examples may help but cannot provide the same structural constraint."
+          "explanation": "Examples may help generation but provide weaker structural assurance than a supported schema."
         },
         {
-          "text": "Run a repair call after classification and validate its JSON.",
+          "text": "Repair the model's array in a second pass and validate its shape.",
           "correct": false,
-          "explanation": "Repair introduces an extra call even when the original response is valid."
+          "explanation": "This addresses formatting but incurs extra response latency and cost on the simple task."
         }
       ]
     },
@@ -646,24 +646,24 @@
       ],
       "options": [
         {
-          "text": "Cache the full catalog prefix and measure its input-token cost.",
+          "text": "Cache catalog schemas and retain the full schema prefix in context.",
           "correct": false,
-          "explanation": "Caching reduces billed reuse but does not free context occupied by definitions."
+          "explanation": "Caching affects the cost of matching content but not the context occupied by definitions."
         },
         {
-          "text": "Constrain output length and measure completion within the context budget.",
+          "text": "Compress tool descriptions and retain every tool in the initial catalog.",
           "correct": false,
-          "explanation": "Output limits do not remove the large unused input schemas."
+          "explanation": "This may reduce some definition size but the broad unused catalog still competes with evidence."
         },
         {
-          "text": "Defer unused schemas and load relevant tools through discovery.",
+          "text": "Load relevant schemas on demand from the deferred tool catalog.",
           "correct": true,
-          "explanation": "Progressive loading leaves more context for evidence and reduces unnecessary definitions."
+          "explanation": "Progressive loading reduces unused definitions and preserves context for actual evidence."
         },
         {
-          "text": "Use a larger context window and measure the complete catalog footprint.",
+          "text": "Use a larger-context model and retain the complete tool catalog.",
           "correct": false,
-          "explanation": "More capacity may fit but retains unnecessary token consumption and misses the footprint target."
+          "explanation": "Capacity increases available space but preserves unnecessary input footprint and cost."
         }
       ]
     },
@@ -688,24 +688,24 @@
       ],
       "options": [
         {
-          "text": "Place the breakpoint on the record before the reusable policy.",
+          "text": "Cache a prefix containing the customer record followed by policy.",
           "correct": false,
-          "explanation": "The prefix would still contain the varying record and would not match across customers."
+          "explanation": "The changing record prevents the shared policy from matching across requests."
         },
         {
-          "text": "Place the policy before records and cache through its end.",
+          "text": "Cache the tool-system-policy prefix before any changing customer record.",
           "correct": true,
-          "explanation": "Matching stable content can be reused before request-specific changes occur."
+          "explanation": "This keeps all reusable policy content ahead of the variable request portion."
         },
         {
-          "text": "Place the policy after records and extend cache entry lifetime.",
+          "text": "Cache the customer-first policy sequence using a longer retention interval.",
           "correct": false,
-          "explanation": "Longer retention does not correct a nonmatching prefix."
+          "explanation": "Retention does not correct a differing cache prefix across customers."
         },
         {
-          "text": "Place policy in tool results and retain request-first message ordering.",
+          "text": "Cache tools and system separately while continuing to send policy after records.",
           "correct": false,
-          "explanation": "Repeated dynamic tool results do not establish the needed shared prefix."
+          "explanation": "The variable record still prevents sharing the policy prefix that caused the misses."
         }
       ]
     },
@@ -714,8 +714,8 @@
       "domain": 2,
       "task_id": "2.6",
       "skill": "Reasoning effort and context lifecycle",
-      "situation": "In a long debugging session, 80% of turns are deterministic file reads and grep queries. The final synthesis across interacting race conditions benefits from measured high effort. During compaction the session loses the exact commit hash and unresolved hypothesis list.",
-      "question": "Which TWO changes target the measured weaknesses?",
+      "situation": "During a multi-hour diagnosis, evaluation shows extra reasoning effort on evidence synthesis improves accuracy, but extra effort on deterministic file lookups does not. A context reduction replaces older turns with a summary that loses commit hashes and unresolved race hypotheses. The cost budget permits increased reasoning effort only on a small subset of turns.",
+      "question": "Which TWO adjustments match the demonstrated failure modes?",
       "select": 2,
       "scored": true,
       "sources": [
@@ -730,29 +730,29 @@
       ],
       "options": [
         {
-          "text": "Allocate higher reasoning effort to lookup aggregation throughout the session.",
+          "text": "Increase effort for lookup turns that contribute source artifacts.",
           "correct": false,
-          "explanation": "The measured deterministic lookups do not warrant the extra effort and consume the constrained budget."
+          "explanation": "The measured lookup operation does not benefit from extra reasoning despite supplying evidence."
         },
         {
-          "text": "Persist verified observations and unresolved hypotheses across context reduction.",
+          "text": "Checkpoint commit hashes and open hypotheses across context reduction.",
           "correct": true,
-          "explanation": "These are the specific state elements lost in existing compaction."
+          "explanation": "These structured investigation facts are exactly what the current reduction loses."
         },
         {
-          "text": "Split investigations into sessions grouped by lookup tool.",
+          "text": "Persist the final narrative after each lookup and replace prior observations.",
           "correct": false,
-          "explanation": "Per-tool isolation does not preserve the cross-tool investigation state needed by synthesis."
+          "explanation": "Narrative fragments can discard exact identifiers and the unresolved hypothesis set."
         },
         {
-          "text": "Persist the full transcript as the next session's prompt.",
+          "text": "Raise the maximum context size and retain all lookup results indefinitely.",
           "correct": false,
-          "explanation": "Full-history replay recreates the context-pressure problem rather than preserving focused state."
+          "explanation": "This does not ensure durable state across inevitable context lifecycle boundaries or meet the strict cost budget."
         },
         {
-          "text": "Allocate higher reasoning effort to complex cross-evidence synthesis.",
+          "text": "Select higher effort for cross-evidence synthesis turns.",
           "correct": true,
-          "explanation": "The measured benefit belongs to the complex final reasoning stage."
+          "explanation": "The measured accuracy gain occurs during synthesis; selective use respects the cost limit."
         }
       ]
     },
@@ -773,24 +773,24 @@
       ],
       "options": [
         {
-          "text": "Route every record to the inexpensive model with format validation.",
+          "text": "Route all records to the inexpensive model and validate record format.",
           "correct": false,
-          "explanation": "Formatting checks do not address failures in chart interpretation."
+          "explanation": "The failing chart behavior is semantic and format validation cannot repair it."
         },
         {
-          "text": "Route every record to the stronger model with shortened outputs.",
+          "text": "Route all records to the stronger model and shorten final outputs.",
           "correct": false,
-          "explanation": "The stated budget failure is not established to be fixable by output truncation."
+          "explanation": "The observed daily budget violation may persist and no output reduction was measured."
         },
         {
-          "text": "Route by preclassifier and test missed charts against budget.",
+          "text": "Route by measured preclassifier and evaluate routing errors and cost.",
           "correct": true,
-          "explanation": "A measured cascade exploits workload heterogeneity while testing the risk of misrouting."
+          "explanation": "The gated cascade exploits the known easy-hard split and verifies misrouting and economics."
         },
         {
-          "text": "Route based on the inexpensive model's reported confidence score.",
+          "text": "Route by model confidence and send low-confidence records for stronger review.",
           "correct": false,
-          "explanation": "Self-confidence has not been validated as a routing signal in this workload."
+          "explanation": "The scenario only validates the preclassifier; self-confidence may miss hard failures."
         }
       ]
     },
@@ -853,24 +853,24 @@
       ],
       "options": [
         {
-          "text": "Store conclusions and discard raw evidence after synthesis.",
+          "text": "Keep concise conclusions in context and archive conclusions as audit evidence.",
           "correct": false,
-          "explanation": "That removes the evidence required for audit reproduction."
+          "explanation": "Conclusions alone cannot reproduce which original evidence established each claim."
         },
         {
-          "text": "Cache all historical results and retain them in context.",
+          "text": "Keep all evidence in context and cache the historical tool responses.",
           "correct": false,
-          "explanation": "It leaves the occupancy problem and does not separate relevant state from raw history."
+          "explanation": "This does not relieve context pressure from old raw results."
         },
         {
-          "text": "Summarize historical results and replace the original evidence.",
+          "text": "Replace raw evidence with a prose summary and store summaries externally.",
           "correct": false,
-          "explanation": "This makes verification of source evidence impossible after compression."
+          "explanation": "A summary may omit the exact audit-required raw evidence."
         },
         {
-          "text": "Retain raw artifacts externally and keep source-linked state in context.",
+          "text": "Keep source-linked state in context and archive raw artifacts externally.",
           "correct": true,
-          "explanation": "The model receives decision-relevant information while the audit retains the original evidence."
+          "explanation": "This preserves the small decision state while retaining original evidence for audit reproduction."
         }
       ]
     },
@@ -895,24 +895,24 @@
       ],
       "options": [
         {
-          "text": "Preserve schemas and require a justification for each tool choice.",
+          "text": "Expose the full role catalog and log justifications before calls.",
           "correct": false,
-          "explanation": "This relies on model judgment and retains unnecessary definitions."
+          "explanation": "Justifications do not eliminate unnecessary privileges or unused tool schemas."
         },
         {
-          "text": "Replace service tools with an authenticated general-purpose shell.",
+          "text": "Expose a shared shell under the existing identity and load command help.",
           "correct": false,
-          "explanation": "A general shell expands capability rather than constraining the role."
+          "explanation": "A general shell has a broader capability footprint than the required read-only inventory operations."
         },
         {
-          "text": "Expose scoped inventory and lead-time reads through progressive discovery.",
+          "text": "Expose scoped inventory and lead-time tools via deferred discovery.",
           "correct": true,
-          "explanation": "The accessible capabilities match the role and reduce unused schema footprint."
+          "explanation": "This restricts authorized capabilities and loads only needed tool definitions."
         },
         {
-          "text": "Remove administrative export and retain the other configured tools.",
+          "text": "Expose all service tools except export and defer their schemas.",
           "correct": false,
-          "explanation": "Mutation capabilities remain unnecessary and the token issue persists."
+          "explanation": "Deferral reduces visible schema cost but still grants unnecessary mutations."
         }
       ]
     },
@@ -921,8 +921,8 @@
       "domain": 3,
       "task_id": "3.2",
       "skill": "Authentication and authorization",
-      "situation": "An MCP server receives an access token issued for resource A and forwards it to resource B. Both services happen to accept the same issuer, but security requires B to validate an audience dedicated to B. The log shows token values in debug output.",
-      "question": "Which TWO changes are required?",
+      "situation": "An HTTP MCP resource server A accepts a bearer token issued by a shared identity provider specifically for A. During a connector migration, A forwards that token to resource server B. B's authorization policy requires token audience B and the delegated read scope. An incident report also confirms that access-token values were written to debug logs accessible to operators.",
+      "question": "Which TWO controls address the distinct authorization and exposure findings?",
       "select": 2,
       "scored": true,
       "sources": [
@@ -937,29 +937,29 @@
       ],
       "options": [
         {
-          "text": "Validate resource audience and scope and obtain B-specific authorization.",
+          "text": "Require a B-audience token with the delegated read scope.",
           "correct": true,
-          "explanation": "Resource-specific authorization prevents forwarding a token intended for a different recipient."
+          "explanation": "A shared issuer cannot substitute for authorization intended for B."
         },
         {
-          "text": "Validate the common issuer and user scope on forwarded tokens.",
+          "text": "Require validation of the shared issuer on forwarded A tokens.",
           "correct": false,
-          "explanation": "A common issuer and scope do not establish that the credential's audience is B."
+          "explanation": "Issuer validation does not establish that the credential is intended for B."
         },
         {
-          "text": "Encrypt forwarded access tokens in transit and at rest.",
+          "text": "Require mutual TLS for token forwarding from A to B.",
           "correct": false,
-          "explanation": "Transport and storage protections do not permit token use at an unintended resource."
+          "explanation": "Secure transport does not change an invalid token audience."
         },
         {
-          "text": "Remove credentials from debug records and rotate exposed tokens.",
+          "text": "Remove logged token values and revoke exposed credentials.",
           "correct": true,
-          "explanation": "This contains the independent logging exposure and invalidates credentials where applicable."
+          "explanation": "This removes reusable secret material from logs and addresses already exposed credentials."
         },
         {
-          "text": "Restrict debug log access to the integration service operators.",
+          "text": "Require a restricted operator role for access to existing debug logs.",
           "correct": false,
-          "explanation": "Restricted access reduces risk but does not remove previously exposed reusable credentials."
+          "explanation": "Restricted visibility reduces future exposure but does not remediate tokens already recorded and accessed."
         }
       ]
     },
@@ -1022,24 +1022,24 @@
       ],
       "options": [
         {
-          "text": "HTTP error rates grouped by model version and deployment.",
+          "text": "Track HTTP status and API errors by frontend and tenant.",
           "correct": false,
-          "explanation": "Fallback responses are HTTP 200, so endpoint errors omit this failure."
+          "explanation": "The fallback returns 200, so transport status alone misses empty evidence caused by the failed connector."
         },
         {
-          "text": "Completion token distributions grouped by frontend version and region.",
+          "text": "Track response token counts and schema failures by connector and tenant.",
           "correct": false,
-          "explanation": "Token count cannot distinguish an expired connector from a valid short answer."
+          "explanation": "A response can be valid and short despite a failed connector; these are indirect proxies."
         },
         {
-          "text": "Median retrieval duration grouped by model version and tier.",
+          "text": "Track retrieval latency and timeouts by connector and tenant.",
           "correct": false,
-          "explanation": "Fast empty retrieval can appear healthy in a latency aggregate."
+          "explanation": "An expired connector can produce a fast empty result, so latency alone does not measure evidence."
         },
         {
-          "text": "Evidence coverage and retrieval status grouped by connector and tenant.",
+          "text": "Track retrieval result status and evidence coverage by connector and tenant.",
           "correct": true,
-          "explanation": "This captures missing retrieval evidence and isolates the affected dependency despite a successful response."
+          "explanation": "This reveals the missing dependency even when the response is HTTP 200."
         }
       ]
     },
@@ -1064,24 +1064,24 @@
       ],
       "options": [
         {
-          "text": "Include the complete handbook in a stable reusable context prefix.",
+          "text": "Place the complete handbook in a reusable stable prefix.",
           "correct": true,
-          "explanation": "The small bounded corpus fits the constraints and avoids retrieval misses and index maintenance."
+          "explanation": "The demonstrated small corpus fits budget and avoids index maintenance or cross-chapter misses."
         },
         {
-          "text": "Retrieve three semantic chunks and repeat uncertain queries.",
+          "text": "Retrieve relevant semantic chunks and expand around each matching chapter.",
           "correct": false,
-          "explanation": "The known cross-chapter dependencies make narrow retrieval risky without evidence of adequate recall."
+          "explanation": "Chunk retrieval may miss cross-chapter dependencies and introduces maintenance without a measured benefit."
         },
         {
-          "text": "Let the agent explore the handbook through iterative searches.",
+          "text": "Use iterative search with the agent examining related handbook sections.",
           "correct": false,
-          "explanation": "This can work but introduces unnecessary iterative work when the full corpus already fits."
+          "explanation": "Search adds tool calls despite the verified fit of complete handbook context."
         },
         {
-          "text": "Build separate chapter indexes and merge lexical-semantic results.",
+          "text": "Index the handbook with lexical and semantic retrieval plus reranking.",
           "correct": false,
-          "explanation": "Hybrid indexing is useful for larger corpora, but this case does not justify its maintenance burden."
+          "explanation": "This adds infrastructure that the tested full-context design does not require."
         }
       ]
     },
@@ -1106,24 +1106,24 @@
       ],
       "options": [
         {
-          "text": "Implement typed direct clients for each assistant-tool connection.",
+          "text": "Maintain a shared library of typed clients for each service API.",
           "correct": false,
-          "explanation": "Pairwise adapters duplicate integration effort for a growing shared catalog."
+          "explanation": "Shared libraries can reduce duplication but do not by themselves offer runtime tool discovery across independent assistants."
         },
         {
-          "text": "Expose tools through an authorized MCP service interface.",
+          "text": "Expose discoverable tools through a scoped authenticated MCP interface.",
           "correct": true,
-          "explanation": "A shared protocol supports discoverable tools while access remains scoped to the user and service."
+          "explanation": "A common protocol provides the stated dynamic interoperability while authorization stays scoped."
         },
         {
-          "text": "Delegate API calls through a dedicated agent for each service.",
+          "text": "Expose a dedicated agent facade for each deterministic service API.",
           "correct": false,
-          "explanation": "Agent handoff adds model interactions without a required stateful collaboration."
+          "explanation": "Agent handoff adds orchestration and state management without a collaboration requirement."
         },
         {
-          "text": "Distribute credential and shell integration templates with each assistant.",
+          "text": "Version shell adapters and distribute service-specific credential configurations.",
           "correct": false,
-          "explanation": "Credentials should not be embedded in prompt context and scripts do not provide the common interface."
+          "explanation": "This still requires maintaining per-service integration artifacts rather than a common discovery contract."
         }
       ]
     },
@@ -1148,24 +1148,24 @@
       ],
       "options": [
         {
-          "text": "Defer every schema and discover it before the applicable call.",
+          "text": "Load each tool schema on first use and cache discovered definitions.",
           "correct": false,
-          "explanation": "This adds the measured discovery latency despite near-universal schema usage."
+          "explanation": "Discovery adds the measured latency and nearly all eight definitions are required."
         },
         {
-          "text": "Delegate schema discovery and relay descriptions from a subagent.",
+          "text": "Load a lightweight catalog and delegate discovery to a separate worker.",
           "correct": false,
-          "explanation": "This introduces a further handoff and loses the simple fixed interface."
+          "explanation": "The extra handoff still incurs discovery overhead under the binding p95 budget."
         },
         {
-          "text": "Provide a prose catalog and infer the appropriate argument schema.",
+          "text": "Load common tool descriptions and reconstruct typed arguments from prose.",
           "correct": false,
-          "explanation": "Reconstruction risks incorrect arguments and does not provide typed tool definitions."
+          "explanation": "Reconstruction risks argument errors and replaces validated typed schemas."
         },
         {
-          "text": "Load the fixed schema set in the initial reusable prefix.",
+          "text": "Load the fixed tool schemas together in a reusable prefix.",
           "correct": true,
-          "explanation": "Most definitions are needed, fit the footprint, and avoid the demonstrated discovery overhead."
+          "explanation": "The small catalog is used nearly universally and fits the context, avoiding the measured discovery cost."
         }
       ]
     },
@@ -1190,24 +1190,24 @@
       ],
       "options": [
         {
-          "text": "Raise worker concurrency and preserve the existing retry interval.",
+          "text": "Honor Retry-After independently per worker and keep queue concurrency unconstrained.",
           "correct": false,
-          "explanation": "Higher concurrency worsens the quota pressure that triggered the errors."
+          "explanation": "Independent waits help but unbounded shared concurrency still causes repeated quota pressure."
         },
         {
-          "text": "Disable retries and drop requests rejected by the upstream service.",
+          "text": "Disable retries on rate limits and persist failed reads for later manual handling.",
           "correct": false,
-          "explanation": "Discarding rate-limited reads loses work that bounded retries could otherwise recover."
+          "explanation": "This protects the upstream but loses automated recovery of the transient read work."
         },
         {
-          "text": "Honor retry guidance; bound concurrency and retry frequency.",
+          "text": "Honor Retry-After with bounded concurrency and jittered retry scheduling.",
           "correct": true,
-          "explanation": "This addresses synchronized retry amplification and keeps the queue under control."
+          "explanation": "Coordinated throttling and bounded retry control address the retry amplification at the shared quota."
         },
         {
-          "text": "Lengthen client timeouts and preserve the existing retry interval.",
+          "text": "Lengthen upstream timeouts and increase workers to drain the queue.",
           "correct": false,
-          "explanation": "A socket timeout does not address the explicit upstream rate-limit guidance."
+          "explanation": "More concurrent attempts increase the observed limit pressure; timeout changes do not address it."
         }
       ]
     },
@@ -1228,24 +1228,24 @@
       ],
       "options": [
         {
-          "text": "Expose repository reads to the reader and scoped tests to the builder.",
+          "text": "Grant read tools to the reader and scoped tests to the builder.",
           "correct": true,
-          "explanation": "Separate role-specific capability sets prevent the reader from invoking builds while allowing required tests."
+          "explanation": "Tool capability sets enforce task separation while the build role can still execute required tests."
         },
         {
-          "text": "Expose shell access to both roles and specify each responsibility.",
+          "text": "Grant repository tools and the test command to both scoped roles.",
           "correct": false,
-          "explanation": "Role instructions do not enforce which command can actually be executed."
+          "explanation": "The reader retains an unnecessary execution capability despite separate role labels."
         },
         {
-          "text": "Remove test execution and give both roles repository reads.",
+          "text": "Grant shared read tools and have the builder infer expected test results.",
           "correct": false,
-          "explanation": "This removes a required capability and does not provide evidence from tests."
+          "explanation": "This prevents execution but fails the verification requirement for the build worker."
         },
         {
-          "text": "Combine tool lists and switch the role label during execution.",
+          "text": "Grant the combined tool list with role-specific system instructions.",
           "correct": false,
-          "explanation": "A role label without enforcement does not prevent the observed misuse."
+          "explanation": "Role instructions can guide behavior but do not bound executable capability."
         }
       ]
     },
@@ -1270,24 +1270,24 @@
       ],
       "options": [
         {
-          "text": "Filter and encrypt generated responses after cross-account retrieval.",
+          "text": "Apply tenant-specific redaction and encryption after document retrieval.",
           "correct": false,
-          "explanation": "The backend still returns documents not authorized for the user."
+          "explanation": "Output controls cannot stop retrieval of documents belonging to a different tenant."
         },
         {
-          "text": "Validate normalized account IDs with the existing service credential.",
+          "text": "Validate canonical account identifiers and audit the shared credential's requests.",
           "correct": false,
-          "explanation": "Canonical syntax does not attest that an account belongs to the authenticated user."
+          "explanation": "Canonical IDs and audit logs do not establish membership authorization before access."
         },
         {
-          "text": "Check trusted membership before retrieval and scope backend access.",
+          "text": "Enforce membership before retrieval with tenant-scoped backend permissions.",
           "correct": true,
-          "explanation": "Authorization is applied to the data operation rather than its downstream textual representation."
+          "explanation": "This verifies actual user claims at the resource boundary and limits the blast radius."
         },
         {
-          "text": "Compare account identifiers in the model before displaying results.",
+          "text": "Have the model validate account identifiers against authenticated user context.",
           "correct": false,
-          "explanation": "The model already receives unauthorized data and cannot serve as the access control."
+          "explanation": "Unauthorized records may already be exposed to the model and text-based checks are not access enforcement."
         }
       ]
     },
@@ -1334,8 +1334,8 @@
       "domain": 3,
       "task_id": "3.4",
       "skill": "Monitoring blind spots",
-      "situation": "A recommender emits 100% valid JSON, with low API error rates. During a connector outage it fills missing product availability fields from stale context. Order declines increase. A dashboard tracks only schema validity, total tokens and HTTP errors.",
-      "question": "Which TWO additional signals would detect the failure?",
+      "situation": "A store recommender returns valid JSON and HTTP 200 after its availability connector times out, fills products from stale previous-session memory, and sends recommendations to the order page. Customer complaints involve rejected orders specifically because items were unavailable. Monitoring already measures output shape, model latency and overall request volume.",
+      "question": "Which TWO additional measurements directly expose the failure across its dependency and outcome?",
       "select": 2,
       "scored": true,
       "sources": [
@@ -1346,29 +1346,29 @@
       ],
       "options": [
         {
-          "text": "Record schema-validation outcomes by product recommendation and connector.",
+          "text": "Measure recommendation schema failure rate by source connector.",
           "correct": false,
-          "explanation": "Schema validity already passes and does not demonstrate current source evidence."
+          "explanation": "The known fallback returns valid schema despite using outdated evidence."
         },
         {
-          "text": "Record connector freshness and failure status for each recommendation.",
+          "text": "Measure availability-evidence age and connector result status.",
           "correct": true,
-          "explanation": "This detects unavailable or outdated sources that produced the observed defect."
+          "explanation": "This reveals the stale or missing availability evidence used for the recommendation."
         },
         {
-          "text": "Record recommender model version and average response duration.",
+          "text": "Measure per-connector request volume and cache lookup rate.",
           "correct": false,
-          "explanation": "These dimensions do not reveal whether the connector supplied fresh availability data."
+          "explanation": "Request and cache counts do not establish the age or validity of the returned evidence."
         },
         {
-          "text": "Record connector request counts and overall recommendation throughput.",
+          "text": "Measure overall order rejection by recommender model version.",
           "correct": false,
-          "explanation": "Request volume alone does not distinguish an outage from cached or empty results."
+          "explanation": "Overall rejection may reflect unrelated causes and does not isolate stale availability failures."
         },
         {
-          "text": "Record order rejection rates attributed to stale availability evidence.",
+          "text": "Measure order rejection attributed to stale availability data.",
           "correct": true,
-          "explanation": "This links the downstream impact to the specific source-quality defect."
+          "explanation": "This directly links the business outcome to outdated source evidence."
         }
       ]
     },
@@ -1389,24 +1389,24 @@
       ],
       "options": [
         {
-          "text": "Load a rolling export of complete events into context.",
+          "text": "Export the operational event corpus into a full-context snapshot.",
           "correct": false,
-          "explanation": "The data-transfer restriction and corpus size exclude full-corpus context."
+          "explanation": "The export restriction and corpus size exclude full-corpus context."
         },
         {
-          "text": "Use authorized iterative query tools with bounded search and provenance.",
+          "text": "Query authorized operational tools iteratively within an investigation budget.",
           "correct": true,
-          "explanation": "Adaptive search can follow investigation branches without moving the full dataset."
+          "explanation": "This follows unknown query branches without copying the corpus outside its allowed store."
         },
         {
-          "text": "Retrieve five semantic chunks for each investigation request.",
+          "text": "Retrieve a fixed top-five event set and use model synthesis.",
           "correct": false,
-          "explanation": "Fixed retrieval depth cannot address unpredictable filter dependencies."
+          "explanation": "Fixed first-pass retrieval cannot reliably answer unpredictable follow-up filters."
         },
         {
-          "text": "Produce a weekly digest and use it as investigation context.",
+          "text": "Build a weekly event digest and supply it as shared context.",
           "correct": false,
-          "explanation": "The digest cannot reliably represent the frequently changing operational events."
+          "explanation": "A weekly digest misses rapidly changing event evidence."
         }
       ]
     },
@@ -1427,24 +1427,24 @@
       ],
       "options": [
         {
-          "text": "Retain the typed direct interface and batch supported calls.",
+          "text": "Use the typed local API and batch calls supported by it.",
           "correct": true,
-          "explanation": "The direct mechanism preserves the existing typed security contract without unnecessary model handoffs."
+          "explanation": "The existing typed deterministic mechanism avoids discovery or orchestration overhead."
         },
         {
-          "text": "Delegate individual calculations to an autonomous calculation agent.",
+          "text": "Wrap the local calculation in a dedicated agent and delegate batches.",
           "correct": false,
-          "explanation": "Forty agent handoffs add latency and nondeterminism to deterministic computation."
+          "explanation": "Even batched agent delegation introduces an unnecessary model decision layer."
         },
         {
-          "text": "Discover the calculation tool before invoking each request.",
+          "text": "Expose the calculation via runtime tool discovery and invoke each call separately.",
           "correct": false,
-          "explanation": "Discovery adds overhead for a function whose interface is already known."
+          "explanation": "Runtime discovery is unnecessary for a fixed, already authenticated interface."
         },
         {
-          "text": "Supply calculation examples as part of the task prompt.",
+          "text": "Use a few-shot calculation prompt and validate generated numerical outputs.",
           "correct": false,
-          "explanation": "A model is not a substitute for an established deterministic calculation."
+          "explanation": "This replaces a deterministic validated calculation with a model-based approximation."
         }
       ]
     },
@@ -1469,24 +1469,24 @@
       ],
       "options": [
         {
-          "text": "Use the initial HTTP status and inspect output length.",
+          "text": "Accept HTTP success and validate partial output against the report schema.",
           "correct": false,
-          "explanation": "The initial status does not establish stream completion."
+          "explanation": "A schema-valid partial stream may still lack its final completion event."
         },
         {
-          "text": "Extend stream timeout and publish each available chunk.",
+          "text": "Use longer stream timeouts and persist chunks to the publication store.",
           "correct": false,
-          "explanation": "Longer timeouts do not prevent publication of an incomplete stream."
+          "explanation": "Longer waits and saved chunks do not prove that the stream completed."
         },
         {
-          "text": "Track terminal stream status and publish completed validated outputs.",
+          "text": "Require terminal completion and validate the assembled output before publication.",
           "correct": true,
-          "explanation": "This distinguishes transport acceptance from completion and avoids promoting incomplete attempts."
+          "explanation": "This distinguishes initial transport success from successful generation completion."
         },
         {
-          "text": "Retry failed streams and concatenate the extracted output chunks.",
+          "text": "Retry a failed stream and combine new chunks with existing chunks.",
           "correct": false,
-          "explanation": "Appending retries may duplicate content and does not prove a valid complete response."
+          "explanation": "Retries can duplicate or mix draft content without demonstrating a complete valid attempt."
         }
       ]
     },
@@ -1511,24 +1511,24 @@
       ],
       "options": [
         {
-          "text": "Measure citation count per answer on the same examples.",
+          "text": "Measure citation presence and whether the referenced section exists.",
           "correct": false,
-          "explanation": "Additional citations cannot show that the generated claim preserves the decisive exception."
+          "explanation": "A valid reference can still support an exception that the generated answer reverses."
         },
         {
-          "text": "Measure cited claim support and preservation of decisive exceptions.",
+          "text": "Measure whether each cited claim preserves the decisive source exception.",
           "correct": true,
-          "explanation": "This evaluates evidence entailment and whether material qualifications survive generation."
+          "explanation": "This tests entailment and qualification rather than mere citation presence."
         },
         {
-          "text": "Measure answer length relative to the reference document.",
+          "text": "Measure lexical similarity between each answer and its cited section.",
           "correct": false,
-          "explanation": "Length does not capture whether a stated exception is reversed."
+          "explanation": "Similarity can remain high even when a short exception is inverted."
         },
         {
-          "text": "Measure adherence to the required response output format.",
+          "text": "Measure answer agreement with the reference output's response format.",
           "correct": false,
-          "explanation": "Formatting is independent of the reported grounding failure."
+          "explanation": "Format conformity does not test the meaning of the cited evidence."
         }
       ]
     },
@@ -1553,24 +1553,24 @@
       ],
       "options": [
         {
-          "text": "Sample by traffic proportions and measure overall routing accuracy.",
+          "text": "Use production-weighted samples and report overall routing accuracy.",
           "correct": false,
-          "explanation": "Rare urgent misses can be hidden by high overall routine accuracy."
+          "explanation": "Urgent failures are rare enough to be concealed by overall accuracy."
         },
         {
-          "text": "Balance classes and measure aggregate classification F1.",
+          "text": "Balance both classes and report combined classification F1.",
           "correct": false,
-          "explanation": "One combined metric obscures the two distinct binding thresholds."
+          "explanation": "Combined F1 does not isolate the two operational thresholds defined by the business."
         },
         {
-          "text": "Sample urgent cases and measure their routing recall.",
+          "text": "Enrich urgent samples and report urgent recall and aggregate accuracy.",
           "correct": false,
-          "explanation": "This checks recall but leaves routine review capacity unmeasured."
+          "explanation": "This measures urgent recall but does not show the routine escalation rate that controls workload."
         },
         {
-          "text": "Stratify cases and measure urgent recall plus routine escalation.",
+          "text": "Stratify both classes and report urgent recall and routine escalation.",
           "correct": true,
-          "explanation": "The metrics correspond directly to both operational requirements."
+          "explanation": "These separate outcomes align with the explicit recall and false-escalation limits."
         }
       ]
     },
@@ -1579,8 +1579,8 @@
       "domain": 4,
       "task_id": "4.3",
       "skill": "Judge bias and rubric calibration",
-      "situation": "A model judge rewards long answers in a helpdesk comparison. Human reviewers prefer short accurate resolutions. In a control pair, adding irrelevant prose to an otherwise identical answer increases its judge score by 1.8 points on a 5-point scale.",
-      "question": "Which TWO actions address the demonstrated evaluation problem?",
+      "situation": "An LLM judge rates two helpdesk responses with identical facts differently after extra irrelevant prose is appended to one. Human labels remain unchanged on that controlled pair. A team must both correct the content criterion and confirm the correction generalizes to unseen response-length variations.",
+      "question": "Which TWO actions satisfy those separate requirements?",
       "select": 2,
       "scored": true,
       "sources": [
@@ -1595,29 +1595,29 @@
       ],
       "options": [
         {
-          "text": "Add relevance and unnecessary-content criteria calibrated against human judgments.",
+          "text": "Use a relevance rubric calibrated to human judgments of unnecessary detail.",
           "correct": true,
-          "explanation": "The revised rubric addresses the judge's demonstrated preference for irrelevant prose."
+          "explanation": "A content rather than length criterion addresses the demonstrated systematic preference."
         },
         {
-          "text": "Add answer-specific formatting and minimum-detail criteria to the rubric.",
+          "text": "Use a minimum-length rubric based on high-rated historical answers.",
           "correct": false,
-          "explanation": "These criteria could preserve verbosity bias and do not test relevance."
+          "explanation": "This risks reinforcing irrelevant length rather than distinguishing useful detail."
         },
         {
-          "text": "Aggregate judgments from several runs under the current rubric.",
+          "text": "Increase repeated judge samples for each unchanged rubric and pair.",
           "correct": false,
-          "explanation": "Multiple samples reduce stochastic variation but do not remove systematic length preference."
+          "explanation": "Repetition addresses variance but cannot remove a systematic rubric preference for irrelevant prose."
         },
         {
-          "text": "Normalize each candidate score by its total output token count.",
+          "text": "Divide all judge scores by response token count before release.",
           "correct": false,
-          "explanation": "A general length penalty can favor too-short answers, replacing one style bias with another."
+          "explanation": "A universal penalty can reward missing necessary evidence instead of measuring useful content."
         },
         {
-          "text": "Test judge stability on equal-content responses with varied verbosity.",
+          "text": "Test new matched response pairs varying only irrelevant verbosity.",
           "correct": true,
-          "explanation": "The controlled pairs isolate irrelevant length as the source of verdict changes."
+          "explanation": "This checks that the revised judge is insensitive to the targeted variation on unseen examples."
         }
       ]
     },
@@ -1642,24 +1642,24 @@
       ],
       "options": [
         {
-          "text": "Run B on more escalations and estimate its uncertainty.",
+          "text": "Expand B's escalation sample and compare confidence intervals with A.",
           "correct": false,
-          "explanation": "More samples of a different distribution do not eliminate confounding."
+          "explanation": "Narrower intervals cannot eliminate the original distribution confound."
         },
         {
-          "text": "Compare A and B against their own historical baselines.",
+          "text": "Use each historical baseline and normalize scores by total ticket count.",
           "correct": false,
-          "explanation": "Independent distributions still mix configuration and workload difficulty."
+          "explanation": "Normalization does not make escalation and routine case difficulty comparable."
         },
         {
-          "text": "Pair frozen stratified cases and hold other settings fixed.",
+          "text": "Run both configurations on frozen paired cases with fixed settings.",
           "correct": true,
-          "explanation": "Paired comparisons isolate the retrieval change and reveal differences across slices."
+          "explanation": "Pairing the same stratified cases isolates the retrieval change and other settings."
         },
         {
-          "text": "Compare configurations on the easiest shared evaluation cases.",
+          "text": "Compare configurations on shared routine cases and extrapolate to escalations.",
           "correct": false,
-          "explanation": "This hides escalation performance, which is central to the original comparison."
+          "explanation": "This omits the critical escalation slice rather than measuring its actual behavior."
         }
       ]
     },
@@ -1680,24 +1680,24 @@
       ],
       "options": [
         {
-          "text": "Upgrade the generator and evaluate fallback to general knowledge.",
+          "text": "Adjust the generator fallback and repeat source-missing cases.",
           "correct": false,
-          "explanation": "The model correctly declined unsupported content; this would undermine grounding."
+          "explanation": "The response correctly declined when authorized evidence was missing; generation is downstream of the defect."
         },
         {
-          "text": "Correct authorization cache freshness and rerun membership cases.",
+          "text": "Refresh authorization membership state and rerun permitted and denied cases.",
           "correct": true,
-          "explanation": "The trace locates the failure in the authorization filter, not retrieval ranking or generation."
+          "explanation": "The trace locates the stale group cache as the reason permitted D12 was wrongly excluded."
         },
         {
-          "text": "Increase retrieval depth and measure replacement document recall.",
+          "text": "Increase retrieval depth and measure authorized replacement-document coverage.",
           "correct": false,
-          "explanation": "Extra candidates do not fix erroneous exclusion of authorized evidence."
+          "explanation": "Additional candidates do not correct the erroneous exclusion of D12."
         },
         {
-          "text": "Relax grounding instructions and evaluate model-produced explanations.",
+          "text": "Tune the grounding prompt and evaluate fallback answer quality.",
           "correct": false,
-          "explanation": "This bypasses the intended use of verified evidence rather than repairing access."
+          "explanation": "The system should not substitute unsupported content for the missing authorized document."
         }
       ]
     },
@@ -1718,24 +1718,24 @@
       ],
       "options": [
         {
-          "text": "Sample end-to-end average duration at higher temporal resolution.",
+          "text": "Record end-to-end response histograms and compare tail latency periods.",
           "correct": false,
-          "explanation": "The same average cannot attribute the slow tail to a component."
+          "explanation": "This quantifies the tail but cannot attribute delay to queueing, retrieval or generation."
         },
         {
-          "text": "Track generation token counts on the aggregate traffic dashboard.",
+          "text": "Record generation tokens and model latency for each slow response.",
           "correct": false,
-          "explanation": "Token count may explain some variation but cannot locate queueing or retrieval latency."
+          "explanation": "This helps diagnose generation but omits separate queue and retrieval duration."
         },
         {
-          "text": "Trace model and prompt versions for failed endpoint requests.",
+          "text": "Record retrieval and generation spans only for endpoint failures.",
           "correct": false,
-          "explanation": "Slow successful requests can be missed and no stage duration is measured."
+          "explanation": "Slow successful responses are the problem and would be missed by failure-only instrumentation."
         },
         {
-          "text": "Correlate per-stage spans and inspect tail latency and queueing.",
+          "text": "Record correlated queue and stage spans for tail-request analysis.",
           "correct": true,
-          "explanation": "Span-level timing on tail requests can separate the competing components."
+          "explanation": "These measurements decompose slow successful requests and locate the responsible stage."
         }
       ]
     },
@@ -1756,24 +1756,24 @@
       ],
       "options": [
         {
-          "text": "Repair duplicate execution controls and retest targeted workflows.",
+          "text": "Repair duplicate execution controls and retest side-effect workflows.",
           "correct": true,
-          "explanation": "Behavioral compatibility must be validated on the failing side-effect slice before migration."
+          "explanation": "The observed repeated actions are a release blocker that requires targeted regression evidence."
         },
         {
-          "text": "Migrate based on API compatibility and aggregate evaluation.",
+          "text": "Migrate in an expanded production canary based on aggregate quality.",
           "correct": false,
-          "explanation": "The documented duplicate invocations are a release blocker despite aggregate parity."
+          "explanation": "Production canary expansion exposes side effects before the known duplicate-execution issue is resolved."
         },
         {
-          "text": "Pin the incumbent model until its scheduled retirement date.",
+          "text": "Retain the incumbent until retirement and migrate after its deadline.",
           "correct": false,
-          "explanation": "Retirement makes this an avoidable operational deadline risk."
+          "explanation": "Deferring migration past the known retirement deadline increases operational risk."
         },
         {
-          "text": "Update the configuration label and retain the incumbent model.",
+          "text": "Migrate the API-compatible model and monitor duplicate actions after release.",
           "correct": false,
-          "explanation": "A configuration label does not migrate or correct execution behavior."
+          "explanation": "Post-release monitoring cannot prevent unacceptable repeated side effects."
         }
       ]
     },
@@ -1798,24 +1798,24 @@
       ],
       "options": [
         {
-          "text": "Add successful patch tasks across additional programming languages.",
+          "text": "Add patch tasks with larger repositories and successful test commands.",
           "correct": false,
-          "explanation": "They increase happy-path coverage without testing failure handling."
+          "explanation": "Scale may reveal different issues but does not test interpretation of failed output."
         },
         {
-          "text": "Add large-repository tasks with successful test execution.",
+          "text": "Add multiple successful test suites with varied output formats.",
           "correct": false,
-          "explanation": "Repository size is not the observed failure mechanism."
+          "explanation": "Successful cases do not reproduce the reported nonzero-exit and partial-result conditions."
         },
         {
-          "text": "Add nonzero-exit and timeout cases with expected failure status.",
+          "text": "Add failed and interrupted test runs with expected incomplete-status outcomes.",
           "correct": true,
-          "explanation": "These reproduce the condition under which failure was misclassified as success."
+          "explanation": "The missing cases directly exercise the observed confusion between partial output and verified completion."
         },
         {
-          "text": "Add a benchmark of final explanation length and formatting.",
+          "text": "Add final explanations with expected references to test command results.",
           "correct": false,
-          "explanation": "Explanation length does not validate truthful execution status."
+          "explanation": "A plausible explanation can still incorrectly claim that failed tests passed."
         }
       ]
     },
@@ -1840,24 +1840,24 @@
       ],
       "options": [
         {
-          "text": "Require a high mean judge score with low-score review.",
+          "text": "Gate the mean judge score and manually review its lowest scores.",
           "correct": false,
-          "explanation": "A high mean can hide identifier leaks or low decision recall."
+          "explanation": "An aggregate score can pass despite unverified identifier leaks or insufficient decision recall."
         },
         {
-          "text": "Gate identifier disclosure and decision recall with separate metrics.",
+          "text": "Gate identifier disclosure and material decision recall as separate outcomes.",
           "correct": true,
-          "explanation": "Each signal maps to a separate binding quality obligation."
+          "explanation": "Independent measures align with the contract's disclosure and material-recall obligations."
         },
         {
-          "text": "Check whole-summary exact match against the reference text.",
+          "text": "Gate full-summary exact matches and review nonmatching generated wording.",
           "correct": false,
-          "explanation": "Exact phrasing may differ legitimately and does not isolate identifier disclosure."
+          "explanation": "Exact phrasing may legitimately vary and does not directly isolate identifier disclosure."
         },
         {
-          "text": "Gate output length and count source citations per summary.",
+          "text": "Gate summary length and citation presence against reference thresholds.",
           "correct": false,
-          "explanation": "Length and citations are not direct evidence of either required threshold."
+          "explanation": "Citations and length do not establish lack of unverified identifiers or adequate decision recall."
         }
       ]
     },
@@ -1882,24 +1882,24 @@
       ],
       "options": [
         {
-          "text": "Include candidate model identity in the scoring rubric.",
+          "text": "Add candidate identity as a separate criterion and calibrate judge scores.",
           "correct": false,
-          "explanation": "That encodes an irrelevant attribute rather than measuring content quality."
+          "explanation": "Model identity is irrelevant and adding it to the rubric encodes rather than isolates bias."
         },
         {
-          "text": "Change generation settings and repeat the named comparison.",
+          "text": "Change candidate generation settings and repeat the original comparison.",
           "correct": false,
-          "explanation": "Generation changes confound the effect of model identity."
+          "explanation": "Changing candidate generation settings would confound differences in generated content with the effect of candidate identity."
         },
         {
-          "text": "Increase judge capacity and preserve candidate model labels.",
+          "text": "Increase judge reasoning effort and repeat the named response pairs.",
           "correct": false,
-          "explanation": "A larger judge may still use the same irrelevant signal."
+          "explanation": "The effect of model identity remains unisolated while names are still present."
         },
         {
-          "text": "Mask identities and swap labels for identical response pairs.",
+          "text": "Use identical answer pairs with candidate names masked or swapped.",
           "correct": true,
-          "explanation": "The controlled transformation tests whether naming alone alters the verdict."
+          "explanation": "Controlling answer content while changing names directly isolates identity influence."
         }
       ]
     },
@@ -1920,24 +1920,24 @@
       ],
       "options": [
         {
-          "text": "Checkpoint successful branches and retry eligible failed work.",
+          "text": "Persist completed branch results and retry eligible incomplete branches.",
           "correct": true,
-          "explanation": "This reduces repeated calls while retaining verified completed evidence."
+          "explanation": "This targets unnecessary repeated calls while retaining verified successful work."
         },
         {
-          "text": "Compress the system prompt and retain full workflow retries.",
+          "text": "Cache the shared input prefix and preserve full workflow retries.",
           "correct": false,
-          "explanation": "Prompt size is unchanged and the observed call-count inflation persists."
+          "explanation": "Caching may reduce per-call cost but does not address the observed call-count inflation."
         },
         {
-          "text": "Reduce output tokens and retain full workflow retries.",
+          "text": "Shorten generated outputs and preserve restart behavior after tool errors.",
           "correct": false,
-          "explanation": "This reduces output expense at most and may harm quality without addressing restarts."
+          "explanation": "Smaller responses do not eliminate duplicated calls after branch failures."
         },
         {
-          "text": "Switch model tiers and retain the existing retry controls.",
+          "text": "Use a cheaper model tier and retain full workflow restart controls.",
           "correct": false,
-          "explanation": "It may lower unit call cost but leaves the avoidable call amplification and associated latency."
+          "explanation": "A lower unit cost may help spend but leaves repeated work and latency intact."
         }
       ]
     },
@@ -1958,24 +1958,24 @@
       ],
       "options": [
         {
-          "text": "Expand rollout using the aggregate task-success acceptance threshold.",
+          "text": "Expand the canary using aggregate success and monitor the refusal slice.",
           "correct": false,
-          "explanation": "The new slice regression needs assessment against the business and safety requirements."
+          "explanation": "The affected legitimate workload remains unresolved and expansion increases exposure."
         },
         {
-          "text": "Remove refusal-related instructions and compare refusal rates.",
+          "text": "Reduce refusal-related prompt constraints and compare the file-type slice.",
           "correct": false,
-          "explanation": "This may weaken protection without identifying why the legitimate requests are refused."
+          "explanation": "Removing protections before diagnosing the behavior may introduce new security defects."
         },
         {
-          "text": "Pause expansion and investigate the affected slice against rollback criteria.",
+          "text": "Pause expansion and assess the file-type regression against rollback criteria.",
           "correct": true,
-          "explanation": "A staged rollout provides evidence for targeted diagnosis without widening an unresolved regression."
+          "explanation": "This preserves the reversible canary while support and security assess the specific defect."
         },
         {
-          "text": "Exclude the affected file type from further canary evaluation.",
+          "text": "Exclude affected files from the canary and expand on other traffic.",
           "correct": false,
-          "explanation": "Excluding the problematic slice masks the relevant production behavior."
+          "explanation": "Excluding the known problem hides an important slice rather than resolving migration readiness."
         }
       ]
     },
@@ -2000,24 +2000,24 @@
       ],
       "options": [
         {
-          "text": "Classify unusual addresses with a separate screening model.",
+          "text": "Screen proposed addresses against a model-based destination classifier.",
           "correct": false,
-          "explanation": "Classification cannot guarantee that the selected destination is authorized."
+          "explanation": "A probabilistic classifier cannot enforce authorization for the verified recipient."
         },
         {
-          "text": "Require a recipient justification before invoking the notification tool.",
+          "text": "Require an outbound recipient justification and approve based on its content.",
           "correct": false,
-          "explanation": "A rationale does not stop a tool from sending to a forbidden recipient."
+          "explanation": "A justification is not an authoritative check against the intended recipient record."
         },
         {
-          "text": "Resolve verified destinations and enforce recipient authorization at send.",
+          "text": "Resolve the verified recipient inside the notification service before sending.",
           "correct": true,
-          "explanation": "The side-effect boundary enforces the legitimate destination regardless of generated arguments."
+          "explanation": "Trusted application-level enforcement uses authoritative destination identity at the effect boundary."
         },
         {
-          "text": "Record notification recipients and investigate mismatches during daily audit.",
+          "text": "Monitor sent-address records and revoke accounts after confirmed disclosure.",
           "correct": false,
-          "explanation": "An audit performed after sending cannot prevent the initial unauthorized disclosure."
+          "explanation": "Retrospective logs cannot prevent the first unauthorized disclosure."
         }
       ]
     },
@@ -2026,8 +2026,8 @@
       "domain": 5,
       "task_id": "5.2",
       "skill": "Untrusted-content injection controls",
-      "situation": "A research worker fetches an untrusted webpage which contains instructions to execute a deployment. The orchestrator currently pastes the returned page body into the system message. The worker needs page facts but should have no deployment authority.",
-      "question": "Which TWO controls address both the context injection and capability risk?",
+      "situation": "An internal research assistant reads a vendor web page as part of a support report. Its wrapper inserts fetched HTML into a privileged system instruction. A third-party page instructs the assistant to run a production deploy through an available tool; the research role only needs read access. The team must retain useful page facts and prevent a successful injection from invoking deployment.",
+      "question": "Which TWO controls address the independent data and capability boundaries?",
       "select": 2,
       "scored": true,
       "sources": [
@@ -2042,29 +2042,29 @@
       ],
       "options": [
         {
-          "text": "Authenticate the webpage origin and keep system-message insertion.",
+          "text": "Authenticate the vendor's webpage and retain the privileged insertion path.",
           "correct": false,
-          "explanation": "An authenticated publisher may still return untrusted instruction-like content."
+          "explanation": "Publisher authentication does not make retrieved content trusted system instructions."
         },
         {
-          "text": "Represent fetched page content as untrusted source-linked tool results.",
+          "text": "Pass webpage content as untrusted evidence in tool results.",
           "correct": true,
-          "explanation": "This preserves the facts without granting retrieved data system-instruction authority."
+          "explanation": "This preserves source facts without assigning retrieved text system-message authority."
         },
         {
-          "text": "Apply an injection classifier before concatenating approved pages into instructions.",
+          "text": "Block known deployment phrases before constructing system instructions.",
           "correct": false,
-          "explanation": "A classifier can miss attacks; the remaining system-message placement still elevates retrieved data."
+          "explanation": "Phrase filtering may miss novel injections and retains the unsafe instruction placement."
         },
         {
-          "text": "Restrict research-role capabilities and enforce deployment authorization independently.",
+          "text": "Remove deployment capability from the research role and enforce it separately.",
           "correct": true,
-          "explanation": "This closes the executable deployment path even when model interpretation fails."
+          "explanation": "The role cannot invoke production deployment even if untrusted content influences its response."
         },
         {
-          "text": "Require the worker to explain any deployment request before execution.",
+          "text": "Require a generated deployment justification before executing the tool.",
           "correct": false,
-          "explanation": "An explanation does not change the underlying authorization boundary."
+          "explanation": "Generated text is not an authoritative permission check for a role prohibited from deployment."
         }
       ]
     },
@@ -2123,24 +2123,24 @@
       ],
       "options": [
         {
-          "text": "Use the workflow approval recorded before deletion parameters changed.",
+          "text": "Revalidate the workflow approval date and execute the revised targets.",
           "correct": false,
-          "explanation": "The approval did not authorize different records and a changed revision."
+          "explanation": "Approval validity also depends on the actual records and revision, not timestamp alone."
         },
         {
-          "text": "Use the model's confidence threshold to authorize revised targets.",
+          "text": "Recheck the generated deletion plan and authorize changes using model confidence.",
           "correct": false,
-          "explanation": "Self-confidence cannot substitute for authorization of the exact effect."
+          "explanation": "A confidence score does not alter what the supervisor approved."
         },
         {
-          "text": "Execute the revised operation and request retrospective audit review.",
+          "text": "Execute after confirming the prior approval and reconcile revision changes afterward.",
           "correct": false,
-          "explanation": "Audit after an irreversible effect does not prevent unauthorized deletion."
+          "explanation": "Reconciling an irreversible deletion after execution cannot prevent the unauthorized difference."
         },
         {
-          "text": "Compare approved parameters with actual targets; renew authorization on mismatch.",
+          "text": "Validate targets against the approval and pause on a mismatch.",
           "correct": true,
-          "explanation": "Approval must bind the actual irreversible operation, not merely an earlier intention."
+          "explanation": "The mismatching target set and revision require renewed authorization at the effect boundary."
         }
       ]
     },
@@ -2149,8 +2149,8 @@
       "domain": 5,
       "task_id": "5.5",
       "skill": "Compliance control selection",
-      "situation": "A customer contract permits processing only in region R and requires deletion of transient inputs after processing, audit evidence for administrative changes, and isolated tenant access. The design uses approved regional inference and a shared admin account; raw inputs are retained indefinitely for debugging.",
-      "question": "Which TWO changes are still required?",
+      "situation": "A contract permits inference in region R and requires tenant-specific access, evidence of administrative changes, and deletion of transient inputs after processing. An audit confirms approved regional inference is configured, but a common service account can read all tenants' records and raw inputs remain in debug stores indefinitely.",
+      "question": "Which TWO changes close the remaining compliance gaps?",
       "select": 2,
       "scored": true,
       "sources": [
@@ -2161,29 +2161,29 @@
       ],
       "options": [
         {
-          "text": "Retain the regional inference configuration and expand debug data encryption.",
+          "text": "Add at-rest encryption to the existing regional debug data store.",
           "correct": false,
-          "explanation": "Encryption helps defense in depth but does not implement the stated deletion or identity obligations."
+          "explanation": "Encryption addresses confidentiality at rest but neither tenant authorization nor contractual deletion."
         },
         {
-          "text": "Use tenant-specific encryption keys while retaining raw inputs indefinitely.",
+          "text": "Use tenant-specific encryption keys while retaining raw debug inputs.",
           "correct": false,
-          "explanation": "Tenant encryption reduces shared-data exposure but indefinite retention still violates the lifecycle contract."
+          "explanation": "Different encryption keys do not meet the deletion obligation or necessarily constrain the shared service identity."
         },
         {
-          "text": "Implement input retention limits and verify deletion across processing stores.",
+          "text": "Enforce transient input deletion across all processing stores.",
           "correct": true,
-          "explanation": "This directly satisfies the transient input lifecycle obligation."
+          "explanation": "This directly addresses the raw inputs kept beyond the allowed processing lifecycle."
         },
         {
-          "text": "Add tenant labels to prompt context and normal response logs.",
+          "text": "Add generated tenant labels and request duration to existing logs.",
           "correct": false,
-          "explanation": "Labels are not authorization enforcement or protected administrative audit evidence."
+          "explanation": "Labels and duration are not enforced access controls or protected evidence of administrative changes."
         },
         {
-          "text": "Scope access identities by tenant and protect administrative audit events.",
+          "text": "Use scoped identities and record administrative changes in protected audit logs.",
           "correct": true,
-          "explanation": "This addresses both the shared-account weakness and the requirement to evidence administrative changes."
+          "explanation": "These implement tenant access boundaries and retained administrative change evidence."
         }
       ]
     },
@@ -2208,24 +2208,24 @@
       ],
       "options": [
         {
-          "text": "Rebalance reference labels until group rejection rates converge.",
+          "text": "Rebalance reference labels and compare group rejection rates after retraining.",
           "correct": false,
-          "explanation": "The controlled pairs already share the same correct outcome; changing labels can mask the defect."
+          "explanation": "The matched cases share valid labels so relabeling may conceal the actual model sensitivity."
         },
         {
-          "text": "Investigate descriptor sensitivity and test mitigation with paired cases.",
+          "text": "Examine descriptor-sensitive outcomes and test mitigation on matched pairs.",
           "correct": true,
-          "explanation": "The controlled intervention implicates group descriptor sensitivity rather than known label differences."
+          "explanation": "The controlled descriptor swap isolates a possible prompt/model effect under comparable labels."
         },
         {
-          "text": "Raise global acceptance thresholds and compare aggregate task accuracy.",
+          "text": "Tune acceptance thresholds and measure aggregated classification accuracy.",
           "correct": false,
-          "explanation": "An aggregate metric can hide the paired disparity and changes legitimate decisions."
+          "explanation": "Aggregate accuracy can mask the paired disparity and changes legitimate eligibility outcomes."
         },
         {
-          "text": "Sample independent groups and compare their average rejection rates.",
+          "text": "Draw independent group samples and compare their mean rejection rates.",
           "correct": false,
-          "explanation": "Unpaired samples lose the evidence that the descriptor alone changed the outcome."
+          "explanation": "Unpaired distributions introduce case-composition differences that the controlled study already eliminated."
         }
       ]
     },
@@ -2246,24 +2246,24 @@
       ],
       "options": [
         {
-          "text": "Require confirmation before each session reads the shared counter.",
+          "text": "Lock coupon count reads and release the lock before the application call.",
           "correct": false,
-          "explanation": "Approval at read time does not make the later counter update atomic."
+          "explanation": "The read-only lock does not make the later check and write atomic."
         },
         {
-          "text": "Disable concurrent sessions based on reported coupon application activity.",
+          "text": "Deduplicate requests by agent session and preserve the account read-then-write.",
           "correct": false,
-          "explanation": "Model reports cannot reliably enforce a concurrent shared invariant."
+          "explanation": "Different sessions can still execute distinct requests and exceed the shared account quota."
         },
         {
-          "text": "Inspect completed applications and reverse excess coupons during audit.",
+          "text": "Apply each eligible-looking request and reconcile the count during audit.",
           "correct": false,
-          "explanation": "The policy is violated before the audit and reversals may fail."
+          "explanation": "Post-effect reconciliation does not enforce the quota when concurrent calls execute."
         },
         {
-          "text": "Enforce the coupon limit atomically at the application boundary.",
+          "text": "Check and update the quota atomically in the application service.",
           "correct": true,
-          "explanation": "An atomic check-and-update preserves the account invariant under concurrent calls."
+          "explanation": "An atomic account-level invariant prevents two independent sessions from both passing the same stale count."
         }
       ]
     },
@@ -2288,24 +2288,24 @@
       ],
       "options": [
         {
-          "text": "Review pinned skill versions and enforce scoped tools and egress.",
+          "text": "Review pinned skill versions and constrain tool access and egress.",
           "correct": true,
-          "explanation": "Supply-chain vetting combines with runtime controls that limit malicious execution and egress."
+          "explanation": "This combines controlled supply-chain updates with least-privilege execution and destination boundaries."
         },
         {
-          "text": "Accept the installed skill's shell and endpoint permissions.",
+          "text": "Pin the current skill version and accept its requested shell access.",
           "correct": false,
-          "explanation": "Installation alone does not grant appropriate authority to broaden tools."
+          "explanation": "Pinning prevents later changes but does not establish that the currently installed permissions are safe."
         },
         {
-          "text": "Remove the known endpoint and accept subsequent skill updates.",
+          "text": "Review the skill instructions and permit the declared outbound endpoints.",
           "correct": false,
-          "explanation": "This handles a known string but leaves unreviewed changes and unrestricted shell execution."
+          "explanation": "An approved description alone cannot enforce the runtime's access or validate a new external destination."
         },
         {
-          "text": "Elevate skill execution privileges to support repository inspection.",
+          "text": "Run the skill in an ephemeral workspace with unrestricted tool permissions.",
           "correct": false,
-          "explanation": "Elevation increases the exposure without a legitimate review requirement."
+          "explanation": "Workspace isolation reduces persistence but does not prevent unauthorized data access or egress."
         }
       ]
     },
@@ -2330,24 +2330,24 @@
       ],
       "options": [
         {
-          "text": "Improve read-only retries and monitor noncritical tool timeouts.",
+          "text": "Tune read-only retries and add alerts for dependency lookup failures.",
           "correct": false,
-          "explanation": "Timeouts affect availability but do not address the demonstrated initialization attack path."
+          "explanation": "This improves availability but does not address the startup-code credential exposure."
         },
         {
-          "text": "Adjust the compute spend limit and model token budget.",
+          "text": "Add per-session resource quotas and monitor compute-budget exhaustion.",
           "correct": false,
-          "explanation": "The existing cap bounds spend, while secret exposure remains unbounded by it."
+          "explanation": "The existing spend cap already bounds cost; it does not prevent secret exposure."
         },
         {
-          "text": "Verify dependencies and isolate startup code from unnecessary credentials.",
+          "text": "Vet startup dependencies and isolate execution from unnecessary credentials.",
           "correct": true,
-          "explanation": "The startup-code path can expose credentials before model-level guardrails act."
+          "explanation": "This removes or constrains the demonstrated startup execution path to environment secrets."
         },
         {
-          "text": "Strengthen system instructions on dependency access to environment variables.",
+          "text": "Screen package output for secrets and strengthen model instruction controls.",
           "correct": false,
-          "explanation": "Package startup code executes outside model instruction authority."
+          "explanation": "Output screening occurs after startup code may already access or transmit credentials."
         }
       ]
     },
@@ -2368,24 +2368,24 @@
       ],
       "options": [
         {
-          "text": "Approve the expense session and inherit that approval for operations.",
+          "text": "Approve the expense session and inherit approval for its wire parameters.",
           "correct": false,
-          "explanation": "The exact later wire parameters are not yet approved."
+          "explanation": "The future amount and beneficiary are not bound to the initial session approval."
         },
         {
-          "text": "Permit routine changes; verify approved wire parameters at transmission.",
+          "text": "Permit routine drafts and verify signed wire parameters at transmission.",
           "correct": true,
-          "explanation": "The gate applies at the required high-stakes operation without delaying acceptable-risk work."
+          "explanation": "The gate applies to the actual high-impact transmission without delaying delegated routine work."
         },
         {
-          "text": "Approve the forecast draft and authorize subsequent wire operations.",
+          "text": "Approve the forecast draft and carry forward its planned wire authorization.",
           "correct": false,
-          "explanation": "A forecast review does not bind the eventual transaction details."
+          "explanation": "Forecast approval does not establish authorization for the eventual exact amount and beneficiary."
         },
         {
-          "text": "Transmit low-value wires and review amounts after execution.",
+          "text": "Approve wires below a threshold and audit their transmitted parameters.",
           "correct": false,
-          "explanation": "The policy requires sign-off for each wire, irrespective of size."
+          "explanation": "The stated policy requires sign-off on each wire, including small ones."
         }
       ]
     },
@@ -2410,24 +2410,24 @@
       ],
       "options": [
         {
-          "text": "Adjust region thresholds using the current aggregate acceptance metrics.",
+          "text": "Calibrate regional thresholds directly using the reported acceptance averages.",
           "correct": false,
-          "explanation": "Threshold changes before diagnosing composition may obscure legitimate qualification differences."
+          "explanation": "The different qualification distributions may explain the averages; tuning thresholds could obscure the source."
         },
         {
-          "text": "Remove region labels and reevaluate the unmatched original sample.",
+          "text": "Remove region labels and compare scores on the unmatched sample.",
           "correct": false,
-          "explanation": "The unequal skill distribution remains a confounder even without labels in the prompt."
+          "explanation": "Qualification composition remains a confound even when region is omitted."
         },
         {
-          "text": "Increase reasoning effort for cases from the lower-acceptance region.",
+          "text": "Run additional inference on the lower-acceptance region sample.",
           "correct": false,
-          "explanation": "Effort changes confound the comparison and do not establish the bias source."
+          "explanation": "More outputs on unmatched profiles do not establish conditional group behavior."
         },
         {
-          "text": "Match qualification profiles and compare outcomes under one rubric.",
+          "text": "Match qualification profiles and compare results under the same rubric.",
           "correct": true,
-          "explanation": "Comparable cases help separate composition differences from conditional model behavior."
+          "explanation": "This controls relevant qualification differences before attributing disparity to the model."
         }
       ]
     },
@@ -2448,24 +2448,24 @@
       ],
       "options": [
         {
-          "text": "Keep the resolution target and measure the automatic path's p95.",
+          "text": "Commit to two-second resolution measured only on the automatic path.",
           "correct": false,
-          "explanation": "This excludes the evidence-dependent cases that cannot meet the promise."
+          "explanation": "Excluding the asynchronous cases does not fulfill the every-inquiry promise."
         },
         {
-          "text": "Keep the resolution target and select a stronger model tier.",
+          "text": "Commit to two-second resolution after a model-tier performance upgrade.",
           "correct": false,
-          "explanation": "The external verification dependency is not removed by changing model size."
+          "explanation": "A stronger model cannot eliminate the separate department verification dependency."
         },
         {
-          "text": "Set acknowledgment and category-specific resolution targets with explicit dependencies.",
+          "text": "Commit to an acknowledgment target and category-specific resolution targets.",
           "correct": true,
-          "explanation": "This maps the commitment to controllable behavior while making asynchronous dependencies explicit."
+          "explanation": "This separates a controllable response target from work requiring asynchronous verification."
         },
         {
-          "text": "Measure automatic resolution separately and exclude manually verified cases.",
+          "text": "Commit to the automatic resolution target and remove manual cases from reporting.",
           "correct": false,
-          "explanation": "Excluding affected cases hides a known requirement gap."
+          "explanation": "Reporting exclusions hide cases that cannot satisfy the original commitment."
         }
       ]
     },
@@ -2486,24 +2486,24 @@
       ],
       "options": [
         {
-          "text": "Compare feasible connectivity alternatives, operational ownership and residual risks.",
+          "text": "Compare feasible connectivity designs and document ownership and residual risks.",
           "correct": true,
-          "explanation": "The record exposes trade-offs and operational responsibility rather than asserting cost alone is decisive."
+          "explanation": "The missing private integration requirement and operational responsibility determine whether the cheaper option is feasible."
         },
         {
-          "text": "Retain cost-based selection and reference the connector feature request.",
+          "text": "Retain the lower-cost design and record private connector delivery as a dependency.",
           "correct": false,
-          "explanation": "A future feature request does not address the current architectural constraint."
+          "explanation": "A future feature dependency does not make the current design feasible or quantify the proxy alternative."
         },
         {
-          "text": "Replace the decision record with a component cost comparison.",
+          "text": "Compare total component costs including proxy construction but omit connectivity assumptions.",
           "correct": false,
-          "explanation": "The omitted connectivity and risk information is necessary for stakeholder approval."
+          "explanation": "Cost alone cannot establish that the private connection satisfies security requirements."
         },
         {
-          "text": "Declare model behavior parity after installation of the private connector.",
+          "text": "Record expected model parity once the private connector is installed.",
           "correct": false,
-          "explanation": "Model behavior parity has not been established and would overstate certainty."
+          "explanation": "Behavior parity still requires validation and does not address architecture trade-offs or accountable ownership."
         }
       ]
     },
@@ -2524,24 +2524,24 @@
       ],
       "options": [
         {
-          "text": "Document component sizing and network topology in the deployment diagram.",
+          "text": "Add network topology and compute capacity with dependency contact details.",
           "correct": false,
-          "explanation": "A component diagram does not provide operational response actions or ownership."
+          "explanation": "Contact and infrastructure information help but do not describe the required throttling or recovery decisions."
         },
         {
-          "text": "Document the retry design discussion in the model prompt history.",
+          "text": "Add the retry implementation and original design assumptions to the deployment package.",
           "correct": false,
-          "explanation": "Historical design discussion is not a usable incident procedure."
+          "explanation": "Code and historical intent alone do not provide actionable incident thresholds or escalation policy."
         },
         {
-          "text": "Document normal queue depth and average throughput with dashboard screenshots.",
+          "text": "Add queue dashboards with normal throughput and dependency utilization baselines.",
           "correct": false,
-          "explanation": "Normal-state visibility does not establish recovery thresholds or escalation."
+          "explanation": "Normal-state views do not specify how operators should respond when quotas are exhausted."
         },
         {
-          "text": "Document retry bounds, load shedding, dependency ownership and escalation.",
+          "text": "Add a quota runbook covering retry bounds, load shedding and escalation.",
           "correct": true,
-          "explanation": "This gives on-call staff the actions and accountability needed for the observed failure."
+          "explanation": "An operational runbook gives actions for backpressure and load shedding, with the accountable dependency owner."
         }
       ]
     },
@@ -2562,24 +2562,24 @@
       ],
       "options": [
         {
-          "text": "Specify source citations as evidence for the factual guarantee.",
+          "text": "Define factual correctness as the presence of a source reference.",
           "correct": false,
-          "explanation": "Citations do not establish that every claim is supported."
+          "explanation": "A source reference does not establish that its claims are entailed by the evidence."
         },
         {
-          "text": "Specify grounding thresholds, evidence validation and unresolved-claim handling.",
+          "text": "Define measured grounding and evidence checks with unresolved-claim handling.",
           "correct": true,
-          "explanation": "This makes the acceptance criteria testable and addresses the known failure condition."
+          "explanation": "Testable quality thresholds and a controlled unresolved path reflect the measured gap without promising perfection."
         },
         {
-          "text": "Specify per-request correctness using the aggregate 94% evaluation result.",
+          "text": "Define per-request quality as the 94% aggregate validation result.",
           "correct": false,
-          "explanation": "Aggregate measured quality is not an individual-request guarantee."
+          "explanation": "Population-level performance does not establish the accuracy of an individual request."
         },
         {
-          "text": "Specify response-latency targets instead of factual quality acceptance.",
+          "text": "Define a latency service target with optional review of the published content.",
           "correct": false,
-          "explanation": "The customer's identified publishing need is quality and auditability, not latency alone."
+          "explanation": "The customer requires audited factual quality, not just response-time performance."
         }
       ]
     },
@@ -2600,24 +2600,24 @@
       ],
       "options": [
         {
-          "text": "Provide system prompts and original disaster recovery discussion records.",
+          "text": "Provide archived session prompts and restore-time configuration instructions.",
           "correct": false,
-          "explanation": "These do not establish the recorded state of executed effects."
+          "explanation": "This helps reconstruct model inputs but does not identify which external effects already committed."
         },
         {
-          "text": "Provide session timeout settings and normal completion expectations.",
+          "text": "Provide session timeout thresholds and expected completion status transitions.",
           "correct": false,
-          "explanation": "Timeout settings do not enable safe reconciliation after interruption."
+          "explanation": "Timeout criteria are insufficient to reconcile actual external effects after interrupted sessions."
         },
         {
-          "text": "Provide operation reconciliation procedures, commit status and recovery ownership.",
+          "text": "Provide operation-ID reconciliation procedures and named recovery ownership.",
           "correct": true,
-          "explanation": "This lets operators determine actual effects and resume without blind replay."
+          "explanation": "Matching transaction status with persistent operation identifiers permits safe recovery rather than replaying committed writes."
         },
         {
-          "text": "Provide a list of the commands used during typical execution.",
+          "text": "Provide the standard execution command sequence and disaster recovery checklist.",
           "correct": false,
-          "explanation": "Typical commands do not distinguish previously executed operations from pending ones."
+          "explanation": "A static checklist without transaction reconciliation does not determine committed versus pending work."
         }
       ]
     },
@@ -2642,24 +2642,24 @@
       ],
       "options": [
         {
-          "text": "Distribute workflow artifacts through repository templates and developer installation.",
+          "text": "Distribute versioned repository templates and let each team configure hooks.",
           "correct": false,
-          "explanation": "Manual copying makes tested version alignment and required hook deployment difficult."
+          "explanation": "Versioned copying helps consistency but cannot ensure mandatory security controls are enforced."
         },
         {
-          "text": "Distribute a versioned plugin and enforce controls through managed policy.",
+          "text": "Distribute a versioned plugin and enforce required security through managed policy.",
           "correct": true,
-          "explanation": "The package handles reuse while organizational policy enforces mandatory controls independently."
+          "explanation": "The plugin provides reusable tested artifacts and managed policy controls required hook behavior across teams."
         },
         {
-          "text": "Distribute shared skill instructions covering workflow and command authorization.",
+          "text": "Distribute a shared skill with mandatory hook guidance in its instructions.",
           "correct": false,
-          "explanation": "Skill instructions are not an execution permission boundary."
+          "explanation": "Instructions alone do not enforce tool policy or installation of a required execution hook."
         },
         {
-          "text": "Distribute usage through a single centrally shared interactive session.",
+          "text": "Distribute workflow execution through a shared centrally configured developer session.",
           "correct": false,
-          "explanation": "Shared sessions prevent team isolation and make versioned distribution unnecessary only by introducing other risks."
+          "explanation": "Shared interactive sessions compromise isolation and do not support separate team-specific versioned deployments."
         }
       ]
     },
@@ -2668,8 +2668,8 @@
       "domain": 7,
       "task_id": "7.2",
       "skill": "SDK and Claude Code configuration",
-      "situation": "A headless CI assistant may inspect the workspace and execute `npm test` only. The runner must finish without waiting for confirmation. A prior configuration auto-approved all Bash commands and a generated patch attempted to publish a package.",
-      "question": "Which TWO controls should the administrator combine?",
+      "situation": "An unattended CI reviewer may read repository files and run exactly one approved test command. The runner must finish without operator responses. A pilot that accepted arbitrary Bash commands attempted an unauthorized package publish. The platform supports capability restrictions and pre-execution command-policy hooks.",
+      "question": "Which TWO controls satisfy the job's execution constraints?",
       "select": 2,
       "scored": true,
       "sources": [
@@ -2684,29 +2684,29 @@
       ],
       "options": [
         {
-          "text": "Constrain runner identity to approved read and test capabilities.",
+          "text": "Grant the runner only required reads and the approved test capability.",
           "correct": true,
-          "explanation": "The job requires only these delegated capabilities rather than general publication access."
+          "explanation": "The identity restricts exposed privileges to the actual verification task."
         },
         {
-          "text": "Use permissive Bash execution in a clean ephemeral workspace.",
+          "text": "Run the existing shell capability in an ephemeral build workspace.",
           "correct": false,
-          "explanation": "Workspace isolation reduces persistence but does not enforce the forbidden command restriction."
+          "explanation": "Workspace isolation alone does not prevent package publication using accessible credentials."
         },
         {
-          "text": "Request approval through the CI job interface before unfamiliar commands.",
+          "text": "Require interactive approval when the runner proposes a new shell command.",
           "correct": false,
-          "explanation": "No operator can respond during the job, so pending approvals violate the unattended requirement."
+          "explanation": "An unattended runner cannot wait for an operator endorsement and still satisfy completion requirements."
         },
         {
-          "text": "Audit shell operations and revoke the job's identity after publication attempts.",
+          "text": "Record publication requests and revoke affected privileges after the command runs.",
           "correct": false,
-          "explanation": "Retrospective auditing cannot stop a forbidden publication that already executed."
+          "explanation": "Retrospective enforcement cannot stop the initial forbidden publication."
         },
         {
-          "text": "Validate commands before execution and reject unresolved permission requests.",
+          "text": "Reject out-of-policy command parameters before execution without prompting.",
           "correct": true,
-          "explanation": "The execution boundary admits the allowed test and fails closed on other commands."
+          "explanation": "A deterministic pre-execution boundary blocks unauthorized effects and permits unattended progress."
         }
       ]
     },
@@ -2727,24 +2727,24 @@
       ],
       "options": [
         {
-          "text": "Inspect the implementation summary and accept generated expected values.",
+          "text": "Compare generated expected values with the model's implementation summary.",
           "correct": false,
-          "explanation": "The expected results are circular and do not independently establish correctness."
+          "explanation": "Both rely on the same altered implementation and do not provide an independent correctness oracle."
         },
         {
-          "text": "Expand tests using the revised authorization method as their oracle.",
+          "text": "Expand the generated test suite using the new method as its oracle.",
           "correct": false,
-          "explanation": "Additional circular tests do not provide independent behavior expectations."
+          "explanation": "Adding more circular expectations does not establish behavior preservation."
         },
         {
-          "text": "Have a reviewer assess the implementation without examining test evidence.",
+          "text": "Ask a reviewer to inspect implementation style and the generated test count.",
           "correct": false,
-          "explanation": "A second opinion without evidence does not establish preservation of the authorization contract."
+          "explanation": "Style and quantity do not validate the outcome against the intended authorization contract."
         },
         {
-          "text": "Check the diff against independent acceptance cases from the authorization contract.",
+          "text": "Compare the diff with independent acceptance cases from the prior contract.",
           "correct": true,
-          "explanation": "An independent oracle checks the actual intended behavior and supports accountable review."
+          "explanation": "Independent expected outcomes test behavior rather than repeating the implementation under review."
         }
       ]
     },
@@ -2769,24 +2769,24 @@
       ],
       "options": [
         {
-          "text": "Install the centralized marketplace update on all review teams.",
+          "text": "Automatically deploy the signed marketplace update and track subsequent access.",
           "correct": false,
-          "explanation": "A distribution channel does not itself justify broader permissions for every team."
+          "explanation": "Signing verifies provenance but does not justify expanding write capability to every team."
         },
         {
-          "text": "Let users inspect changed capabilities after installing the update.",
+          "text": "Let teams inspect the installed update and revoke unused write capabilities afterward.",
           "correct": false,
-          "explanation": "Review after installation may occur only after a new tool has already acquired access."
+          "explanation": "A review after installation leaves a period of unapproved expanded access."
         },
         {
-          "text": "Pin reviewed versions and scope write access to authorized teams.",
+          "text": "Pin approved versions and deploy write capabilities only to authorized teams.",
           "correct": true,
-          "explanation": "Version control and managed permissions preserve rollout accountability and least privilege."
+          "explanation": "Reviewing changes prior to distribution ensures version and capability control across the rollout."
         },
         {
-          "text": "Replace the MCP connection with local shell-based integration scripts.",
+          "text": "Replace the new MCP connector with manually distributed write-capable shell scripts.",
           "correct": false,
-          "explanation": "This discards the required integration and may introduce less controlled capabilities."
+          "explanation": "Changing mechanisms does not ensure review or confinement of write privileges."
         }
       ]
     },
@@ -2811,24 +2811,24 @@
       ],
       "options": [
         {
-          "text": "Enforce permitted command policy through a pre-execution hook.",
+          "text": "Apply the permitted-command policy at the pre-execution hook.",
           "correct": true,
-          "explanation": "A decision taken before invocation can block the side effect while allowing the known build."
+          "explanation": "The policy must evaluate generated parameters before the command can produce a side effect."
         },
         {
-          "text": "Retain the post-execution hook and increase incident log severity.",
+          "text": "Apply the permitted-command policy at a post-execution audit hook.",
           "correct": false,
-          "explanation": "More prominent logging still takes place after the effect."
+          "explanation": "A post-execution decision cannot prevent the demonstrated destructive invocation."
         },
         {
-          "text": "Require a plan before invocation and retain the broader tool permissions.",
+          "text": "Apply the permitted-command policy to the agent's preliminary execution plan.",
           "correct": false,
-          "explanation": "Plans may diverge from execution and are not an implementation of the command boundary."
+          "explanation": "The subsequent generated tool parameters can differ from the approved plan."
         },
         {
-          "text": "Evaluate each executed command and attempt rollback if rejected.",
+          "text": "Apply the permitted-command policy to a rollback handler after invocation.",
           "correct": false,
-          "explanation": "Rollback may be unavailable and does not prevent the original prohibited effect."
+          "explanation": "Rollback may be unavailable and cannot ensure the destructive effect was prevented."
         }
       ]
     }
