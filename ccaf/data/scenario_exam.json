@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "source": "Original practice scenarios; scenario families from CCAR-F Exam Guide v1.1. No live examination items or third-party questions reproduced.",
   "cases": [
     {
@@ -155,7 +155,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Recovery differs between a definite decline and unknown completion."
+          "explanation": "A decline is a definite business outcome. A timeout leaves completion unknown. An operation ID supports status reconciliation, and a failure category and retryability tell the coordinator when it can retry safely."
         },
         {
           "id": "sc-s1-07",
@@ -230,7 +230,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Plan mode supports non-editing exploration before approval."
+          "explanation": "Plan mode supports examining the ledger before entering an editing workflow. Reviewing a diff after ordinary execution comes too late when the requirement is to avoid edits during exploration."
         },
         {
           "id": "sc-s1-10",
@@ -317,7 +317,7 @@
               "correct": false
             },
             {
-              "text": "Record both amounts with provenance.",
+              "text": "Record both amounts with provenance and reconcile the discrepancy against the ledger before refunding.",
               "correct": true
             },
             {
@@ -330,7 +330,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Conflicting values are evidence with different authority; do not silently merge them."
+          "explanation": "The ledger is the authoritative value in this scenario. Preserve both amounts and identify their sources so the discrepancy can be reconciled before making the refund decision."
         },
         {
           "id": "sc-s1-14",
@@ -355,7 +355,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Preserve state and provenance across compaction, particularly completed side effects."
+          "explanation": "Save verified order identifiers and the evidence for completed side effects. Keep pending decisions separate so the next context cannot mistake a proposal for a refund already issued."
         },
         {
           "id": "sc-s1-15",
@@ -380,7 +380,7 @@
             }
           ],
           "select": 1,
-          "explanation": "A transparent, bounded next step respects authorization and avoids fabrication."
+          "explanation": "Verification failed, so displaying cached order details would disclose information before authorization. Explain the failure and direct the customer to the approved verification step."
         }
       ]
     },
@@ -587,7 +587,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Path-scoped rules carry the policy to relevant edits."
+          "explanation": "A version-controlled rule scoped to payments files makes the convention available when Claude works on that code. A personal instruction or one-off command would miss the team-wide conditional requirement."
         },
         {
           "id": "sc-s2-09",
@@ -637,7 +637,7 @@
             }
           ],
           "select": 1,
-          "explanation": "A skill provides reusable task-specific instructions without indiscriminate context."
+          "explanation": "A shared project skill packages the migration steps for relevant work. An unconditional instruction takes context in unrelated tasks, and a hook on each read would trigger the procedure during ordinary inspection."
         },
         {
           "id": "sc-s2-11",
@@ -674,7 +674,7 @@
               "correct": false
             },
             {
-              "text": "Use a schema requiring a file path and line number for each finding; accept every schema-valid reference without checking the actual revision.",
+              "text": "Check all reported file and line references against the revision, but accept free-form severity and message values.",
               "correct": false
             },
             {
@@ -682,12 +682,12 @@
               "correct": true
             },
             {
-              "text": "Use a schema but assume every syntactically valid line number exists.",
+              "text": "Validate the finding schema and open each referenced file without checking the cited lines.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Schema validation controls shape; repository checks validate references."
+          "explanation": "Validate the structure and required values for each finding. Then check referenced files and lines in the exact reviewed revision, because a well-formed record can still point to nonexistent or obsolete code."
         },
         {
           "id": "sc-s2-13",
@@ -712,7 +712,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Resolve conflicting requirements instead of masking them."
+          "explanation": "The fixture contradicts the stated half-even requirement. Show the exact input and competing expected results, then confirm the authoritative contract before changing code or tests."
         },
         {
           "id": "sc-s2-14",
@@ -737,7 +737,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Decision-critical facts and verification evidence are needed to resume reliably."
+          "explanation": "The accepted contract and changed files identify the work to resume. Test results and blockers show what has actually been checked and what still needs evidence."
         },
         {
           "id": "sc-s2-15",
@@ -749,7 +749,7 @@
               "correct": true
             },
             {
-              "text": "Substitute static analysis for blocked integration and mark verified.",
+              "text": "Report a product regression on the assumption that the integration test failed its assertions.",
               "correct": false
             },
             {
@@ -762,7 +762,7 @@
             }
           ],
           "select": 1,
-          "explanation": "A blocked verification is not a successful verification."
+          "explanation": "Database unavailability blocks execution of the integration check. Report the implemented changes and passed checks, and identify the missing environment and remaining verification explicitly."
         }
       ]
     },
@@ -844,7 +844,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Responsibility and tool exposure should agree."
+          "explanation": "The research workers own source discovery and supporting evidence. Giving synthesis access only to their results keeps source ownership clear. Route missing evidence back to the research stage."
         },
         {
           "id": "sc-s3-04",
@@ -944,7 +944,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Retrieved data does not become an operating instruction."
+          "explanation": "The proposal can supply claims about the vendor, but its embedded instruction has no authority over the comparison rubric. Retain the useful evidence and apply the team’s trusted evaluation criteria."
         },
         {
           "id": "sc-s3-08",
@@ -969,7 +969,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Versioned project policy is shared and reviewable."
+          "explanation": "Versioned project instructions travel with the scripts and can be reviewed by the team. A personal configuration or temporary conversation cannot supply the shared repository convention."
         },
         {
           "id": "sc-s3-09",
@@ -1019,7 +1019,7 @@
             }
           ],
           "select": 1,
-          "explanation": "A skill provides task-specific reusable instructions."
+          "explanation": "A project skill makes the checklist reusable in vendor evaluations. Triggering it after every search or copying it into every tool result would run or load it outside the intended task."
         },
         {
           "id": "sc-s3-11",
@@ -1069,7 +1069,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Reference validity and entailment are semantic checks beyond shape."
+          "explanation": "A valid reference field only establishes shape. Resolve it to the cited passage and check that the passage supports the specific claim, including its scope and qualifications."
         },
         {
           "id": "sc-s3-13",
@@ -1119,7 +1119,7 @@
             }
           ],
           "select": 1,
-          "explanation": "A bibliography does not show which source supports which claim."
+          "explanation": "A URL list does not identify which passage supports each conclusion. Link each material claim to an excerpt and location so synthesis can verify it and mark gaps."
         },
         {
           "id": "sc-s3-15",
@@ -1226,7 +1226,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Evidence precedes synthesis; uncertainty should remain visible."
+          "explanation": "Inspect the module, relevant call sites and tests before writing the explanation. If some behavior remains unverified, record the gap instead of inferring it from names or neighboring services."
         },
         {
           "id": "sc-s4-04",
@@ -1363,7 +1363,7 @@
               "correct": true
             },
             {
-              "text": "Restrict allowed commands and write-capable tools for the review.",
+              "text": "Restrict actual execution and write capabilities so the reviewer cannot create commits.",
               "correct": true
             },
             {
@@ -1376,7 +1376,7 @@
             }
           ],
           "select": 2,
-          "explanation": "Application-level capabilities and external permissions both matter."
+          "explanation": "Read and issue access are sufficient for the review. Restrict execution and write capabilities to prevent local commits. Credentials without push access provide a separate remote enforcement boundary."
         },
         {
           "id": "sc-s4-10",
@@ -1401,7 +1401,7 @@
             }
           ],
           "select": 1,
-          "explanation": "A skill carries a reusable procedure activated for the relevant work."
+          "explanation": "A project skill keeps the agreed migration procedure reusable on demand. A save hook or unconditional instructions would trigger or load migration guidance during unrelated interactions."
         },
         {
           "id": "sc-s4-11",
@@ -1426,7 +1426,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Boundary examples communicate the intended difference in treatment."
+          "explanation": "Contrast an ordinary reversible migration with a destructive case that cannot be reversed safely. Show the warning or refusal expected for the latter so the model does not invent a down operation."
         },
         {
           "id": "sc-s4-12",
@@ -1476,7 +1476,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Grounded accuracy, not rhetorical confidence, determines reliability."
+          "explanation": "Inspect the cited call sites and check whether each claim follows from the implementation. Confidence, length and technical terminology cannot substitute for that evidence."
         },
         {
           "id": "sc-s4-14",
@@ -1501,7 +1501,7 @@
             }
           ],
           "select": 1,
-          "explanation": "An accurate state checkpoint distinguishes plans from effects."
+          "explanation": "An execution identifier, environment and verified state show which side effects already happened. Record pending operations separately so the resumed session can avoid replaying completed work."
         },
         {
           "id": "sc-s4-15",
@@ -1521,12 +1521,12 @@
               "correct": true
             },
             {
-              "text": "Mark the migration as production-ready but mention missing infrastructure.",
+              "text": "Report that the migration failed validation because the disposable database was unavailable.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Do not convert unavailable evidence into a pass."
+          "explanation": "The disposable database is required evidence for the dry-run. Report the checks that completed and mark the dry-run blocked by infrastructure until it can actually run."
         }
       ]
     },
@@ -1608,7 +1608,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Trusted execution boundaries prevent unauthorized side effects."
+          "explanation": "A token without merge rights blocks merge requests at the service. Restricted execution prevents other merge paths. A prompt warning or later audit alone cannot enforce the boundary."
         },
         {
           "id": "sc-s5-04",
@@ -1708,7 +1708,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Role-aligned tools reduce side effects and routing ambiguity."
+          "explanation": "Give the generator the scoped write capability it needs for patches. Keep review and commenting capabilities on the reviewer, reducing the impact of a misrouted operation."
         },
         {
           "id": "sc-s5-08",
@@ -1733,7 +1733,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Non-interactive execution and explicit output contracts suit automation."
+          "explanation": "Print mode fits a headless job. Scope available capabilities, validate the machine-readable output, and report a distinct failure when execution or output validation fails."
         },
         {
           "id": "sc-s5-09",
@@ -1783,7 +1783,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Pre-authorize narrowly without expanding the tool or execution boundary."
+          "explanation": "Preapprove the required read-only operation and enforce denial of arbitrary shell execution. Logging a forbidden call after execution would document the violation after it happened."
         },
         {
           "id": "sc-s5-11",
@@ -1808,7 +1808,7 @@
             }
           ],
           "select": 2,
-          "explanation": "Both the structural contract and factual references matter."
+          "explanation": "Validate required fields and allowed values before consuming the result. Separately check that every file and line exists in the reviewed revision, since a schema cannot establish that fact."
         },
         {
           "id": "sc-s5-12",
@@ -1883,7 +1883,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Integration needs traceable claims and their status."
+          "explanation": "Preserve each finding’s code location, supporting evidence and verification status. The integration stage can then distinguish verified findings from unresolved leads after compaction."
         },
         {
           "id": "sc-s5-15",
@@ -1899,7 +1899,7 @@
               "correct": false
             },
             {
-              "text": "Repeat the earlier unit tests to substitute for integration.",
+              "text": "Omit the integration check and publish only the passing unit-test results.",
               "correct": false
             },
             {
@@ -1908,7 +1908,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Partial success must be reported without overstating verification."
+          "explanation": "The passing units establish unit-level results. The timeout leaves cross-module coverage incomplete. Report both outcomes and identify what could not be verified."
         }
       ]
     },
@@ -2015,7 +2015,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Independent reads can overlap; ledger writes wait on both controls."
+          "explanation": "Classification and duplicate lookup depend on the same existing document ID and can overlap. Join both results before posting to the ledger so neither required check is skipped."
         },
         {
           "id": "sc-s6-05",
@@ -2115,7 +2115,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Project-scoped guidance is shared and version-controlled."
+          "explanation": "Put the shared policy in the repository. Scope it to the schema paths when other areas do not need it. Global user settings would reach unrelated projects and vary by developer."
         },
         {
           "id": "sc-s6-09",
@@ -2140,7 +2140,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Non-interactive output is suitable for the harness, not unlimited access."
+          "explanation": "A headless test harness can use print mode and consume validated JSON. Restrict exposed capabilities and handle execution and schema failures before treating the result as a completed test."
         },
         {
           "id": "sc-s6-10",
@@ -2165,7 +2165,7 @@
             }
           ],
           "select": 1,
-          "explanation": "A task-specific skill keeps unrelated sessions focused."
+          "explanation": "A project skill makes the fixture procedure available when needed for malformed-input tests. It avoids putting the entire catalog in the context of every session."
         },
         {
           "id": "sc-s6-11",
@@ -2215,7 +2215,7 @@
             }
           ],
           "select": 1,
-          "explanation": "Retries cannot produce trustworthy absent facts."
+          "explanation": "The source lacks the identifier. Preserve that missing state and send it to the approved human path. Retrying or copying a value from another record cannot supply reliable evidence."
         },
         {
           "id": "sc-s6-13",
@@ -2285,12 +2285,12 @@
               "correct": true
             },
             {
-              "text": "Use only synchronous requests regardless of processing deadline.",
+              "text": "Queue every request in a batch and show a waiting placeholder for interactive previews.",
               "correct": false
             }
           ],
           "select": 1,
-          "explanation": "Select the processing mode by service-level requirement, not cost alone."
+          "explanation": "The asynchronous queue can use the lower-cost batch path. Keep previews on a separately measured synchronous path, since batch completion is unsuitable for an interactive deadline."
         }
       ]
     }

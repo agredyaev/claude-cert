@@ -170,7 +170,7 @@
         "letter": "D",
         "text": "Include concrete contrasting usage examples or edge cases in the tool guidance where the two tools are easy to confuse.",
         "correct": true,
-        "explanation": "Concrete contrasting cases can make the selection boundary more explicit. Current tool guidance prioritizes detailed descriptions and also supports schema-valid input_examples for tools whose input shapes or optional parameters benefit from examples."
+        "explanation": "Contrasting examples in the descriptions can show which tool handles an account identifier or an order identifier when the wording is similar. They make the selection boundary concrete before the model constructs tool arguments."
       },
       {
         "letter": "E",
