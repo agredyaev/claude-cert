@@ -69,42 +69,66 @@ jobs:
           python3 validation/architect/audit_professional_dec2026.py
 
       - name: Run the ten Architect validation lenses
+        if: ${{ !cancelled() }}
         run: python3 validation/architect/validate_course.py
 
       - name: Run the ten independent judgment-review lenses
+        if: ${{ !cancelled() }}
         run: python3 validation/architect/judgment/validate_judgment.py
 
       - name: Run the ten adversarial Architect red-team lenses
+        if: ${{ !cancelled() }}
         run: python3 validation/architect/validate_redteam.py
 
       - name: Run the ten semantic-stress Architect lenses
+        if: ${{ !cancelled() }}
         run: python3 validation/architect/validate_stress.py
 
       - name: Run the ten transfer-stress Architect lenses
+        if: ${{ !cancelled() }}
         run: python3 validation/architect/validate_transfer.py
 
       - name: Run the ten robustness-stress Architect lenses
+        if: ${{ !cancelled() }}
         run: python3 validation/architect/validate_robustness.py
 
       - name: Run the ten learnability-stress Architect lenses
+        if: ${{ !cancelled() }}
         run: python3 validation/architect/validate_learnability.py
 
       - name: Reject question-bank slop and superficial answer cues
+        if: ${{ !cancelled() }}
         run: python3 validation/architect/lint_slop.py
 
       - name: Check the quiz engine
+        if: ${{ !cancelled() }}
         run: node utils/test_exam_engine.mjs
 
       # Covers what the engine harness cannot: the summary and question screens
       # only exist once the engine writes them, and a review pane that silently
       # drops an item still scores it as incorrect.
       - name: Check the rendered exam screens
+        if: ${{ !cancelled() }}
         run: node utils/test_exam_render.mjs
       - name: Test scenario exam
+        if: ${{ !cancelled() }}
         run: node utils/test_scenario_exam.mjs
 
       - name: Test December Professional diagnostic
+        if: ${{ !cancelled() }}
         run: node utils/test_professional_dec2026.mjs
+
+      - name: Test December Professional timed practice
+        if: ${{ !cancelled() }}
+        run: node utils/test_professional_mock_a.mjs
+
+      - name: Test December Professional validation gate
+        if: ${{ !cancelled() }}
+        run: python3 utils/test_professional_mock_validator.py
+
+      - name: Strict December Professional timed-form quality gate
+        if: ${{ !cancelled() }}
+        run: python3 validation/architect/validate_professional_mock_a.py
 
       # Must stay before build-pages.mjs: the site build copies the exam HTML,
       # and falls back to a "not generated yet" placeholder if it is missing.

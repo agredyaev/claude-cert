@@ -7,10 +7,10 @@ Checks first-party provenance, freshness, dangling mappings, and evidence monocu
 ## Metrics
 
 {
-  "review_age_days": 0,
+  "review_age_days": 1,
   "review_age_by_track": {
-    "foundation": 0,
-    "professional": 0
+    "foundation": 1,
+    "professional": 1
   },
   "mapped_questions": 49,
   "bad_sources": [],

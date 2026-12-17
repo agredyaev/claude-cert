@@ -645,6 +645,7 @@ function professionalDashboard(blueprint, ontology, lang = 'en') {
       <h2>${ru ? 'Актуальная программа: декабрь 2026' : 'Current blueprint: December 2026'}</h2>
       <p>${ru ? '70 заданий (60 оцениваемых, 10 пилотных), 120 минут, 39 навыков. Начните с новой диагностики. Остальные формы ниже относятся к предыдущей программе из 63 заданий/38 навыков и не подтверждают готовность к новой версии.' : '70 items (60 scored, 10 unscored), 120 minutes, 39 skills. Start with the new diagnostic. The remaining forms below use the previous 63-item/38-skill blueprint and do not establish readiness for the current exam.'}</p>
       <a class="training-btn training-btn-primary" href="practical/professional-dec2026.html">${ru ? 'Диагностика: 39 заданий' : '39-skill diagnostic'}</a>
+      <a class="training-btn training-btn-primary" href="practical/professional-dec2026-mock-a.html">${ru ? 'Пробный экзамен: 70 заданий (черновая форма A)' : 'Timed mock: 70 items (draft Form A)'}</a>
     </section>
 
     <section class="study-status">
@@ -1774,7 +1775,7 @@ async function collectBankHrefs() {
   bankHrefs = map;
 }
 
-async function buildFoundationScenarioExam() {
+async function buildAdditionalExams() {
   const out = path.join(DOCS, 'practical');
   await ensureDir(out);
   const template = await fs.readFile(path.join(ROOT, 'scripts', 'scenario-exam.html'), 'utf8');
@@ -1788,6 +1789,12 @@ async function buildFoundationScenarioExam() {
   const diagnosticPayload = JSON.stringify({ blueprint, diagnostic }).replaceAll('<', "\\u003c");
   await fs.writeFile(path.join(out, 'professional-dec2026.html'), diagnosticTemplate.replace('__PROFESSIONAL_DIAGNOSTIC__', () => diagnosticPayload));
   await fs.copyFile(path.join(ROOT, 'scripts', 'professional-skill-diagnostic.mjs'), path.join(out, 'professional-skill-diagnostic.mjs'));
+  const form = JSON.parse(await fs.readFile(path.join(ROOT, 'ccap', 'data', 'dec2026_mock_a.json'), 'utf8'));
+  const mockTemplate = await fs.readFile(path.join(ROOT, 'scripts', 'professional-mock.html'), 'utf8');
+  const mockPayload = JSON.stringify({ blueprint, form }).replaceAll('<', "\\u003c");
+  await fs.writeFile(path.join(out, 'professional-dec2026-mock-a.html'), mockTemplate.replace('__PROFESSIONAL_MOCK__', () => mockPayload));
+  await fs.copyFile(path.join(ROOT, 'scripts', 'professional-mock.mjs'), path.join(out, 'professional-mock.mjs'));
+
 
 }
 
@@ -1955,7 +1962,7 @@ async function main() {
   await writeIndex();
   await buildGuides();
   await buildFoundationCases();
-  await buildFoundationScenarioExam();
+  await buildAdditionalExams();
   await buildFoundationLabs();
   await buildDecisionMap();
   await buildProfessionalCapstone();

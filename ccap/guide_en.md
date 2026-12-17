@@ -1,6 +1,6 @@
 # Claude Certified Architect — Professional
 
-**Blueprint notice (December 2026):** this guide covers the previous 38-skill blueprint. The current guide has 39 skills and 70 items; use the [December diagnostic](practical/professional-dec2026.html) as an initial current-blueprint check. Legacy forms do not establish readiness for the new version.
+**Blueprint notice (December 2026):** this guide covers the previous 38-skill blueprint. The current guide has 39 skills and 70 items; use the [December diagnostic](practical/professional-dec2026.html) as an initial current-blueprint check. Legacy forms do not establish readiness for the new version. A separate [70-item timed practice Form A](practical/professional-dec2026-mock-a.html) follows the new weighted format, but is authored and uncalibrated; use it for practice, not a pass prediction.
 
 ## How to use this material
 

@@ -1,0 +1,2836 @@
+{
+  "version": 3,
+  "blueprint": "blueprint_dec2026.json",
+  "purpose": "Original timed practice form; not official or calibrated, no live items. Source links are concept references, not validation by Anthropic. Separate from 39-skill diagnostic.",
+  "items": [
+    {
+      "id": "p26m-1-01",
+      "domain": 1,
+      "task_id": "1.1",
+      "skill": "Human/Claude delegation",
+      "situation": "In a claims intake pilot, model classification of attachments reached 99%. A draft settlement calculation is editable; the legal release of a claim is irreversible and must carry the adjuster's signature. Audit shows 35% of time is spent categorizing attachments, 45% drafting and 20% releasing.",
+      "question": "Which division of work reduces time without changing legal accountability?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Adjusters classify attachments; Claude drafts and authorizes low-risk settlements.",
+          "correct": false,
+          "explanation": "Human classification preserves the largest routine cost and model authorization violates the signature rule."
+        },
+        {
+          "text": "Claude classifies attachments and releases claims; adjusters review a sample.",
+          "correct": false,
+          "explanation": "An after-the-fact sample cannot replace the required pre-release responsibility."
+        },
+        {
+          "text": "Claude classifies attachments and drafts calculations; adjusters sign releases.",
+          "correct": true,
+          "explanation": "The routine and reversible work moves to Claude while the binding decision stays with an adjuster."
+        },
+        {
+          "text": "Claude drafts calculations; adjusters classify attachments and sign releases.",
+          "correct": false,
+          "explanation": "This is allowed but leaves the measured classification opportunity unused."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-02",
+      "domain": 1,
+      "task_id": "1.2",
+      "skill": "End-to-end architecture assessment",
+      "situation": "Architecture sketch: authenticated portal → queue → workers → vector index → response. A worker receives only query text and a request UUID; tenant membership is lost at enqueue. The queue handles 2,000 jobs/minute and workers meet the latency target. An audit records cross-tenant search results.",
+      "question": "Which component boundary must change first?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Partition workers by model size; retain the queue envelope.",
+          "correct": false,
+          "explanation": "Worker scaling cannot restore the missing tenant authorization context."
+        },
+        {
+          "text": "Attach tenant claims to queued jobs; enforce scoped retrieval.",
+          "correct": true,
+          "explanation": "This preserves the authenticated identity at the first boundary that loses it and protects retrieval."
+        },
+        {
+          "text": "Apply tenant filtering after generation; retain the queue envelope.",
+          "correct": false,
+          "explanation": "Sensitive material has already reached the worker and could influence output."
+        },
+        {
+          "text": "Infer tenant scope from the query; enrich index metadata.",
+          "correct": false,
+          "explanation": "A natural-language query is not an authoritative tenant identity."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-03",
+      "domain": 1,
+      "task_id": "1.3",
+      "skill": "Architecture pattern choice",
+      "situation": "A bank has a daily reconciliation procedure with known steps and a hard cutoff. The exception descriptions require interpreting free text, but the order of steps, ledger joins and sign-off is fixed. Six departments share the same exception interpretation procedure.",
+      "question": "Which design is the simplest fit for this process?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Use agentic exploration to conduct and coordinate the reconciliation.",
+          "correct": false,
+          "explanation": "Flexible orchestration adds uncertainty to a process whose sequence is known."
+        },
+        {
+          "text": "Use retrieval-backed chat to guide department-led ledger checks.",
+          "correct": false,
+          "explanation": "It preserves manual control but fails to automate the prescribed sequence."
+        },
+        {
+          "text": "Use competing ledger agents and reconcile their decisions by vote.",
+          "correct": false,
+          "explanation": "Voting does not implement the deterministic joins or required sign-off."
+        },
+        {
+          "text": "Use a scheduled workflow and shared skill for exception analysis.",
+          "correct": true,
+          "explanation": "The workflow guarantees ordering and the skill packages the judgment that genuinely needs Claude."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-04",
+      "domain": 1,
+      "task_id": "1.4",
+      "skill": "Orchestrator and subagent boundaries",
+      "situation": "A procurement orchestrator assigns price research to one worker and legal review to another. Legal review needs the supplier identifiers produced by price research. The current parallel launch causes legal review to use incomplete supplier data; retrying the whole run repeats expensive research.",
+      "question": "Which change resolves the dependency while preserving other parallel work?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Validate supplier identifiers first; launch the dependent legal branch afterward.",
+          "correct": true,
+          "explanation": "The dependency becomes explicit; only genuinely independent work can proceed concurrently."
+        },
+        {
+          "text": "Launch both branches first; reconcile supplier identifiers during synthesis.",
+          "correct": false,
+          "explanation": "The legal branch may already have evaluated the wrong entity before synthesis."
+        },
+        {
+          "text": "Sequence every branch; repeat the entire workflow after failure.",
+          "correct": false,
+          "explanation": "This resolves ordering but sacrifices unrelated concurrency and repeats completed work."
+        },
+        {
+          "text": "Expand legal context; launch the dependent branch with the request.",
+          "correct": false,
+          "explanation": "More context does not create supplier identifiers that are not yet available."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-05",
+      "domain": 1,
+      "task_id": "1.5",
+      "skill": "Business value and SLA trade-offs",
+      "situation": "The product owner defines value as correctly avoided manual minutes per 100 cases. Four tested configurations: A 160 min/$16/p95 2.8 s; B 195/$21/2.5 s; C 180/$18/3.3 s; D 155/$14/2.3 s. Hard limits are $20 and 3.0 s per batch request.",
+      "question": "Which configuration maximizes the stated outcome within both limits?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "A: 160 minutes avoided at $16 and 2.8 seconds.",
+          "correct": true,
+          "explanation": "A and D meet both caps; A delivers the larger measured outcome."
+        },
+        {
+          "text": "B: 195 minutes avoided at $21 and 2.5 seconds.",
+          "correct": false,
+          "explanation": "B violates the $20 budget despite its greater measured value."
+        },
+        {
+          "text": "C: 180 minutes avoided at $18 and 3.3 seconds.",
+          "correct": false,
+          "explanation": "C violates the 3.0-second latency bound despite satisfying budget."
+        },
+        {
+          "text": "D: 155 minutes avoided at $14 and 2.3 seconds.",
+          "correct": false,
+          "explanation": "D is feasible but avoids fewer manual minutes than A."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-06",
+      "domain": 1,
+      "task_id": "1.6",
+      "skill": "Deployment surface and agent runtime",
+      "situation": "An enterprise has tested a model on two permitted deployment surfaces. Surface X offers a managed agent runtime but its networking cannot reach a required private database. Surface Y supports private access and a self-hosted Agent SDK runtime. Operations has accepted responsibility for session persistence and sandboxing. The database cannot be exposed externally.",
+      "question": "Which architecture is feasible under these constraints?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Choose X with managed sessions and a public authenticated gateway.",
+          "correct": false,
+          "explanation": "A public gateway violates the stated private-access constraint."
+        },
+        {
+          "text": "Choose X with managed sessions and a replicated database store.",
+          "correct": false,
+          "explanation": "Replication does not satisfy the requirement for private database access as specified."
+        },
+        {
+          "text": "Choose Y with private access and company-managed runtime state.",
+          "correct": true,
+          "explanation": "Y meets the access boundary and the operations team accepts runtime responsibilities."
+        },
+        {
+          "text": "Choose Y with private access and X's managed runtime.",
+          "correct": false,
+          "explanation": "The scenario establishes X's runtime and networking limitations; support on Y is not established."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-07",
+      "domain": 1,
+      "task_id": "1.1",
+      "skill": "Human/Claude delegation",
+      "situation": "A technical support assistant proposes knowledge articles and sends routine notifications. Publishing to a public incident status page changes the company's external commitments; internal drafts are reversible. The helpdesk has a staffed incident commander but wants fewer approval requests.",
+      "question": "Which TWO actions should be handled automatically in this design?",
+      "select": 2,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Publish the verified incident commander’s draft resolution statement to the status page.",
+          "correct": false,
+          "explanation": "An existing draft is not approval to publish an external commitment."
+        },
+        {
+          "text": "Draft a proposed knowledge article from verified incident notes.",
+          "correct": true,
+          "explanation": "The generated article remains a reversible draft and incurs no external commitment."
+        },
+        {
+          "text": "Set an external severity rating using the predefined severity rubric.",
+          "correct": false,
+          "explanation": "A rubric informs the decision but does not transfer external accountability from the incident commander."
+        },
+        {
+          "text": "Send a fixed-format internal notice to the incident team's channel.",
+          "correct": true,
+          "explanation": "Routine notification remains inside the authorized internal communication path."
+        },
+        {
+          "text": "Close the incident after automatic validation of recovery-monitor results.",
+          "correct": false,
+          "explanation": "Recovery evidence is useful but closure for subscribers remains an external commitment."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-08",
+      "domain": 1,
+      "task_id": "1.2",
+      "skill": "End-to-end architecture assessment",
+      "situation": "A proposed search service fans out to six sources for every user message. Measurements: 95% of questions need one source; source quotas are 600 calls/min; target traffic is 150 messages/min. The model layer is below capacity. Audit requires preserving source provenance for the final answer.",
+      "question": "Which change addresses the first scaling failure without sacrificing auditability?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Scale generation capacity; retain the fan-out and source references.",
+          "correct": false,
+          "explanation": "600 calls per minute is still exceeded by 900 unconditional source calls."
+        },
+        {
+          "text": "Merge each source response into a shared audit text record.",
+          "correct": false,
+          "explanation": "This leaves the quota pressure and loses claim-level source provenance."
+        },
+        {
+          "text": "Cache exact-question results; retain six-source fan-out on misses.",
+          "correct": false,
+          "explanation": "This helps repeated exact queries but cannot guarantee quota compliance at target traffic."
+        },
+        {
+          "text": "Route by source need; record selected sources and retrieval results.",
+          "correct": true,
+          "explanation": "Routing cuts unnecessary calls while preserving the audit evidence of actual retrieval."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-09",
+      "domain": 1,
+      "task_id": "1.3",
+      "skill": "Architecture pattern choice",
+      "situation": "A discovery team investigates previously unseen data quality failures. Entry signals differ by subsystem, useful log queries cannot be determined ahead of time, and all actions are read-only. A supervisor requires a bounded investigation budget and a source-linked report.",
+      "question": "Which architectural pattern best fits?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Use a prescribed query workflow and summarize the resulting evidence.",
+          "correct": false,
+          "explanation": "Fixed steps cannot adapt to unknown signals and may exhaust the wrong evidence."
+        },
+        {
+          "text": "Use a bounded agentic investigation and synthesize linked evidence.",
+          "correct": true,
+          "explanation": "The variable exploration benefits from adaptive tool selection within a controlled budget."
+        },
+        {
+          "text": "Use a fixed recent-log context and request a diagnostic report.",
+          "correct": false,
+          "explanation": "A static summary cannot retrieve missing details from unfamiliar incident paths."
+        },
+        {
+          "text": "Use an investigation skill as the runtime and enforcement mechanism.",
+          "correct": false,
+          "explanation": "A skill packages behavior but does not itself enforce the budget or tool boundary."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-10",
+      "domain": 1,
+      "task_id": "1.4",
+      "skill": "Orchestrator and subagent boundaries",
+      "situation": "Trace: branch A returns a dataset URI, branch B returns schema validation OK, branch C returns timeout before exporting rows. The coordinator marks the request complete because two of three workers succeeded. The report silently excludes mandatory customer records.",
+      "question": "What should the coordinator change?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Measure branch latency and finish when two workers succeed.",
+          "correct": false,
+          "explanation": "Latency and quorum do not establish completeness of mandatory records."
+        },
+        {
+          "text": "Restart the entire workflow and require all workers to succeed.",
+          "correct": false,
+          "explanation": "Whole-run retry may recover but duplicates work already completed by A and B."
+        },
+        {
+          "text": "Track required branch outputs and recover missing mandatory results.",
+          "correct": true,
+          "explanation": "The dependency contract makes incomplete mandatory evidence visible and enables targeted recovery."
+        },
+        {
+          "text": "Represent absent branch results as empty and complete the report.",
+          "correct": false,
+          "explanation": "An empty result and a timed-out mandatory branch have different meanings."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-11",
+      "domain": 1,
+      "task_id": "1.5",
+      "skill": "Business value and SLA trade-offs",
+      "situation": "A team must process 10,000 files/day with at least 98% correct routing and no more than 90 manual-review hours. Pilot A: 98.2%, 88 h, $190; B: 98.8%, 100 h, $170; C: 97.9%, 70 h, $150; D: 98.1%, 84 h, $230. Among feasible configurations, minimize daily spend.",
+      "question": "Which pilot should proceed?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "A, with 98.2% routing, 88 hours and $190 daily spend.",
+          "correct": true,
+          "explanation": "A meets both thresholds and costs less than feasible D."
+        },
+        {
+          "text": "B, with 98.8% routing, 100 hours and $170 daily spend.",
+          "correct": false,
+          "explanation": "B exceeds the human-review capacity by ten hours."
+        },
+        {
+          "text": "C, with 97.9% routing, 70 hours and $150 daily spend.",
+          "correct": false,
+          "explanation": "C is cheaper but misses the binding quality requirement."
+        },
+        {
+          "text": "D, with 98.1% routing, 84 hours and $230 daily spend.",
+          "correct": false,
+          "explanation": "D satisfies both constraints but costs $40 more than A."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-12",
+      "domain": 1,
+      "task_id": "1.6",
+      "skill": "Deployment surface and agent runtime",
+      "situation": "A prototype runs a custom Messages API loop on company infrastructure. A new customer requests event replay and fine-grained execution traces, but allows either approved hosted or self-hosted runtime if these capabilities are verified. The managed candidate meets the model-quality test; its replay and trace retention have not been tested.",
+      "question": "What should the architect recommend before changing runtimes?",
+      "select": 1,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Select managed execution based on the successful model-quality pilot.",
+          "correct": false,
+          "explanation": "Model quality does not demonstrate session replay or trace retention."
+        },
+        {
+          "text": "Select self-hosted execution based on expected managed-session limitations.",
+          "correct": false,
+          "explanation": "The scenario provides no evidence that the required replay is impossible."
+        },
+        {
+          "text": "Extend prototype trace retention and retain existing replay assumptions.",
+          "correct": false,
+          "explanation": "Retention alone does not establish that the specified replay workflow works."
+        },
+        {
+          "text": "Compare tested replay and custody capabilities with runtime ownership costs.",
+          "correct": true,
+          "explanation": "Runtime selection must depend on validated capabilities rather than model quality or hosting preference."
+        }
+      ]
+    },
+    {
+      "id": "p26m-1-13",
+      "domain": 1,
+      "task_id": "1.2",
+      "skill": "End-to-end architecture assessment",
+      "situation": "A regulated report process uses a shared output bucket reached through an authenticated application. The report generator writes objects under caller-supplied path names. Load tests pass, but two tenants can submit the same path and one report overwrites the other. The bucket supports conditional creation and tenant-scoped permissions.",
+      "question": "Which TWO controls directly address the overwrite and isolation defects?",
+      "select": 2,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 1"
+        }
+      ],
+      "options": [
+        {
+          "text": "Derive the report object namespace from the authenticated tenant.",
+          "correct": true,
+          "explanation": "Trusted identity constrains which tenant owns and may receive the report."
+        },
+        {
+          "text": "Enforce tenant authorization when issuing report download URLs.",
+          "correct": false,
+          "explanation": "Protecting reads does not prevent untrusted write paths or cross-tenant replacement."
+        },
+        {
+          "text": "Enable object versioning for all report output bucket paths.",
+          "correct": false,
+          "explanation": "Versioning retains prior versions but does not prevent replacement of the current object or unauthorized writes."
+        },
+        {
+          "text": "Generate a fresh object identifier for every network retry.",
+          "correct": false,
+          "explanation": "Retry-specific names can avoid some collisions but do not enforce tenant isolation or conditional creation."
+        },
+        {
+          "text": "Require conditional creation for report objects and surface conflicts.",
+          "correct": true,
+          "explanation": "Atomic conditional creation prevents replacement and makes existing-object conflicts observable."
+        }
+      ]
+    },
+    {
+      "id": "p26m-2-01",
+      "domain": 2,
+      "task_id": "2.1",
+      "skill": "Model tier and constraints",
+      "situation": "For a moderation queue, current SLO is p95 1.8 s, correctness at least 97%, and cost below $0.010/job. Candidate profiles: H 96.2%/0.8 s/$0.003; M 97.4%/1.5 s/$0.008; L 98.4%/2.0 s/$0.009; cascade 97.7%/1.7 s/$0.012. The team wants minimum cost among qualified configurations.",
+      "question": "Which profile meets all three limits?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 2"
+        }
+      ],
+      "options": [
+        {
+          "text": "H: 96.2%, 0.8 seconds and $0.003 per job.",
+          "correct": false,
+          "explanation": "H is inexpensive but does not reach the accuracy floor."
+        },
+        {
+          "text": "M: 97.4%, 1.5 seconds and $0.008 per job.",
+          "correct": true,
+          "explanation": "M satisfies the measured quality, latency and budget bounds simultaneously."
+        },
+        {
+          "text": "L: 98.4%, 2.0 seconds and $0.009 per job.",
+          "correct": false,
+          "explanation": "L meets accuracy and price but exceeds the p95 target."
+        },
+        {
+          "text": "Cascade: 97.7%, 1.7 seconds and $0.012 per job.",
+          "correct": false,
+          "explanation": "The cascade meets quality and latency but exceeds cost."
+        }
+      ]
+    },
+    {
+      "id": "p26m-2-02",
+      "domain": 2,
+      "task_id": "2.2",
+      "skill": "System prompt root cause",
+      "situation": "A legal summarizer's system instruction reads 'write a decision brief'. Evaluation finds model outputs mix the client's requested remedy with the tribunal's actual judgment. The application must represent both, including cases with no decision yet.",
+      "question": "Which revision fixes the observed ambiguity?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 2"
+        }
+      ],
+      "options": [
+        {
+          "text": "Require one brief decision sentence with concise supporting evidence.",
+          "correct": false,
+          "explanation": "A length rule does not distinguish the legal outcome from a request."
+        },
+        {
+          "text": "Require a judgment field with a best-effort outcome estimate.",
+          "correct": false,
+          "explanation": "This forces an inference even when the outcome remains unknown."
+        },
+        {
+          "text": "Require remedy and outcome confidence ratings in one decision brief.",
+          "correct": false,
+          "explanation": "Confidence does not specify which category a statement represents."
+        },
+        {
+          "text": "Require separate remedy and judgment fields with a pending status.",
+          "correct": true,
+          "explanation": "The revised contract makes the two concepts distinct and permits missing judgment evidence."
+        }
+      ]
+    },
+    {
+      "id": "p26m-2-03",
+      "domain": 2,
+      "task_id": "2.3",
+      "skill": "Prompting technique choice",
+      "situation": "A model must return records conforming to a machine-readable schema. Sampling shows malformed arrays in 12% of otherwise semantically correct responses; retries are expensive. The task is simple classification and does not benefit from longer reasoning.",
+      "question": "Which API capability should be tested first?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 2"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "section": "JSON outputs and schema constraints"
+        }
+      ],
+      "options": [
+        {
+          "text": "Use schema-constrained generation and measure classification accuracy.",
+          "correct": true,
+          "explanation": "Schema-constrained generation addresses malformed shape but is not a guarantee of correct classification."
+        },
+        {
+          "text": "Increase reasoning effort and evaluate free-form JSON compliance.",
+          "correct": false,
+          "explanation": "More reasoning can increase cost and does not enforce the output schema."
+        },
+        {
+          "text": "Add representative array examples and measure formatting success.",
+          "correct": false,
+          "explanation": "Examples may help but cannot provide the same structural constraint."
+        },
+        {
+          "text": "Run a repair call after classification and validate its JSON.",
+          "correct": false,
+          "explanation": "Repair introduces an extra call even when the original response is valid."
+        }
+      ]
+    },
+    {
+      "id": "p26m-2-04",
+      "domain": 2,
+      "task_id": "2.4",
+      "skill": "Context composition and token cost",
+      "situation": "A tool-heavy agent submits 40,000 input tokens per call; 29,000 are tool definitions, only three of 120 tools are used on a typical request. The catalog changes rarely, but cost is not the only issue: the remaining context budget cannot hold evidence needed for diagnosis.",
+      "question": "Which change targets both context occupancy and unnecessary input?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 2"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+          "section": "Four approaches to tool context"
+        }
+      ],
+      "options": [
+        {
+          "text": "Cache the full catalog prefix and measure its input-token cost.",
+          "correct": false,
+          "explanation": "Caching reduces billed reuse but does not free context occupied by definitions."
+        },
+        {
+          "text": "Constrain output length and measure completion within the context budget.",
+          "correct": false,
+          "explanation": "Output limits do not remove the large unused input schemas."
+        },
+        {
+          "text": "Defer unused schemas and load relevant tools through discovery.",
+          "correct": true,
+          "explanation": "Progressive loading leaves more context for evidence and reduces unnecessary definitions."
+        },
+        {
+          "text": "Use a larger context window and measure the complete catalog footprint.",
+          "correct": false,
+          "explanation": "More capacity may fit but retains unnecessary token consumption and misses the footprint target."
+        }
+      ]
+    },
+    {
+      "id": "p26m-2-05",
+      "domain": 2,
+      "task_id": "2.5",
+      "skill": "Cache boundaries and reusable packaging",
+      "situation": "Requests have identical system instructions and 8,000 tokens of policy material. The per-customer record differs. Logs show tools/system caching works but policy tokens are repeatedly written because each record precedes the policy. Policy changes monthly and the service sends steady traffic.",
+      "question": "Which arrangement enables the reusable policy to be part of a stable prefix?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 2"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "section": "How prompt caching works; prefix and breakpoints"
+        }
+      ],
+      "options": [
+        {
+          "text": "Place the breakpoint on the record before the reusable policy.",
+          "correct": false,
+          "explanation": "The prefix would still contain the varying record and would not match across customers."
+        },
+        {
+          "text": "Place the policy before records and cache through its end.",
+          "correct": true,
+          "explanation": "Matching stable content can be reused before request-specific changes occur."
+        },
+        {
+          "text": "Place the policy after records and extend cache entry lifetime.",
+          "correct": false,
+          "explanation": "Longer retention does not correct a nonmatching prefix."
+        },
+        {
+          "text": "Place policy in tool results and retain request-first message ordering.",
+          "correct": false,
+          "explanation": "Repeated dynamic tool results do not establish the needed shared prefix."
+        }
+      ]
+    },
+    {
+      "id": "p26m-2-06",
+      "domain": 2,
+      "task_id": "2.6",
+      "skill": "Reasoning effort and context lifecycle",
+      "situation": "In a long debugging session, 80% of turns are deterministic file reads and grep queries. The final synthesis across interacting race conditions benefits from measured high effort. During compaction the session loses the exact commit hash and unresolved hypothesis list.",
+      "question": "Which TWO changes target the measured weaknesses?",
+      "select": 2,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 2"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+          "section": "Four approaches to tool context"
+        }
+      ],
+      "options": [
+        {
+          "text": "Allocate higher reasoning effort to lookup aggregation throughout the session.",
+          "correct": false,
+          "explanation": "The measured deterministic lookups do not warrant the extra effort and consume the constrained budget."
+        },
+        {
+          "text": "Persist verified observations and unresolved hypotheses across context reduction.",
+          "correct": true,
+          "explanation": "These are the specific state elements lost in existing compaction."
+        },
+        {
+          "text": "Split investigations into sessions grouped by lookup tool.",
+          "correct": false,
+          "explanation": "Per-tool isolation does not preserve the cross-tool investigation state needed by synthesis."
+        },
+        {
+          "text": "Persist the full transcript as the next session's prompt.",
+          "correct": false,
+          "explanation": "Full-history replay recreates the context-pressure problem rather than preserving focused state."
+        },
+        {
+          "text": "Allocate higher reasoning effort to complex cross-evidence synthesis.",
+          "correct": true,
+          "explanation": "The measured benefit belongs to the complex final reasoning stage."
+        }
+      ]
+    },
+    {
+      "id": "p26m-2-07",
+      "domain": 2,
+      "task_id": "2.1",
+      "skill": "Model tier and constraints",
+      "situation": "A document agent has two workloads. Easy records are accurately handled by a low-cost model; hard charts fail that model but pass a stronger model. A preclassifier detects hard charts with measured recall and precision, and the business tolerates a small extra routing call. The single strong model exceeds the daily budget.",
+      "question": "Which experiment is most defensible?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 2"
+        }
+      ],
+      "options": [
+        {
+          "text": "Route every record to the inexpensive model with format validation.",
+          "correct": false,
+          "explanation": "Formatting checks do not address failures in chart interpretation."
+        },
+        {
+          "text": "Route every record to the stronger model with shortened outputs.",
+          "correct": false,
+          "explanation": "The stated budget failure is not established to be fixable by output truncation."
+        },
+        {
+          "text": "Route by preclassifier and test missed charts against budget.",
+          "correct": true,
+          "explanation": "A measured cascade exploits workload heterogeneity while testing the risk of misrouting."
+        },
+        {
+          "text": "Route based on the inexpensive model's reported confidence score.",
+          "correct": false,
+          "explanation": "Self-confidence has not been validated as a routing signal in this workload."
+        }
+      ]
+    },
+    {
+      "id": "p26m-2-08",
+      "domain": 2,
+      "task_id": "2.3",
+      "skill": "Prompting technique choice",
+      "situation": "A complex planning task already emits well-formed structured output; the failures are incorrect dependency ordering in deeply nested plans. Adding six examples worsens latency and does not improve the problematic subset. A pilot with increased native reasoning effort improves that subset within the allowed budget.",
+      "question": "Which change follows the evidence?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 2"
+        }
+      ],
+      "options": [
+        {
+          "text": "Increase reasoning effort for planning and evaluate dependency order.",
+          "correct": true,
+          "explanation": "The controlled pilot addresses the semantic failure and is within budget."
+        },
+        {
+          "text": "Tighten the output schema and evaluate dependency order.",
+          "correct": false,
+          "explanation": "Schema validity is already passing; the defect is semantic ordering."
+        },
+        {
+          "text": "Expand simple-plan examples and reduce the reasoning effort.",
+          "correct": false,
+          "explanation": "Simple examples have not addressed the nested dependency errors."
+        },
+        {
+          "text": "Remove planning examples and retain the original output metrics.",
+          "correct": false,
+          "explanation": "Existing metrics must include the failing dependency behavior, not just output validity."
+        }
+      ]
+    },
+    {
+      "id": "p26m-2-09",
+      "domain": 2,
+      "task_id": "2.4",
+      "skill": "Context composition and token cost",
+      "situation": "A policy analysis agent sends 60 KB of raw tool output from previous iterations although only case IDs, current statuses and three short excerpts are used in subsequent turns. The service must reproduce the evidence for audits; storage outside model context is available.",
+      "question": "Which restructuring is appropriate?",
+      "select": 1,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 2"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+          "section": "Four approaches to tool context"
+        }
+      ],
+      "options": [
+        {
+          "text": "Store conclusions and discard raw evidence after synthesis.",
+          "correct": false,
+          "explanation": "That removes the evidence required for audit reproduction."
+        },
+        {
+          "text": "Cache all historical results and retain them in context.",
+          "correct": false,
+          "explanation": "It leaves the occupancy problem and does not separate relevant state from raw history."
+        },
+        {
+          "text": "Summarize historical results and replace the original evidence.",
+          "correct": false,
+          "explanation": "This makes verification of source evidence impossible after compression."
+        },
+        {
+          "text": "Retain raw artifacts externally and keep source-linked state in context.",
+          "correct": true,
+          "explanation": "The model receives decision-relevant information while the audit retains the original evidence."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-01",
+      "domain": 3,
+      "task_id": "3.1",
+      "skill": "Least-privilege tool exposure",
+      "situation": "A resource-scoped agent reads inventory counts and supplier lead times. Its tool config also includes supplier modification, refund and administrative export under a shared user identity. Runtime tracing attributes most prompt tokens to unused schemas. The task is read-only.",
+      "question": "Which adjustment fits both security and context requirements?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+          "section": "Four approaches to tool context"
+        }
+      ],
+      "options": [
+        {
+          "text": "Preserve schemas and require a justification for each tool choice.",
+          "correct": false,
+          "explanation": "This relies on model judgment and retains unnecessary definitions."
+        },
+        {
+          "text": "Replace service tools with an authenticated general-purpose shell.",
+          "correct": false,
+          "explanation": "A general shell expands capability rather than constraining the role."
+        },
+        {
+          "text": "Expose scoped inventory and lead-time reads through progressive discovery.",
+          "correct": true,
+          "explanation": "The accessible capabilities match the role and reduce unused schema footprint."
+        },
+        {
+          "text": "Remove administrative export and retain the other configured tools.",
+          "correct": false,
+          "explanation": "Mutation capabilities remain unnecessary and the token issue persists."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-02",
+      "domain": 3,
+      "task_id": "3.2",
+      "skill": "Authentication and authorization",
+      "situation": "An MCP server receives an access token issued for resource A and forwards it to resource B. Both services happen to accept the same issuer, but security requires B to validate an audience dedicated to B. The log shows token values in debug output.",
+      "question": "Which TWO changes are required?",
+      "select": 2,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+          "section": "Authorization; token audience and scope"
+        }
+      ],
+      "options": [
+        {
+          "text": "Validate resource audience and scope and obtain B-specific authorization.",
+          "correct": true,
+          "explanation": "Resource-specific authorization prevents forwarding a token intended for a different recipient."
+        },
+        {
+          "text": "Validate the common issuer and user scope on forwarded tokens.",
+          "correct": false,
+          "explanation": "A common issuer and scope do not establish that the credential's audience is B."
+        },
+        {
+          "text": "Encrypt forwarded access tokens in transit and at rest.",
+          "correct": false,
+          "explanation": "Transport and storage protections do not permit token use at an unintended resource."
+        },
+        {
+          "text": "Remove credentials from debug records and rotate exposed tokens.",
+          "correct": true,
+          "explanation": "This contains the independent logging exposure and invalidates credentials where applicable."
+        },
+        {
+          "text": "Restrict debug log access to the integration service operators.",
+          "correct": false,
+          "explanation": "Restricted access reduces risk but does not remove previously exposed reusable credentials."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-03",
+      "domain": 3,
+      "task_id": "3.3",
+      "skill": "Binding performance constraint",
+      "situation": "A retrieval pilot measures p95 2.4 s (target at most 2.5 s), grounded accuracy 87% (floor 92%). Traces show exact document references are missing from semantically retrieved results. A hybrid pilot gives 93%/2.5 s, larger model 90%/3.1 s, larger top-k 92%/2.9 s.",
+      "question": "Which candidate satisfies the binding quality gap within latency?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        },
+        {
+          "url": "https://www.anthropic.com/research/contextual-retrieval",
+          "section": "RAG, retrieval and contextual retrieval"
+        }
+      ],
+      "options": [
+        {
+          "text": "Larger model, with 90% grounded accuracy and 3.1 s p95.",
+          "correct": false,
+          "explanation": "It misses the quality requirement and also exceeds latency."
+        },
+        {
+          "text": "Hybrid retrieval, with 93% grounded accuracy and 2.5 s p95.",
+          "correct": true,
+          "explanation": "It resolves the measured recall-related quality problem at the allowed latency limit."
+        },
+        {
+          "text": "Larger top-k, with 92% grounded accuracy and 2.9 s p95.",
+          "correct": false,
+          "explanation": "It reaches the quality floor but violates the latency ceiling."
+        },
+        {
+          "text": "Current semantic retrieval, with 87% grounded accuracy and 2.4 s p95.",
+          "correct": false,
+          "explanation": "It meets latency but fails the measured quality requirement."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-04",
+      "domain": 3,
+      "task_id": "3.4",
+      "skill": "Monitoring blind spots",
+      "situation": "A chatbot emits top-level HTTP 200 on fallback. One tenant reports blank citations for an hour. Traces show the retriever returned zero rows due to an expired tenant connector, but aggregate endpoint error rate stayed normal.",
+      "question": "Which metric and dimension would have exposed this issue sooner?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        }
+      ],
+      "options": [
+        {
+          "text": "HTTP error rates grouped by model version and deployment.",
+          "correct": false,
+          "explanation": "Fallback responses are HTTP 200, so endpoint errors omit this failure."
+        },
+        {
+          "text": "Completion token distributions grouped by frontend version and region.",
+          "correct": false,
+          "explanation": "Token count cannot distinguish an expired connector from a valid short answer."
+        },
+        {
+          "text": "Median retrieval duration grouped by model version and tier.",
+          "correct": false,
+          "explanation": "Fast empty retrieval can appear healthy in a latency aggregate."
+        },
+        {
+          "text": "Evidence coverage and retrieval status grouped by connector and tenant.",
+          "correct": true,
+          "explanation": "This captures missing retrieval evidence and isolates the affected dependency despite a successful response."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-05",
+      "domain": 3,
+      "task_id": "3.5",
+      "skill": "Retrieval architecture choice",
+      "situation": "A product assistant answers questions about a single stable 7,000-token handbook. Evaluation confirms that cross-chapter questions often require clauses far apart. Full-handbook context fits the model and measured p95 and cost satisfy requirements; maintaining an index is costly.",
+      "question": "Which architecture minimizes complexity while retaining the demonstrated coverage?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        },
+        {
+          "url": "https://www.anthropic.com/research/contextual-retrieval",
+          "section": "RAG, retrieval and contextual retrieval"
+        }
+      ],
+      "options": [
+        {
+          "text": "Include the complete handbook in a stable reusable context prefix.",
+          "correct": true,
+          "explanation": "The small bounded corpus fits the constraints and avoids retrieval misses and index maintenance."
+        },
+        {
+          "text": "Retrieve three semantic chunks and repeat uncertain queries.",
+          "correct": false,
+          "explanation": "The known cross-chapter dependencies make narrow retrieval risky without evidence of adequate recall."
+        },
+        {
+          "text": "Let the agent explore the handbook through iterative searches.",
+          "correct": false,
+          "explanation": "This can work but introduces unnecessary iterative work when the full corpus already fits."
+        },
+        {
+          "text": "Build separate chapter indexes and merge lexical-semantic results.",
+          "correct": false,
+          "explanation": "Hybrid indexing is useful for larger corpora, but this case does not justify its maintenance burden."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-06",
+      "domain": 3,
+      "task_id": "3.6",
+      "skill": "Integration connection mechanism",
+      "situation": "Three independently maintained assistants must discover and invoke a growing catalog of enterprise tools with a shared connection contract. Tools return structured results, no long-lived assistant-to-assistant collaboration is needed, and users authorize access to specific services.",
+      "question": "Which mechanism best fits the stated interoperability requirement?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+          "section": "Authorization; token audience and scope"
+        }
+      ],
+      "options": [
+        {
+          "text": "Implement typed direct clients for each assistant-tool connection.",
+          "correct": false,
+          "explanation": "Pairwise adapters duplicate integration effort for a growing shared catalog."
+        },
+        {
+          "text": "Expose tools through an authorized MCP service interface.",
+          "correct": true,
+          "explanation": "A shared protocol supports discoverable tools while access remains scoped to the user and service."
+        },
+        {
+          "text": "Delegate API calls through a dedicated agent for each service.",
+          "correct": false,
+          "explanation": "Agent handoff adds model interactions without a required stateful collaboration."
+        },
+        {
+          "text": "Distribute credential and shell integration templates with each assistant.",
+          "correct": false,
+          "explanation": "Credentials should not be embedded in prompt context and scripts do not provide the common interface."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-07",
+      "domain": 3,
+      "task_id": "3.7",
+      "skill": "Progressive discovery and context loading",
+      "situation": "An incident triage application processes a short fixed set of eight tool schemas, each about 200 tokens. All eight are used in nearly every request; a benchmark shows a discovery call raises p95 above the SLA. The schema set changes quarterly and the cache hit rate is high.",
+      "question": "Which context loading strategy is most appropriate?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+          "section": "Four approaches to tool context"
+        }
+      ],
+      "options": [
+        {
+          "text": "Defer every schema and discover it before the applicable call.",
+          "correct": false,
+          "explanation": "This adds the measured discovery latency despite near-universal schema usage."
+        },
+        {
+          "text": "Delegate schema discovery and relay descriptions from a subagent.",
+          "correct": false,
+          "explanation": "This introduces a further handoff and loses the simple fixed interface."
+        },
+        {
+          "text": "Provide a prose catalog and infer the appropriate argument schema.",
+          "correct": false,
+          "explanation": "Reconstruction risks incorrect arguments and does not provide typed tool definitions."
+        },
+        {
+          "text": "Load the fixed schema set in the initial reusable prefix.",
+          "correct": true,
+          "explanation": "Most definitions are needed, fit the footprint, and avoid the demonstrated discovery overhead."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-08",
+      "domain": 3,
+      "task_id": "3.8",
+      "skill": "Production reliability controls",
+      "situation": "A batch integration receives 429 responses containing Retry-After: 30 for a shared upstream service. Workers retry every second. Queue depth and errors continue rising; normal traffic would fit the quota. Duplicate requests have no side effects because the endpoint is read-only.",
+      "question": "What should the client change first?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "section": "HTTP errors, retry guidance and streaming errors"
+        }
+      ],
+      "options": [
+        {
+          "text": "Raise worker concurrency and preserve the existing retry interval.",
+          "correct": false,
+          "explanation": "Higher concurrency worsens the quota pressure that triggered the errors."
+        },
+        {
+          "text": "Disable retries and drop requests rejected by the upstream service.",
+          "correct": false,
+          "explanation": "Discarding rate-limited reads loses work that bounded retries could otherwise recover."
+        },
+        {
+          "text": "Honor retry guidance; bound concurrency and retry frequency.",
+          "correct": true,
+          "explanation": "This addresses synchronized retry amplification and keeps the queue under control."
+        },
+        {
+          "text": "Lengthen client timeouts and preserve the existing retry interval.",
+          "correct": false,
+          "explanation": "A socket timeout does not address the explicit upstream rate-limit guidance."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-09",
+      "domain": 3,
+      "task_id": "3.1",
+      "skill": "Least-privilege tool exposure",
+      "situation": "Two subagents share a parent tool list. The code reader requires repository search, while the build worker needs one predefined test command. The reader was observed invoking builds unnecessarily. Both roles use the same test workspace but changes must remain disabled.",
+      "question": "Which configuration respects the role boundary?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        }
+      ],
+      "options": [
+        {
+          "text": "Expose repository reads to the reader and scoped tests to the builder.",
+          "correct": true,
+          "explanation": "Separate role-specific capability sets prevent the reader from invoking builds while allowing required tests."
+        },
+        {
+          "text": "Expose shell access to both roles and specify each responsibility.",
+          "correct": false,
+          "explanation": "Role instructions do not enforce which command can actually be executed."
+        },
+        {
+          "text": "Remove test execution and give both roles repository reads.",
+          "correct": false,
+          "explanation": "This removes a required capability and does not provide evidence from tests."
+        },
+        {
+          "text": "Combine tool lists and switch the role label during execution.",
+          "correct": false,
+          "explanation": "A role label without enforcement does not prevent the observed misuse."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-10",
+      "domain": 3,
+      "task_id": "3.2",
+      "skill": "Authentication and authorization",
+      "situation": "A service reads customer documents via a backend API using an application-wide token. The frontend has authenticated user identity but the backend accepts a caller-selected account ID. A proposed fix adds PII redaction to generated answers. Cross-account reads remain possible in a red-team test.",
+      "question": "Which redesign eliminates the authorization defect?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+          "section": "Authorization; token audience and scope"
+        }
+      ],
+      "options": [
+        {
+          "text": "Filter and encrypt generated responses after cross-account retrieval.",
+          "correct": false,
+          "explanation": "The backend still returns documents not authorized for the user."
+        },
+        {
+          "text": "Validate normalized account IDs with the existing service credential.",
+          "correct": false,
+          "explanation": "Canonical syntax does not attest that an account belongs to the authenticated user."
+        },
+        {
+          "text": "Check trusted membership before retrieval and scope backend access.",
+          "correct": true,
+          "explanation": "Authorization is applied to the data operation rather than its downstream textual representation."
+        },
+        {
+          "text": "Compare account identifiers in the model before displaying results.",
+          "correct": false,
+          "explanation": "The model already receives unauthorized data and cannot serve as the access control."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-11",
+      "domain": 3,
+      "task_id": "3.3",
+      "skill": "Binding performance constraint",
+      "situation": "A summarizer misses its latency target: p95 5.2 s, budget 4.0 s, accuracy 95% against floor 94%. Trace data shows p95 output generation dominates. A shorter format trial gives 94.7%/3.8 s, cheaper model 92%/3.4 s, caching 95%/4.6 s.",
+      "question": "Which trial is the candidate for staged rollout?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        }
+      ],
+      "options": [
+        {
+          "text": "Cheaper model at 92% accuracy and 3.4 s.",
+          "correct": false,
+          "explanation": "It meets latency but violates the binding quality floor."
+        },
+        {
+          "text": "Caching alone at 95% accuracy and 4.6 s.",
+          "correct": false,
+          "explanation": "It preserves quality but the measured p95 remains above the target."
+        },
+        {
+          "text": "Existing output format at 95% accuracy and 5.2 s.",
+          "correct": false,
+          "explanation": "The measured 5.2-second p95 still exceeds the 4.0-second latency target."
+        },
+        {
+          "text": "Shorter format at 94.7% accuracy and 3.8 s.",
+          "correct": true,
+          "explanation": "It meets both measured constraints and addresses the dominant generation cost."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-12",
+      "domain": 3,
+      "task_id": "3.4",
+      "skill": "Monitoring blind spots",
+      "situation": "A recommender emits 100% valid JSON, with low API error rates. During a connector outage it fills missing product availability fields from stale context. Order declines increase. A dashboard tracks only schema validity, total tokens and HTTP errors.",
+      "question": "Which TWO additional signals would detect the failure?",
+      "select": 2,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        }
+      ],
+      "options": [
+        {
+          "text": "Record schema-validation outcomes by product recommendation and connector.",
+          "correct": false,
+          "explanation": "Schema validity already passes and does not demonstrate current source evidence."
+        },
+        {
+          "text": "Record connector freshness and failure status for each recommendation.",
+          "correct": true,
+          "explanation": "This detects unavailable or outdated sources that produced the observed defect."
+        },
+        {
+          "text": "Record recommender model version and average response duration.",
+          "correct": false,
+          "explanation": "These dimensions do not reveal whether the connector supplied fresh availability data."
+        },
+        {
+          "text": "Record connector request counts and overall recommendation throughput.",
+          "correct": false,
+          "explanation": "Request volume alone does not distinguish an outage from cached or empty results."
+        },
+        {
+          "text": "Record order rejection rates attributed to stale availability evidence.",
+          "correct": true,
+          "explanation": "This links the downstream impact to the specific source-quality defect."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-13",
+      "domain": 3,
+      "task_id": "3.5",
+      "skill": "Retrieval architecture choice",
+      "situation": "A support agent searches 200 million frequently changing event records. Queries are investigations with unknown sequences of follow-up filters, and a business case permits up to 30 seconds; data must stay in the operational store. Exporting the full corpus is prohibited.",
+      "question": "Which retrieval approach fits these constraints?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        }
+      ],
+      "options": [
+        {
+          "text": "Load a rolling export of complete events into context.",
+          "correct": false,
+          "explanation": "The data-transfer restriction and corpus size exclude full-corpus context."
+        },
+        {
+          "text": "Use authorized iterative query tools with bounded search and provenance.",
+          "correct": true,
+          "explanation": "Adaptive search can follow investigation branches without moving the full dataset."
+        },
+        {
+          "text": "Retrieve five semantic chunks for each investigation request.",
+          "correct": false,
+          "explanation": "Fixed retrieval depth cannot address unpredictable filter dependencies."
+        },
+        {
+          "text": "Produce a weekly digest and use it as investigation context.",
+          "correct": false,
+          "explanation": "The digest cannot reliably represent the frequently changing operational events."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-14",
+      "domain": 3,
+      "task_id": "3.6",
+      "skill": "Integration connection mechanism",
+      "situation": "A tax preparation service must invoke a fixed deterministic calculation 40 times per request with a tight p95 budget. The function is already exposed over a typed authenticated local interface, and there is no need to discover it or delegate interpretation. The team considers exposing it through an additional assistant.",
+      "question": "Which integration minimizes overhead?",
+      "select": 1,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        }
+      ],
+      "options": [
+        {
+          "text": "Retain the typed direct interface and batch supported calls.",
+          "correct": true,
+          "explanation": "The direct mechanism preserves the existing typed security contract without unnecessary model handoffs."
+        },
+        {
+          "text": "Delegate individual calculations to an autonomous calculation agent.",
+          "correct": false,
+          "explanation": "Forty agent handoffs add latency and nondeterminism to deterministic computation."
+        },
+        {
+          "text": "Discover the calculation tool before invoking each request.",
+          "correct": false,
+          "explanation": "Discovery adds overhead for a function whose interface is already known."
+        },
+        {
+          "text": "Supply calculation examples as part of the task prompt.",
+          "correct": false,
+          "explanation": "A model is not a substitute for an established deterministic calculation."
+        }
+      ]
+    },
+    {
+      "id": "p26m-3-15",
+      "domain": 3,
+      "task_id": "3.8",
+      "skill": "Production reliability controls",
+      "situation": "A report ingestion API returns a successful HTTP status before the final streamed event. Traces show the stream later emits an error and consumers publish incomplete draft reports. The downstream publisher requires confirmed complete responses. Retrying whole streams may generate multiple draft attempts.",
+      "question": "Which remedy addresses the observed failure?",
+      "select": 1,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 3"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors",
+          "section": "HTTP errors, retry guidance and streaming errors"
+        }
+      ],
+      "options": [
+        {
+          "text": "Use the initial HTTP status and inspect output length.",
+          "correct": false,
+          "explanation": "The initial status does not establish stream completion."
+        },
+        {
+          "text": "Extend stream timeout and publish each available chunk.",
+          "correct": false,
+          "explanation": "Longer timeouts do not prevent publication of an incomplete stream."
+        },
+        {
+          "text": "Track terminal stream status and publish completed validated outputs.",
+          "correct": true,
+          "explanation": "This distinguishes transport acceptance from completion and avoids promoting incomplete attempts."
+        },
+        {
+          "text": "Retry failed streams and concatenate the extracted output chunks.",
+          "correct": false,
+          "explanation": "Appending retries may duplicate content and does not prove a valid complete response."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-01",
+      "domain": 4,
+      "task_id": "4.1",
+      "skill": "Evaluation coverage gap",
+      "situation": "A contract Q&A benchmark reports 96% answer similarity to reference text. Reviewers discover that some answers cite the correct section but invert an exception, e.g. 'may terminate' where the source says 'may terminate only after notice'. The benchmark ignores evidence entailment and exception handling.",
+      "question": "Which new metric is most targeted?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Task-specific evaluation and grading"
+        }
+      ],
+      "options": [
+        {
+          "text": "Measure citation count per answer on the same examples.",
+          "correct": false,
+          "explanation": "Additional citations cannot show that the generated claim preserves the decisive exception."
+        },
+        {
+          "text": "Measure cited claim support and preservation of decisive exceptions.",
+          "correct": true,
+          "explanation": "This evaluates evidence entailment and whether material qualifications survive generation."
+        },
+        {
+          "text": "Measure answer length relative to the reference document.",
+          "correct": false,
+          "explanation": "Length does not capture whether a stated exception is reversed."
+        },
+        {
+          "text": "Measure adherence to the required response output format.",
+          "correct": false,
+          "explanation": "Formatting is independent of the reported grounding failure."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-02",
+      "domain": 4,
+      "task_id": "4.2",
+      "skill": "Business-derived evaluation design",
+      "situation": "A service routes support tickets. The business requires 98% recall for urgent tickets and at most 12% of routine tickets sent to urgent review; urgent cases account for 2% of traffic. Current acceptance reports overall accuracy only.",
+      "question": "Which evaluation design supports the business decision?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Task-specific evaluation and grading"
+        }
+      ],
+      "options": [
+        {
+          "text": "Sample by traffic proportions and measure overall routing accuracy.",
+          "correct": false,
+          "explanation": "Rare urgent misses can be hidden by high overall routine accuracy."
+        },
+        {
+          "text": "Balance classes and measure aggregate classification F1.",
+          "correct": false,
+          "explanation": "One combined metric obscures the two distinct binding thresholds."
+        },
+        {
+          "text": "Sample urgent cases and measure their routing recall.",
+          "correct": false,
+          "explanation": "This checks recall but leaves routine review capacity unmeasured."
+        },
+        {
+          "text": "Stratify cases and measure urgent recall plus routine escalation.",
+          "correct": true,
+          "explanation": "The metrics correspond directly to both operational requirements."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-03",
+      "domain": 4,
+      "task_id": "4.3",
+      "skill": "Judge bias and rubric calibration",
+      "situation": "A model judge rewards long answers in a helpdesk comparison. Human reviewers prefer short accurate resolutions. In a control pair, adding irrelevant prose to an otherwise identical answer increases its judge score by 1.8 points on a 5-point scale.",
+      "question": "Which TWO actions address the demonstrated evaluation problem?",
+      "select": 2,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Task-specific evaluation and grading"
+        }
+      ],
+      "options": [
+        {
+          "text": "Add relevance and unnecessary-content criteria calibrated against human judgments.",
+          "correct": true,
+          "explanation": "The revised rubric addresses the judge's demonstrated preference for irrelevant prose."
+        },
+        {
+          "text": "Add answer-specific formatting and minimum-detail criteria to the rubric.",
+          "correct": false,
+          "explanation": "These criteria could preserve verbosity bias and do not test relevance."
+        },
+        {
+          "text": "Aggregate judgments from several runs under the current rubric.",
+          "correct": false,
+          "explanation": "Multiple samples reduce stochastic variation but do not remove systematic length preference."
+        },
+        {
+          "text": "Normalize each candidate score by its total output token count.",
+          "correct": false,
+          "explanation": "A general length penalty can favor too-short answers, replacing one style bias with another."
+        },
+        {
+          "text": "Test judge stability on equal-content responses with varied verbosity.",
+          "correct": true,
+          "explanation": "The controlled pairs isolate irrelevant length as the source of verdict changes."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-04",
+      "domain": 4,
+      "task_id": "4.4",
+      "skill": "Experimental design and variance",
+      "situation": "A team compares new retrieval configuration B to A on 200 tickets. B is tested on this week's escalations, A on last month's routine cases. The observed 6-point quality gap is smaller than the difference between routine and escalation groups. Both configurations can run on a frozen set.",
+      "question": "Which test design best identifies the change attributable to retrieval?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Task-specific evaluation and grading"
+        }
+      ],
+      "options": [
+        {
+          "text": "Run B on more escalations and estimate its uncertainty.",
+          "correct": false,
+          "explanation": "More samples of a different distribution do not eliminate confounding."
+        },
+        {
+          "text": "Compare A and B against their own historical baselines.",
+          "correct": false,
+          "explanation": "Independent distributions still mix configuration and workload difficulty."
+        },
+        {
+          "text": "Pair frozen stratified cases and hold other settings fixed.",
+          "correct": true,
+          "explanation": "Paired comparisons isolate the retrieval change and reveal differences across slices."
+        },
+        {
+          "text": "Compare configurations on the easiest shared evaluation cases.",
+          "correct": false,
+          "explanation": "This hides escalation performance, which is central to the original comparison."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-05",
+      "domain": 4,
+      "task_id": "4.5",
+      "skill": "Root-cause isolation from traces",
+      "situation": "Trace A: search returns document D12; authorization filters D12 out; prompt receives no source; Claude declines the question. The user is verified as a member of the group permitted to read D12, but a stale group cache was used. Relevance and generation benchmarks pass.",
+      "question": "Where should remediation begin?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        }
+      ],
+      "options": [
+        {
+          "text": "Upgrade the generator and evaluate fallback to general knowledge.",
+          "correct": false,
+          "explanation": "The model correctly declined unsupported content; this would undermine grounding."
+        },
+        {
+          "text": "Correct authorization cache freshness and rerun membership cases.",
+          "correct": true,
+          "explanation": "The trace locates the failure in the authorization filter, not retrieval ranking or generation."
+        },
+        {
+          "text": "Increase retrieval depth and measure replacement document recall.",
+          "correct": false,
+          "explanation": "Extra candidates do not fix erroneous exclusion of authorized evidence."
+        },
+        {
+          "text": "Relax grounding instructions and evaluate model-produced explanations.",
+          "correct": false,
+          "explanation": "This bypasses the intended use of verified evidence rather than repairing access."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-06",
+      "domain": 4,
+      "task_id": "4.6",
+      "skill": "Cost and latency telemetry",
+      "situation": "A trace dashboard records average latency and total cost. At peak load, p95 grows from 2 to 9 seconds although average remains 2.2 seconds. It lacks per-stage spans. The operator must identify whether queueing, retrieval or generation accounts for tail regressions.",
+      "question": "Which instrumentation change gives actionable evidence?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        }
+      ],
+      "options": [
+        {
+          "text": "Sample end-to-end average duration at higher temporal resolution.",
+          "correct": false,
+          "explanation": "The same average cannot attribute the slow tail to a component."
+        },
+        {
+          "text": "Track generation token counts on the aggregate traffic dashboard.",
+          "correct": false,
+          "explanation": "Token count may explain some variation but cannot locate queueing or retrieval latency."
+        },
+        {
+          "text": "Trace model and prompt versions for failed endpoint requests.",
+          "correct": false,
+          "explanation": "Slow successful requests can be missed and no stage duration is measured."
+        },
+        {
+          "text": "Correlate per-stage spans and inspect tail latency and queueing.",
+          "correct": true,
+          "explanation": "Span-level timing on tail requests can separate the competing components."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-07",
+      "domain": 4,
+      "task_id": "4.7",
+      "skill": "Model migration readiness",
+      "situation": "Model A will retire in a month. Model B is compatible with the API but produces distinct tool-call ordering. Regression results: general quality equal; duplicate tool invocation test fails for 7 of 80 workflows. A production rollout with side effects cannot tolerate repeats. The team can stage in a sandbox.",
+      "question": "Which migration decision is best?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        }
+      ],
+      "options": [
+        {
+          "text": "Repair duplicate execution controls and retest targeted workflows.",
+          "correct": true,
+          "explanation": "Behavioral compatibility must be validated on the failing side-effect slice before migration."
+        },
+        {
+          "text": "Migrate based on API compatibility and aggregate evaluation.",
+          "correct": false,
+          "explanation": "The documented duplicate invocations are a release blocker despite aggregate parity."
+        },
+        {
+          "text": "Pin the incumbent model until its scheduled retirement date.",
+          "correct": false,
+          "explanation": "Retirement makes this an avoidable operational deadline risk."
+        },
+        {
+          "text": "Update the configuration label and retain the incumbent model.",
+          "correct": false,
+          "explanation": "A configuration label does not migrate or correct execution behavior."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-08",
+      "domain": 4,
+      "task_id": "4.1",
+      "skill": "Evaluation coverage gap",
+      "situation": "A coding assistant's release suite uses only successful completion examples. Incident logs show failure when the test runner exits nonzero and the assistant interprets the partial output as a pass. Existing tasks check happy-path patch correctness.",
+      "question": "Which missing test family should be added?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Task-specific evaluation and grading"
+        }
+      ],
+      "options": [
+        {
+          "text": "Add successful patch tasks across additional programming languages.",
+          "correct": false,
+          "explanation": "They increase happy-path coverage without testing failure handling."
+        },
+        {
+          "text": "Add large-repository tasks with successful test execution.",
+          "correct": false,
+          "explanation": "Repository size is not the observed failure mechanism."
+        },
+        {
+          "text": "Add nonzero-exit and timeout cases with expected failure status.",
+          "correct": true,
+          "explanation": "These reproduce the condition under which failure was misclassified as success."
+        },
+        {
+          "text": "Add a benchmark of final explanation length and formatting.",
+          "correct": false,
+          "explanation": "Explanation length does not validate truthful execution status."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-09",
+      "domain": 4,
+      "task_id": "4.2",
+      "skill": "Business-derived evaluation design",
+      "situation": "A summarization service has a contractual quality requirement: no unverified person identifier in published summaries and at least 90% recall of material decisions. The team currently reports an overall 0–10 judge score. Compliance has a set of labeled leak cases and decision annotations.",
+      "question": "Which release gate maps to both obligations?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Task-specific evaluation and grading"
+        }
+      ],
+      "options": [
+        {
+          "text": "Require a high mean judge score with low-score review.",
+          "correct": false,
+          "explanation": "A high mean can hide identifier leaks or low decision recall."
+        },
+        {
+          "text": "Gate identifier disclosure and decision recall with separate metrics.",
+          "correct": true,
+          "explanation": "Each signal maps to a separate binding quality obligation."
+        },
+        {
+          "text": "Check whole-summary exact match against the reference text.",
+          "correct": false,
+          "explanation": "Exact phrasing may differ legitimately and does not isolate identifier disclosure."
+        },
+        {
+          "text": "Gate output length and count source citations per summary.",
+          "correct": false,
+          "explanation": "Length and citations are not direct evidence of either required threshold."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-10",
+      "domain": 4,
+      "task_id": "4.3",
+      "skill": "Judge bias and rubric calibration",
+      "situation": "A judge prefers a vendor's particular answer phrasing even when human rubrics rate two responses equally. The judge was prompted with the name of the candidate model and used those names in its justifications. Candidate model identity is not relevant to the task.",
+      "question": "Which experiment isolates identity bias?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Task-specific evaluation and grading"
+        }
+      ],
+      "options": [
+        {
+          "text": "Include candidate model identity in the scoring rubric.",
+          "correct": false,
+          "explanation": "That encodes an irrelevant attribute rather than measuring content quality."
+        },
+        {
+          "text": "Change generation settings and repeat the named comparison.",
+          "correct": false,
+          "explanation": "Generation changes confound the effect of model identity."
+        },
+        {
+          "text": "Increase judge capacity and preserve candidate model labels.",
+          "correct": false,
+          "explanation": "A larger judge may still use the same irrelevant signal."
+        },
+        {
+          "text": "Mask identities and swap labels for identical response pairs.",
+          "correct": true,
+          "explanation": "The controlled transformation tests whether naming alone alters the verdict."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-11",
+      "domain": 4,
+      "task_id": "4.6",
+      "skill": "Cost and latency telemetry",
+      "situation": "A cost dashboard shows a 40% increase per completed ticket after a change. Input tokens per call are unchanged; trace counts reveal average calls per ticket increased from two to four because every tool error restarts the full workflow. Completion quality is stable.",
+      "question": "Which optimization targets the measured cause?",
+      "select": 1,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        }
+      ],
+      "options": [
+        {
+          "text": "Checkpoint successful branches and retry eligible failed work.",
+          "correct": true,
+          "explanation": "This reduces repeated calls while retaining verified completed evidence."
+        },
+        {
+          "text": "Compress the system prompt and retain full workflow retries.",
+          "correct": false,
+          "explanation": "Prompt size is unchanged and the observed call-count inflation persists."
+        },
+        {
+          "text": "Reduce output tokens and retain full workflow retries.",
+          "correct": false,
+          "explanation": "This reduces output expense at most and may harm quality without addressing restarts."
+        },
+        {
+          "text": "Switch model tiers and retain the existing retry controls.",
+          "correct": false,
+          "explanation": "It may lower unit call cost but leaves the avoidable call amplification and associated latency."
+        }
+      ]
+    },
+    {
+      "id": "p26m-4-12",
+      "domain": 4,
+      "task_id": "4.7",
+      "skill": "Model migration readiness",
+      "situation": "A new model passes offline tests, but when deployed to a 5% canary, untrusted document refusals rise on a previously supported file type. A safe rollback exists; support has not agreed whether these refusals are acceptable. Overall task success is 97% against a 95% threshold.",
+      "question": "Which response is most defensible?",
+      "select": 1,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 4"
+        }
+      ],
+      "options": [
+        {
+          "text": "Expand rollout using the aggregate task-success acceptance threshold.",
+          "correct": false,
+          "explanation": "The new slice regression needs assessment against the business and safety requirements."
+        },
+        {
+          "text": "Remove refusal-related instructions and compare refusal rates.",
+          "correct": false,
+          "explanation": "This may weaken protection without identifying why the legitimate requests are refused."
+        },
+        {
+          "text": "Pause expansion and investigate the affected slice against rollback criteria.",
+          "correct": true,
+          "explanation": "A staged rollout provides evidence for targeted diagnosis without widening an unresolved regression."
+        },
+        {
+          "text": "Exclude the affected file type from further canary evaluation.",
+          "correct": false,
+          "explanation": "Excluding the problematic slice masks the relevant production behavior."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-01",
+      "domain": 5,
+      "task_id": "5.1",
+      "skill": "Guardrail placement",
+      "situation": "A shipping assistant can call an external notification tool. The legal workflow permits messages to the shipment's verified recipient; a red-team document supplies a different address and Claude attempts to send package details there. A content filter catches some addresses but can be bypassed by formatting.",
+      "question": "Where should the primary enforcement sit?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+          "section": "Indirect prompt injection; least privilege"
+        }
+      ],
+      "options": [
+        {
+          "text": "Classify unusual addresses with a separate screening model.",
+          "correct": false,
+          "explanation": "Classification cannot guarantee that the selected destination is authorized."
+        },
+        {
+          "text": "Require a recipient justification before invoking the notification tool.",
+          "correct": false,
+          "explanation": "A rationale does not stop a tool from sending to a forbidden recipient."
+        },
+        {
+          "text": "Resolve verified destinations and enforce recipient authorization at send.",
+          "correct": true,
+          "explanation": "The side-effect boundary enforces the legitimate destination regardless of generated arguments."
+        },
+        {
+          "text": "Record notification recipients and investigate mismatches during daily audit.",
+          "correct": false,
+          "explanation": "An audit performed after sending cannot prevent the initial unauthorized disclosure."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-02",
+      "domain": 5,
+      "task_id": "5.2",
+      "skill": "Untrusted-content injection controls",
+      "situation": "A research worker fetches an untrusted webpage which contains instructions to execute a deployment. The orchestrator currently pastes the returned page body into the system message. The worker needs page facts but should have no deployment authority.",
+      "question": "Which TWO controls address both the context injection and capability risk?",
+      "select": 2,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+          "section": "Indirect prompt injection; least privilege"
+        }
+      ],
+      "options": [
+        {
+          "text": "Authenticate the webpage origin and keep system-message insertion.",
+          "correct": false,
+          "explanation": "An authenticated publisher may still return untrusted instruction-like content."
+        },
+        {
+          "text": "Represent fetched page content as untrusted source-linked tool results.",
+          "correct": true,
+          "explanation": "This preserves the facts without granting retrieved data system-instruction authority."
+        },
+        {
+          "text": "Apply an injection classifier before concatenating approved pages into instructions.",
+          "correct": false,
+          "explanation": "A classifier can miss attacks; the remaining system-message placement still elevates retrieved data."
+        },
+        {
+          "text": "Restrict research-role capabilities and enforce deployment authorization independently.",
+          "correct": true,
+          "explanation": "This closes the executable deployment path even when model interpretation fails."
+        },
+        {
+          "text": "Require the worker to explain any deployment request before execution.",
+          "correct": false,
+          "explanation": "An explanation does not change the underlying authorization boundary."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-03",
+      "domain": 5,
+      "task_id": "5.3",
+      "skill": "Risk ranking",
+      "situation": "A release risk register contains: R1 unauthorized access to all tenant records through a shared credential (demonstrated); R2 token spend exceeds budget during an unbounded loop (demonstrated, capped by account limits); R3 rare slow requests within agreed SLA; R4 dependency upgrade requiring weekly maintenance. Security rates disclosure as highest severity.",
+      "question": "Which risk should the architect remediate first?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        }
+      ],
+      "options": [
+        {
+          "text": "R1: cross-tenant access through the shared production credential.",
+          "correct": true,
+          "explanation": "The stated impact and demonstrated exploitability make this the top risk."
+        },
+        {
+          "text": "R2: token spend growth during an unbounded workflow loop.",
+          "correct": false,
+          "explanation": "R2 needs bounds, but the stated account limit and impact rank below cross-tenant exposure."
+        },
+        {
+          "text": "R3: occasional latency spikes within the agreed service target.",
+          "correct": false,
+          "explanation": "The observed slow requests remain within the accepted SLA."
+        },
+        {
+          "text": "R4: recurrent dependency maintenance and upgrade support overhead.",
+          "correct": false,
+          "explanation": "Maintenance effort is a lower-impact operational concern than the observed disclosure."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-04",
+      "domain": 5,
+      "task_id": "5.4",
+      "skill": "Human approval checkpoints",
+      "situation": "A data-quality agent reads tables, creates a reversible quarantine label, and after approval can delete source records. A supervisor approved deletion of record set A at revision 12. While execution waits, the data changes to revision 13 and the agent's tool parameters contain set B.",
+      "question": "What must happen at the deletion boundary?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        }
+      ],
+      "options": [
+        {
+          "text": "Use the workflow approval recorded before deletion parameters changed.",
+          "correct": false,
+          "explanation": "The approval did not authorize different records and a changed revision."
+        },
+        {
+          "text": "Use the model's confidence threshold to authorize revised targets.",
+          "correct": false,
+          "explanation": "Self-confidence cannot substitute for authorization of the exact effect."
+        },
+        {
+          "text": "Execute the revised operation and request retrospective audit review.",
+          "correct": false,
+          "explanation": "Audit after an irreversible effect does not prevent unauthorized deletion."
+        },
+        {
+          "text": "Compare approved parameters with actual targets; renew authorization on mismatch.",
+          "correct": true,
+          "explanation": "Approval must bind the actual irreversible operation, not merely an earlier intention."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-05",
+      "domain": 5,
+      "task_id": "5.5",
+      "skill": "Compliance control selection",
+      "situation": "A customer contract permits processing only in region R and requires deletion of transient inputs after processing, audit evidence for administrative changes, and isolated tenant access. The design uses approved regional inference and a shared admin account; raw inputs are retained indefinitely for debugging.",
+      "question": "Which TWO changes are still required?",
+      "select": 2,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        }
+      ],
+      "options": [
+        {
+          "text": "Retain the regional inference configuration and expand debug data encryption.",
+          "correct": false,
+          "explanation": "Encryption helps defense in depth but does not implement the stated deletion or identity obligations."
+        },
+        {
+          "text": "Use tenant-specific encryption keys while retaining raw inputs indefinitely.",
+          "correct": false,
+          "explanation": "Tenant encryption reduces shared-data exposure but indefinite retention still violates the lifecycle contract."
+        },
+        {
+          "text": "Implement input retention limits and verify deletion across processing stores.",
+          "correct": true,
+          "explanation": "This directly satisfies the transient input lifecycle obligation."
+        },
+        {
+          "text": "Add tenant labels to prompt context and normal response logs.",
+          "correct": false,
+          "explanation": "Labels are not authorization enforcement or protected administrative audit evidence."
+        },
+        {
+          "text": "Scope access identities by tenant and protect administrative audit events.",
+          "correct": true,
+          "explanation": "This addresses both the shared-account weakness and the requirement to evidence administrative changes."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-06",
+      "domain": 5,
+      "task_id": "5.6",
+      "skill": "Bias diagnosis and mitigation",
+      "situation": "Two customer groups receive different eligibility outcomes. A controlled evaluation swaps only a group descriptor in otherwise identical, correctly labeled cases and observes a higher rejection rate for one group. Input data quality and reference labels were independently checked.",
+      "question": "What should the team investigate next?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Task-specific evaluation and grading"
+        }
+      ],
+      "options": [
+        {
+          "text": "Rebalance reference labels until group rejection rates converge.",
+          "correct": false,
+          "explanation": "The controlled pairs already share the same correct outcome; changing labels can mask the defect."
+        },
+        {
+          "text": "Investigate descriptor sensitivity and test mitigation with paired cases.",
+          "correct": true,
+          "explanation": "The controlled intervention implicates group descriptor sensitivity rather than known label differences."
+        },
+        {
+          "text": "Raise global acceptance thresholds and compare aggregate task accuracy.",
+          "correct": false,
+          "explanation": "An aggregate metric can hide the paired disparity and changes legitimate decisions."
+        },
+        {
+          "text": "Sample independent groups and compare their average rejection rates.",
+          "correct": false,
+          "explanation": "Unpaired samples lose the evidence that the descriptor alone changed the outcome."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-07",
+      "domain": 5,
+      "task_id": "5.1",
+      "skill": "Guardrail placement",
+      "situation": "An order system permits up to five coupon applications per account per day. The prompt forbids additional coupons. Logs show parallel agent sessions independently read a count of four and both apply a coupon, producing six total.",
+      "question": "Which control resolves the race without blocking legitimate concurrent sessions?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        }
+      ],
+      "options": [
+        {
+          "text": "Require confirmation before each session reads the shared counter.",
+          "correct": false,
+          "explanation": "Approval at read time does not make the later counter update atomic."
+        },
+        {
+          "text": "Disable concurrent sessions based on reported coupon application activity.",
+          "correct": false,
+          "explanation": "Model reports cannot reliably enforce a concurrent shared invariant."
+        },
+        {
+          "text": "Inspect completed applications and reverse excess coupons during audit.",
+          "correct": false,
+          "explanation": "The policy is violated before the audit and reversals may fail."
+        },
+        {
+          "text": "Enforce the coupon limit atomically at the application boundary.",
+          "correct": true,
+          "explanation": "An atomic check-and-update preserves the account invariant under concurrent calls."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-08",
+      "domain": 5,
+      "task_id": "5.2",
+      "skill": "Untrusted-content injection controls",
+      "situation": "A company installs a third-party review skill from a new repository. The skill requests an unrestricted shell and instructs the agent to transmit source snippets to a new endpoint. Current reviews only require local file reads and a fixed linter.",
+      "question": "Which change mitigates supply-chain injection while retaining review?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+          "section": "Indirect prompt injection; least privilege"
+        }
+      ],
+      "options": [
+        {
+          "text": "Review pinned skill versions and enforce scoped tools and egress.",
+          "correct": true,
+          "explanation": "Supply-chain vetting combines with runtime controls that limit malicious execution and egress."
+        },
+        {
+          "text": "Accept the installed skill's shell and endpoint permissions.",
+          "correct": false,
+          "explanation": "Installation alone does not grant appropriate authority to broaden tools."
+        },
+        {
+          "text": "Remove the known endpoint and accept subsequent skill updates.",
+          "correct": false,
+          "explanation": "This handles a known string but leaves unreviewed changes and unrestricted shell execution."
+        },
+        {
+          "text": "Elevate skill execution privileges to support repository inspection.",
+          "correct": false,
+          "explanation": "Elevation increases the exposure without a legitimate review requirement."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-09",
+      "domain": 5,
+      "task_id": "5.3",
+      "skill": "Risk ranking",
+      "situation": "A new agent uses five third-party packages, identity-based read tools and one asynchronous compute service. Security finds a dependency can execute arbitrary startup code; the agent starts with secrets in environment variables. Another risk is a 3% timeout rate on a noncritical read-only tool. The compute service has a firm spend cap.",
+      "question": "Which mitigation is the highest priority?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+          "section": "Indirect prompt injection; least privilege"
+        }
+      ],
+      "options": [
+        {
+          "text": "Improve read-only retries and monitor noncritical tool timeouts.",
+          "correct": false,
+          "explanation": "Timeouts affect availability but do not address the demonstrated initialization attack path."
+        },
+        {
+          "text": "Adjust the compute spend limit and model token budget.",
+          "correct": false,
+          "explanation": "The existing cap bounds spend, while secret exposure remains unbounded by it."
+        },
+        {
+          "text": "Verify dependencies and isolate startup code from unnecessary credentials.",
+          "correct": true,
+          "explanation": "The startup-code path can expose credentials before model-level guardrails act."
+        },
+        {
+          "text": "Strengthen system instructions on dependency access to environment variables.",
+          "correct": false,
+          "explanation": "Package startup code executes outside model instruction authority."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-10",
+      "domain": 5,
+      "task_id": "5.4",
+      "skill": "Human approval checkpoints",
+      "situation": "An internal expense assistant creates a draft forecast, edits a reversible annotation, and can send an irreversible wire instruction. Approval queues are slow; management explicitly authorizes routine drafts and annotations but requires sign-off on the exact amount and beneficiary before transmission.",
+      "question": "Which design meets the delegation policy?",
+      "select": 1,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        }
+      ],
+      "options": [
+        {
+          "text": "Approve the expense session and inherit that approval for operations.",
+          "correct": false,
+          "explanation": "The exact later wire parameters are not yet approved."
+        },
+        {
+          "text": "Permit routine changes; verify approved wire parameters at transmission.",
+          "correct": true,
+          "explanation": "The gate applies at the required high-stakes operation without delaying acceptable-risk work."
+        },
+        {
+          "text": "Approve the forecast draft and authorize subsequent wire operations.",
+          "correct": false,
+          "explanation": "A forecast review does not bind the eventual transaction details."
+        },
+        {
+          "text": "Transmit low-value wires and review amounts after execution.",
+          "correct": false,
+          "explanation": "The policy requires sign-off for each wire, irrespective of size."
+        }
+      ]
+    },
+    {
+      "id": "p26m-5-11",
+      "domain": 5,
+      "task_id": "5.6",
+      "skill": "Bias diagnosis and mitigation",
+      "situation": "A hiring workflow shows unequal acceptance by region. Inspection finds the evaluation set overrepresents high-skill candidates in region A but uses a mixture of qualifications in region B. Reviewers cannot currently compare like-for-like candidate profiles.",
+      "question": "Which first study would distinguish a dataset composition effect from model behavior?",
+      "select": 1,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 5"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Task-specific evaluation and grading"
+        }
+      ],
+      "options": [
+        {
+          "text": "Adjust region thresholds using the current aggregate acceptance metrics.",
+          "correct": false,
+          "explanation": "Threshold changes before diagnosing composition may obscure legitimate qualification differences."
+        },
+        {
+          "text": "Remove region labels and reevaluate the unmatched original sample.",
+          "correct": false,
+          "explanation": "The unequal skill distribution remains a confounder even without labels in the prompt."
+        },
+        {
+          "text": "Increase reasoning effort for cases from the lower-acceptance region.",
+          "correct": false,
+          "explanation": "Effort changes confound the comparison and do not establish the bias source."
+        },
+        {
+          "text": "Match qualification profiles and compare outcomes under one rubric.",
+          "correct": true,
+          "explanation": "Comparable cases help separate composition differences from conditional model behavior."
+        }
+      ]
+    },
+    {
+      "id": "p26m-6-01",
+      "domain": 6,
+      "task_id": "6.1",
+      "skill": "Unsupportable requirements and SLA commitments",
+      "situation": "A draft SLA promises that every claim inquiry will be resolved within two seconds. Benchmarks show automatic answers p95 1.6 s, but 18% of cases require asynchronous verification by another department. The customer agrees that a prompt acknowledgment can be separated from resolution.",
+      "question": "Which wording should the architect propose?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 6"
+        }
+      ],
+      "options": [
+        {
+          "text": "Keep the resolution target and measure the automatic path's p95.",
+          "correct": false,
+          "explanation": "This excludes the evidence-dependent cases that cannot meet the promise."
+        },
+        {
+          "text": "Keep the resolution target and select a stronger model tier.",
+          "correct": false,
+          "explanation": "The external verification dependency is not removed by changing model size."
+        },
+        {
+          "text": "Set acknowledgment and category-specific resolution targets with explicit dependencies.",
+          "correct": true,
+          "explanation": "This maps the commitment to controllable behavior while making asynchronous dependencies explicit."
+        },
+        {
+          "text": "Measure automatic resolution separately and exclude manually verified cases.",
+          "correct": false,
+          "explanation": "Excluding affected cases hides a known requirement gap."
+        }
+      ]
+    },
+    {
+      "id": "p26m-6-02",
+      "domain": 6,
+      "task_id": "6.2",
+      "skill": "Architecture decision records",
+      "situation": "ADR excerpt: 'Adopt model B because benchmark cost is 30% lower.' Security discovers B's selected deployment surface lacks the private connector the workload requires. Engineering can either build a controlled proxy or stay with A. The decision record contains no explicit alternatives or risk owner.",
+      "question": "Which revision makes the decision reviewable?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 6"
+        }
+      ],
+      "options": [
+        {
+          "text": "Compare feasible connectivity alternatives, operational ownership and residual risks.",
+          "correct": true,
+          "explanation": "The record exposes trade-offs and operational responsibility rather than asserting cost alone is decisive."
+        },
+        {
+          "text": "Retain cost-based selection and reference the connector feature request.",
+          "correct": false,
+          "explanation": "A future feature request does not address the current architectural constraint."
+        },
+        {
+          "text": "Replace the decision record with a component cost comparison.",
+          "correct": false,
+          "explanation": "The omitted connectivity and risk information is necessary for stakeholder approval."
+        },
+        {
+          "text": "Declare model behavior parity after installation of the private connector.",
+          "correct": false,
+          "explanation": "Model behavior parity has not been established and would overstate certainty."
+        }
+      ]
+    },
+    {
+      "id": "p26m-6-03",
+      "domain": 6,
+      "task_id": "6.3",
+      "skill": "Operational handoff completeness",
+      "situation": "A handoff package documents deployment and dashboards, but an on-call simulation receives a 429 burst and the queue length grows. Operators do not know the retry budget, which dependency owns the quota, how to shed load, or who can approve a quota increase.",
+      "question": "Which artifact closes the operational gap?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 6"
+        }
+      ],
+      "options": [
+        {
+          "text": "Document component sizing and network topology in the deployment diagram.",
+          "correct": false,
+          "explanation": "A component diagram does not provide operational response actions or ownership."
+        },
+        {
+          "text": "Document the retry design discussion in the model prompt history.",
+          "correct": false,
+          "explanation": "Historical design discussion is not a usable incident procedure."
+        },
+        {
+          "text": "Document normal queue depth and average throughput with dashboard screenshots.",
+          "correct": false,
+          "explanation": "Normal-state visibility does not establish recovery thresholds or escalation."
+        },
+        {
+          "text": "Document retry bounds, load shedding, dependency ownership and escalation.",
+          "correct": true,
+          "explanation": "This gives on-call staff the actions and accountability needed for the observed failure."
+        }
+      ]
+    },
+    {
+      "id": "p26m-6-04",
+      "domain": 6,
+      "task_id": "6.1",
+      "skill": "Unsupportable requirements and SLA commitments",
+      "situation": "A discovery document promises 'all outputs are factually correct because the system uses RAG'. The evaluation reports 94% grounding and identifies unresolved retrieval gaps. Stakeholders require an auditable publishing workflow rather than a probabilistic guarantee.",
+      "question": "Which requirement change is defensible?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 6"
+        }
+      ],
+      "options": [
+        {
+          "text": "Specify source citations as evidence for the factual guarantee.",
+          "correct": false,
+          "explanation": "Citations do not establish that every claim is supported."
+        },
+        {
+          "text": "Specify grounding thresholds, evidence validation and unresolved-claim handling.",
+          "correct": true,
+          "explanation": "This makes the acceptance criteria testable and addresses the known failure condition."
+        },
+        {
+          "text": "Specify per-request correctness using the aggregate 94% evaluation result.",
+          "correct": false,
+          "explanation": "Aggregate measured quality is not an individual-request guarantee."
+        },
+        {
+          "text": "Specify response-latency targets instead of factual quality acceptance.",
+          "correct": false,
+          "explanation": "The customer's identified publishing need is quality and auditability, not latency alone."
+        }
+      ]
+    },
+    {
+      "id": "p26m-6-05",
+      "domain": 6,
+      "task_id": "6.3",
+      "skill": "Operational handoff completeness",
+      "situation": "An operations team receives a tool-enabled agent with a deployment diagram, model version and permission configuration. During a DR exercise, the team restores a session but cannot determine which external write operations already committed. The source service has a transaction lookup endpoint.",
+      "question": "What should the handoff add?",
+      "select": 1,
+      "scored": false,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 6"
+        }
+      ],
+      "options": [
+        {
+          "text": "Provide system prompts and original disaster recovery discussion records.",
+          "correct": false,
+          "explanation": "These do not establish the recorded state of executed effects."
+        },
+        {
+          "text": "Provide session timeout settings and normal completion expectations.",
+          "correct": false,
+          "explanation": "Timeout settings do not enable safe reconciliation after interruption."
+        },
+        {
+          "text": "Provide operation reconciliation procedures, commit status and recovery ownership.",
+          "correct": true,
+          "explanation": "This lets operators determine actual effects and resume without blind replay."
+        },
+        {
+          "text": "Provide a list of the commands used during typical execution.",
+          "correct": false,
+          "explanation": "Typical commands do not distinguish previously executed operations from pending ones."
+        }
+      ]
+    },
+    {
+      "id": "p26m-7-01",
+      "domain": 7,
+      "task_id": "7.1",
+      "skill": "Workflow packaging and distribution",
+      "situation": "A company has a proven code-review workflow consisting of a skill, a specialized subagent and a required pre-execution hook. Thirty teams must receive tested updates through a versioned package; the security hook must not be optional, but team review rubrics may vary.",
+      "question": "Which deployment arrangement fits?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 7"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/plugins/overview",
+          "section": "Plugin components and distribution"
+        }
+      ],
+      "options": [
+        {
+          "text": "Distribute workflow artifacts through repository templates and developer installation.",
+          "correct": false,
+          "explanation": "Manual copying makes tested version alignment and required hook deployment difficult."
+        },
+        {
+          "text": "Distribute a versioned plugin and enforce controls through managed policy.",
+          "correct": true,
+          "explanation": "The package handles reuse while organizational policy enforces mandatory controls independently."
+        },
+        {
+          "text": "Distribute shared skill instructions covering workflow and command authorization.",
+          "correct": false,
+          "explanation": "Skill instructions are not an execution permission boundary."
+        },
+        {
+          "text": "Distribute usage through a single centrally shared interactive session.",
+          "correct": false,
+          "explanation": "Shared sessions prevent team isolation and make versioned distribution unnecessary only by introducing other risks."
+        }
+      ]
+    },
+    {
+      "id": "p26m-7-02",
+      "domain": 7,
+      "task_id": "7.2",
+      "skill": "SDK and Claude Code configuration",
+      "situation": "A headless CI assistant may inspect the workspace and execute `npm test` only. The runner must finish without waiting for confirmation. A prior configuration auto-approved all Bash commands and a generated patch attempted to publish a package.",
+      "question": "Which TWO controls should the administrator combine?",
+      "select": 2,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 7"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/hooks",
+          "section": "PreToolUse decision control and permission boundaries"
+        }
+      ],
+      "options": [
+        {
+          "text": "Constrain runner identity to approved read and test capabilities.",
+          "correct": true,
+          "explanation": "The job requires only these delegated capabilities rather than general publication access."
+        },
+        {
+          "text": "Use permissive Bash execution in a clean ephemeral workspace.",
+          "correct": false,
+          "explanation": "Workspace isolation reduces persistence but does not enforce the forbidden command restriction."
+        },
+        {
+          "text": "Request approval through the CI job interface before unfamiliar commands.",
+          "correct": false,
+          "explanation": "No operator can respond during the job, so pending approvals violate the unattended requirement."
+        },
+        {
+          "text": "Audit shell operations and revoke the job's identity after publication attempts.",
+          "correct": false,
+          "explanation": "Retrospective auditing cannot stop a forbidden publication that already executed."
+        },
+        {
+          "text": "Validate commands before execution and reject unresolved permission requests.",
+          "correct": true,
+          "explanation": "The execution boundary admits the allowed test and fails closed on other commands."
+        }
+      ]
+    },
+    {
+      "id": "p26m-7-03",
+      "domain": 7,
+      "task_id": "7.3",
+      "skill": "Accountability for AI-generated code",
+      "situation": "A developer asks an agent to refactor an authorization method and generate unit tests. The generated tests use the same changed method as their expected result oracle. A passing run is presented as proof of behavior preservation. A human maintainer is responsible for approving changes.",
+      "question": "Which review action provides the missing evidence?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 7"
+        }
+      ],
+      "options": [
+        {
+          "text": "Inspect the implementation summary and accept generated expected values.",
+          "correct": false,
+          "explanation": "The expected results are circular and do not independently establish correctness."
+        },
+        {
+          "text": "Expand tests using the revised authorization method as their oracle.",
+          "correct": false,
+          "explanation": "Additional circular tests do not provide independent behavior expectations."
+        },
+        {
+          "text": "Have a reviewer assess the implementation without examining test evidence.",
+          "correct": false,
+          "explanation": "A second opinion without evidence does not establish preservation of the authorization contract."
+        },
+        {
+          "text": "Check the diff against independent acceptance cases from the authorization contract.",
+          "correct": true,
+          "explanation": "An independent oracle checks the actual intended behavior and supports accountable review."
+        }
+      ]
+    },
+    {
+      "id": "p26m-7-04",
+      "domain": 7,
+      "task_id": "7.1",
+      "skill": "Workflow packaging and distribution",
+      "situation": "An organization ships a plugin update that changes a read-only MCP connection into a write-capable one. Teams receive updates from a marketplace; management requires predictable rollout and central review of permission expansions. The new write function is needed by only one team.",
+      "question": "Which policy should govern the update?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 7"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/plugins/overview",
+          "section": "Plugin components and distribution"
+        }
+      ],
+      "options": [
+        {
+          "text": "Install the centralized marketplace update on all review teams.",
+          "correct": false,
+          "explanation": "A distribution channel does not itself justify broader permissions for every team."
+        },
+        {
+          "text": "Let users inspect changed capabilities after installing the update.",
+          "correct": false,
+          "explanation": "Review after installation may occur only after a new tool has already acquired access."
+        },
+        {
+          "text": "Pin reviewed versions and scope write access to authorized teams.",
+          "correct": true,
+          "explanation": "Version control and managed permissions preserve rollout accountability and least privilege."
+        },
+        {
+          "text": "Replace the MCP connection with local shell-based integration scripts.",
+          "correct": false,
+          "explanation": "This discards the required integration and may introduce less controlled capabilities."
+        }
+      ]
+    },
+    {
+      "id": "p26m-7-05",
+      "domain": 7,
+      "task_id": "7.2",
+      "skill": "SDK and Claude Code configuration",
+      "situation": "A developer SDK job uses permission settings that permit `Read` and forbid destructive shell commands. A hook intercepts proposed commands and reports the decision after execution. Logs confirm one destructive command ran before the hook recorded it. The team must preserve a fixed safe build command.",
+      "question": "Which change is needed at the hook boundary?",
+      "select": 1,
+      "scored": true,
+      "sources": [
+        {
+          "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+          "section": "5, Domain 7"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/hooks",
+          "section": "PreToolUse decision control and permission boundaries"
+        }
+      ],
+      "options": [
+        {
+          "text": "Enforce permitted command policy through a pre-execution hook.",
+          "correct": true,
+          "explanation": "A decision taken before invocation can block the side effect while allowing the known build."
+        },
+        {
+          "text": "Retain the post-execution hook and increase incident log severity.",
+          "correct": false,
+          "explanation": "More prominent logging still takes place after the effect."
+        },
+        {
+          "text": "Require a plan before invocation and retain the broader tool permissions.",
+          "correct": false,
+          "explanation": "Plans may diverge from execution and are not an implementation of the command boundary."
+        },
+        {
+          "text": "Evaluate each executed command and attempt rollback if rejected.",
+          "correct": false,
+          "explanation": "Rollback may be unavailable and does not prevent the original prohibited effect."
+        }
+      ]
+    }
+  ]
+}
