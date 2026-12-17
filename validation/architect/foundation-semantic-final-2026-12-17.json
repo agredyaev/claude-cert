@@ -1,0 +1,720 @@
+{
+  "scope": "Independent AI sessions; blind answers self-attested before editorial key disclosure; not human or psychometric evidence.",
+  "source_commit": "8909958",
+  "rotation": 2,
+  "source_sha256": {
+    "ccaf/data/imported_en.json": "3d6a97ab62383d477d4a6911f1e215dff5828807c2e08a0173303f1b116b3b4b",
+    "ccaf/data/multi_en.json": "9fb079c10dee812b525bf2f34e51a52b7a2a88eb3405b010abb3c33f35121658"
+  },
+  "n_expected": 26,
+  "n_reviewed": 26,
+  "n_key_agrees": 26,
+  "n_clear": 21,
+  "n_open": 5,
+  "missing_batches": [],
+  "invalid_batches": [],
+  "reviewed_items": [
+    {
+      "id": "f4-024",
+      "number": 4,
+      "item_sha256": "b23e5913c6e136dbedb24451d70964a276e068ae836a59ac684deba2886e5873",
+      "blind_sha256": "235cf51b49d50501b033b2c08b0d136c66629d6f7e7e7659fd47713a3896b484",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "Minor scope precision: exact-one enforcement is per model response, not automatically per entire upload workflow; disable_parallel_tool_use belongs inside the tool_choice object, not at top level.",
+      "editorial_issue": "Choice B and its explanation refer to exactly one call per upload/input, but the documented enforcement is exactly one call per model response; the flag is nested inside tool_choice, not a top-level parameter. The preferred choice is still unambiguous.",
+      "proposal": "Specify a single extraction model turn per upload and use tool_choice: {type: 'any', disable_parallel_tool_use: true}; explain that this requires exactly one call in that response, without guaranteeing that later calls will never occur. Official docs: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+    },
+    {
+      "id": "f1-030",
+      "number": 358,
+      "item_sha256": "a48b12e37e88cc1fd983d36102d9e53449d979a734c9032bdfa733ce5e02ebff",
+      "blind_sha256": "cdef0b942d179c2499b8613f47dc7b978e9b0d68652083121a49881fa0b7c180",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "none",
+      "editorial_issue": "B explanation describes defer as ending the current turn universally. The hook reference limits that stop-and-resume behavior to integrations using claude -p; in an interactive main conversation defer instead follows the normal permission flow. Stem does not specify which applies.",
+      "proposal": "Say 'In a supported noninteractive integration, defer pauses the pending call for later resumption; in an interactive main conversation it follows normal permission flow. Neither case replaces the customer_id.' See https://code.claude.com/docs/en/hooks"
+    },
+    {
+      "id": "f1-001",
+      "number": 448,
+      "item_sha256": "06144a2f07639879d06f55535f3be68e3643ef83f9422d382fdb644f5f32137e",
+      "blind_sha256": "257ddd6b23b012de0b8f4e54a77e494d793d3f7b40bd0efdba15635c572aaeb9",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-030",
+      "number": 14,
+      "item_sha256": "87c903e9c04df84021c50c70da29b9cf005203d4c198f69a14f26eeca385cb02",
+      "blind_sha256": "f038bc656d04798112eb92c33b054860d43deec85050bd0791e11d855c71df6f",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "The phrase 'a root .claude/rules file' could be read as a literal file at .claude/rules, whereas the rules live in Markdown files within that directory. Specify .claude/rules/go-handlers.md.",
+      "editorial_issue": "All explanations correctly reflect documented path-specific loading, and blind choice agrees with key. Stem's 'a root .claude/rules file' can be read as a literal file at .claude/rules; Claude Code instead loads Markdown rule files inside that directory.",
+      "proposal": "Use 'A project stores its Go handler conventions in .claude/rules/go-handlers.md with paths: [\"src/handlers/**/*.go\"] in YAML frontmatter.' Keep the key and explanations. Official docs: https://code.claude.com/docs/en/memory#path-specific-rules."
+    },
+    {
+      "id": "f4-057",
+      "number": 206,
+      "item_sha256": "7ef7a75432964313bf10ff689ba701182e6c3be869c24bada126b62e4a2e28fd",
+      "blind_sha256": "176b8b4bde4d405daf03763269107838e765d1ee5ee96ce70a8c0119d1cee25f",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-090",
+      "number": 422,
+      "item_sha256": "459620278a6ad53bec661069e2adc072fcc2c5a5be84f0a607ed24941c98bfb9",
+      "blind_sha256": "9d07b9bde5ebdfd67f5ed9c8aab1d81505c0effb55beb76553a6934f9a6502dd",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-052",
+      "number": 35,
+      "item_sha256": "244ca43106c2acdb8b78f8413f3ea750dcaf053b3483decb4dcd8c0866f638ea",
+      "blind_sha256": "9bee48cd7a93e28074b9f2ed5714c94f35d38377d8f65ab5cae204af793c1f84",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-004",
+      "number": 161,
+      "item_sha256": "9ddb3d245d3c05416022127abcf88929310c39e122f3f47360995f8b6c0c5887",
+      "blind_sha256": "79db9c5f983a0b6ec82431904516e44753137648c78f68a2034a3c32486cd84e",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-074",
+      "number": 335,
+      "item_sha256": "d8cb33f785d656a181782f2fdd833f8a5f6b6363b0a04d70c38ebbe6e6516be8",
+      "blind_sha256": "8c91245d67d26c6746812c07634f41dc63233b929cbd911f8a4490d01946a86e",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-028",
+      "number": 401,
+      "item_sha256": "3a1e8412d0d19d058e07c1363f24930621b7ae680278e7c93e7366839a7b8ef8",
+      "blind_sha256": "c9ee437d22e5c120c585bc39823f6b483f028337e6075d30b9d687da6335134d",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-023",
+      "number": 449,
+      "item_sha256": "b5d5b59753125a8db372717c5b175a5beaa99d47fa04ef23475e11cdce699b9d",
+      "blind_sha256": "973b251dc23c17dacd6a683568973f8029d6c2d9a4fee2d51abeba46b2e943c9",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-063",
+      "number": 473,
+      "item_sha256": "78964b91fa910ab903bab818f6bbe66c7dd4d61a9d37515d5f122decbc40dbee",
+      "blind_sha256": "74facf44fac034edb6abfbb86be5753c6960bd08d5ef3a5f364ceeecb8b5089b",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-019",
+      "number": 479,
+      "item_sha256": "ba6ebfda9ec6f77805a013d5f5a191b58246f8a739ec1c04a28f2b53e0a4d55f",
+      "blind_sha256": "3ce8da9a4a434dc53f0515eab80c501c7311177f37e3b272c08039757b02ad0f",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-061",
+      "number": 78,
+      "item_sha256": "98a6626a53ad88415cce8f8fe5c21fc72b1979edca997a485fbc6b28b8f750a9",
+      "blind_sha256": "b799387e87e7fa61aeabc2037dc7b3dee3406f68c38113ead54e5fe407953bd6",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-007",
+      "number": 120,
+      "item_sha256": "c429169f93be46af77c6c4e92db65b485d5743b97f6338b52da3dd58b5184f56",
+      "blind_sha256": "5f41b7b0aec2c6e38bdd50c15a4ee1e477e9b20459af5c47a14a3c847ccc5078",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-060",
+      "number": 228,
+      "item_sha256": "c436139fdfb7743f053f680e536a07d4db0b08e2a71b991ecb51b5b758f8df7e",
+      "blind_sha256": "4e010b4066726d3ac3c164f49d7d5872b1d736cbbf14a23a2765c693314c51ef",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-079",
+      "number": 312,
+      "item_sha256": "c1febc6d6d2e274fced9e3183a1db348245317f30b8594c84474839d25e50e06",
+      "blind_sha256": "19c9f23eaf2b332d3bb8344be57988e7fef3aa69f91be100a4544d1753369ba1",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "The keyed candidate says after the assistant call. The exact stateless sequence also requires preserving the full assistant message and placing the user tool_result directly next in history.",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f4-068",
+      "number": 462,
+      "item_sha256": "f1af24fd159a264fcd554acbe41937ae7fd4f7792362b1d4e080963976094ab0",
+      "blind_sha256": "9a0cb72c273ee5f32f73072477d84a63ed78b23921e99f21e37d0adc95729a9c",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-040",
+      "number": 175,
+      "item_sha256": "e865cc0aa08ef1c8e07187d4ae26b0a264da37071c764ce6f7d9f80018bc11a0",
+      "blind_sha256": "e9cfd08f0617d26509935cb95d82aa01fea7f8fd62da908d8ed5be60fd9a5390",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-046",
+      "number": 235,
+      "item_sha256": "64f2812ed461b708800c00e9acd0ac43d685ab7ff505c067c6ffd1bbf6162da3",
+      "blind_sha256": "ac01b3e05299c2c40c8a583082d5f9c687239a07646fad16f655c9604b3052a3",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-061",
+      "number": 259,
+      "item_sha256": "66f849d3df68368f91c57d8f02b1dfec2be3fa1994a4fff793b3344e251e915c",
+      "blind_sha256": "7974e207de0fbe197d88977252976a6b9e580a4d8bbb272afa61274ef0582e3c",
+      "key_agrees": true,
+      "requires_revision": true,
+      "blind_issue": "B is a defensible workflow when context capacity is sufficient and preserving all exploratory context has value. The stem does not explicitly state a context-budget or isolation goal, though D best separates the broad exploration from bounded implementation.",
+      "editorial_issue": "The rationale introduces context bloat as the decisive tradeoff, but the stem only specifies broad exploration then a small edit; keeping both phases in one session (B) is reasonable if context is ample. D is the strongest response to context-isolation needs.",
+      "proposal": "Add a short constraint to the situation: 'The main implementation session should retain confirmed findings, not the exploratory file dumps.' Then D is uniquely aligned; all existing explanations remain defensible."
+    },
+    {
+      "id": "f4-066",
+      "number": 319,
+      "item_sha256": "fc59c2dfde8b2a830417d1897d32e97dba0b88ed8325b250e43e95e786a021b3",
+      "blind_sha256": "2a5591f11e33cbc1d3aba5fd19d0db6d3815428c8bea6b9b9bde92aa4be43647",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-011",
+      "number": 397,
+      "item_sha256": "575ec8502e8527e6376fd0ef39541a26d528992fbabd74cf58afc3edb9ecd18a",
+      "blind_sha256": "a3317e412a5b2061fd018318076851b85794072c996061b02b031f734238a04c",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-032",
+      "number": 231,
+      "item_sha256": "85f7888bf62242fa9925619795650bd3f36fb3749e3ac60b4b2b5fbca82ef811",
+      "blind_sha256": "7f72d63c9574781eb5913d9347069d92bfaaa2476c2db28835b260a565e7f9fe",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f5-005",
+      "number": 357,
+      "item_sha256": "76cf783b3cf45f5ebf8195cd0fa9eea74b8c58ae77a5035aef447d3316c9dd87",
+      "blind_sha256": "f68115cf7e360310aeed35940df4a1bddf9cbf4852e202a2f8a2a675b984db8e",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f2-047",
+      "number": 411,
+      "item_sha256": "a9a2f1ce31c589c459cca56002aed18d64cdf031de9da01730cbaabcdec15ef3",
+      "blind_sha256": "d75f84bbbe17f931e2381688bea76b81c1fcde3e5e0010d51eea3bfe6744bfef",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    }
+  ],
+  "receipts": {
+    "6-1": {
+      "blind": {
+        "batch": "6-1",
+        "packet_sha256": "6ca3c66695e20b9b6c714dd65f181d847f69ed916a58ad52e248c1128bd0cfa8",
+        "reviewer": "Foundation AI reviewer 6",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "4": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Three specialized schemas constrain each extraction to its own type, and disabling parallel use with any tool choice requires one invocation in that model response.",
+            "issue": "Minor scope precision: exact-one enforcement is per model response, not automatically per entire upload workflow; disable_parallel_tool_use belongs inside the tool_choice object, not at top level."
+          },
+          "358": {
+            "selected": [
+              "A"
+            ],
+            "reason": "A trusted PreToolUse hook replaces the model-supplied argument with the verified session value before execution; subsequent permission checks still govern that modified invocation.",
+            "issue": "none"
+          },
+          "448": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The current interactive Claude Code PostToolUse reference documents updatedToolOutput for both built-in and MCP results, while updatedMCPToolOutput is restricted to MCP.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "6-1",
+        "packet_sha256": "cc56279e0b69403e34899aa874696ba29dd42efa3ba79285dd53517f254ff705",
+        "reviewer": "Foundation AI reviewer 6",
+        "answers": {
+          "4": {
+            "status": "revise",
+            "issue": "Choice B and its explanation refer to exactly one call per upload/input, but the documented enforcement is exactly one call per model response; the flag is nested inside tool_choice, not a top-level parameter. The preferred choice is still unambiguous.",
+            "proposal": "Specify a single extraction model turn per upload and use tool_choice: {type: 'any', disable_parallel_tool_use: true}; explain that this requires exactly one call in that response, without guaranteeing that later calls will never occur. Official docs: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
+          },
+          "358": {
+            "status": "revise",
+            "issue": "B explanation describes defer as ending the current turn universally. The hook reference limits that stop-and-resume behavior to integrations using claude -p; in an interactive main conversation defer instead follows the normal permission flow. Stem does not specify which applies.",
+            "proposal": "Say 'In a supported noninteractive integration, defer pauses the pending call for later resumption; in an interactive main conversation it follows normal permission flow. Neither case replaces the customer_id.' See https://code.claude.com/docs/en/hooks"
+          },
+          "448": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "4-1": {
+      "blind": {
+        "batch": "4-1",
+        "packet_sha256": "4c0b0f8c1f50a8e558a6b58781fded0487ae78f125475ae62c80c1a5d451c45d",
+        "reviewer": "Foundation AI reviewer 4",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "14": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The path-scoped rule applies when an Edit targets the matching handler file; neither session startup nor README access satisfies the configured glob. Source: https://code.claude.com/docs/en/memory#path-specific-rules.",
+            "issue": "The phrase 'a root .claude/rules file' could be read as a literal file at .claude/rules, whereas the rules live in Markdown files within that directory. Specify .claude/rules/go-handlers.md."
+          },
+          "206": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Both numbers pass structural validation, but their arithmetic relationship contradicts the document's defined total; deterministic application-level sum validation detects the semantic inconsistency.",
+            "issue": "none"
+          },
+          "422": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Forcing a tool on a compatible adaptive-thinking model skips thinking; split the workflow to permit reasoning first and separately force the required tagging call. Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "4-1",
+        "packet_sha256": "4909764e1ccc11f4381db3c116d56db1b84a19ef546aa3d42b8e22ffbeb5f796",
+        "reviewer": "Foundation AI reviewer 4",
+        "answers": {
+          "14": {
+            "status": "revise",
+            "issue": "All explanations correctly reflect documented path-specific loading, and blind choice agrees with key. Stem's 'a root .claude/rules file' can be read as a literal file at .claude/rules; Claude Code instead loads Markdown rule files inside that directory.",
+            "proposal": "Use 'A project stores its Go handler conventions in .claude/rules/go-handlers.md with paths: [\"src/handlers/**/*.go\"] in YAML frontmatter.' Keep the key and explanations. Official docs: https://code.claude.com/docs/en/memory#path-specific-rules."
+          },
+          "206": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "422": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "1-1": {
+      "blind": {
+        "batch": "1-1",
+        "packet_sha256": "fed2899a6ccc8a3ecba12c5682bafe3a53710dcfdc7e6282d478b46692daad51",
+        "reviewer": "Foundation AI reviewer 1",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "35": {
+            "selected": [
+              "D"
+            ],
+            "reason": "The tool successfully found an existing customer with no orders, while an unknown identifier violates its stated input contract.",
+            "issue": "none"
+          },
+          "161": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A checked-in project configuration supplies the same definition to contributors, and interactive trust and server approval govern its activation.",
+            "issue": "none"
+          },
+          "335": {
+            "selected": [
+              "B"
+            ],
+            "reason": "The tool-error flag reports failure, and the explanatory content gives the model the policy reason and why unchanged retries cannot help.",
+            "issue": "none"
+          },
+          "401": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A single pre-execution hook can check the same normalized amount that it passes to the tool and deny disallowed calls.",
+            "issue": "none"
+          },
+          "449": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A private user-scoped preference can supplement the project-owned Skill without forking its definition or making the preference visible to teammates.",
+            "issue": "none"
+          },
+          "473": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Checking explicit task status against completion criteria reduces false success signals, while a turn cap bounds work that never completes.",
+            "issue": "none"
+          },
+          "479": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Independent invocations receive the same relevant evidence and evaluation criteria without inheriting unrelated customer data or an earlier reviewer’s conclusions.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "1-1",
+        "packet_sha256": "9c3effd8093a698ac76a7969019c325dea08b52ba09c6ec1103eee91e921a630",
+        "reviewer": "Foundation AI reviewer 1",
+        "answers": {
+          "35": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "161": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "335": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "401": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "449": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "473": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "479": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "2-1": {
+      "blind": {
+        "batch": "2-1",
+        "packet_sha256": "276594e52bf413cd144468cab5e5c19fe71e2573060f46f50c9136781aec4478",
+        "reviewer": "Foundation AI reviewer 2",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "78": {
+            "selected": [
+              "D"
+            ],
+            "reason": "An explicit tool error identifies the conflicting room and time while giving the agent a usable next action to explain to the user.",
+            "issue": "none"
+          },
+          "120": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Claude Code expands variables within stdio args, and the fallback syntax substitutes the supplied default when the named environment variable is unset.",
+            "issue": "none"
+          },
+          "228": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A lead-managed team gives each worker independent context along with direct peer messaging and common task state that they can claim.",
+            "issue": "none"
+          },
+          "312": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The stateless loop must retain the assistant tool call, execute it, and send a user tool result tied to its tool-use ID.",
+            "issue": "The keyed candidate says after the assistant call. The exact stateless sequence also requires preserving the full assistant message and placing the user tool_result directly next in history."
+          },
+          "462": {
+            "selected": [
+              "D"
+            ],
+            "reason": "A stable identifier lets analysts aggregate dismissals for the same trigger over time and discover noisy rules hidden inside broad categories.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "2-1",
+        "packet_sha256": "eb9440221ae9fb3596ffc0962b12090b721c51456d9c3e5487418f68d0648a99",
+        "reviewer": "Foundation AI reviewer 2",
+        "answers": {
+          "78": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "120": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "228": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "312": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "462": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "3-1": {
+      "blind": {
+        "batch": "3-1",
+        "packet_sha256": "2405ac7e30d80d6d39bbef529b8e43eb1d015dfbcfb44f7a635063e6344ce0ae",
+        "reviewer": "Foundation AI reviewer 3",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "175": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Subagent 2 confirms specific completed work and a known permission gap; subagent 3 may have committed writes before crashing, so inspect durable state before retrying.",
+            "issue": "none"
+          },
+          "235": {
+            "selected": [
+              "A"
+            ],
+            "reason": "A transient failure should be visible with truthful application-defined retry guidance; once the permitted retry succeeds and the migration completes, the coordinator needs the successful final status.",
+            "issue": "none"
+          },
+          "259": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Broad exploration benefits from a separate read-oriented context, but after finding the precise target only a small reversible edit and focused verification remain.",
+            "issue": "B is a defensible workflow when context capacity is sufficient and preserving all exploratory context has value. The stem does not explicitly state a context-budget or isolation goal, though D best separates the broad exploration from bounded implementation."
+          },
+          "319": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Strict tool use constrains generated arguments against the supported input schema on normal completion, whereas merely prompting for JSON cannot guarantee schema adherence. https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+            "issue": "none"
+          },
+          "397": {
+            "selected": [
+              "C"
+            ],
+            "reason": "A best-effort audit side effect has no role in the permission decision, so start delivery asynchronously and let the tool continue without waiting for acknowledgment. https://code.claude.com/docs/en/agent-sdk/hooks",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "3-1",
+        "packet_sha256": "88022b66dd09ed51db702680bd6227a68a80b917bdc494c5197f2c082224be45",
+        "reviewer": "Foundation AI reviewer 3",
+        "answers": {
+          "175": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "235": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "259": {
+            "status": "revise",
+            "issue": "The rationale introduces context bloat as the decisive tradeoff, but the stem only specifies broad exploration then a small edit; keeping both phases in one session (B) is reasonable if context is ample. D is the strongest response to context-isolation needs.",
+            "proposal": "Add a short constraint to the situation: 'The main implementation session should retain confirmed findings, not the exploratory file dumps.' Then D is uniquely aligned; all existing explanations remain defensible."
+          },
+          "319": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "397": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "5-1": {
+      "blind": {
+        "batch": "5-1",
+        "packet_sha256": "fb87203614d848e4064093f234323b60e3145f939743f5089f64d4d5388d5697",
+        "reviewer": "Foundation AI reviewer 5",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "231": {
+            "selected": [
+              "A"
+            ],
+            "reason": "Forcing the specifically named metadata tool prevents guessed enrichment arguments while preserving every tool definition in the request, unlike removing enrichment tools. https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+            "issue": "none"
+          },
+          "357": {
+            "selected": [
+              "C"
+            ],
+            "reason": "Observation period identifies the time represented by each estimate, while publication year separates release date from underlying evidence; unknown periods must remain explicit.",
+            "issue": "none"
+          },
+          "411": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Forcing any available action allows the model to select among the three tools; disabling parallel calls limits a completed forced-tool response to exactly one. https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "5-1",
+        "packet_sha256": "071da2fc099f1451b01581345f8ae73a1e7fa25cdfa7836b5f08e9846c257cb8",
+        "reviewer": "Foundation AI reviewer 5",
+        "answers": {
+          "231": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "357": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "411": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    }
+  }
+}

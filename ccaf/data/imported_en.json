@@ -1123,9 +1123,9 @@
       },
       {
         "letter": "C",
-        "text": "Return permissionDecision \"defer\" and resume the pending call later without changing its input.",
+        "text": "Return permissionDecision \"defer\" without modifying the input, leaving the decision to the permission flow.",
         "correct": false,
-        "explanation": "Deferring a tool call ends the current turn and leaves the call available to resume later. It does not substitute the verified identifier for the model-supplied argument."
+        "explanation": "In a supported noninteractive integration, defer pauses a pending tool call for later resumption. In an interactive main conversation it instead follows normal permission flow. Neither behavior replaces the customer_id."
       },
       {
         "letter": "D",
@@ -2982,7 +2982,7 @@
     "options": [
       {
         "letter": "A",
-        "text": "Execute the authorized call and send its matching tool_result in a user message after the assistant call.",
+        "text": "Execute the authorized call, preserve the full assistant message, then append the matching user tool_result immediately.",
         "correct": true,
         "explanation": "The next stateless request needs the assistant message containing the tool use followed immediately by the user message containing its matching result. The tool_use_id associates the observation with the call."
       },
@@ -8229,7 +8229,7 @@
     "domain": 3,
     "task_id": "3.3",
     "objective": "Apply path-specific rules for conditional convention loading",
-    "situation": "A project stores its Go handler conventions in a root .claude/rules file with paths: [\"src/handlers/**/*.go\"]. Claude Code launches from the project root and first reads README.md. It then uses Edit on src/handlers/middleware/auth.go.",
+    "situation": "A project stores its Go handler conventions in .claude/rules/go-handlers.md with paths: [\"src/handlers/**/*.go\"] in YAML frontmatter. Claude Code launches from the project root and first reads README.md. It then uses Edit on src/handlers/middleware/auth.go.",
     "question": "At what point does the handler rule apply?",
     "options": [
       {
@@ -9425,7 +9425,7 @@
     "domain": 3,
     "task_id": "3.4",
     "objective": "Determine when to use plan mode vs direct execution",
-    "situation": "A legacy-authentication change begins with broad exploration across many files because ownership and data flow are unclear. Once the investigation identifies the correct configuration file and exact field, the implementation becomes a small, reversible edit with a focused regression test.",
+    "situation": "A legacy-authentication change begins with broad exploration across many files because ownership and data flow are unclear. Once the investigation identifies the correct configuration file and exact field, the implementation becomes a small, reversible edit with a focused regression test. The main implementation context should retain confirmed findings, not the exploratory file dumps.",
     "question": "How should the work be split?",
     "options": [
       {
@@ -11685,32 +11685,32 @@
     "domain": 4,
     "task_id": "4.3",
     "objective": "Enforce structured output using tool use and JSON schemas",
-    "situation": "Assume the selected model and thinking configuration support forced tool choice. An engineering team is deciding whether to expose one single extract_document tool with a very large schema covering invoices, receipts, and purchase orders in one combined structure, or three separate smaller tools (extract_invoice, extract_receipt, extract_purchase_order) selected via tool_choice: \"any\" based on document content. Users upload one document at a time and document type varies per upload.",
-    "question": "Which design lets Claude choose exactly one document-specific tool schema for each upload?",
+    "situation": "Assume the selected model and thinking configuration support forced tool choice. An engineering team extracts one uploaded document in a single model response per request. Documents can be invoices, receipts, or purchase orders. The team wants a separate schema for each document type without classifying the upload before calling Claude.",
+    "question": "Which tool configuration allows Claude to select the appropriate schema while requiring exactly one call in the extraction response?",
     "options": [
       {
         "letter": "A",
-        "text": "Three separate, document-type-specific tools with tool_choice: \"any\" and disable_parallel_tool_use: true, so Claude must select exactly one document-type schema for the upload.",
+        "text": "Register three type-specific tools and set tool_choice: {type: \"any\", disable_parallel_tool_use: true}.",
         "correct": true,
-        "explanation": "With forced tool choice supported, tool_choice: \"any\" lets Claude choose among the document-specific schemas, while disable_parallel_tool_use: true enforces exactly one tool call for the one-document input. This avoids both a brittle pre-classifier and an oversized combined schema."
+        "explanation": "The any mode permits selection among registered tools. Placing disable_parallel_tool_use inside tool_choice with type any requires exactly one call in that model response; the application must still control subsequent workflow turns."
       },
       {
         "letter": "B",
-        "text": "One combined extraction tool with a single schema for all document types, because tool_choice: \"any\" requires exactly one tool to be registered in the tools array for the model to invoke the extraction logic correctly and clearly.",
+        "text": "Register three type-specific tools and set tool_choice: {type: \"any\"} without a parallel-use restriction.",
         "correct": false,
-        "explanation": "The any mode can select among several registered tools. Using one combined tool removes tool-level selection among the separate schemas requested here."
+        "explanation": "The model must select at least one tool, but with parallel tool use allowed it can call multiple tools in the response. That does not enforce the required single call."
       },
       {
         "letter": "C",
-        "text": "Three separate, document-type-specific tools, but with tool_choice: \"any\" forced to extract_invoice as the default since invoices dominate uploads, ensuring the tool always handles the most common case correctly and reliably.",
+        "text": "Register three type-specific tools and set tool_choice: {type: \"tool\", name: \"extract_invoice\", disable_parallel_tool_use: true}.",
         "correct": false,
-        "explanation": "A named forced selection requires type tool. Forcing the invoice tool would remove the document-based choice required for receipts and purchase orders."
+        "explanation": "This restricts the response to a single call of the named invoice tool. Receipt and purchase-order inputs need the model to select a different schema."
       },
       {
         "letter": "D",
-        "text": "One combined extraction tool with a unified schema for invoices, receipts, and purchase orders, where tool_choice: \"any\" selects that single tool and ensures consistent field naming across all document types without schema conflicts.",
+        "text": "Register one combined schema and set tool_choice: {type: \"any\", disable_parallel_tool_use: true}.",
         "correct": false,
-        "explanation": "A combined schema can be viable for a different requirement. It exposes one tool contract, so Claude cannot select one of the separate document-type tools needed here."
+        "explanation": "This enforces one call in the response but removes the requested choice among three separate type-specific tool schemas."
       }
     ],
     "correct": "A",
