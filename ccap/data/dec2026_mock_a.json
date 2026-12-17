@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "blueprint": "blueprint_dec2026.json",
   "purpose": "Original timed practice form; not official or calibrated, no live items. Source links are concept references, not validation by Anthropic. Separate from 39-skill diagnostic.",
   "items": [
@@ -30,9 +30,9 @@
           "explanation": "An after-the-fact sample cannot replace the required pre-release responsibility."
         },
         {
-          "text": "Claude classifies attachments and drafts calculations; adjusters sign releases.",
+          "text": "Claude classifies and drafts; adjusters review the draft and sign the release.",
           "correct": true,
-          "explanation": "The routine and reversible work moves to Claude while the binding decision stays with an adjuster."
+          "explanation": "Claude performs both reversible tasks; the adjuster reviews the draft and authorizes the irreversible release."
         },
         {
           "text": "Claude drafts calculations; adjusters classify attachments and sign releases.",

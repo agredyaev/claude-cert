@@ -191,7 +191,7 @@
     "id": "mr2-002",
     "domain": 2,
     "task_id": "2.2",
-    "objective": "Design recoverable error contracts for MCP tools",
+    "objective": "Implement structured error responses for MCP tools",
     "situation": "An MCP search tool can fail because of rate limiting, an invalid query, or an upstream timeout. Recoverable tool failures are returned to the model as tool errors (isError: true), and the coordinator must decide whether to retry, change the query, or hand off to another source.",
     "question": "Select THREE pieces of information that are most useful in the application's error content for that tool failure.",
     "options": [

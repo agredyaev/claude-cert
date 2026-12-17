@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Reconstruct historical blind-review item fingerprints from pinned commits.
 
       - uses: actions/setup-node@v4
         with:
@@ -67,6 +69,10 @@ jobs:
           python3 validation/architect/audit_training_generalization.py
           python3 validation/architect/audit_scenario_content.py
           python3 validation/architect/audit_professional_dec2026.py
+
+      - name: Foundation per-item structural and source-map gate
+        if: ${{ !cancelled() }}
+        run: python3 validation/architect/audit_foundation_per_item.py
 
       - name: Run the ten Architect validation lenses
         if: ${{ !cancelled() }}

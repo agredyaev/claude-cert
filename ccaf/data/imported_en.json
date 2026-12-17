@@ -29,7 +29,7 @@
         "letter": "D",
         "text": "Use updatedToolOutput for cross-tool replacement. updatedMCPToolOutput applies only to MCP tool output.",
         "correct": true,
-        "explanation": "updatedToolOutput is the current cross-tool PostToolUse replacement field: it works for both MCP and built-in tools. For built-in tools, the replacement must match that tool's output schema or Claude Code ignores the rewrite and keeps the original output. updatedMCPToolOutput is limited to MCP output and is no longer the preferred general field."
+        "explanation": "updatedToolOutput is the current cross-tool PostToolUse replacement field: it works for both MCP and built-in tools. For built-in tools, the replacement must match that tool's output schema or Claude Code may retain the original output instead of the replacement. updatedMCPToolOutput is limited to MCP output and is no longer the preferred general field."
       }
     ],
     "correct": "D",
@@ -6298,7 +6298,7 @@
         "letter": "D",
         "text": "Use tool_choice: {\"type\": \"tool\", \"name\": \"create_profile\"} for the first turn only, then switch to tool_choice: {\"type\": \"auto\"} for subsequent turns",
         "correct": true,
-        "explanation": "Naming the tool in tool_choice forces that specific tool, so create_profile is guaranteed to run as the opening action. Switching to auto afterward is what the later turns need: auto lets Claude decide whether to call any provided tool or not, so the agent can invoke a remaining tool when the user's reply calls for one and answer in plain text when it does not."
+        "explanation": "Naming the tool in tool_choice forces a request for that specific tool as the opening action. The application still has to execute the call and handle execution failures. Switching to auto afterward is what the later turns need: auto lets Claude decide whether to call any provided tool or not, so the agent can invoke a remaining tool when the user's reply calls for one and answer in plain text when it does not."
       }
     ],
     "correct": "D",

@@ -140,7 +140,7 @@ def main():
     # A new form is authored, not independently calibrated. Never imply that a structural gate is expert review.
     report={'form_sha256':hashlib.sha256((DATA/'dec2026_mock_a.json').read_bytes()).hexdigest(),
             'checks':checks,'passed':sum(v['pass'] for v in checks.values()),'total':len(checks),'failed':failures,
-            'review_status':('No valid independent review receipt; actual-exam calibration not performed.' if receipt_problems else 'Independent review attested; actual-exam calibration not performed.'),
+            'review_status':('No valid independent review receipt; actual-exam calibration not performed.' if receipt_problems else 'Independent blind review attested (current panel: AI); actual-exam calibration not performed.'),
             'release_status':'BLOCKED' if failures else 'CHECKS PASS; actual-exam calibration not established'}
     REPORT.write_text(json.dumps(report,indent=2)+'\n')
     for k,v in checks.items():print(('PASS' if v['pass'] else 'FAIL'),k,json.dumps(v['details']))

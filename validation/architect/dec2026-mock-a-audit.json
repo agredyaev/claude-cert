@@ -1,5 +1,5 @@
 {
-  "form_sha256": "cb48cdb197780dce429e90b40889268868c3e33a8994a8e71b412c8b83e534c5",
+  "form_sha256": "555bdd4bcd316386570ee7bc0d91648f525fc481652fdf63553c711e70d477ff",
   "checks": {
     "blueprint": {
       "pass": true,
@@ -112,7 +112,7 @@
     "cue_legacy_train_surface": {
       "pass": true,
       "details": {
-        "accuracy": 0.2992,
+        "accuracy": 0.3156,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
@@ -139,7 +139,7 @@
     "cue_dec_diagnostic_surface": {
       "pass": true,
       "details": {
-        "accuracy": 0.2664,
+        "accuracy": 0.2828,
         "ceiling": 0.35,
         "chance": 0.25,
         "n": 61
@@ -184,24 +184,20 @@
     "cue_stem_overlap": {
       "pass": true,
       "details": {
-        "accuracy": 0.3046,
+        "accuracy": 0.3128,
         "ceiling": 0.39,
         "chance": 0.25,
         "n": 61
       }
     },
     "independent_blind_review": {
-      "pass": false,
-      "details": [
-        "No independent blind review receipt for this form revision."
-      ]
+      "pass": true,
+      "details": []
     }
   },
-  "passed": 17,
+  "passed": 18,
   "total": 18,
-  "failed": [
-    "independent_blind_review"
-  ],
-  "review_status": "No valid independent review receipt; actual-exam calibration not performed.",
-  "release_status": "BLOCKED"
+  "failed": [],
+  "review_status": "Independent blind review attested (current panel: AI); actual-exam calibration not performed.",
+  "release_status": "CHECKS PASS; actual-exam calibration not established"
 }
