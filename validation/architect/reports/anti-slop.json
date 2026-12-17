@@ -6,6 +6,11 @@
       "warnings": [],
       "review_queue": [
         {
+          "id": "f1-030",
+          "severity": "review",
+          "reason": "Correct option is a strong length outlier versus distractors."
+        },
+        {
           "id": "f2-055",
           "severity": "review",
           "reason": "Correct option is a strong length outlier versus distractors."
@@ -39,14 +44,15 @@
         "repeated_leadins": [],
         "exact_duplicate_stem_groups": [],
         "lexical_giveaway_items": 0,
-        "absolute_word_wrong": 264,
-        "absolute_word_correct": 78,
-        "absolute_word_wrong_rate": 0.1819,
-        "absolute_word_correct_rate": 0.1515,
-        "correct_wrong_mean_length_ratio": 1.006,
-        "correct_is_longest_rate": 0.3725,
-        "correct_is_shortest_rate": 0.3312,
+        "absolute_word_wrong": 257,
+        "absolute_word_correct": 72,
+        "absolute_word_wrong_rate": 0.1771,
+        "absolute_word_correct_rate": 0.1398,
+        "correct_wrong_mean_length_ratio": 1.003,
+        "correct_is_longest_rate": 0.3551,
+        "correct_is_shortest_rate": 0.3464,
         "strong_correct_length_outliers": [
+          "f1-030",
           "f2-055",
           "f3-022",
           "f3-064",
@@ -60,7 +66,7 @@
           "C": 103
         },
         "meta_option_items": [],
-        "review_queue_size": 5
+        "review_queue_size": 6
       }
     },
     "Professional": {

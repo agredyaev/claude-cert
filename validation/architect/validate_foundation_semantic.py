@@ -13,6 +13,8 @@ from review_foundation_bank import (
 ARCHIVE = ROOT / 'validation/architect'
 INITIAL = ARCHIVE / 'foundation-semantic-review-2026-12-17.json'
 FOLLOWUP = ARCHIVE / 'foundation-semantic-recheck-2026-12-17.json'
+FINAL = ARCHIVE / 'foundation-semantic-final-2026-12-17.json'
+CLOSEOUT = ARCHIVE / 'foundation-semantic-closeout-2026-12-17.json'
 
 
 def verify_archive(path, previous=None):
@@ -49,7 +51,7 @@ def verify_archive(path, previous=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--initial', type=Path, default=INITIAL)
-    parser.add_argument('--rechecks', type=Path, nargs='*', default=[FOLLOWUP])
+    parser.add_argument('--rechecks', type=Path, nargs='*', default=[FOLLOWUP, FINAL, CLOSEOUT])
     args = parser.parse_args()
     evidence = verify_archive(args.initial)
     for path in args.rechecks:

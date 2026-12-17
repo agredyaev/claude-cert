@@ -60,10 +60,10 @@
       },
       "multiple_response_position_spread_ceiling": 0.3,
       "multiple_response_key_set_share_ceiling": 0.3,
-      "median_correct_wrong_length_ratio": 1.0,
+      "median_correct_wrong_length_ratio": 0.988,
       "duplicate_options": 0,
-      "correct_unique_longest_rate": 0.229,
-      "correct_unique_shortest_rate": 0.184,
+      "correct_unique_longest_rate": 0.222,
+      "correct_unique_shortest_rate": 0.201,
       "longest_cue_items": [
         "f1-057",
         "f1-091",
@@ -76,11 +76,10 @@
         "f2-021",
         "f2-028",
         "f2-034",
+        "f2-040",
         "f2-042",
-        "f2-047",
         "f2-049",
         "f2-053",
-        "f2-057",
         "f2-072",
         "f3-006",
         "f3-012",
@@ -89,7 +88,7 @@
         "f3-022",
         "f3-023",
         "f3-027",
-        "f3-042",
+        "f3-030",
         "f3-056",
         "f3-057",
         "f3-064",
@@ -102,15 +101,14 @@
         "f4-008",
         "f4-010",
         "f4-016",
-        "f4-025",
         "f4-063",
         "f4-065",
         "f4-071",
         "f4-072",
+        "f4-073",
         "f4-078",
         "f4-085",
         "f4-087",
-        "f4-090",
         "f4-093",
         "f5-001",
         "f5-008",
@@ -120,17 +118,20 @@
         "f5-021",
         "f5-034",
         "f5-042",
-        "f5-049",
         "f5-051",
         "f5-059",
         "f5-063",
-        "f5-065"
+        "f5-065",
+        "f5-069",
+        "f5-071",
+        "f5-072"
       ],
       "shortest_cue_items": [
         "f1-003",
         "f1-004",
         "f1-008",
         "f1-009",
+        "f1-011",
         "f1-012",
         "f1-017",
         "f1-031",
@@ -145,19 +146,22 @@
         "f1-086",
         "f1-089",
         "f1-090",
-        "f1-093",
         "f1-110",
         "f2-012",
+        "f2-013",
         "f2-015",
         "f2-016",
         "f2-018",
         "f2-039",
-        "f2-040",
         "f2-045",
         "f2-050",
         "f2-054",
+        "f2-057",
         "f2-075",
         "f3-013",
+        "f3-020",
+        "f3-035",
+        "f3-048",
         "f3-059",
         "f3-065",
         "f3-083",
@@ -173,16 +177,17 @@
         "f4-070",
         "f4-080",
         "f4-084",
+        "f4-090",
         "f5-010",
         "f5-029",
         "f5-030",
         "f5-044",
-        "f5-052",
+        "f5-060",
         "f5-067",
         "f5-080"
       ],
       "answer_position_length_cue_ceiling": 0.24,
-      "correct_highest_stem_overlap_rate": 0.312,
+      "correct_highest_stem_overlap_rate": 0.333,
       "stem_overlap_cue_items": [
         "f1-009",
         "f1-011",
@@ -191,6 +196,7 @@
         "f1-031",
         "f1-034",
         "f1-037",
+        "f1-041",
         "f1-042",
         "f1-046",
         "f1-047",
@@ -203,10 +209,11 @@
         "f1-089",
         "f1-090",
         "f1-091",
+        "f1-101",
         "f1-102",
         "f2-003",
         "f2-004",
-        "f2-006",
+        "f2-013",
         "f2-020",
         "f2-028",
         "f2-029",
@@ -222,10 +229,11 @@
         "f3-009",
         "f3-012",
         "f3-013",
+        "f3-020",
         "f3-022",
         "f3-026",
         "f3-029",
-        "f3-035",
+        "f3-034",
         "f3-042",
         "f3-043",
         "f3-045",
@@ -236,6 +244,7 @@
         "f3-066",
         "f3-067",
         "f3-068",
+        "f3-078",
         "f3-081",
         "f3-083",
         "f3-084",
@@ -259,18 +268,14 @@
         "f4-072",
         "f4-081",
         "f4-082",
-        "f4-084",
-        "f5-020",
-        "f5-022",
-        "f5-023",
-        "f5-030"
+        "f4-084"
       ],
       "stem_overlap_cue_ceiling": 0.35,
-      "categorical_correct_rate": 0.146,
-      "categorical_wrong_rate": 0.192,
-      "categorical_wrong_minus_correct": 0.046,
+      "categorical_correct_rate": 0.132,
+      "categorical_wrong_rate": 0.189,
+      "categorical_wrong_minus_correct": 0.057,
       "categorical_gap_ceiling": 0.12,
-      "cartoonish_wrong_rate": 0.072,
+      "cartoonish_wrong_rate": 0.069,
       "cartoonish_items": [
         "f1-012",
         "f1-017",
@@ -291,7 +296,6 @@
         "f2-020",
         "f2-023",
         "f2-027",
-        "f2-040",
         "f2-047",
         "f2-049",
         "f2-050",
@@ -300,7 +304,6 @@
         "f3-010",
         "f3-011",
         "f3-027",
-        "f3-030",
         "f3-043",
         "f3-063",
         "f3-068",
@@ -336,19 +339,24 @@
         "f5-094"
       ],
       "cartoonish_wrong_rate_ceiling": 0.09,
-      "nearest_wrong_jaccard_median": 0.136,
-      "weak_final_pair_rate_lt_0_10": 0.236,
+      "nearest_wrong_jaccard_median": 0.135,
+      "weak_final_pair_rate_lt_0_10": 0.247,
       "weak_final_pair_rate_ceiling": 0.28,
       "weak_final_pair_items": [
+        {
+          "id": "f2-057",
+          "task_id": "2.4",
+          "nearest_wrong_jaccard": 0.031
+        },
+        {
+          "id": "f5-042",
+          "task_id": "5.4",
+          "nearest_wrong_jaccard": 0.04
+        },
         {
           "id": "f2-012",
           "task_id": "2.1",
           "nearest_wrong_jaccard": 0.042
-        },
-        {
-          "id": "f1-064",
-          "task_id": "1.7",
-          "nearest_wrong_jaccard": 0.043
         },
         {
           "id": "f1-090",
@@ -361,23 +369,8 @@
           "nearest_wrong_jaccard": 0.043
         },
         {
-          "id": "f4-073",
-          "task_id": "4.2",
-          "nearest_wrong_jaccard": 0.043
-        },
-        {
-          "id": "f5-002",
-          "task_id": "5.6",
-          "nearest_wrong_jaccard": 0.043
-        },
-        {
           "id": "f5-012",
           "task_id": "5.2",
-          "nearest_wrong_jaccard": 0.043
-        },
-        {
-          "id": "f5-042",
-          "task_id": "5.4",
           "nearest_wrong_jaccard": 0.043
         },
         {
@@ -388,6 +381,11 @@
         {
           "id": "f5-001",
           "task_id": "5.2",
+          "nearest_wrong_jaccard": 0.045
+        },
+        {
+          "id": "f5-060",
+          "task_id": "5.4",
           "nearest_wrong_jaccard": 0.045
         },
         {
@@ -431,6 +429,11 @@
           "nearest_wrong_jaccard": 0.05
         },
         {
+          "id": "f5-002",
+          "task_id": "5.6",
+          "nearest_wrong_jaccard": 0.053
+        },
+        {
           "id": "f5-010",
           "task_id": "5.6",
           "nearest_wrong_jaccard": 0.053
@@ -446,14 +449,14 @@
           "nearest_wrong_jaccard": 0.056
         },
         {
-          "id": "f2-057",
-          "task_id": "2.4",
-          "nearest_wrong_jaccard": 0.059
-        },
-        {
           "id": "f5-013",
           "task_id": "5.1",
           "nearest_wrong_jaccard": 0.062
+        },
+        {
+          "id": "f3-020",
+          "task_id": "3.6",
+          "nearest_wrong_jaccard": 0.065
         },
         {
           "id": "f5-021",
@@ -461,19 +464,9 @@
           "nearest_wrong_jaccard": 0.065
         },
         {
-          "id": "f1-093",
-          "task_id": "1.6",
-          "nearest_wrong_jaccard": 0.067
-        },
-        {
           "id": "f2-045",
           "task_id": "2.1",
           "nearest_wrong_jaccard": 0.067
-        },
-        {
-          "id": "f1-012",
-          "task_id": "1.6",
-          "nearest_wrong_jaccard": 0.069
         },
         {
           "id": "f1-039",
@@ -489,27 +482,32 @@
           "id": "f3-085",
           "task_id": "3.4",
           "nearest_wrong_jaccard": 0.071
+        },
+        {
+          "id": "f4-027",
+          "task_id": "4.6",
+          "nearest_wrong_jaccard": 0.071
+        },
+        {
+          "id": "f2-006",
+          "task_id": "2.1",
+          "nearest_wrong_jaccard": 0.074
         }
       ],
       "surface_plausible_distractor_distribution": {
-        "2": 72,
-        "3": 216
+        "2": 70,
+        "3": 218
       },
       "surface_plausible_ge_2_rate": 1.0,
       "surface_plausibility_internal_floor": 0.995,
       "low_surface_plausibility_items": [],
-      "option_length_cv_median": 0.097,
-      "option_length_cv_p90": 0.18,
+      "option_length_cv_median": 0.1,
+      "option_length_cv_p90": 0.192,
       "surface_risk_top": [
         {
           "id": "f4-093",
           "task_id": "4.5",
           "score": 5.77
-        },
-        {
-          "id": "f2-006",
-          "task_id": "2.1",
-          "score": 5.512
         },
         {
           "id": "f1-056",
@@ -562,6 +560,11 @@
           "score": 4.133
         },
         {
+          "id": "f5-007",
+          "task_id": "5.5",
+          "score": 4.1
+        },
+        {
           "id": "f5-008",
           "task_id": "5.1",
           "score": 4.054
@@ -587,9 +590,9 @@
           "score": 3.957
         },
         {
-          "id": "f3-042",
-          "task_id": "3.6",
-          "score": 3.955
+          "id": "f1-101",
+          "task_id": "1.2",
+          "score": 3.944
         },
         {
           "id": "f3-092",
@@ -606,12 +609,12 @@
       "heldout_form_quality": {
         "a": {
           "single_answer_items": 57,
-          "correct_unique_longest_rate": 0.263,
+          "correct_unique_longest_rate": 0.246,
           "correct_unique_shortest_rate": 0.175,
-          "correct_highest_stem_overlap_rate": 0.246,
-          "categorical_wrong_minus_correct": -0.029,
+          "correct_highest_stem_overlap_rate": 0.281,
+          "categorical_wrong_minus_correct": -0.012,
           "cartoonish_wrong_rate": 0.094,
-          "weak_final_pair_rate_lt_0_10": 0.105,
+          "weak_final_pair_rate_lt_0_10": 0.14,
           "surface_plausible_ge_2_rate": 1.0,
           "weak_final_pair_items": [
             {
@@ -631,8 +634,16 @@
               "nearest_wrong_jaccard": 0.087
             },
             {
+              "id": "f4-068",
+              "nearest_wrong_jaccard": 0.05
+            },
+            {
               "id": "f5-087",
               "nearest_wrong_jaccard": 0.077
+            },
+            {
+              "id": "f5-005",
+              "nearest_wrong_jaccard": 0.043
             },
             {
               "id": "f5-026",
@@ -660,11 +671,13 @@
           ],
           "stem_overlap_cue_items": [
             "f1-001",
-            "f1-065",
+            "f1-019",
             "f2-009",
             "f2-033",
+            "f2-035",
             "f2-005",
             "f2-031",
+            "f3-069",
             "f3-090",
             "f4-043",
             "f4-083",
@@ -682,7 +695,6 @@
             "f1-027",
             "f1-078",
             "f1-065",
-            "f1-019",
             "f2-009",
             "f2-067",
             "f2-005",
@@ -695,9 +707,9 @@
             "f4-043",
             "f4-001",
             "f4-088",
+            "f4-068",
             "f5-078",
             "f5-050",
-            "f5-005",
             "f5-026",
             "f5-056"
           ]
@@ -705,11 +717,11 @@
         "b": {
           "single_answer_items": 57,
           "correct_unique_longest_rate": 0.211,
-          "correct_unique_shortest_rate": 0.263,
+          "correct_unique_shortest_rate": 0.246,
           "correct_highest_stem_overlap_rate": 0.316,
-          "categorical_wrong_minus_correct": 0.006,
-          "cartoonish_wrong_rate": 0.076,
-          "weak_final_pair_rate_lt_0_10": 0.298,
+          "categorical_wrong_minus_correct": 0.041,
+          "cartoonish_wrong_rate": 0.07,
+          "weak_final_pair_rate_lt_0_10": 0.281,
           "surface_plausible_ge_2_rate": 1.0,
           "weak_final_pair_items": [
             {
@@ -725,10 +737,6 @@
               "nearest_wrong_jaccard": 0.086
             },
             {
-              "id": "f1-010",
-              "nearest_wrong_jaccard": 0.062
-            },
-            {
               "id": "f1-106",
               "nearest_wrong_jaccard": 0.042
             },
@@ -737,16 +745,12 @@
               "nearest_wrong_jaccard": 0.053
             },
             {
-              "id": "f2-046",
-              "nearest_wrong_jaccard": 0.069
-            },
-            {
               "id": "f2-055",
               "nearest_wrong_jaccard": 0.083
             },
             {
               "id": "f2-063",
-              "nearest_wrong_jaccard": 0.043
+              "nearest_wrong_jaccard": 0.045
             },
             {
               "id": "f3-008",
@@ -777,6 +781,10 @@
               "nearest_wrong_jaccard": 0.074
             },
             {
+              "id": "f5-093",
+              "nearest_wrong_jaccard": 0.045
+            },
+            {
               "id": "f5-037",
               "nearest_wrong_jaccard": 0.038
             }
@@ -791,7 +799,6 @@
             "f3-095",
             "f3-004",
             "f3-041",
-            "f4-024",
             "f4-049",
             "f4-026",
             "f5-079",
@@ -799,12 +806,13 @@
           ],
           "stem_overlap_cue_items": [
             "f1-095",
-            "f1-052",
             "f1-109",
             "f1-107",
             "f1-025",
+            "f1-010",
             "f1-106",
             "f2-070",
+            "f2-063",
             "f2-074",
             "f3-089",
             "f3-024",
@@ -813,13 +821,11 @@
             "f3-041",
             "f4-051",
             "f4-005",
-            "f4-024",
             "f5-027",
             "f5-076"
           ],
           "length_cue_items": [
             "f1-044",
-            "f1-081",
             "f1-006",
             "f1-032",
             "f2-007",
@@ -835,10 +841,10 @@
             "f3-093",
             "f3-041",
             "f4-051",
-            "f4-024",
             "f4-056",
             "f4-089",
             "f4-033",
+            "f4-026",
             "f5-079",
             "f5-075",
             "f5-027",
@@ -849,21 +855,21 @@
         },
         "c": {
           "single_answer_items": 57,
-          "correct_unique_longest_rate": 0.263,
-          "correct_unique_shortest_rate": 0.228,
-          "correct_highest_stem_overlap_rate": 0.351,
-          "categorical_wrong_minus_correct": 0.053,
+          "correct_unique_longest_rate": 0.246,
+          "correct_unique_shortest_rate": 0.246,
+          "correct_highest_stem_overlap_rate": 0.368,
+          "categorical_wrong_minus_correct": 0.047,
           "cartoonish_wrong_rate": 0.094,
           "weak_final_pair_rate_lt_0_10": 0.246,
           "surface_plausible_ge_2_rate": 1.0,
           "weak_final_pair_items": [
             {
               "id": "f1-060",
-              "nearest_wrong_jaccard": 0.071
+              "nearest_wrong_jaccard": 0.048
             },
             {
-              "id": "f1-063",
-              "nearest_wrong_jaccard": 0.077
+              "id": "f1-079",
+              "nearest_wrong_jaccard": 0.074
             },
             {
               "id": "f1-067",
@@ -935,9 +941,10 @@
           ],
           "stem_overlap_cue_items": [
             "f1-060",
+            "f1-098",
             "f1-036",
-            "f1-028",
             "f1-035",
+            "f2-061",
             "f2-073",
             "f2-036",
             "f2-025",
@@ -960,6 +967,7 @@
             "f1-060",
             "f1-098",
             "f1-040",
+            "f1-088",
             "f1-079",
             "f1-084",
             "f1-063",
@@ -972,7 +980,6 @@
             "f2-025",
             "f3-070",
             "f3-075",
-            "f3-061",
             "f3-055",
             "f3-037",
             "f4-048",

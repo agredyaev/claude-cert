@@ -9,7 +9,7 @@ Attacks odd-one-out keys, duplicate distractors, and heterogeneous option sets.
 {
   "foundation": {
     "items": 485,
-    "key_isolation_rate": 0.0165,
+    "key_isolation_rate": 0.0206,
     "key_isolation_sample": [
       [
         "f2-030",
@@ -42,9 +42,19 @@ Attacks odd-one-out keys, duplicate distractors, and heterogeneous option sets.
         0.54
       ],
       [
+        "f5-005",
+        0.04,
+        0.29
+      ],
+      [
         "f4-033",
         0.0,
         0.24
+      ],
+      [
+        "f5-093",
+        0.05,
+        0.2
       ],
       [
         "f3-021",

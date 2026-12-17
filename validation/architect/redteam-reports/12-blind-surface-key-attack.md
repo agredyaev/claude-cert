@@ -13,23 +13,23 @@ Trains a content-blind option-style attacker on training and tries to guess held
 {
   "foundation": {
     "heldout_single_answer_n": 171,
-    "accuracy": 0.3333,
+    "accuracy": 0.345,
     "chance": 0.25,
-    "excess": 0.0833,
+    "excess": 0.095,
     "feature_weights": [
-      0.017,
-      0.186,
-      0.289,
-      0.143,
-      0.241,
-      0.101,
-      -0.118,
-      0.02,
+      0.008,
+      0.176,
+      0.324,
+      0.167,
+      0.262,
+      0.089,
+      -0.125,
+      0.003,
       -0.234,
-      0.596,
+      0.589,
       0.0,
-      -0.037,
-      -0.017
+      -0.039,
+      -0.025
     ],
     "per_form": {
       "a": {
@@ -39,12 +39,12 @@ Trains a content-blind option-style attacker on training and tries to guess held
       },
       "b": {
         "n": 57,
-        "accuracy": 0.2807,
+        "accuracy": 0.2982,
         "chance": 0.25
       },
       "c": {
         "n": 57,
-        "accuracy": 0.3333,
+        "accuracy": 0.3509,
         "chance": 0.25
       }
     }

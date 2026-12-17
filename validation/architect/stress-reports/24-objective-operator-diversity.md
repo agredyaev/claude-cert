@@ -10,8 +10,8 @@ Requires objective practice to vary the reasoning operator rather than repeating
 {
   "foundation": {
     "eligible_objectives": 30,
-    "weak_objectives": 2,
-    "rate": 0.0667,
+    "weak_objectives": 1,
+    "rate": 0.0333,
     "details": [
       [
         "2.4",
@@ -21,15 +21,6 @@ Requires objective practice to vary the reasoning operator rather than repeating
           "plain_selection": 7
         },
         0.778
-      ],
-      [
-        "3.5",
-        10,
-        {
-          "sequence": 8,
-          "tradeoff_selection": 2
-        },
-        0.8
       ]
     ]
   },

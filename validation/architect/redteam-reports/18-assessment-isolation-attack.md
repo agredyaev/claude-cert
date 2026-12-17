@@ -9,7 +9,7 @@ Tries to recover held-out items from ordinary bank artifacts and the general sit
 {
   "foundation": {
     "ordinary_bank_json_files_checked": [
-      "ccaf/dist/data/ccaf-exam-en-593e81849203.json"
+      "ccaf/dist/data/ccaf-exam-en-13e9f4fd2768.json"
     ],
     "heldout_id_leaks_in_bank": [],
     "heldout_id_hits_in_search_index": [],

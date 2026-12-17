@@ -18,14 +18,14 @@ Checks whether hedging, absolutes, or conditional phrasing become a content-free
         "gap": -0.0304
       },
       "absolute": {
-        "correct": 0.1503,
-        "wrong": 0.1899,
-        "gap": -0.0396
+        "correct": 0.138,
+        "wrong": 0.1866,
+        "gap": -0.0486
       },
       "conditional": {
-        "correct": 0.1166,
+        "correct": 0.1135,
         "wrong": 0.067,
-        "gap": 0.0496
+        "gap": 0.0465
       }
     },
     "ceiling_abs_gap": 0.09

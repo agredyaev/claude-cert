@@ -1,12 +1,12 @@
 {
-  "bank_en.html": "data/ccaf-exam-en-593e81849203.json",
-  "bank_ru.html": "data/ccaf-exam-en-593e81849203.json",
-  "exam_en.html": "data/ccaf-exam-en-593e81849203.json",
-  "exam_ru.html": "data/ccaf-exam-en-593e81849203.json",
-  "readiness_a_en.html": "data/ccaf-readiness-a-en-fe3ef4f1ce14.json",
-  "readiness_a_ru.html": "data/ccaf-readiness-a-en-fe3ef4f1ce14.json",
-  "readiness_b_en.html": "data/ccaf-readiness-b-en-1c41cfe4c2ba.json",
-  "readiness_b_ru.html": "data/ccaf-readiness-b-en-1c41cfe4c2ba.json",
-  "readiness_c_en.html": "data/ccaf-readiness-c-en-fd375c8949c7.json",
-  "readiness_c_ru.html": "data/ccaf-readiness-c-en-fd375c8949c7.json"
+  "bank_en.html": "data/ccaf-exam-en-13e9f4fd2768.json",
+  "bank_ru.html": "data/ccaf-exam-en-13e9f4fd2768.json",
+  "exam_en.html": "data/ccaf-exam-en-13e9f4fd2768.json",
+  "exam_ru.html": "data/ccaf-exam-en-13e9f4fd2768.json",
+  "readiness_a_en.html": "data/ccaf-readiness-a-en-f97676c9dfd1.json",
+  "readiness_a_ru.html": "data/ccaf-readiness-a-en-f97676c9dfd1.json",
+  "readiness_b_en.html": "data/ccaf-readiness-b-en-0d91ed35394a.json",
+  "readiness_b_ru.html": "data/ccaf-readiness-b-en-0d91ed35394a.json",
+  "readiness_c_en.html": "data/ccaf-readiness-c-en-b1761876d19b.json",
+  "readiness_c_ru.html": "data/ccaf-readiness-c-en-b1761876d19b.json"
 }

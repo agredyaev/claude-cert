@@ -6,41 +6,40 @@
   "metrics": {
     "foundation": {
       "training_singles": 288,
-      "training_tension_items": 35,
-      "training_share": 0.1215,
-      "distinct_tension_pairs": 13,
+      "training_tension_items": 36,
+      "training_share": 0.125,
+      "distinct_tension_pairs": 12,
       "domain_counts": {
-        "1": 8,
-        "2": 6,
+        "1": 7,
+        "2": 7,
         "3": 5,
         "4": 6,
-        "5": 10
+        "5": 11
       },
       "pair_counts": {
-        "autonomy / control": 14,
+        "autonomy / control": 15,
         "context / control": 7,
         "context / quality": 6,
-        "control / interoperability": 4,
+        "control / interoperability": 5,
         "context / cost": 3,
         "cost / freshness": 2,
-        "latency / provenance": 1,
+        "cost / quality": 2,
         "autonomy / simplicity": 1,
         "interoperability / simplicity": 1,
         "freshness / latency": 1,
-        "cost / quality": 1,
         "cost / latency": 1,
         "latency / quality": 1
       },
       "forms": {
         "a": {
           "singles": 57,
-          "tension_items": 5,
-          "share": 0.0877
+          "tension_items": 6,
+          "share": 0.1053
         },
         "b": {
           "singles": 57,
-          "tension_items": 8,
-          "share": 0.1404
+          "tension_items": 7,
+          "share": 0.1228
         },
         "c": {
           "singles": 57,

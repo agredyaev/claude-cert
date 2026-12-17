@@ -11,8 +11,8 @@ Looks for semantically near-neighbor scenarios where the correct strategy flips 
   "foundation": {
     "similarity": "cosine bag-of-content-tokens >= 0.20",
     "eligible_objectives": 18,
-    "covered_objectives": 12,
-    "coverage": 0.6667,
+    "covered_objectives": 13,
+    "coverage": 0.7222,
     "covered_examples": [
       [
         "1.2",
@@ -44,8 +44,8 @@ Looks for semantically near-neighbor scenarios where the correct strategy flips 
       [
         "1.5",
         "f1-009",
-        "f1-011",
-        0.236,
+        "f1-031",
+        0.215,
         [
           "escalation",
           "hard_enforcement",
@@ -124,6 +124,19 @@ Looks for semantically near-neighbor scenarios where the correct strategy flips 
         ]
       ],
       [
+        "4.3",
+        "f4-009",
+        "f4-063",
+        0.272,
+        [
+          "structured_output"
+        ],
+        [
+          "checkpoint",
+          "structured_output"
+        ]
+      ],
+      [
         "4.6",
         "f4-002",
         "f4-070",
@@ -158,19 +171,6 @@ Looks for semantically near-neighbor scenarios where the correct strategy flips 
         [
           "retry"
         ]
-      ],
-      [
-        "5.6",
-        "f5-002",
-        "f5-088",
-        0.212,
-        [
-          "provenance"
-        ],
-        [
-          "provenance",
-          "subagent"
-        ]
       ]
     ],
     "missing_objectives": [
@@ -178,8 +178,7 @@ Looks for semantically near-neighbor scenarios where the correct strategy flips 
       "1.6",
       "1.7",
       "4.5",
-      "5.2",
-      "5.4"
+      "5.2"
     ]
   },
   "professional": {

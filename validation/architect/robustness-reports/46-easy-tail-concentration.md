@@ -9,7 +9,7 @@ Checks that no readiness form is padded with a disproportionate share of structu
 ~~~json
 {
   "foundation": {
-    "training_q20": 0.744,
+    "training_q20": 0.75,
     "forms": {
       "a": {
         "items": 60,
@@ -19,15 +19,15 @@ Checks that no readiness form is padded with a disproportionate share of structu
       },
       "b": {
         "items": 60,
-        "easy_items": 12,
-        "easy_share": 0.2,
-        "median": 1.044
+        "easy_items": 13,
+        "easy_share": 0.2167,
+        "median": 1.035
       },
       "c": {
         "items": 60,
-        "easy_items": 13,
-        "easy_share": 0.2167,
-        "median": 1.041
+        "easy_items": 11,
+        "easy_share": 0.1833,
+        "median": 1.026
       }
     },
     "ceiling_easy_share": 0.34

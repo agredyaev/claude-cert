@@ -9,9 +9,9 @@ Checks that the Foundation -> Professional route increases structural reasoning 
 ~~~json
 {
   "foundation": {
-    "median": 0.928,
-    "mean": 1.0432,
-    "multi_constraint_share": 0.3344
+    "median": 0.946,
+    "mean": 1.0619,
+    "multi_constraint_share": 0.3475
   },
   "professional": {
     "median": 1.318,

@@ -67,9 +67,9 @@ Requires every objective to be practiced through at least two question operators
         "sequence"
       ],
       "2.2": [
-        "diagnosis",
         "fix",
         "other",
+        "selection",
         "sequence"
       ],
       "2.3": [
@@ -103,14 +103,11 @@ Requires every objective to be practiced through at least two question operators
         "selection"
       ],
       "3.3": [
-        "behavior",
         "other",
         "selection",
         "sequence"
       ],
       "3.4": [
-        "behavior",
-        "diagnosis",
         "fix",
         "other",
         "selection",
@@ -118,6 +115,7 @@ Requires every objective to be practiced through at least two question operators
       ],
       "3.5": [
         "fix",
+        "other",
         "selection",
         "sequence"
       ],

@@ -1,6 +1,6 @@
 {
   "purpose": "diagnostic, not live exam score or replacement for core release gates",
-  "version": 3,
+  "version": 4,
   "cases": 6,
   "questions": 90,
   "singles": 87,
@@ -41,22 +41,22 @@
   ],
   "random_single_answer_baseline": 0.25,
   "cue_attacks": {
-    "trained_on_core_surface": 0.3103,
+    "trained_on_core_surface": 0.2989,
     "trained_on_core_options_only": 0.3563,
-    "longest_option": 0.2481,
-    "shortest_option": 0.3324,
-    "leave_one_case_out_surface": 0.4023,
+    "longest_option": 0.2404,
+    "shortest_option": 0.3228,
+    "leave_one_case_out_surface": 0.3908,
     "leave_one_case_out_options_only": 0.4253
   },
   "leave_one_case_out": {
     "s1": {
       "n": 14,
-      "surface": 0.1429,
+      "surface": 0.0714,
       "option_only": 0.2143
     },
     "s2": {
       "n": 15,
-      "surface": 0.3333,
+      "surface": 0.4,
       "option_only": 0.3333
     },
     "s3": {
@@ -71,7 +71,7 @@
     },
     "s5": {
       "n": 14,
-      "surface": 0.5714,
+      "surface": 0.5,
       "option_only": 0.6429
     },
     "s6": {
@@ -82,11 +82,10 @@
   },
   "max_question_token_jaccard_against_core": 0.2,
   "question_similarity_at_least_0_58": 0,
-  "explanations_below_10_normalized_tokens": 37,
+  "explanations_below_10_normalized_tokens": 0,
   "warnings": [
     "trained_on_core_options_only: 35.6% vs 25.0% chance",
-    "leave_one_case_out_surface: 40.2% vs 25.0% chance",
-    "leave_one_case_out_options_only: 42.5% vs 25.0% chance",
-    "37/90 explanations have fewer than 10 normalized tokens; manual editorial review queue, not proof of invalid keys"
+    "leave_one_case_out_surface: 39.1% vs 25.0% chance",
+    "leave_one_case_out_options_only: 42.5% vs 25.0% chance"
   ]
 }

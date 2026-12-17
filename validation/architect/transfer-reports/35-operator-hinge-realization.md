@@ -9,9 +9,9 @@ Checks that FIRST/NEXT/root-cause/minimum-change operators change the decision r
 ~~~json
 {
   "foundation": {
-    "eligible_items": 58,
-    "realized_items": 41,
-    "rate": 0.7069,
+    "eligible_items": 57,
+    "realized_items": 40,
+    "rate": 0.7018,
     "floor": 0.62,
     "weak_sample": [
       "f1-022",
@@ -21,13 +21,13 @@ Checks that FIRST/NEXT/root-cause/minimum-change operators change the decision r
       "f3-008",
       "f3-024",
       "f3-029",
-      "f3-035",
       "f3-085",
       "f4-015",
       "f4-025",
       "f4-026",
       "f4-079",
       "f5-003",
+      "f5-005",
       "f5-046",
       "f5-053",
       "f1-111"

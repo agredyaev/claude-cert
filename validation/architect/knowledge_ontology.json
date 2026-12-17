@@ -898,8 +898,8 @@
                 "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
               ],
               "questions": {
-                "total": 15,
-                "training": 9,
+                "total": 14,
+                "training": 8,
                 "held_out": 6,
                 "multiple_response": 1
               }
@@ -1792,8 +1792,8 @@
                 "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
               ],
               "questions": {
-                "total": 16,
-                "training": 9,
+                "total": 17,
+                "training": 10,
                 "held_out": 7,
                 "multiple_response": 1
               }
@@ -2831,8 +2831,8 @@
                 "https://code.claude.com/docs/en/features-overview"
               ],
               "questions": {
-                "total": 18,
-                "training": 11,
+                "total": 17,
+                "training": 10,
                 "held_out": 7,
                 "multiple_response": 1
               }
@@ -3138,8 +3138,8 @@
                 "https://code.claude.com/docs/en/features-overview"
               ],
               "questions": {
-                "total": 16,
-                "training": 8,
+                "total": 17,
+                "training": 9,
                 "held_out": 8,
                 "multiple_response": 1
               }

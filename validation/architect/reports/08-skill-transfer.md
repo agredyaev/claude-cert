@@ -16,12 +16,12 @@ Scenario judgment, decision-operator coverage in training/readiness, official Fo
     "scenario_pct": 100.0,
     "decision_stem_pct": 98.4,
     "operator_counts": {
-      "before_after": 76,
-      "first_next": 41,
-      "best_most": 105,
-      "tradeoff": 16,
-      "root_cause": 9,
-      "minimum_change": 12
+      "before_after": 77,
+      "first_next": 42,
+      "best_most": 103,
+      "minimum_change": 14,
+      "tradeoff": 18,
+      "root_cause": 9
     },
     "operator_floors": {
       "first_next": 20,
@@ -32,11 +32,11 @@ Scenario judgment, decision-operator coverage in training/readiness, official Fo
     "heldout_operator_coverage": {
       "a": {
         "operator_counts": {
-          "before_after": 11,
+          "before_after": 12,
           "first_next": 6,
           "best_most": 16,
           "minimum_change": 4,
-          "tradeoff": 2
+          "tradeoff": 3
         },
         "operator_categories_present": 5,
         "root_or_minimum_count": 4,
@@ -49,10 +49,10 @@ Scenario judgment, decision-operator coverage in training/readiness, official Fo
       },
       "b": {
         "operator_counts": {
-          "tradeoff": 5,
-          "before_after": 18,
-          "best_most": 18,
-          "first_next": 9,
+          "tradeoff": 4,
+          "before_after": 20,
+          "best_most": 19,
+          "first_next": 10,
           "root_cause": 1,
           "minimum_change": 2
         },
@@ -67,15 +67,15 @@ Scenario judgment, decision-operator coverage in training/readiness, official Fo
       },
       "c": {
         "operator_counts": {
-          "first_next": 9,
-          "best_most": 20,
-          "before_after": 17,
+          "first_next": 11,
+          "best_most": 19,
+          "before_after": 18,
           "tradeoff": 4,
-          "minimum_change": 3,
+          "minimum_change": 4,
           "root_cause": 2
         },
         "operator_categories_present": 6,
-        "root_or_minimum_count": 5,
+        "root_or_minimum_count": 6,
         "floors": {
           "first_next": 4,
           "before_after": 8,

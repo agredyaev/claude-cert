@@ -10,8 +10,8 @@ Attacks rote Decision-Map matching: applying the rule should matter more than co
 {
   "foundation": {
     "items": 288,
-    "unique_rule_match_hits": 74,
-    "rate": 0.2569,
+    "unique_rule_match_hits": 76,
+    "rate": 0.2639,
     "examples": [
       [
         "f1-007",
@@ -22,6 +22,28 @@ Attacks rote Decision-Map matching: applying the rule should matter more than co
           "B": 0.06,
           "C": 0.012,
           "D": 0.0
+        }
+      ],
+      [
+        "f1-012",
+        "1.6",
+        0.063,
+        {
+          "A": 0.012,
+          "B": 0.048,
+          "C": 0.012,
+          "D": 0.063
+        }
+      ],
+      [
+        "f1-013",
+        "1.2",
+        0.038,
+        {
+          "A": 0.013,
+          "B": 0.0,
+          "C": 0.013,
+          "D": 0.038
         }
       ],
       [
@@ -102,17 +124,6 @@ Attacks rote Decision-Map matching: applying the rule should matter more than co
         }
       ],
       [
-        "f1-093",
-        "1.6",
-        0.037,
-        {
-          "A": 0.037,
-          "B": 0.0,
-          "C": 0.012,
-          "D": 0.024
-        }
-      ],
-      [
         "f1-094",
         "1.4",
         0.009,
@@ -120,6 +131,17 @@ Attacks rote Decision-Map matching: applying the rule should matter more than co
           "A": 0.009,
           "B": 0.0,
           "C": 0.009,
+          "D": 0.0
+        }
+      ],
+      [
+        "f1-101",
+        "1.2",
+        0.013,
+        {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 0.013,
           "D": 0.0
         }
       ],
@@ -201,17 +223,6 @@ Attacks rote Decision-Map matching: applying the rule should matter more than co
         }
       ],
       [
-        "f2-040",
-        "2.2",
-        0.033,
-        {
-          "A": 0.0,
-          "B": 0.015,
-          "C": 0.033,
-          "D": 0.016
-        }
-      ],
-      [
         "f2-042",
         "2.3",
         0.034,
@@ -220,17 +231,6 @@ Attacks rote Decision-Map matching: applying the rule should matter more than co
           "B": 0.012,
           "C": 0.024,
           "D": 0.034
-        }
-      ],
-      [
-        "f2-054",
-        "2.1",
-        0.035,
-        {
-          "A": 0.032,
-          "B": 0.034,
-          "C": 0.035,
-          "D": 0.016
         }
       ]
     ]

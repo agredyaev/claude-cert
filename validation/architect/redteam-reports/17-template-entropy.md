@@ -15,6 +15,10 @@ Detects corpus-wide scenario templates that can be memorized as writing patterns
         2
       ],
       [
+        "code surface grep available find",
+        2
+      ],
+      [
         "assume selected model thinking configuration",
         2
       ],
@@ -39,15 +43,11 @@ Detects corpus-wide scenario templates that can be memorized as writing patterns
         1
       ],
       [
-        "send every tool call arguments",
+        "send copy each tool call",
         1
       ],
       [
         "built fixed five-step prompt chain",
-        1
-      ],
-      [
-        "coordinator three independent code-quality checks",
         1
       ]
     ],

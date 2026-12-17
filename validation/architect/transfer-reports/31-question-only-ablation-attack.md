@@ -9,10 +9,10 @@ Removes the scenario and tries to recover held-out keys from question wording al
 ~~~json
 {
   "foundation": {
-    "items": 94,
-    "accuracy": 0.1915,
+    "items": 96,
+    "accuracy": 0.1771,
     "random_baseline": 0.25,
-    "excess": -0.0585,
+    "excess": -0.0729,
     "ceiling_excess": 0.1,
     "per_form": {
       "a": {
@@ -20,8 +20,8 @@ Removes the scenario and tries to recover held-out keys from question wording al
         "accuracy": 0.2353
       },
       "b": {
-        "n": 35,
-        "accuracy": 0.2
+        "n": 37,
+        "accuracy": 0.1622
       },
       "c": {
         "n": 25,

@@ -6,12 +6,11 @@
   "metrics": {
     "foundation": {
       "eligible_objectives": 30,
-      "covered_objectives": 26,
-      "coverage": 0.8667,
+      "covered_objectives": 27,
+      "coverage": 0.9,
       "missing_objectives": [
         "2.1",
         "2.5",
-        "3.5",
         "4.2"
       ],
       "details": {
@@ -36,8 +35,8 @@
           ]
         },
         "1.3": {
-          "items": 8,
-          "classified_questions": 8,
+          "items": 7,
+          "classified_questions": 7,
           "reversible_strategies": [
             "prompt_guidance",
             "provenance",
@@ -75,8 +74,8 @@
           ]
         },
         "1.7": {
-          "items": 9,
-          "classified_questions": 9,
+          "items": 10,
+          "classified_questions": 10,
           "reversible_strategies": [
             "checkpoint",
             "parallel"
@@ -93,8 +92,7 @@
           "reversible_strategies": [
             "hard_enforcement",
             "retry",
-            "structured_output",
-            "subagent"
+            "structured_output"
           ]
         },
         "2.3": {
@@ -121,8 +119,8 @@
           "reversible_strategies": []
         },
         "3.1": {
-          "items": 10,
-          "classified_questions": 8,
+          "items": 9,
+          "classified_questions": 7,
           "reversible_strategies": [
             "prompt_guidance"
           ]
@@ -138,7 +136,7 @@
           ]
         },
         "3.3": {
-          "items": 7,
+          "items": 8,
           "classified_questions": 5,
           "reversible_strategies": [
             "prompt_guidance"
@@ -156,7 +154,9 @@
         "3.5": {
           "items": 10,
           "classified_questions": 8,
-          "reversible_strategies": []
+          "reversible_strategies": [
+            "parallel"
+          ]
         },
         "3.6": {
           "items": 12,
@@ -210,7 +210,7 @@
         },
         "4.6": {
           "items": 11,
-          "classified_questions": 9,
+          "classified_questions": 10,
           "reversible_strategies": [
             "parallel",
             "prompt_guidance",

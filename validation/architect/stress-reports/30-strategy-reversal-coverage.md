@@ -10,12 +10,11 @@ Requires objectives to teach conditional strategy use: a technique should be cor
 {
   "foundation": {
     "eligible_objectives": 30,
-    "covered_objectives": 26,
-    "coverage": 0.8667,
+    "covered_objectives": 27,
+    "coverage": 0.9,
     "missing_objectives": [
       "2.1",
       "2.5",
-      "3.5",
       "4.2"
     ],
     "details": {
@@ -40,8 +39,8 @@ Requires objectives to teach conditional strategy use: a technique should be cor
         ]
       },
       "1.3": {
-        "items": 8,
-        "classified_questions": 8,
+        "items": 7,
+        "classified_questions": 7,
         "reversible_strategies": [
           "prompt_guidance",
           "provenance",
@@ -79,8 +78,8 @@ Requires objectives to teach conditional strategy use: a technique should be cor
         ]
       },
       "1.7": {
-        "items": 9,
-        "classified_questions": 9,
+        "items": 10,
+        "classified_questions": 10,
         "reversible_strategies": [
           "checkpoint",
           "parallel"
@@ -97,8 +96,7 @@ Requires objectives to teach conditional strategy use: a technique should be cor
         "reversible_strategies": [
           "hard_enforcement",
           "retry",
-          "structured_output",
-          "subagent"
+          "structured_output"
         ]
       },
       "2.3": {
@@ -125,8 +123,8 @@ Requires objectives to teach conditional strategy use: a technique should be cor
         "reversible_strategies": []
       },
       "3.1": {
-        "items": 10,
-        "classified_questions": 8,
+        "items": 9,
+        "classified_questions": 7,
         "reversible_strategies": [
           "prompt_guidance"
         ]
@@ -142,7 +140,7 @@ Requires objectives to teach conditional strategy use: a technique should be cor
         ]
       },
       "3.3": {
-        "items": 7,
+        "items": 8,
         "classified_questions": 5,
         "reversible_strategies": [
           "prompt_guidance"
@@ -160,7 +158,9 @@ Requires objectives to teach conditional strategy use: a technique should be cor
       "3.5": {
         "items": 10,
         "classified_questions": 8,
-        "reversible_strategies": []
+        "reversible_strategies": [
+          "parallel"
+        ]
       },
       "3.6": {
         "items": 12,
@@ -214,7 +214,7 @@ Requires objectives to teach conditional strategy use: a technique should be cor
       },
       "4.6": {
         "items": 11,
-        "classified_questions": 9,
+        "classified_questions": 10,
         "reversible_strategies": [
           "parallel",
           "prompt_guidance",

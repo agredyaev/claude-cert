@@ -63,9 +63,9 @@
           "sequence"
         ],
         "2.2": [
-          "diagnosis",
           "fix",
           "other",
+          "selection",
           "sequence"
         ],
         "2.3": [
@@ -99,14 +99,11 @@
           "selection"
         ],
         "3.3": [
-          "behavior",
           "other",
           "selection",
           "sequence"
         ],
         "3.4": [
-          "behavior",
-          "diagnosis",
           "fix",
           "other",
           "selection",
@@ -114,6 +111,7 @@
         ],
         "3.5": [
           "fix",
+          "other",
           "selection",
           "sequence"
         ],

@@ -9,10 +9,16 @@ Checks that feedback explains the option actually selected instead of drifting i
 ~~~json
 {
   "foundation": {
-    "evaluated_explanations": 1955,
-    "misaligned_count": 19,
-    "rate": 0.0097,
+    "evaluated_explanations": 1956,
+    "misaligned_count": 18,
+    "rate": 0.0092,
     "sample": [
+      [
+        "f1-012",
+        "C",
+        0.033,
+        0.16
+      ],
       [
         "f1-058",
         "B",
@@ -20,10 +26,10 @@ Checks that feedback explains the option actually selected instead of drifting i
         0.188
       ],
       [
-        "f1-095",
+        "f1-060",
         "A",
-        0.034,
-        0.16
+        0.032,
+        0.208
       ],
       [
         "f3-018",
@@ -32,22 +38,16 @@ Checks that feedback explains the option actually selected instead of drifting i
         0.12
       ],
       [
-        "f3-035",
-        "D",
-        0.0,
-        0.167
+        "f3-020",
+        "A",
+        0.033,
+        0.171
       ],
       [
         "f3-066",
         "B",
         0.0,
         0.125
-      ],
-      [
-        "f3-091",
-        "B",
-        0.024,
-        0.184
       ],
       [
         "f3-092",
@@ -90,12 +90,6 @@ Checks that feedback explains the option actually selected instead of drifting i
         "D",
         0.0,
         0.25
-      ],
-      [
-        "f5-033",
-        "C",
-        0.025,
-        0.267
       ],
       [
         "f5-058",

@@ -10,9 +10,9 @@ Looks specifically for strong phrase-level reuse that lets memorized correct-opt
 {
   "foundation": {
     "items": 171,
-    "high_confidence_predictions": 16,
-    "shortcut_hits": 8,
-    "shortcut_coverage": 0.0468,
+    "high_confidence_predictions": 13,
+    "shortcut_hits": 7,
+    "shortcut_coverage": 0.0409,
     "ceiling": 0.08,
     "high_confidence_definition": "top same-task correct-option cosine >=0.42 and margin >=0.07",
     "examples": [
@@ -20,9 +20,9 @@ Looks specifically for strong phrase-level reuse that lets memorized correct-opt
         "f1-076",
         "1.7",
         "D",
-        "f1-090",
-        0.434,
-        0.1
+        "f1-050",
+        0.632,
+        0.298
       ],
       [
         "f1-078",
@@ -33,20 +33,12 @@ Looks specifically for strong phrase-level reuse that lets memorized correct-opt
         0.263
       ],
       [
-        "f2-035",
-        "2.5",
-        "A",
-        "f2-013",
-        0.542,
-        0.103
-      ],
-      [
         "f3-015",
         "3.4",
         "C",
         "f3-087",
         0.484,
-        0.307
+        0.319
       ],
       [
         "f5-082",
@@ -57,12 +49,12 @@ Looks specifically for strong phrase-level reuse that lets memorized correct-opt
         0.088
       ],
       [
-        "f2-037",
-        "2.3",
-        "B",
-        "f2-047",
-        0.545,
-        0.396
+        "f4-026",
+        "4.5",
+        "D",
+        "f4-045",
+        0.615,
+        0.384
       ],
       [
         "f3-036",

@@ -9,10 +9,10 @@ Requires decision questions to contain real interacting constraints, not decorat
 {
   "foundation": {
     "training": {
-      "decision_items": 230,
-      "with_1plus_constraint_family": 0.9391,
-      "with_2plus_constraint_families": 0.7565,
-      "thin_count": 18,
+      "decision_items": 228,
+      "with_1plus_constraint_family": 0.9342,
+      "with_2plus_constraint_families": 0.7412,
+      "thin_count": 19,
       "thin_sample": [
         "f1-023",
         "f2-027",
@@ -29,6 +29,7 @@ Requires decision questions to contain real interacting constraints, not decorat
         "f5-071",
         "f5-073",
         "f5-074",
+        "f5-085",
         "f5-086",
         "mr1-002",
         "mr3-001"
@@ -38,19 +39,18 @@ Requires decision questions to contain real interacting constraints, not decorat
       "decision_items": 42,
       "with_1plus_constraint_family": 0.9524,
       "with_2plus_constraint_families": 0.7619,
-      "thin_count": 5,
+      "thin_count": 4,
       "thin_sample": [
         "f2-067",
-        "f2-035",
         "f3-028",
         "f5-082",
         "f5-050"
       ]
     },
     "readiness_b": {
-      "decision_items": 43,
-      "with_1plus_constraint_family": 0.9535,
-      "with_2plus_constraint_families": 0.8372,
+      "decision_items": 44,
+      "with_1plus_constraint_family": 0.9545,
+      "with_2plus_constraint_families": 0.8636,
       "thin_count": 2,
       "thin_sample": [
         "f2-048",

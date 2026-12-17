@@ -27,7 +27,7 @@ Detects unintended one-strategy objectives while exempting official tasks explic
         [
           "subagent"
         ],
-        0.286,
+        0.333,
         [
           "subagent"
         ]
@@ -47,20 +47,9 @@ Detects unintended one-strategy objectives while exempting official tasks explic
         [
           "prompt_guidance"
         ],
-        0.857,
+        0.833,
         [
           "prompt_guidance"
-        ]
-      ],
-      [
-        "3.4",
-        [
-          "plan_mode"
-        ],
-        0.4,
-        [
-          "direct_execution",
-          "plan_mode"
         ]
       ],
       [
@@ -68,7 +57,7 @@ Detects unintended one-strategy objectives while exempting official tasks explic
         [
           "structured_output"
         ],
-        0.4,
+        0.333,
         [
           "structured_output"
         ]
@@ -106,10 +95,19 @@ Detects unintended one-strategy objectives while exempting official tasks explic
         ]
       ]
     ],
-    "non_exempt_eligible": 15,
-    "concentrated_objectives": 1,
-    "rate": 0.0667,
+    "non_exempt_eligible": 16,
+    "concentrated_objectives": 2,
+    "rate": 0.125,
     "details": [
+      [
+        "1.7",
+        10,
+        9,
+        [
+          "checkpoint"
+        ],
+        0.556
+      ],
       [
         "5.5",
         7,

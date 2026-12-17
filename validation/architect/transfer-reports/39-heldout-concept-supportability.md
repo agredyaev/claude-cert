@@ -15,10 +15,10 @@ Checks that unseen readiness items are learnable from same-objective training wh
     "ceiling": 0.08,
     "sample": [
       [
-        "f4-030",
-        "f4-035",
+        "f2-065",
+        "f2-008",
         "a",
-        0.129
+        0.115
       ],
       [
         "f4-006",
@@ -30,7 +30,13 @@ Checks that unseen readiness items are learnable from same-objective training wh
         "f1-085",
         "f1-049",
         "b",
-        0.12
+        0.119
+      ],
+      [
+        "f1-021",
+        "f1-070",
+        "b",
+        0.093
       ],
       [
         "f1-107",
@@ -45,12 +51,6 @@ Checks that unseen readiness items are learnable from same-objective training wh
         0.106
       ],
       [
-        "f3-095",
-        "f3-033",
-        "b",
-        0.101
-      ],
-      [
         "f1-060",
         "f1-043",
         "c",
@@ -58,15 +58,15 @@ Checks that unseen readiness items are learnable from same-objective training wh
       ],
       [
         "f1-067",
-        "f1-033",
+        "f1-009",
         "c",
-        0.114
+        0.126
       ],
       [
         "f3-070",
         "f3-071",
         "c",
-        0.089
+        0.127
       ]
     ],
     "forms": {

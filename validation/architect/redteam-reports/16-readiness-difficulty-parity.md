@@ -8,29 +8,29 @@ Checks that unseen forms are not materially easier than training or each other.
 
 {
   "foundation": {
-    "training_mean_complexity": 1.975,
-    "training_sd": 0.701,
+    "training_mean_complexity": 1.969,
+    "training_sd": 0.704,
     "forms": {
       "a": {
         "items": 60,
-        "mean_complexity": 1.928,
-        "z_vs_training": -0.066,
+        "mean_complexity": 1.93,
+        "z_vs_training": -0.055,
         "decision_rate": 0.7,
         "zero_constraint_family_rate": 0.033
       },
       "b": {
         "items": 60,
-        "mean_complexity": 1.912,
-        "z_vs_training": -0.089,
-        "decision_rate": 0.717,
-        "zero_constraint_family_rate": 0.067
+        "mean_complexity": 1.951,
+        "z_vs_training": -0.026,
+        "decision_rate": 0.733,
+        "zero_constraint_family_rate": 0.05
       },
       "c": {
         "items": 60,
-        "mean_complexity": 2.072,
-        "z_vs_training": 0.139,
+        "mean_complexity": 2.097,
+        "z_vs_training": 0.182,
         "decision_rate": 0.767,
-        "zero_constraint_family_rate": 0.017
+        "zero_constraint_family_rate": 0.033
       }
     }
   },

@@ -1,0 +1,203 @@
+{
+  "scope": "Independent AI sessions; blind answers self-attested before editorial key disclosure; not human or psychometric evidence.",
+  "source_commit": "cd1481b",
+  "rotation": 3,
+  "source_sha256": {
+    "ccaf/data/imported_en.json": "cb6e40ad3d7570dc67153c524aff6d9c27cc93dea9ad269d3da6c0819700dfa2",
+    "ccaf/data/multi_en.json": "9fb079c10dee812b525bf2f34e51a52b7a2a88eb3405b010abb3c33f35121658"
+  },
+  "n_expected": 5,
+  "n_reviewed": 5,
+  "n_key_agrees": 5,
+  "n_clear": 5,
+  "n_open": 0,
+  "missing_batches": [],
+  "invalid_batches": [],
+  "reviewed_items": [
+    {
+      "id": "f4-024",
+      "number": 4,
+      "item_sha256": "05bc800fd0f757c197309ee9a66fe39603ebf07aec640d48cd1f0b90ae61fe19",
+      "blind_sha256": "4fac3ae36deb81ff8b6776399a923f64196c291cb8c8ea2acd4234820bd0c0bd",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-030",
+      "number": 358,
+      "item_sha256": "352ed42c3a429a134d063ef26648e458518e37f100a4674f97f78fed26f65d94",
+      "blind_sha256": "485a04d701c60cbe0924883ce5feee0ab2bfffdfdb04fa42553277df859960b3",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-030",
+      "number": 14,
+      "item_sha256": "22dfcdbd92e2b87b11f4fbcc379481a1c2c84ed5a0960bbb8a980e0f8573904f",
+      "blind_sha256": "dfd7c5a3b163132a08bf58a709b4a5e2ee097dd7e3c4fbfc8e07188fcfa63a47",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f3-061",
+      "number": 259,
+      "item_sha256": "c89b40d60f387987ea5af5a67a074afe26347359a27b5db550e70fa30c4673f6",
+      "blind_sha256": "ee0fe9c87a0dff7335d06e5dd7a1e21df7cc5e1d20652e839f6bd39d3332c2f5",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    },
+    {
+      "id": "f1-079",
+      "number": 312,
+      "item_sha256": "6467ea0760c69b8efd57579091a2b8cc1773933f302b0ac67900696a2a70f223",
+      "blind_sha256": "440d9f7756782522b08c6473a01d15ad11eed5c05d8df03cbeab0b05570c8fa8",
+      "key_agrees": true,
+      "requires_revision": false,
+      "blind_issue": "none",
+      "editorial_issue": "none",
+      "proposal": "none"
+    }
+  ],
+  "receipts": {
+    "1-1": {
+      "blind": {
+        "batch": "1-1",
+        "packet_sha256": "1267a191c202d97cb69120d6e1dfb728dfc2e141e8f73e4fec577a1e9d5ff975",
+        "reviewer": "Foundation AI reviewer 1",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "4": {
+            "selected": [
+              "B"
+            ],
+            "reason": "Any lets Claude choose among the three schemas, and disabling parallel use limits a successful tool-using response to one call.",
+            "issue": "none"
+          },
+          "358": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Replacing customer_id with the verified session value binds the authorized recipient to the actual arguments before the tool executes.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "1-1",
+        "packet_sha256": "542e8ced6942b19ddc5619328eea7dfbf0b2542bfa4ffa6a98d92252f3e6b35c",
+        "reviewer": "Foundation AI reviewer 1",
+        "answers": {
+          "4": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          },
+          "358": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "5-1": {
+      "blind": {
+        "batch": "5-1",
+        "packet_sha256": "5aa909e8a61ea944cb0987292490f833239505041f348dc2198f3d7945d53d3b",
+        "reviewer": "Foundation AI reviewer 5",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "14": {
+            "selected": [
+              "C"
+            ],
+            "reason": "The Go path matches the glob and Claude Code loads path-scoped rules on Edit as well as Read or Write; README and startup do not match. https://code.claude.com/docs/en/memory#path-specific-rules",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "5-1",
+        "packet_sha256": "318524ec37dab2f4a5ef88df3f61018a4d5a5f3137001a51a9f01cd95f51c15c",
+        "reviewer": "Foundation AI reviewer 5",
+        "answers": {
+          "14": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "4-1": {
+      "blind": {
+        "batch": "4-1",
+        "packet_sha256": "a6d87b2b5066f889b1ae4ef8dd7e428477c75107219bd66c1ed2da8e88a77229",
+        "reviewer": "Foundation AI reviewer 4",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "259": {
+            "selected": [
+              "D"
+            ],
+            "reason": "Broad discovery belongs in an isolated research context; after confirming the exact field and supporting evidence, a narrow reversible edit and focused regression test fit the implementation context. Source: https://code.claude.com/docs/en/sub-agents.",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "4-1",
+        "packet_sha256": "8b01250c5300f5d6c06f3c14f42085daf41e11028cab5d8979424ee917caf77c",
+        "reviewer": "Foundation AI reviewer 4",
+        "answers": {
+          "259": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    },
+    "3-1": {
+      "blind": {
+        "batch": "3-1",
+        "packet_sha256": "5c15a91ddd6f15cede2091b75e4f72165262b7c1c1db4f9e9a84346f75a1ab37",
+        "reviewer": "Foundation AI reviewer 3",
+        "attestation": "Blind choices recorded before reading editorial key.",
+        "answers": {
+          "312": {
+            "selected": [
+              "A"
+            ],
+            "reason": "The stateless Messages API requires the application to execute the authorized client tool and preserve the original assistant response, followed immediately by the matching user tool_result block for subsequent inference. https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+            "issue": "none"
+          }
+        }
+      },
+      "editorial": {
+        "batch": "3-1",
+        "packet_sha256": "daaf783003c68f6e8cfd1410c0f9a86ed03129259d3584ebc1bf33afe7046448",
+        "reviewer": "Foundation AI reviewer 3",
+        "answers": {
+          "312": {
+            "status": "pass",
+            "issue": "none",
+            "proposal": "none"
+          }
+        }
+      }
+    }
+  }
+}

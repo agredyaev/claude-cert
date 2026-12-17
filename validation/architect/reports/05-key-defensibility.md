@@ -14,16 +14,16 @@ Answer-key integrity, current-document freshness, and limits on brittle implemen
 {
   "structural_errors": 0,
   "sensitive_term_occurrences": {
-    "updatedToolOutput": 14,
-    "updatedMCPToolOutput": 7,
-    ".claude/commands/": 6,
-    "allowedTools": 47,
+    "updatedToolOutput": 13,
+    "updatedMCPToolOutput": 6,
+    ".claude/commands/": 5,
+    "allowedTools": 48,
     "bypassPermissions": 54,
     "Message Batches API": 41,
     "--resume": 8,
     "--bare": 6,
     "fork_session": 11,
-    "tool_choice": 67,
+    "tool_choice": 57,
     "Agent tool": 22
   },
   "current_docs_review": true,
@@ -919,10 +919,12 @@ Answer-key integrity, current-document freshness, and limits on brittle implemen
             "f3-095",
             "f4-024"
           ],
-          "exact_recall_count": 0,
-          "exact_recall_share": 0.0,
+          "exact_recall_count": 1,
+          "exact_recall_share": 0.0167,
           "exact_recall_share_ceiling": 0.02,
-          "exact_recall_items": []
+          "exact_recall_items": [
+            "f4-024"
+          ]
         },
         "c": {
           "items": 60,

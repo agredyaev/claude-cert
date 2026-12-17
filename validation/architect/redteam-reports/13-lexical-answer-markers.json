@@ -5,35 +5,35 @@
   "findings": [],
   "metrics": {
     "foundation": {
-      "training_candidates": 33,
+      "training_candidates": 32,
       "heldout_validated_marker_count": 3,
       "validated_markers": [
         [
           "separately",
           12,
-          1,
+          2,
           11,
-          18.09,
+          12.06,
           6,
           5,
           0.833
         ],
         [
-          "boundary",
+          "explicitly",
           13,
           2,
-          9,
+          10,
           12.99,
           5,
           3,
           0.6
         ],
         [
-          "path",
-          15,
-          10,
+          "boundary",
           12,
-          4.05,
+          2,
+          8,
+          12.06,
           5,
           3,
           0.6

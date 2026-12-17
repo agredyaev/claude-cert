@@ -13,11 +13,11 @@
       "objective_count_max": 14,
       "objective_max_min_ratio": 1.75,
       "heldout_items": 180,
-      "heldout_training_max_jaccard_same_task": 0.203,
+      "heldout_training_max_jaccard_same_task": 0.214,
       "heldout_training_max_pair": [
-        "f4-048",
-        "f4-050",
-        0.203
+        "f3-049",
+        "f3-053",
+        0.214
       ],
       "heldout_training_jaccard_ceiling": 0.25,
       "heldout_pairs_at_or_above_0_25": 0,

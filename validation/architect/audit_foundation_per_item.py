@@ -76,13 +76,12 @@ def audit():
             'unique_shortest_is_key':len(shortest)==1 and shortest[0] in selected,
             'volatility_signals':volatile.get(qid,{}).get('signals',[]),
             'evidence_mapping':{'state':'mapped_current_snapshot' if mapping_ok else 'not_required_by_detector' if qid not in volatile else 'missing_or_invalid','source_ids':ev['source_ids'] if ev else [],'verified':ev.get('verified') if ev else None},
-            'fresh_independent_semantic_review':'not_performed'
         })
     failed=[{'id':r['id'],'checks':[k for k,v in r['checks'].items() if not v]} for r in rows if not all(r['checks'].values())]
     return {
-        'scope':'Automated per-item contract, source-map traceability and style diagnostics; no new semantic or human review.',
+        'scope':'Automated per-item contract, source-map traceability and style diagnostics. Semantic review evidence is checked separately by validate_foundation_semantic.py.',
         'inputs_sha256':{str(p.relative_to(ROOT)):digest(p) for p in sources},
-        'counts':{'total':len(rows),'imported_bank':len(singles),'curated_mr_bank':len(multi),'single':sum(r['select']==1 for r in rows),'multiple_response':sum(r['select']>1 for r in rows),'training':len(items)-len(held),'held_out':len(held),'objectives':len({r['task_id'] for r in rows}),'structural_and_mapping_pass':len(rows)-len(failed),'flagged_product_sensitive':len(volatile),'valid_question_specific_mappings':sum(r['evidence_mapping']['state']=='mapped_current_snapshot' for r in rows),'fresh_independent_semantic_review':0},
+        'counts':{'total':len(rows),'imported_bank':len(singles),'curated_mr_bank':len(multi),'single':sum(r['select']==1 for r in rows),'multiple_response':sum(r['select']>1 for r in rows),'training':len(items)-len(held),'held_out':len(held),'objectives':len({r['task_id'] for r in rows}),'structural_and_mapping_pass':len(rows)-len(failed),'flagged_product_sensitive':len(volatile),'valid_question_specific_mappings':sum(r['evidence_mapping']['state']=='mapped_current_snapshot' for r in rows)},
         'existing_key_evidence_gate':gate['status'],
         'failed':failed,'items':rows
     }

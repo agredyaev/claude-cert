@@ -15,41 +15,41 @@ Attempts to answer unseen questions from global and same-objective architecture-
   "foundation": {
     "global_attack": {
       "informative_items": 138,
-      "accuracy": 0.3406,
+      "accuracy": 0.3261,
       "chance": 0.25,
-      "excess": 0.0906,
+      "excess": 0.0761,
       "per_form": {
         "a": {
-          "n": 46,
-          "accuracy": 0.3043
+          "n": 47,
+          "accuracy": 0.2979
         },
         "b": {
-          "n": 47,
-          "accuracy": 0.383
+          "n": 46,
+          "accuracy": 0.3913
         },
         "c": {
           "n": 45,
-          "accuracy": 0.3333
+          "accuracy": 0.2889
         }
       }
     },
     "same_objective_attack": {
-      "informative_items": 117,
-      "accuracy": 0.2991,
+      "informative_items": 116,
+      "accuracy": 0.3103,
       "chance": 0.25,
-      "excess": 0.0491,
+      "excess": 0.0603,
       "per_form": {
         "a": {
-          "n": 41,
-          "accuracy": 0.2195
+          "n": 40,
+          "accuracy": 0.3
         },
         "b": {
-          "n": 42,
-          "accuracy": 0.3571
+          "n": 40,
+          "accuracy": 0.35
         },
         "c": {
-          "n": 34,
-          "accuracy": 0.3235
+          "n": 36,
+          "accuracy": 0.2778
         }
       }
     },
@@ -71,19 +71,27 @@ Attempts to answer unseen questions from global and same-objective architecture-
         ]
       ],
       [
-        "provenance",
-        0.58,
+        "sandbox",
+        -0.865,
         [
-          46.0,
+          2.0,
+          17.0
+        ]
+      ],
+      [
+        "provenance",
+        0.604,
+        [
+          48.0,
           57.0
         ]
       ],
       [
-        "sandbox",
-        -0.511,
+        "cache",
+        -0.486,
         [
-          3.0,
-          17.0
+          2.0,
+          11.0
         ]
       ],
       [
@@ -95,11 +103,11 @@ Attempts to answer unseen questions from global and same-objective architecture-
         ]
       ],
       [
-        "cache",
-        -0.405,
+        "least_privilege",
+        0.388,
         [
-          2.0,
-          10.0
+          7.0,
+          12.0
         ]
       ],
       [
@@ -112,10 +120,10 @@ Attempts to answer unseen questions from global and same-objective architecture-
       ],
       [
         "structured_output",
-        0.375,
+        0.378,
         [
-          28.0,
-          49.0
+          27.0,
+          47.0
         ]
       ],
       [
@@ -124,14 +132,6 @@ Attempts to answer unseen questions from global and same-objective architecture-
         [
           27.0,
           50.0
-        ]
-      ],
-      [
-        "least_privilege",
-        0.336,
-        [
-          7.0,
-          13.0
         ]
       ],
       [
@@ -152,26 +152,26 @@ Attempts to answer unseen questions from global and same-objective architecture-
       ],
       [
         "parallel",
-        0.244,
+        0.288,
         [
-          15.0,
-          32.0
-        ]
-      ],
-      [
-        "retrieval_grounding",
-        0.208,
-        [
-          8.0,
-          18.0
+          17.0,
+          34.0
         ]
       ],
       [
         "checkpoint",
-        0.192,
+        0.223,
         [
           10.0,
-          23.0
+          22.0
+        ]
+      ],
+      [
+        "plan_mode",
+        -0.223,
+        [
+          3.0,
+          12.0
         ]
       ]
     ]

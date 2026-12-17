@@ -13,10 +13,10 @@ Checks that judgment questions expose a decision-relevant hinge rather than deco
 ~~~json
 {
   "foundation": {
-    "judgment_leadins": 228,
-    "with_explicit_factor": 207,
-    "pct": 90.8,
-    "review_queue_total": 21,
+    "judgment_leadins": 226,
+    "with_explicit_factor": 206,
+    "pct": 91.2,
+    "review_queue_total": 20,
     "review_queue": [
       "f1-014",
       "f1-023",
@@ -27,8 +27,6 @@ Checks that judgment questions expose a decision-relevant hinge rather than deco
       "f3-013",
       "f3-016",
       "f3-032",
-      "f3-035",
-      "f3-084",
       "f3-085",
       "mr3-001",
       "mr3-002",
@@ -38,6 +36,7 @@ Checks that judgment questions expose a decision-relevant hinge rather than deco
       "f4-055",
       "f5-008",
       "f5-051",
+      "f5-085",
       "f5-094"
     ]
   },

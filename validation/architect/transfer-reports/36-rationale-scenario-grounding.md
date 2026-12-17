@@ -11,20 +11,24 @@ Requires explanations to connect the option to facts in the scenario instead of 
   "foundation": {
     "correct": {
       "n": 514,
-      "grounded": 410,
-      "rate": 0.7977,
+      "grounded": 409,
+      "rate": 0.7957,
       "floor": 0.62
     },
     "wrong": {
       "n": 1448,
-      "grounded": 1074,
-      "rate": 0.7417,
+      "grounded": 1088,
+      "rate": 0.7514,
       "floor": 0.38
     },
     "weak_correct_sample": [
       [
         "f1-003",
         "A"
+      ],
+      [
+        "f1-013",
+        "D"
       ],
       [
         "f1-014",
@@ -37,10 +41,6 @@ Requires explanations to connect the option to facts in the scenario instead of 
       [
         "f1-018",
         "B"
-      ],
-      [
-        "f1-019",
-        "D"
       ],
       [
         "f1-029",
@@ -63,6 +63,10 @@ Requires explanations to connect the option to facts in the scenario instead of 
         "C"
       ],
       [
+        "f1-063",
+        "D"
+      ],
+      [
         "f1-066",
         "D"
       ],
@@ -83,19 +87,7 @@ Requires explanations to connect the option to facts in the scenario instead of 
         "D"
       ],
       [
-        "f1-079",
-        "A"
-      ],
-      [
         "f1-084",
-        "A"
-      ],
-      [
-        "f1-088",
-        "C"
-      ],
-      [
-        "f1-092",
         "A"
       ],
       [
@@ -127,12 +119,12 @@ Requires explanations to connect the option to facts in the scenario instead of 
         "B"
       ],
       [
-        "f2-052",
+        "f2-054",
         "C"
       ],
       [
-        "f2-054",
-        "C"
+        "f2-063",
+        "B"
       ],
       [
         "f2-066",
@@ -141,6 +133,14 @@ Requires explanations to connect the option to facts in the scenario instead of 
       [
         "f2-069",
         "D"
+      ],
+      [
+        "f2-071",
+        "B"
+      ],
+      [
+        "f2-076",
+        "E"
       ]
     ]
   },

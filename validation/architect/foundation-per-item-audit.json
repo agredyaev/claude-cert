@@ -1,8 +1,8 @@
 {
-  "scope": "Automated per-item contract, source-map traceability and style diagnostics; no new semantic or human review.",
+  "scope": "Automated per-item contract, source-map traceability and style diagnostics. Semantic review evidence is checked separately by validate_foundation_semantic.py.",
   "inputs_sha256": {
-    "ccaf/data/imported_en.json": "bc3e443399f0c74f2900ade4528f6f80a33017465e147f0ae49ba9313580b510",
-    "ccaf/data/multi_en.json": "d24525723233fde03d22a5baf349112770f5cccc3c0de355877cd4f8129d5dc9",
+    "ccaf/data/imported_en.json": "cb6e40ad3d7570dc67153c524aff6d9c27cc93dea9ad269d3da6c0819700dfa2",
+    "ccaf/data/multi_en.json": "9fb079c10dee812b525bf2f34e51a52b7a2a88eb3405b010abb3c33f35121658",
     "ccaf/data/blueprint.json": "04097354f4923680947f3e63e3ef77edaac80a375b46dbb9420f6308d3fcc05a",
     "ccaf/data/readiness_ids.json": "b0836d6a8113d332a02998095dcfb2d0b0d348a3d4023e6128c5cf52eec8d175",
     "validation/architect/question_evidence.json": "16f41b67216c333e1a5c619e22d1d45d00b0371cdd3ae05a4cccf9a7aa220ae6"
@@ -18,15 +18,14 @@
     "objectives": 30,
     "structural_and_mapping_pass": 485,
     "flagged_product_sensitive": 22,
-    "valid_question_specific_mappings": 22,
-    "fresh_independent_semantic_review": 0
+    "valid_question_specific_mappings": 22
   },
   "existing_key_evidence_gate": "PASS",
   "failed": [],
   "items": [
     {
       "id": "f1-001",
-      "sha256": "4bec0c931c820bb9e3894a1fb6736b9bd6d5e3a50ce9b69c6dff8f5acd94a87e",
+      "sha256": "06144a2f07639879d06f55535f3be68e3643ef83f9422d382fdb644f5f32137e",
       "task_id": "1.5",
       "split": "held_out_a",
       "select": 1,
@@ -42,7 +41,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 28,
+      "minimum_rationale_words": 23,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [
@@ -54,8 +53,7 @@
           "code_hooks"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-002",
@@ -83,8 +81,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-003",
@@ -112,8 +109,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-004",
@@ -145,8 +141,7 @@
           "code_hooks"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-005",
@@ -174,12 +169,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-006",
-      "sha256": "52e87cbdf1ccf7904207e2aa71402ad7033f6a2f28dcc46f1e86b140b921ab3f",
+      "sha256": "cd26c034ba387a26e124ab7434ef8609a5d884282a9e3dda3a5b96ca55c72858",
       "task_id": "1.3",
       "split": "held_out_b",
       "select": 1,
@@ -203,12 +197,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-007",
-      "sha256": "0055f07b98a92cdb4816a931a684792864cd2dbfc8bac1adc9cbb2bf45044982",
+      "sha256": "638667dccee48c831959461b80580c3a2cbe7817b04ce488ae3de98e982be094",
       "task_id": "1.6",
       "split": "training",
       "select": 1,
@@ -224,7 +217,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 53,
+      "minimum_rationale_words": 27,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -232,12 +225,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-008",
-      "sha256": "eb28d188c5627fd43082dab4a6351b2de42b6b4a74a1b82c0fb2c05aaf530bc9",
+      "sha256": "0688c8d4b0d4c3c8de94ca8c64d0cfb326253f85544d9e1ccf55587ec597f678",
       "task_id": "1.1",
       "split": "training",
       "select": 1,
@@ -261,12 +253,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-009",
-      "sha256": "3ad5517f69760910146a80edbc2213b21f065c16ca150d70fe8ab94defba79a2",
+      "sha256": "9bffc19c7f3843088aece27397a6f83488887889ffde3bb6d00e77c7c70ac9c4",
       "task_id": "1.5",
       "split": "training",
       "select": 1,
@@ -290,12 +281,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-010",
-      "sha256": "57789d2c1951e25d8f4e2595f40c2693ccd1cbe1cc8e2379314848a10978dbb1",
+      "sha256": "d927907a445688abfdf79ea3b05c840e8ae015255ddcc873f29b87c39113aaf0",
       "task_id": "1.4",
       "split": "held_out_b",
       "select": 1,
@@ -311,7 +301,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 24,
+      "minimum_rationale_words": 25,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -319,13 +309,40 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-011",
-      "sha256": "056f18a57785f69260f3cc4a1da9d2d54b669046f18149657cc6d682db9e9f36",
+      "sha256": "575ec8502e8527e6376fd0ef39541a26d528992fbabd74cf58afc3edb9ecd18a",
       "task_id": "1.5",
+      "split": "training",
+      "select": 1,
+      "standalone_question": false,
+      "checks": {
+        "unique_id": true,
+        "distinct_exact_stem": true,
+        "stem_nonempty": true,
+        "blueprint_binding": true,
+        "option_contract": true,
+        "distinct_options": true,
+        "key_consistency": true,
+        "rationales_present": true,
+        "product_sensitive_evidence_mapping": true
+      },
+      "minimum_rationale_words": 25,
+      "unique_longest_is_key": false,
+      "unique_shortest_is_key": true,
+      "volatility_signals": [],
+      "evidence_mapping": {
+        "state": "not_required_by_detector",
+        "source_ids": [],
+        "verified": null
+      }
+    },
+    {
+      "id": "f1-012",
+      "sha256": "82ffdfac08e558fc8256db3da7c40b55c332febf374834d465a85f00fb88b784",
+      "task_id": "1.6",
       "split": "training",
       "select": 1,
       "standalone_question": false,
@@ -348,41 +365,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
-    },
-    {
-      "id": "f1-012",
-      "sha256": "a987c21f8012ded5022773ab3ac621d508b47d27e46c63da924c1e29e2763eda",
-      "task_id": "1.6",
-      "split": "training",
-      "select": 1,
-      "standalone_question": false,
-      "checks": {
-        "unique_id": true,
-        "distinct_exact_stem": true,
-        "stem_nonempty": true,
-        "blueprint_binding": true,
-        "option_contract": true,
-        "distinct_options": true,
-        "key_consistency": true,
-        "rationales_present": true,
-        "product_sensitive_evidence_mapping": true
-      },
-      "minimum_rationale_words": 37,
-      "unique_longest_is_key": false,
-      "unique_shortest_is_key": false,
-      "volatility_signals": [],
-      "evidence_mapping": {
-        "state": "not_required_by_detector",
-        "source_ids": [],
-        "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-013",
-      "sha256": "42b27773522046c94413ea66e7d976d38f3710dbb41b23808a2fe50603be19e1",
+      "sha256": "272f0b39caaf4fd73fae0911889d7ee7bf4be7fa920ed25bf69dedf5a0f0515b",
       "task_id": "1.2",
       "split": "training",
       "select": 1,
@@ -398,7 +385,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 22,
+      "minimum_rationale_words": 21,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -406,8 +393,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-014",
@@ -435,8 +421,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-015",
@@ -464,8 +449,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-016",
@@ -493,8 +477,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-017",
@@ -522,8 +505,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-018",
@@ -551,12 +533,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-019",
-      "sha256": "cf8f74d03ad8be67e5c6f380cc2d7e9b07cd8ac90135b1ae2c81fa7f1b0e12b7",
+      "sha256": "ba6ebfda9ec6f77805a013d5f5a191b58246f8a739ec1c04a28f2b53e0a4d55f",
       "task_id": "1.3",
       "split": "held_out_a",
       "select": 1,
@@ -572,7 +553,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 18,
+      "minimum_rationale_words": 22,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -580,8 +561,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-020",
@@ -609,8 +589,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-021",
@@ -638,8 +617,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-022",
@@ -667,12 +645,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-023",
-      "sha256": "1ad47c1bbfd4d9416fe5803061b6bb9d5996cfc1a8d41a0c04257742b0038ad3",
+      "sha256": "31ee5f96fb24d2e84ee650b0cbcaeef725c0c30ff031a698b1c378f329ea5698",
       "task_id": "1.2",
       "split": "training",
       "select": 1,
@@ -696,8 +673,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-024",
@@ -725,8 +701,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-025",
@@ -754,8 +729,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-026",
@@ -783,8 +757,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-027",
@@ -812,12 +785,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-028",
-      "sha256": "fcffb9c568e04e3b1650a045b415547a13c9e65e69cc799bbb66773300e7865e",
+      "sha256": "3a1e8412d0d19d058e07c1363f24930621b7ae680278e7c93e7366839a7b8ef8",
       "task_id": "1.5",
       "split": "held_out_c",
       "select": 1,
@@ -833,7 +805,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 34,
+      "minimum_rationale_words": 28,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -841,8 +813,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-029",
@@ -870,12 +841,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-030",
-      "sha256": "58fded4fc43bae4836dfad74fb7cb703d91b2694f113f1de6d350cb25f418e74",
+      "sha256": "352ed42c3a429a134d063ef26648e458518e37f100a4674f97f78fed26f65d94",
       "task_id": "1.4",
       "split": "training",
       "select": 1,
@@ -891,7 +861,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 21,
+      "minimum_rationale_words": 25,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -899,8 +869,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-031",
@@ -928,8 +897,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-032",
@@ -957,12 +925,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-033",
-      "sha256": "2344b7fee35bc9262ec4594d0951f83bcdec5ab46e482fa1c7a976ab735505d8",
+      "sha256": "1a6be7cef5aaab1049bbdce26f0fbd3f72b2670099666d0423d945076073b33c",
       "task_id": "1.5",
       "split": "training",
       "select": 1,
@@ -986,8 +953,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-034",
@@ -1015,8 +981,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-035",
@@ -1044,8 +1009,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-036",
@@ -1073,12 +1037,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-037",
-      "sha256": "3664883db47408c34807e244061788baeb30aa7ba6632aa70d679afdcd0c33c3",
+      "sha256": "ecbc93f02e92347994e7102e5f2e23f017ee991aa31e14b8a6fb3dbf31b248c1",
       "task_id": "1.3",
       "split": "training",
       "select": 1,
@@ -1102,8 +1065,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-038",
@@ -1131,12 +1093,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-039",
-      "sha256": "0daa3bfc803ec86f78cab1675f417cd0a9b6be5b635e5636c27a1becf81363bf",
+      "sha256": "194b9ade2c269ca1a2d6c0c28a1534d451369b9704e060e7f43b8164e3883147",
       "task_id": "1.6",
       "split": "training",
       "select": 1,
@@ -1160,12 +1121,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-040",
-      "sha256": "77391c200bb384832860c588bb0f36afd86c72c28b3273edae58b22c29ca3830",
+      "sha256": "9d5c00780ec6da54d574ee14293eace89a04c2ec30a07863417b2f6aa7e98630",
       "task_id": "1.4",
       "split": "held_out_c",
       "select": 1,
@@ -1189,12 +1149,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-041",
-      "sha256": "4db590dc2d13d8b045be23acf2d1818ee1822a17a0aedbcabd84aa3b0566bbaa",
+      "sha256": "442d105d828c482e769f6bc30d8aee6a63dbc3c89e4f9560a3cb894db847672a",
       "task_id": "1.3",
       "split": "training",
       "select": 1,
@@ -1210,16 +1169,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 39,
-      "unique_longest_is_key": true,
-      "unique_shortest_is_key": false,
+      "minimum_rationale_words": 35,
+      "unique_longest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-042",
@@ -1247,8 +1205,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-043",
@@ -1276,12 +1233,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-044",
-      "sha256": "f2d14228a9763589b8cc8f6af24da2c5651f2372d68968f066f738e950227b23",
+      "sha256": "b7c2af9e3ce74ef602ff06093eb5cbf0cc3ba1fad13b0e84037243d598d8ec67",
       "task_id": "1.1",
       "split": "held_out_b",
       "select": 1,
@@ -1305,8 +1261,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-045",
@@ -1334,8 +1289,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-046",
@@ -1363,8 +1317,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-047",
@@ -1392,12 +1345,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-048",
-      "sha256": "b26a82d548aaa5d5d1f8474fdda4537b87496543f3a1eb72c4fb4a3be5a9e345",
+      "sha256": "8e4703cb29b3c74fdeb52ffbcc79480da035355cc32ec86fd7eed8933c44f083",
       "task_id": "1.2",
       "split": "held_out_a",
       "select": 1,
@@ -1421,12 +1373,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-049",
-      "sha256": "d836bc63c8fc1c5faf01c2b64e5b8f85c823c061bbe7c951458f6715a151d792",
+      "sha256": "466e41759248c609170798869a80ae8f22a7c0f5bd73d006a8b91e53e44296b8",
       "task_id": "1.7",
       "split": "training",
       "select": 1,
@@ -1450,13 +1401,12 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-050",
-      "sha256": "d6d49767c31ee542242242cc1f5677e76278df0a39aeb2ffd4ebbb4fb49236c6",
-      "task_id": "1.3",
+      "sha256": "19e4f6a385afd033a16de1b893737867e320304fac07fdaf29770be2d5018596",
+      "task_id": "1.7",
       "split": "training",
       "select": 1,
       "standalone_question": false,
@@ -1479,8 +1429,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-051",
@@ -1508,12 +1457,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-052",
-      "sha256": "2a96870e86a158de67b1f0a94cfaaace3cc147cdf4628c4fb2095ab99199a661",
+      "sha256": "c7ce9c464a845dbc377d005984100f312c00b34aa1478a9ffe3ce408e529a7f0",
       "task_id": "1.5",
       "split": "held_out_b",
       "select": 1,
@@ -1537,8 +1485,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-053",
@@ -1566,8 +1513,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-054",
@@ -1595,8 +1541,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-055",
@@ -1624,8 +1569,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-056",
@@ -1657,8 +1601,7 @@
           "platform_stop_reasons"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-057",
@@ -1691,8 +1634,7 @@
           "code_subagents"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-058",
@@ -1720,8 +1662,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-059",
@@ -1749,12 +1690,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-060",
-      "sha256": "f1e2baa065e8cea9cda3f98d75c2b5b36cfcbce05b21013c831069c2ccc8508f",
+      "sha256": "c436139fdfb7743f053f680e536a07d4db0b08e2a71b991ecb51b5b758f8df7e",
       "task_id": "1.2",
       "split": "held_out_c",
       "select": 1,
@@ -1771,15 +1711,14 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 24,
-      "unique_longest_is_key": true,
+      "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-061",
@@ -1807,8 +1746,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-062",
@@ -1836,12 +1774,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-063",
-      "sha256": "1867031971343bcd64e11652fd01c7e70e6cf4e2f75a3ad60cb493af539baa74",
+      "sha256": "78964b91fa910ab903bab818f6bbe66c7dd4d61a9d37515d5f122decbc40dbee",
       "task_id": "1.1",
       "split": "held_out_c",
       "select": 1,
@@ -1865,12 +1802,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-064",
-      "sha256": "4f2980934aa243cc6e6f4759f6a39417e42b133f3a05babf69f4b809070c2bf9",
+      "sha256": "bcb442cbe8aba742b54541f65c39c702b3bdaf4d57cb3f8104268701c31068fa",
       "task_id": "1.7",
       "split": "training",
       "select": 1,
@@ -1886,20 +1822,19 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 29,
+      "minimum_rationale_words": 17,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-065",
-      "sha256": "b45592739fabb92504581c77d0241b53c7e4a3c1643c1e25b1606b91eb3bdcc1",
+      "sha256": "85b449a98699a600818456f3b26b6c272fec7c0bd94a1fd7ed66a76c7a23ad9a",
       "task_id": "1.7",
       "split": "held_out_a",
       "select": 1,
@@ -1923,12 +1858,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-066",
-      "sha256": "22070ce7191e1484a6d825ee29f6431386bc02ccd1563d11f771b324bc27d94d",
+      "sha256": "b42831e37daf312d5269b41b040a74f82cdd4767290bd6d3c9bc0c2e9e5ac81d",
       "task_id": "1.4",
       "split": "training",
       "select": 1,
@@ -1944,7 +1878,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 24,
+      "minimum_rationale_words": 20,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -1952,8 +1886,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-067",
@@ -1981,8 +1914,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-068",
@@ -2010,8 +1942,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-069",
@@ -2039,8 +1970,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-070",
@@ -2068,8 +1998,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-071",
@@ -2097,8 +2026,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-072",
@@ -2126,8 +2054,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-073",
@@ -2155,8 +2082,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-074",
@@ -2184,8 +2110,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-075",
@@ -2213,8 +2138,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-076",
@@ -2242,12 +2166,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-077",
-      "sha256": "67b4322114c8720b589f55b83224b062da3a0a5363878fdd9240d12f8bc03b9e",
+      "sha256": "97b039a9f43d7c7b4fecd67bad7730998dd0b82d26ca768ce744fda8f928a6d0",
       "task_id": "1.1",
       "split": "training",
       "select": 1,
@@ -2271,8 +2194,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-078",
@@ -2304,12 +2226,11 @@
           "code_hooks"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-079",
-      "sha256": "824f3ecace9663bf2c79f00f02819c58e1b5a03b6841ee356b8838fbe01f5b92",
+      "sha256": "6467ea0760c69b8efd57579091a2b8cc1773933f302b0ac67900696a2a70f223",
       "task_id": "1.1",
       "split": "held_out_c",
       "select": 1,
@@ -2325,7 +2246,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 21,
+      "minimum_rationale_words": 25,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -2333,8 +2254,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-080",
@@ -2362,12 +2282,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-081",
-      "sha256": "7c7e4a8380367fa4ae7458436653cf631b6c37c1372aa9cd53d5b532dc206cb5",
+      "sha256": "cc8847af7f3e2b1b637ccccd5078a15b0096cb080d4138e739330f7ba746d337",
       "task_id": "1.6",
       "split": "held_out_b",
       "select": 1,
@@ -2391,8 +2310,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-082",
@@ -2420,8 +2338,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-083",
@@ -2449,8 +2366,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-084",
@@ -2478,8 +2394,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-085",
@@ -2512,8 +2427,7 @@
           "code_sessions"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-086",
@@ -2541,8 +2455,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-087",
@@ -2570,12 +2483,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-088",
-      "sha256": "e84478a681f4ada32d7e475ba3402bf18e9b994d2f6230a01f970ee8e7e45c4f",
+      "sha256": "129cc900f8ea5a7c28d9ce63a712e7353a3f804c93e442fa6837d976089c0d8c",
       "task_id": "1.1",
       "split": "held_out_c",
       "select": 1,
@@ -2591,7 +2503,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 25,
+      "minimum_rationale_words": 26,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -2599,8 +2511,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-089",
@@ -2628,8 +2539,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-090",
@@ -2657,8 +2567,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-091",
@@ -2686,12 +2595,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-092",
-      "sha256": "9cffac45406f6eaed4a130c5dc96733a7af56abb9fa5648f65febe2c162c8eea",
+      "sha256": "8b92b2af5cc1a623977787d67783b37765222c8ca79b73fd5062ea96b8a064ce",
       "task_id": "1.3",
       "split": "held_out_a",
       "select": 1,
@@ -2715,12 +2623,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-093",
-      "sha256": "955d81ee8c2b0f8bc2dedaea1767ca35a0b7ddfe8d60c4f71c06bad64cde1291",
+      "sha256": "8d9d71afa0e43779e2c2a815db324b47925160aa490f01762339a0bc64e4b146",
       "task_id": "1.6",
       "split": "training",
       "select": 1,
@@ -2737,15 +2644,14 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 25,
-      "unique_longest_is_key": true,
+      "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-094",
@@ -2773,12 +2679,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-095",
-      "sha256": "64013457430d28694a514f010a70a98211f4b758dd51db531aa23a4ea3090dbc",
+      "sha256": "5c386be217101b33d82f968f800db2b88cbf1ee8d1eac466b4f065ff13b6e724",
       "task_id": "1.3",
       "split": "held_out_b",
       "select": 1,
@@ -2802,8 +2707,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-096",
@@ -2831,12 +2735,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-097",
-      "sha256": "b304cf8ed957b5ba7d76372ba0feae3dd088533c50d256e8803aa7e53c2f0b0c",
+      "sha256": "827574f1aec37e1a5c472d304be92c2fdfa2f13f00dd5a147a2db33b37605648",
       "task_id": "1.5",
       "split": "training",
       "select": 1,
@@ -2860,12 +2763,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-098",
-      "sha256": "d982056de74eb5bcde73a7bcd9a5c0b0bc0631dd03cfe0e03e89249bfe24857d",
+      "sha256": "6c8875a62264f80773a99c79e7efef9079fc450913fddc55a0302cd0d5f814f3",
       "task_id": "1.4",
       "split": "held_out_c",
       "select": 1,
@@ -2889,12 +2791,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-099",
-      "sha256": "cc0b94e9cd172b6a046e0845c00ba5970e1c1049902f582f16566615e2fbd8a5",
+      "sha256": "27db24ed803632bb80c6cc0eda622ebf5806fb60c90d7ebd9577a5bd4d47233a",
       "task_id": "1.6",
       "split": "training",
       "select": 1,
@@ -2910,20 +2811,19 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 22,
-      "unique_longest_is_key": false,
+      "minimum_rationale_words": 17,
+      "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-100",
-      "sha256": "5d3ee980dc4c20fdf64011a24faa9d97ac1231fb78b533580bcbe8a3c6ce34bf",
+      "sha256": "830354fc19e56e116ff7c08a0d31d5bdb5bf8ca210d4af1f116f6c5f1fe3bf6e",
       "task_id": "1.1",
       "split": "training",
       "select": 1,
@@ -2947,12 +2847,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-101",
-      "sha256": "4b7fb62e4314e01e103801b5ca1abe9f0212ccc9206de02c30c391a28048c114",
+      "sha256": "bd99bd4088b415789cb2529113bcb6c581b1bbdfab9c3c99b4b8d4406e6f775f",
       "task_id": "1.2",
       "split": "training",
       "select": 1,
@@ -2969,15 +2868,14 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 11,
-      "unique_longest_is_key": false,
+      "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-102",
@@ -3005,8 +2903,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-103",
@@ -3034,12 +2931,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-104",
-      "sha256": "305a8442e8eb9fb916ce7dba3f47a0d3e63316b4f319db492e9669ca81884bed",
+      "sha256": "3bc87c4b3585c0a2206562c75b22eee6afc1d0b83d3e001cf49905b1dddb3a72",
       "task_id": "1.7",
       "split": "held_out_a",
       "select": 1,
@@ -3063,8 +2959,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-105",
@@ -3092,8 +2987,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-106",
@@ -3121,12 +3015,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-107",
-      "sha256": "35019ece73091a19f3ed3aacbb27476d76e5aeb51b39690c35e9d00928036f4d",
+      "sha256": "564e8702ccfa3863dd6ef8f8340e23ec7c17793efcce165715cd52e79a58013d",
       "task_id": "1.3",
       "split": "held_out_b",
       "select": 1,
@@ -3150,8 +3043,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-108",
@@ -3179,8 +3071,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-109",
@@ -3212,12 +3103,11 @@
           "platform_stop_reasons"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-001",
-      "sha256": "8981710fbf3bfcbbebff9886d6b8b316769002aa187a4f58e1209299ae8723b0",
+      "sha256": "414011bcef2e7ae414a13c29c11f9b5ca154b593a6680e797916017aa0009725",
       "task_id": "2.2",
       "split": "held_out_a",
       "select": 1,
@@ -3233,7 +3123,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 28,
+      "minimum_rationale_words": 27,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -3241,8 +3131,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-002",
@@ -3270,8 +3159,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-003",
@@ -3299,12 +3187,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-004",
-      "sha256": "a7a90cdec7cd9e4ab8dc8d892c14d9401bd5387c6adcce00e45ef1bccd03e43a",
+      "sha256": "9ddb3d245d3c05416022127abcf88929310c39e122f3f47360995f8b6c0c5887",
       "task_id": "2.4",
       "split": "training",
       "select": 1,
@@ -3328,8 +3215,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-005",
@@ -3357,12 +3243,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-006",
-      "sha256": "565a6805a26bf9f054010a7d7b90126b393dec93f986d3200c617b8f6e260cee",
+      "sha256": "a4d677fd2b541febe10915008c169a3b4df8dacf9c309df1f9f54926a0858875",
       "task_id": "2.1",
       "split": "training",
       "select": 1,
@@ -3386,12 +3271,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-007",
-      "sha256": "3d30498cb1834ff1cdfc8aca74d6b15fbf6b69d9fdab8d723e40beba623c4db6",
+      "sha256": "c429169f93be46af77c6c4e92db65b485d5743b97f6338b52da3dd58b5184f56",
       "task_id": "2.4",
       "split": "held_out_b",
       "select": 1,
@@ -3407,7 +3291,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 29,
+      "minimum_rationale_words": 24,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -3415,8 +3299,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-008",
@@ -3444,8 +3327,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-009",
@@ -3473,12 +3355,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-010",
-      "sha256": "120820dc852b6b9c0d2f294d5c30f5832cd40342623313c3acc88839598b195a",
+      "sha256": "8a34a3404a34b99cbaacb8693d6016ddc6d49434a9256a5b64e033e5f64582be",
       "task_id": "2.2",
       "split": "held_out_c",
       "select": 1,
@@ -3502,8 +3383,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-011",
@@ -3531,8 +3411,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-012",
@@ -3560,12 +3439,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-013",
-      "sha256": "44a0bf6b37223f4131ae69f6ea52c2360bf90e111890e88355e4cb2d778425fd",
+      "sha256": "b533617229406aa07ad83b97753a2cdbec50ac6ca8c9e9e2aa03ceda6466677a",
       "task_id": "2.5",
       "split": "training",
       "select": 1,
@@ -3583,18 +3461,17 @@
       },
       "minimum_rationale_words": 21,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-014",
-      "sha256": "c0ffcbce22e552108e88e8a7aa481b03dff04aa1c39bc27f77941a26549f10bd",
+      "sha256": "853129a3defd920d2771373ea4807eb2479d4f5a02865ab86c60f81a9b0b9cf3",
       "task_id": "2.4",
       "split": "held_out_b",
       "select": 1,
@@ -3610,7 +3487,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 30,
+      "minimum_rationale_words": 23,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -3618,8 +3495,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-015",
@@ -3647,12 +3523,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-016",
-      "sha256": "a6a78c2c26c57442b382c6fcf218b3bcc56ec55efc257b57062f08ae3f762346",
+      "sha256": "e3f895145418eb19e94e8f0be8f1fe47cad416bee305f6a3a0ce229130c890fe",
       "task_id": "2.2",
       "split": "training",
       "select": 1,
@@ -3668,7 +3543,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 33,
+      "minimum_rationale_words": 30,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -3676,12 +3551,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-017",
-      "sha256": "bcda0f4ed44d5f13ebc67f0d6d2aef427e4ef28cc64c20206f16e627de0d77bf",
+      "sha256": "1f6e04a3214e58058bd7cbe628465bf76ff16eeb2f4d4094cc2b4d26982b2f19",
       "task_id": "2.5",
       "split": "training",
       "select": 1,
@@ -3697,7 +3571,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 44,
+      "minimum_rationale_words": 42,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -3705,8 +3579,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-018",
@@ -3734,8 +3607,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-019",
@@ -3763,8 +3635,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-020",
@@ -3792,8 +3663,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-021",
@@ -3821,8 +3691,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-022",
@@ -3850,8 +3719,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-023",
@@ -3879,8 +3747,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-024",
@@ -3908,8 +3775,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-025",
@@ -3937,8 +3803,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-026",
@@ -3966,8 +3831,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-027",
@@ -3995,12 +3859,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-028",
-      "sha256": "33a63954021056d5a50a1cbb96bc7cac3d98c0e390bbe078f24b710eb40bd217",
+      "sha256": "4ec58d39218bebb400b261a939cf4f262cc2ec4ea547e60676e7744decc9d578",
       "task_id": "2.2",
       "split": "training",
       "select": 1,
@@ -4016,7 +3879,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 35,
+      "minimum_rationale_words": 23,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -4024,8 +3887,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-029",
@@ -4053,8 +3915,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-030",
@@ -4082,8 +3943,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-031",
@@ -4111,12 +3971,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-032",
-      "sha256": "f73e2e00d20b6628ebd9b79d91fb4530169c43bbd2a05a4c2095407331ad0cfb",
+      "sha256": "85f7888bf62242fa9925619795650bd3f36fb3749e3ac60b4b2b5fbca82ef811",
       "task_id": "2.3",
       "split": "held_out_c",
       "select": 1,
@@ -4132,7 +3991,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 41,
+      "minimum_rationale_words": 22,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -4140,8 +3999,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-033",
@@ -4169,12 +4027,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-034",
-      "sha256": "e765a5fa73f3265f03d06ccfe00d8a4f22244b486a93b299fde2addc281d0cbc",
+      "sha256": "61b4a20db65620a504f6d877dc2bc0b1aa0ba852efbd18ac4a81b036c2aa5c6d",
       "task_id": "2.3",
       "split": "training",
       "select": 1,
@@ -4203,12 +4060,11 @@
           "platform_tool_choice"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-035",
-      "sha256": "9492384d25fa8058983faf59b9f45b23aa7f46a15152648c87ff5b70909e4b4e",
+      "sha256": "db8e71047e2dd7d70ddac51bdd865ad272b940af4bcfd1de3ed5788218bc7614",
       "task_id": "2.5",
       "split": "held_out_a",
       "select": 1,
@@ -4224,7 +4080,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 30,
+      "minimum_rationale_words": 25,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -4232,12 +4088,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-036",
-      "sha256": "5d77b5b14bde7d56761dbeed8a0e362306ed3cc0dd25149ad62e4d32f0c873c3",
+      "sha256": "650d3a2915f25ac83b33e8af349388b775b86ac004fc31c4b422bab6ab1956e5",
       "task_id": "2.5",
       "split": "held_out_c",
       "select": 1,
@@ -4261,12 +4116,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-037",
-      "sha256": "cac73b936c7abf0e27b43278deb02e4add0e04dc29fee1278eb1cadaa500467b",
+      "sha256": "3379df77b81afdfe734ac0c0dae4ebc100d8cb7e4006432595434bcbaaf57d59",
       "task_id": "2.3",
       "split": "held_out_c",
       "select": 1,
@@ -4294,8 +4148,7 @@
           "platform_tool_choice"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-038",
@@ -4323,8 +4176,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-039",
@@ -4352,12 +4204,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-040",
-      "sha256": "5acb725a7e6f8e46d510abd5777bc7c266c631821c45b56055aa2a4ff86cd032",
+      "sha256": "e865cc0aa08ef1c8e07187d4ae26b0a264da37071c764ce6f7d9f80018bc11a0",
       "task_id": "2.2",
       "split": "training",
       "select": 1,
@@ -4373,16 +4224,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 35,
-      "unique_longest_is_key": false,
-      "unique_shortest_is_key": true,
+      "minimum_rationale_words": 22,
+      "unique_longest_is_key": true,
+      "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-041",
@@ -4410,8 +4260,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-042",
@@ -4439,8 +4288,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-043",
@@ -4468,8 +4316,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-044",
@@ -4497,8 +4344,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-045",
@@ -4526,12 +4372,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-046",
-      "sha256": "6c548f41ffe78f44e374ed758eb53e202994484113d3ad3888b3b5f13f33b320",
+      "sha256": "64f2812ed461b708800c00e9acd0ac43d685ab7ff505c067c6ffd1bbf6162da3",
       "task_id": "2.2",
       "split": "held_out_b",
       "select": 1,
@@ -4547,20 +4392,19 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 22,
+      "minimum_rationale_words": 16,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-047",
-      "sha256": "4ab0f3529131dad7f09d6e4250363ee399ed4b7e21a09ad7b413a298b7b02ff8",
+      "sha256": "a9a2f1ce31c589c459cca56002aed18d64cdf031de9da01730cbaabcdec15ef3",
       "task_id": "2.3",
       "split": "training",
       "select": 1,
@@ -4576,16 +4420,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 17,
-      "unique_longest_is_key": true,
+      "minimum_rationale_words": 19,
+      "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-048",
@@ -4613,12 +4456,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-049",
-      "sha256": "35207fb359d444b737d08528fe941bacc705b2f4a79388d31bd961eb15d45ec7",
+      "sha256": "4117b178a7e12a5e1dbdb19b89676af18132be4905606db780274aa1f0f02064",
       "task_id": "2.4",
       "split": "training",
       "select": 1,
@@ -4634,7 +4476,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 29,
+      "minimum_rationale_words": 21,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -4642,12 +4484,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-050",
-      "sha256": "1422a9410ee910dec60f1b5d64f0856bab469a0421abc6455b5e076c7c103ce9",
+      "sha256": "d1a6debf979bddb8c547fc2bda0bc19338df30775211798a6805991320eeba41",
       "task_id": "2.2",
       "split": "training",
       "select": 1,
@@ -4663,7 +4504,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 37,
+      "minimum_rationale_words": 30,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -4671,12 +4512,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-051",
-      "sha256": "2974758d571b438ffeb5ad1cd96265a0e4173985a3cd63c00ec746498239de69",
+      "sha256": "d853e1e1513eb69cb3ae904d960cb9662109a76d05a703a3973b25cffbeeaf81",
       "task_id": "2.5",
       "split": "training",
       "select": 1,
@@ -4692,20 +4532,19 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 33,
+      "minimum_rationale_words": 29,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": true,
+      "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-052",
-      "sha256": "e2d19f517a880ec97be8c6a72d83afde0a5bfc709bae095b1f97ac569672752a",
+      "sha256": "244ca43106c2acdb8b78f8413f3ea750dcaf053b3483decb4dcd8c0866f638ea",
       "task_id": "2.2",
       "split": "held_out_a",
       "select": 1,
@@ -4721,7 +4560,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 34,
+      "minimum_rationale_words": 26,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -4729,8 +4568,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-053",
@@ -4758,12 +4596,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-054",
-      "sha256": "ec7273d5ec005389a8437314959fa8c47be1b1a497d5538d52c3177c145b9612",
+      "sha256": "d321ce746caf3b76a3794193c3ae6e601992f053c2e5a75f81946e609b1a1439",
       "task_id": "2.1",
       "split": "training",
       "select": 1,
@@ -4787,8 +4624,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-055",
@@ -4816,8 +4652,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-056",
@@ -4850,12 +4685,11 @@
           "platform_thinking"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-057",
-      "sha256": "f643343cac83beb0a63e6536c9c9457678c71efbe3b3d688fc4a3fca9a86b0df",
+      "sha256": "dec7cc4429016661048ad73a9e9db776bc48245bb9681cadd593dfec45e7d51d",
       "task_id": "2.4",
       "split": "training",
       "select": 1,
@@ -4871,16 +4705,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 37,
-      "unique_longest_is_key": true,
-      "unique_shortest_is_key": false,
+      "minimum_rationale_words": 25,
+      "unique_longest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-058",
@@ -4908,12 +4741,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-059",
-      "sha256": "0ff87125d1a2cae54f87686214be475f899b34c0e6f9b66ecab9c9604a8a54de",
+      "sha256": "de0d35e55a0393b80307e36f3a220d2e63d83c17d3c0fdc2bbaa78a1225cfc2f",
       "task_id": "2.1",
       "split": "training",
       "select": 1,
@@ -4937,8 +4769,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-060",
@@ -4966,12 +4797,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-061",
-      "sha256": "e0cf52ab8d09c844f8d56127960b4200ca9055782c77277161c1cffe3267fe90",
+      "sha256": "98a6626a53ad88415cce8f8fe5c21fc72b1979edca997a485fbc6b28b8f750a9",
       "task_id": "2.2",
       "split": "held_out_c",
       "select": 1,
@@ -4987,7 +4817,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 28,
+      "minimum_rationale_words": 22,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -4995,12 +4825,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-062",
-      "sha256": "a09a8bb14ca8012d41ffadb07df625fc66d3f0f4807491ba6ebad9939abb1237",
+      "sha256": "45066ea7b7ff50810770f2c3edd1fc71e869c5905115291f9e01cf49e0f88d4d",
       "task_id": "2.2",
       "split": "training",
       "select": 1,
@@ -5024,12 +4853,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-063",
-      "sha256": "7e3c3cfbc0650859350ae42b30712dac7f912fa98db7050a1e25581fab795768",
+      "sha256": "1ae72423fc3dcab1b470ca9897de458af48ef66c9c5517c09a330be7c34771a3",
       "task_id": "2.1",
       "split": "held_out_b",
       "select": 1,
@@ -5053,12 +4881,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-064",
-      "sha256": "395833593d6e599a7c622716ec4e6d48959854a24316095a235bb61ba3aa1338",
+      "sha256": "b7f4d17361cbef8aa67d4b5507628156c2df3430e127dc2cf7d5e54bbeea75eb",
       "task_id": "2.5",
       "split": "training",
       "select": 1,
@@ -5082,8 +4909,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-065",
@@ -5111,8 +4937,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-066",
@@ -5140,8 +4965,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-067",
@@ -5169,12 +4993,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-068",
-      "sha256": "3eb86679cc585c146d9f10318586276b6626b8af60efe4a433e7d498b649816a",
+      "sha256": "7be22f529a5d027b3fa62611910dcc4c4ff3b3885e367531c15579ae17556f4c",
       "task_id": "2.5",
       "split": "training",
       "select": 1,
@@ -5190,7 +5013,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 30,
+      "minimum_rationale_words": 32,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -5198,8 +5021,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-069",
@@ -5227,12 +5049,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-070",
-      "sha256": "da29d444db880c4160ea97b0717aa5ca0ac24c60460f0b9f2c81dba4b65f5f08",
+      "sha256": "cf19397f5d80440b27fc8230804b607c7684053dc606002ec19c460f648b3c13",
       "task_id": "2.1",
       "split": "held_out_b",
       "select": 1,
@@ -5248,7 +5069,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 21,
+      "minimum_rationale_words": 20,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -5256,8 +5077,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-071",
@@ -5285,8 +5105,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-072",
@@ -5314,8 +5133,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-073",
@@ -5347,12 +5165,11 @@
           "code_mcp"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-074",
-      "sha256": "8c3a27cfdfa5f6997e4217590b8eff9fe00added9ddad9defae157f015d61a22",
+      "sha256": "d8cb33f785d656a181782f2fdd833f8a5f6b6363b0a04d70c38ebbe6e6516be8",
       "task_id": "2.2",
       "split": "held_out_b",
       "select": 1,
@@ -5368,7 +5185,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 30,
+      "minimum_rationale_words": 27,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -5376,8 +5193,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-075",
@@ -5405,8 +5221,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-076",
@@ -5434,8 +5249,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f2-077",
@@ -5463,12 +5277,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-001",
-      "sha256": "a88042d429256ef37564a13e0f5a2c0a7047210e5ccabf348880a32eed77ce52",
+      "sha256": "e896ec8800e59998231f731da1986a3256116e98b066aef999b28cfc53ab6e88",
       "task_id": "3.3",
       "split": "held_out_a",
       "select": 1,
@@ -5484,7 +5297,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 41,
+      "minimum_rationale_words": 26,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -5492,8 +5305,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-002",
@@ -5521,8 +5333,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-003",
@@ -5554,8 +5365,7 @@
           "code_memory"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-004",
@@ -5583,12 +5393,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-005",
-      "sha256": "8ecb000a6a1e8d50ccab9c20c488652b43e79295ff95d78f93a9c9741c9047f2",
+      "sha256": "e727f096a7eba5b08476b55f1ebb408cb2f24868c1cfab70d35fd9bd5010b3fc",
       "task_id": "3.5",
       "split": "training",
       "select": 1,
@@ -5604,7 +5413,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 23,
+      "minimum_rationale_words": 31,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -5612,8 +5421,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-006",
@@ -5641,8 +5449,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-007",
@@ -5670,8 +5477,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-008",
@@ -5699,8 +5505,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-009",
@@ -5728,12 +5533,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-010",
-      "sha256": "52ed15e1204b2378d4b9f39b68277b3bb07226f4597adbad2130afcf2e01676d",
+      "sha256": "7b84b3fcf1902ea08d4069b05a3326de70484e612ee903ead4a47e566d393ed1",
       "task_id": "3.6",
       "split": "training",
       "select": 1,
@@ -5749,7 +5553,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 29,
+      "minimum_rationale_words": 32,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -5757,8 +5561,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-011",
@@ -5786,12 +5589,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-012",
-      "sha256": "993e5993764ebfa3026571588cb36b7a20e0c1574e983adb0d5b7e0276d90f11",
+      "sha256": "f959c01207cdf24fe41a76f3a90aa9604e95f4f463ed63088e5b7b964e40514a",
       "task_id": "3.2",
       "split": "training",
       "select": 1,
@@ -5807,7 +5609,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 21,
+      "minimum_rationale_words": 18,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -5815,8 +5617,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-013",
@@ -5844,8 +5645,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-014",
@@ -5877,8 +5677,7 @@
           "code_memory"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-015",
@@ -5906,8 +5705,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-016",
@@ -5935,12 +5733,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-017",
-      "sha256": "b6dbc2e55472e9f2ddbddb431c6c0f7fc2fa3f972a4a2bbf74c9f216549eb45d",
+      "sha256": "e4035e579fb6a955c0a7e6511c83fa007fc3ec93b2459c2c5268480014da6961",
       "task_id": "3.5",
       "split": "training",
       "select": 1,
@@ -5956,7 +5753,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 25,
+      "minimum_rationale_words": 21,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -5964,12 +5761,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-018",
-      "sha256": "53fed46c63371f41ff194c4e19365bbd79319417c01ed8f14c5413d1d3234b7e",
+      "sha256": "2c910023b871bf207fdadb9aacbde4cf80e290a0d41dead82b934ab727a10281",
       "task_id": "3.1",
       "split": "held_out_c",
       "select": 1,
@@ -5993,8 +5789,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-019",
@@ -6022,12 +5817,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-020",
-      "sha256": "d583ca11be980219de58cc26cfbc8625480510aa7f7cc5dd8ae2c2aad85bace8",
+      "sha256": "2a87bab01c1922c664dc855ff5f8507b3938d8cf4ec0dd3d1520994a7466b2f8",
       "task_id": "3.6",
       "split": "training",
       "select": 1,
@@ -6043,16 +5837,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 34,
+      "minimum_rationale_words": 32,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": true,
+      "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-021",
@@ -6080,8 +5873,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-022",
@@ -6113,12 +5905,11 @@
           "code_cli"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-023",
-      "sha256": "64be30731c636dd75ef990834b7a011d20724631ce3f8d0b260515edeb078a78",
+      "sha256": "b5d5b59753125a8db372717c5b175a5beaa99d47fa04ef23475e11cdce699b9d",
       "task_id": "3.2",
       "split": "training",
       "select": 1,
@@ -6142,8 +5933,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-024",
@@ -6171,42 +5961,12 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-025",
-      "sha256": "8b3b13472bfb28e0a374304d6fe731ded9118b6ff57e85a0f2e3d8a3bf77c13b",
+      "sha256": "c97c622457edcc859f7b6d0c404cec9389dbe7d27ac787248866b3613720e006",
       "task_id": "3.5",
-      "split": "training",
-      "select": 1,
-      "standalone_question": false,
-      "checks": {
-        "unique_id": true,
-        "distinct_exact_stem": true,
-        "stem_nonempty": true,
-        "blueprint_binding": true,
-        "option_contract": true,
-        "distinct_options": true,
-        "key_consistency": true,
-        "rationales_present": true,
-        "product_sensitive_evidence_mapping": true
-      },
-      "minimum_rationale_words": 39,
-      "unique_longest_is_key": false,
-      "unique_shortest_is_key": false,
-      "volatility_signals": [],
-      "evidence_mapping": {
-        "state": "not_required_by_detector",
-        "source_ids": [],
-        "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
-    },
-    {
-      "id": "f3-026",
-      "sha256": "405371eeae8b4bc30b5b32656f013670d289f4142f922b3c6c0e7ff77c9d7951",
-      "task_id": "3.6",
       "split": "training",
       "select": 1,
       "standalone_question": false,
@@ -6229,8 +5989,35 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
+      }
+    },
+    {
+      "id": "f3-026",
+      "sha256": "988d2918cd724fd86de8c195cdeb5ea75cb6ae7b09f432b110e4d572fcd6a14c",
+      "task_id": "3.6",
+      "split": "training",
+      "select": 1,
+      "standalone_question": false,
+      "checks": {
+        "unique_id": true,
+        "distinct_exact_stem": true,
+        "stem_nonempty": true,
+        "blueprint_binding": true,
+        "option_contract": true,
+        "distinct_options": true,
+        "key_consistency": true,
+        "rationales_present": true,
+        "product_sensitive_evidence_mapping": true
       },
-      "fresh_independent_semantic_review": "not_performed"
+      "minimum_rationale_words": 22,
+      "unique_longest_is_key": false,
+      "unique_shortest_is_key": false,
+      "volatility_signals": [],
+      "evidence_mapping": {
+        "state": "not_required_by_detector",
+        "source_ids": [],
+        "verified": null
+      }
     },
     {
       "id": "f3-027",
@@ -6258,12 +6045,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-028",
-      "sha256": "70fce7f5028cfa788172dc3747e24f267288d5cbdc9dc7d5a98d66c6df2ec934",
+      "sha256": "e0dd92f30c472857fb5e296a210d65baea04a9a14f55445602212cdf632c29df",
       "task_id": "3.5",
       "split": "held_out_a",
       "select": 1,
@@ -6279,7 +6065,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 34,
+      "minimum_rationale_words": 25,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -6287,8 +6073,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-029",
@@ -6316,12 +6101,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-030",
-      "sha256": "e54ffe7459a46e31e5e8d95909cfe5fd3e310d82418ba8831a2115ae5fac8df5",
+      "sha256": "22dfcdbd92e2b87b11f4fbcc379481a1c2c84ed5a0960bbb8a980e0f8573904f",
       "task_id": "3.3",
       "split": "training",
       "select": 1,
@@ -6337,7 +6121,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 30,
+      "minimum_rationale_words": 13,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -6345,8 +6129,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-031",
@@ -6374,8 +6157,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-032",
@@ -6403,8 +6185,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-033",
@@ -6436,12 +6217,11 @@
           "code_cli"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-034",
-      "sha256": "3dd116a509f85ef9617646ccfc28793f6c5b963dadbf0b9eb7d97b5a57a9f830",
+      "sha256": "0425e853290ffc01903f31da07876e5ba2c50ef4319c88ac073efe7aabfa75f7",
       "task_id": "3.2",
       "split": "training",
       "select": 1,
@@ -6465,12 +6245,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-035",
-      "sha256": "a701b417a9bdd14f61b198265645c18ad5e3f6c6fdc11826c1a264a48cca0e62",
+      "sha256": "ac2d30937a4d9484d2866ce3db9d8cdc6ecccb116d8e2fbe46be17a254cd46ed",
       "task_id": "3.5",
       "split": "training",
       "select": 1,
@@ -6486,16 +6265,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 38,
+      "minimum_rationale_words": 28,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-036",
@@ -6523,8 +6301,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-037",
@@ -6552,8 +6329,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-038",
@@ -6581,12 +6357,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-039",
-      "sha256": "08e9feb206ebb1befc0a33e65984085e6973b33844b843207b106ed3ca6d82b4",
+      "sha256": "c9353448367f07985045efbdb30d311dfc139a15bed8831177d4a288424bee43",
       "task_id": "3.3",
       "split": "held_out_a",
       "select": 1,
@@ -6610,8 +6385,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-040",
@@ -6639,8 +6413,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-041",
@@ -6668,12 +6441,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-042",
-      "sha256": "db901da5c5f24a05472ec0621249b3b9ed78f5ff0d0b0844fd1809dba340175d",
+      "sha256": "f46574217af5e49fe2c5baad8441a0bf5866d65cd868f497adcd9596c8c4a658",
       "task_id": "3.6",
       "split": "training",
       "select": 1,
@@ -6690,8 +6462,8 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 26,
-      "unique_longest_is_key": true,
-      "unique_shortest_is_key": false,
+      "unique_longest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [
         "cli_flag"
       ],
@@ -6701,12 +6473,11 @@
           "code_cli"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-043",
-      "sha256": "1345f29528ee1d9b54e313e6f091fd3fb03fd96ca34abb82e677e2d434df874b",
+      "sha256": "4a24e0960ddc96bebca6b581653a1b42e7455cb705ac1e68ce4309a103346927",
       "task_id": "3.2",
       "split": "training",
       "select": 1,
@@ -6730,8 +6501,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-044",
@@ -6759,8 +6529,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-045",
@@ -6788,8 +6557,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-046",
@@ -6817,8 +6585,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-047",
@@ -6846,12 +6613,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-048",
-      "sha256": "7a2122ef9ef21f8bb0d54b326d861d7ec990e2480e85549dce370a7301eff427",
+      "sha256": "7118791be1f7db2cf6193b2169bc61e72505eff596d1646fc00bd936e7feb17b",
       "task_id": "3.4",
       "split": "training",
       "select": 1,
@@ -6867,16 +6633,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 27,
-      "unique_longest_is_key": true,
-      "unique_shortest_is_key": false,
+      "minimum_rationale_words": 18,
+      "unique_longest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-049",
@@ -6904,8 +6669,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-050",
@@ -6933,12 +6697,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-051",
-      "sha256": "061d3ef88ace9196982078c9a4649e6ed91c65e752c6a8b2cd45dbd35280f137",
+      "sha256": "c80dfe42bc6e9c85f4e6cb062770fb052aa8a937cb0fcb93e7236f4f66205841",
       "task_id": "3.3",
       "split": "training",
       "select": 1,
@@ -6962,12 +6725,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-052",
-      "sha256": "a8c831049e8e593311dabafffa0293adb40eb670f897898db4f25ef674b6aac3",
+      "sha256": "28ac1588a0f6e77e435da1191bf709e73e6ad3b6271a538c0230acf10287a98d",
       "task_id": "3.6",
       "split": "held_out_c",
       "select": 1,
@@ -6991,12 +6753,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-053",
-      "sha256": "22121bda60f912b36c78ec82d8c6d0321c76d13ea73dfabe3b72e86dd78ed740",
+      "sha256": "1cc487ed0586113cd115ac97812fa45993d675e6fc5190309c18dedd7897d315",
       "task_id": "3.3",
       "split": "training",
       "select": 1,
@@ -7020,8 +6781,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-054",
@@ -7049,12 +6809,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-055",
-      "sha256": "5f83fb4fe97f9437c15cb6fca46bf1a579c592f03b80ff97400f51b0ae94f595",
+      "sha256": "ea7dfe14e1db062402024a00c5dda70fb21a5a92be66b324cfd91d0d4133705e",
       "task_id": "3.5",
       "split": "held_out_c",
       "select": 1,
@@ -7070,7 +6829,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 38,
+      "minimum_rationale_words": 29,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -7078,8 +6837,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-056",
@@ -7107,8 +6865,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-057",
@@ -7136,12 +6893,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-058",
-      "sha256": "98309f1745c8a0bb8ab4b145c994d82b5c0709ea962d4451a596a6a02e64d2a0",
+      "sha256": "c32192c914b56d3b4b3bd902646b0b80815e2a26f81f8a6534bb4dd3d27284a2",
       "task_id": "3.5",
       "split": "training",
       "select": 1,
@@ -7157,16 +6913,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 33,
+      "minimum_rationale_words": 23,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": true,
+      "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-059",
@@ -7194,8 +6949,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-060",
@@ -7223,12 +6977,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-061",
-      "sha256": "49b8d440acb6d2fe4f1656ddf041673b850ad9b41566ee7897a890aef6c05edd",
+      "sha256": "c89b40d60f387987ea5af5a67a074afe26347359a27b5db550e70fa30c4673f6",
       "task_id": "3.4",
       "split": "held_out_c",
       "select": 1,
@@ -7245,19 +6998,18 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 27,
-      "unique_longest_is_key": true,
+      "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-062",
-      "sha256": "1b2b4540bf873cc3d14f4a7b2f7c5cf85df7aaf30bc02a6e930c9dcacf81aa22",
+      "sha256": "288e683124a3c6a8a4074d8cc66dea581b58d2cebcc216c0ffb85ae85e5bef78",
       "task_id": "3.1",
       "split": "held_out_b",
       "select": 1,
@@ -7281,8 +7033,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-063",
@@ -7310,8 +7061,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-064",
@@ -7339,8 +7089,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-065",
@@ -7368,8 +7117,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-066",
@@ -7397,8 +7145,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-067",
@@ -7426,8 +7173,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-068",
@@ -7455,12 +7201,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-069",
-      "sha256": "0513e564e90b59e05f287c979f4e2c690932289d91e6cbe9410d418bc49b89a5",
+      "sha256": "6bf0d1d928bfc7d7057df804135b520062fd80eacd1156de6f34a3c8ce23d66a",
       "task_id": "3.1",
       "split": "held_out_a",
       "select": 1,
@@ -7484,12 +7229,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-070",
-      "sha256": "e2787601348c05495d85d532eb240dce16e9d63aeff2a21b26e381148d54a81d",
+      "sha256": "f32febb84582449cacedb933cdf79cb4348ed93501b75dc741e6f11842047afa",
       "task_id": "3.1",
       "split": "held_out_c",
       "select": 1,
@@ -7513,12 +7257,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-071",
-      "sha256": "c733e42155cd2a563ce7f098cb4e0c66c021c0f3e0f6c6edb8cad99deb084435",
+      "sha256": "a699c3c72548924af637e51f488ad02aa2c4a816dfa7e737010e73b1e9922e4e",
       "task_id": "3.1",
       "split": "training",
       "select": 1,
@@ -7534,7 +7277,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 38,
+      "minimum_rationale_words": 22,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -7542,8 +7285,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-072",
@@ -7571,8 +7313,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-073",
@@ -7600,8 +7341,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-074",
@@ -7629,8 +7369,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-075",
@@ -7658,8 +7397,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-076",
@@ -7687,8 +7425,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-077",
@@ -7716,12 +7453,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-078",
-      "sha256": "340329dfaeb3c88d7d80be7249a9d81738f39b20af7790580759a55ba11e63ee",
+      "sha256": "3b46bb2686ed2b969f5a332922b35f26546392b71490949e24a07e06dddf89ba",
       "task_id": "3.5",
       "split": "training",
       "select": 1,
@@ -7737,21 +7473,20 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 35,
+      "minimum_rationale_words": 25,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-079",
-      "sha256": "a43be0490e7a94bfa58ba9db994c67f80fe61de4925c9d464e5780399ef42c42",
-      "task_id": "3.1",
+      "sha256": "156edcc3b495bec8922365280d62d1a499bd442344b4aa36bae691759cd6b8cc",
+      "task_id": "3.3",
       "split": "training",
       "select": 1,
       "standalone_question": false,
@@ -7774,8 +7509,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-080",
@@ -7803,8 +7537,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-081",
@@ -7832,8 +7565,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-082",
@@ -7861,8 +7593,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-083",
@@ -7890,12 +7621,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-084",
-      "sha256": "e1da020be88ac41acdf3e23015a472a3d2b4c56ee410985046d2b1bd920344e5",
+      "sha256": "d5163a606996fabe852ebae0fffb12d2f4c87478700baf6578972d854e7beca1",
       "task_id": "3.5",
       "split": "training",
       "select": 1,
@@ -7919,8 +7649,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-085",
@@ -7948,8 +7677,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-086",
@@ -7977,8 +7705,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-087",
@@ -8006,8 +7733,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-088",
@@ -8035,8 +7761,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-089",
@@ -8064,8 +7789,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-090",
@@ -8093,12 +7817,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-091",
-      "sha256": "8d8860218bc44e3976eb12819f7b396924836e4609a49b7ca698610950b3eae0",
+      "sha256": "3ce549f97a3e6636cceec0de8066984e6057e73775d8677936222f72c66182d0",
       "task_id": "3.1",
       "split": "held_out_b",
       "select": 1,
@@ -8114,7 +7837,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 43,
+      "minimum_rationale_words": 31,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -8122,8 +7845,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-092",
@@ -8151,12 +7873,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-093",
-      "sha256": "a145631b972eb9af45a258013c4e3193bbe120bb2c7a1cd98556412bc0602c9d",
+      "sha256": "56e3df1c2dd168b708732f5436806819490df1b311fb72914c594a0ed728f18f",
       "task_id": "3.2",
       "split": "held_out_b",
       "select": 1,
@@ -8172,7 +7893,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 27,
+      "minimum_rationale_words": 19,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -8180,12 +7901,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-094",
-      "sha256": "6adde50f40fb0f151b72388deb8e90b303b11cd272bae600ecde0379907b8323",
+      "sha256": "2b82909306eb76611434a45ded5d7ac6f9c709595e4bb5790748a49cf0a9bedd",
       "task_id": "3.4",
       "split": "training",
       "select": 1,
@@ -8209,12 +7929,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-095",
-      "sha256": "57b98a44da65a3d4a01662e7c6dae9a702e391f8376fd3d073a5bb47ea4aa582",
+      "sha256": "b67c76ca2a31a00c3b9afb9717e13605dc2a89c569212906158b785f509ce090",
       "task_id": "3.6",
       "split": "held_out_b",
       "select": 1,
@@ -8244,8 +7963,7 @@
           "code_tools_reference"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-096",
@@ -8273,12 +7991,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-001",
-      "sha256": "0a1600f29f6322fc238735d14c538cae08daf3fec3dca0977d1bacf2a5ad8989",
+      "sha256": "1dd8ddca190baaaea1834e20b9952b67e579e3a5115708f39116b506941dafb9",
       "task_id": "4.3",
       "split": "held_out_a",
       "select": 1,
@@ -8294,7 +8011,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 27,
+      "minimum_rationale_words": 21,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [
@@ -8307,8 +8024,7 @@
           "platform_thinking"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-002",
@@ -8336,41 +8052,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-003",
-      "sha256": "afc496920b227a7ae3ed06b7bc56359322c8d8136ac556c19093f1d818c6e4c9",
-      "task_id": "4.5",
-      "split": "training",
-      "select": 1,
-      "standalone_question": false,
-      "checks": {
-        "unique_id": true,
-        "distinct_exact_stem": true,
-        "stem_nonempty": true,
-        "blueprint_binding": true,
-        "option_contract": true,
-        "distinct_options": true,
-        "key_consistency": true,
-        "rationales_present": true,
-        "product_sensitive_evidence_mapping": true
-      },
-      "minimum_rationale_words": 16,
-      "unique_longest_is_key": true,
-      "unique_shortest_is_key": false,
-      "volatility_signals": [],
-      "evidence_mapping": {
-        "state": "not_required_by_detector",
-        "source_ids": [],
-        "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
-    },
-    {
-      "id": "f4-004",
-      "sha256": "1466c450437362fcaef0d71550bc801f74c2c0aa91ab38d29a398a79c952c0d2",
+      "sha256": "c19aa69a6369d261989f93688e9a2325cee69d6c3f4db898250164e7ed6b95a6",
       "task_id": "4.5",
       "split": "training",
       "select": 1,
@@ -8394,12 +8080,39 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
+      }
+    },
+    {
+      "id": "f4-004",
+      "sha256": "372a40e95a1bbe5a03206b72a885a6d75bfa2969c32861e590f78f627e172a5b",
+      "task_id": "4.5",
+      "split": "training",
+      "select": 1,
+      "standalone_question": false,
+      "checks": {
+        "unique_id": true,
+        "distinct_exact_stem": true,
+        "stem_nonempty": true,
+        "blueprint_binding": true,
+        "option_contract": true,
+        "distinct_options": true,
+        "key_consistency": true,
+        "rationales_present": true,
+        "product_sensitive_evidence_mapping": true
       },
-      "fresh_independent_semantic_review": "not_performed"
+      "minimum_rationale_words": 20,
+      "unique_longest_is_key": true,
+      "unique_shortest_is_key": false,
+      "volatility_signals": [],
+      "evidence_mapping": {
+        "state": "not_required_by_detector",
+        "source_ids": [],
+        "verified": null
+      }
     },
     {
       "id": "f4-005",
-      "sha256": "e76e4950e3039da5bc40b560f263ec9898ac2d0ecb542d01ff63cbd1ccd2e0f9",
+      "sha256": "add502e936f0207b15fc352d5175c2205641c5fa366f0dc4a8866c4e23278e24",
       "task_id": "4.2",
       "split": "held_out_b",
       "select": 1,
@@ -8415,7 +8128,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 31,
+      "minimum_rationale_words": 16,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -8423,8 +8136,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-006",
@@ -8452,12 +8164,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-007",
-      "sha256": "b4371dbe3d76fe6de9394abf34fdd5f32332a175902a54d8670893e2295b7b87",
+      "sha256": "794866d450f0620560bba354f5702dc561ee0f60e7399aa38f75928e70f25f0f",
       "task_id": "4.3",
       "split": "held_out_b",
       "select": 1,
@@ -8473,7 +8184,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 37,
+      "minimum_rationale_words": 23,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -8481,8 +8192,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-008",
@@ -8510,8 +8220,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-009",
@@ -8539,8 +8248,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-010",
@@ -8568,8 +8276,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-011",
@@ -8597,8 +8304,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-012",
@@ -8626,12 +8332,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-013",
-      "sha256": "cc61f00ee85d20e2c86912531fc182f2437aec91fb4cff44aeec7ac41b9f4017",
+      "sha256": "6cc518cfd7fde6e62ea81357d3299fdb801a03f0e735fb3e87adc90e7f935770",
       "task_id": "4.1",
       "split": "training",
       "select": 1,
@@ -8655,8 +8360,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-014",
@@ -8684,8 +8388,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-015",
@@ -8713,12 +8416,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-016",
-      "sha256": "d28af2908ab1ace3a502da71c94241bedb21d0940dcad5bc0ea19307b3bdf86b",
+      "sha256": "a5559c2a386ef291fc88e5721c5643fe12e9c268dedf1c936b92020d17118683",
       "task_id": "4.5",
       "split": "training",
       "select": 1,
@@ -8742,8 +8444,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-017",
@@ -8771,8 +8472,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-018",
@@ -8800,8 +8500,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-019",
@@ -8829,8 +8528,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-020",
@@ -8858,12 +8556,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-021",
-      "sha256": "6cb9e26fe9dcb65356e1b4685aeef4c45e4a9b90aaa187e3a5aa3ab0e704190d",
+      "sha256": "1c108bd413ef2e7a8e8e469b250a26e2ccf90f03803825e42478debad8836527",
       "task_id": "4.1",
       "split": "held_out_c",
       "select": 1,
@@ -8879,7 +8576,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 29,
+      "minimum_rationale_words": 22,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -8887,8 +8584,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-022",
@@ -8916,8 +8612,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-023",
@@ -8945,12 +8640,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-024",
-      "sha256": "67ba5bd41159c3ba889b193467da2128a345adbc43b1692bd867897c65c9ead5",
+      "sha256": "05bc800fd0f757c197309ee9a66fe39603ebf07aec640d48cd1f0b90ae61fe19",
       "task_id": "4.3",
       "split": "held_out_b",
       "select": 1,
@@ -8966,9 +8660,9 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 36,
+      "minimum_rationale_words": 18,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": true,
+      "unique_shortest_is_key": false,
       "volatility_signals": [
         "api_field"
       ],
@@ -8979,12 +8673,11 @@
           "platform_thinking"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-025",
-      "sha256": "dd5649c89f8b90d1df1f395406ec5c0629d27d71d445eea1a12ad27f3a291670",
+      "sha256": "3d53e13f70f54f5ad0e3dc95951f48567d108bd47d017caf43ba1288fe823e2e",
       "task_id": "4.4",
       "split": "training",
       "select": 1,
@@ -9008,12 +8701,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-026",
-      "sha256": "eb4d2061fbda49bb7b2c2d5c7758a929557e55765a69cd4230f488ecfa09193f",
+      "sha256": "032034912081858974dfd564ff6699546321ab5d34d7afe2ee1b120c744e0a42",
       "task_id": "4.5",
       "split": "held_out_b",
       "select": 1,
@@ -9030,19 +8722,18 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 21,
-      "unique_longest_is_key": false,
+      "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-027",
-      "sha256": "2a2f4043fe6606d8196ef59e4e13d43e3382fc771a010a4d9c734538d43ef1fe",
+      "sha256": "ced9f416d679e13be2229623c01d79ed2c8a83f889045c9d3e77a4a2c7b95673",
       "task_id": "4.6",
       "split": "training",
       "select": 1,
@@ -9066,12 +8757,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-028",
-      "sha256": "e579d445b47417f43fce7b892c6b1483921d587dd83c33e95c919047d9c5b1e7",
+      "sha256": "117f8c7d309ff26df40fd15546a26052342f22f548e282a105c879c33e9da53d",
       "task_id": "4.1",
       "split": "training",
       "select": 1,
@@ -9087,7 +8777,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 35,
+      "minimum_rationale_words": 32,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -9095,8 +8785,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-029",
@@ -9124,12 +8813,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-030",
-      "sha256": "48c87ba91c6417ef7e46c03634c899cd573d58fb705ca3e8eda8c6baa08da6ce",
+      "sha256": "8394b10fd96561fe9fd11ecfecceae55096ee9d603b52bb1aa56cc26531585e1",
       "task_id": "4.2",
       "split": "held_out_a",
       "select": 1,
@@ -9145,7 +8833,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 32,
+      "minimum_rationale_words": 18,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -9153,8 +8841,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-031",
@@ -9182,12 +8869,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-032",
-      "sha256": "4ddbd000cd7857852c022a5ed635201bd072c9581add80916e45dcacd8ffdd55",
+      "sha256": "e9571e3ebf45bd506ba7ff0a8f6983f4cd30d936735c7fdee96e4e27d38fa419",
       "task_id": "4.3",
       "split": "training",
       "select": 1,
@@ -9203,7 +8889,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 25,
+      "minimum_rationale_words": 23,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -9211,8 +8897,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-033",
@@ -9240,8 +8925,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-034",
@@ -9269,8 +8953,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-035",
@@ -9298,8 +8981,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-036",
@@ -9327,8 +9009,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-037",
@@ -9356,8 +9037,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-038",
@@ -9385,8 +9065,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-039",
@@ -9414,12 +9093,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-040",
-      "sha256": "5f6b69ed71365f756e78651e1da74fa8b234e2580205150753d71ee2ed231783",
+      "sha256": "43f2e815fca05a88f2ef248d013768e71d015791ecd0ca40e2faa464c80fdb8e",
       "task_id": "4.2",
       "split": "training",
       "select": 1,
@@ -9435,7 +9113,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 25,
+      "minimum_rationale_words": 24,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -9443,8 +9121,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-041",
@@ -9472,8 +9149,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-042",
@@ -9501,8 +9177,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-043",
@@ -9530,12 +9205,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-044",
-      "sha256": "3c367170d0f96ee27463dc4fe6f1d86d3abbbbce6538e202fe02a76ade652644",
+      "sha256": "380d61ac302297275dc670bd753e27c091142700ad90edacd4333b38c29c53cc",
       "task_id": "4.5",
       "split": "held_out_b",
       "select": 1,
@@ -9563,8 +9237,7 @@
           "platform_batch"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-045",
@@ -9592,12 +9265,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-046",
-      "sha256": "884644f64a40e084c45bdd995dda7bebb42a3b4772149b0a01a06669eba3be6e",
+      "sha256": "04ed34054518cc182a8d2f8eb7b0ca62044d2ee4c0a5aaadc1e30e05ab343188",
       "task_id": "4.4",
       "split": "held_out_c",
       "select": 1,
@@ -9621,8 +9293,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-047",
@@ -9650,12 +9321,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-048",
-      "sha256": "e5b98f3f94d56ed12e1c06503f24d7fc70ddc86922083162bc7173b4315cbb7a",
+      "sha256": "d2ee4208fb20bf1bcd67f4a225d83d1901e18febc49d8a2dfe360ab319a71360",
       "task_id": "4.2",
       "split": "held_out_c",
       "select": 1,
@@ -9671,7 +9341,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 34,
+      "minimum_rationale_words": 20,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -9679,12 +9349,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-049",
-      "sha256": "1f9c1becf9d67364d0c88c10c2ce9ed74e7b3036d65e72bbe3fd1213fa0a25aa",
+      "sha256": "a6317bf61c0e9f818bd9c6b4b16f2e0e6c959c62601e294028c75b514ae2685b",
       "task_id": "4.5",
       "split": "held_out_b",
       "select": 1,
@@ -9700,7 +9369,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 16,
+      "minimum_rationale_words": 17,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -9708,12 +9377,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-050",
-      "sha256": "2253b4dd7d9ad971c67fea477a36d20e20bbbe9280f5ec8e1dfdc679b752ed27",
+      "sha256": "6b206618b74cbf95eb15501a3092da8dcf4fc9b7b797d92200e6f4adfacf0643",
       "task_id": "4.2",
       "split": "training",
       "select": 1,
@@ -9737,8 +9405,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-051",
@@ -9766,8 +9433,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-052",
@@ -9795,8 +9461,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-053",
@@ -9824,12 +9489,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-054",
-      "sha256": "de0bde8b14699260971058bc9f8e0fda49a9f3a9c69c5e08f28fbcfae2af9fe8",
+      "sha256": "e03139bb32572b95135dafbad2c5b94e4e29de8681df2db28591fd7f59dba5f8",
       "task_id": "4.2",
       "split": "training",
       "select": 1,
@@ -9845,7 +9509,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 33,
+      "minimum_rationale_words": 23,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -9853,12 +9517,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-055",
-      "sha256": "d60e23768c1ead27e45778d7c92a246813c16a9fc9864571ba5136e1356f29fc",
+      "sha256": "0cbf80fa1432f82af724cf950a4e3fa49ba059bbea7a87090ef2fdd62d646f65",
       "task_id": "4.5",
       "split": "training",
       "select": 1,
@@ -9874,7 +9537,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 20,
+      "minimum_rationale_words": 21,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -9882,8 +9545,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-056",
@@ -9911,12 +9573,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-057",
-      "sha256": "9c18c440e17103f50a1caa919589d6a38f7c0591ea897e2c7e73e36eedf2ac6c",
+      "sha256": "7ef7a75432964313bf10ff689ba701182e6c3be869c24bada126b62e4a2e28fd",
       "task_id": "4.4",
       "split": "training",
       "select": 1,
@@ -9932,7 +9593,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 26,
+      "minimum_rationale_words": 19,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -9940,12 +9601,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-058",
-      "sha256": "411884398eb348b4647c0e3277be68575077c6e7879fac1ad700b020b5e9dd5c",
+      "sha256": "547004193f4d56a06865dfb3a9eb1b584e33237b63f3ebc8a56e2cfb2d594e79",
       "task_id": "4.4",
       "split": "training",
       "select": 1,
@@ -9969,12 +9629,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-059",
-      "sha256": "e2b952e839f3856ade3d40ea7110b4c83157955d57f2986ba0bbb7a2e546feed",
+      "sha256": "c8eb8b96a1b164b228cbb9c0df08cc9550c2a800368f5d0ccf00166af574365a",
       "task_id": "4.1",
       "split": "training",
       "select": 1,
@@ -9990,7 +9649,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 32,
+      "minimum_rationale_words": 19,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -9998,12 +9657,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-060",
-      "sha256": "9073d1ab322840ff121aae0dfa29cf78d9834522a7bfecce04fefe53af3a4006",
+      "sha256": "938582ebd0ad03e18e17ad4337d2b3f442b2e471e526b4c1940e4d968ae64dab",
       "task_id": "4.3",
       "split": "training",
       "select": 1,
@@ -10019,7 +9677,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 48,
+      "minimum_rationale_words": 39,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -10027,8 +9685,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-061",
@@ -10056,8 +9713,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-062",
@@ -10085,12 +9741,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-063",
-      "sha256": "f62b41c0d8fd643d30613edce0b1996a5442190e3e97052aea874cb79dd2a600",
+      "sha256": "4164acfc24d8eefba9b0e1d2badc85ae4652a1f64e3f8dfdb266b947b4285451",
       "task_id": "4.3",
       "split": "training",
       "select": 1,
@@ -10114,8 +9769,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-064",
@@ -10143,8 +9797,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-065",
@@ -10172,12 +9825,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-066",
-      "sha256": "3fbbd6f13d447a135434bb65f5834733e4e1f59ae14fe92389afa14eb6f5913d",
+      "sha256": "fc59c2dfde8b2a830417d1897d32e97dba0b88ed8325b250e43e95e786a021b3",
       "task_id": "4.3",
       "split": "held_out_a",
       "select": 1,
@@ -10194,19 +9846,18 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 14,
-      "unique_longest_is_key": true,
+      "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-067",
-      "sha256": "75480bbc2094c97180ee4634ee6ceda42737ffe8180c300d92f1443af503577c",
+      "sha256": "72a60d3952a6922b9aeab9e19c396bb86bcad679b5db55a3f9d2f66dea99173a",
       "task_id": "4.3",
       "split": "held_out_c",
       "select": 1,
@@ -10222,7 +9873,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 35,
+      "minimum_rationale_words": 32,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -10230,12 +9881,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-068",
-      "sha256": "6e92105b5dd288ccfe31b16646e467913c289be7794dcde076eae51a550cce50",
+      "sha256": "f1af24fd159a264fcd554acbe41937ae7fd4f7792362b1d4e080963976094ab0",
       "task_id": "4.4",
       "split": "held_out_a",
       "select": 1,
@@ -10252,19 +9902,18 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 25,
-      "unique_longest_is_key": true,
-      "unique_shortest_is_key": false,
+      "unique_longest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-069",
-      "sha256": "704ed5806a15c96b79586e9aaaec4e72ef89f227ad7ea1e2b06002aca0ade9fd",
+      "sha256": "cc6d466dffb78ff8bbddb2153bca902357cdbb0e2589956b0404995780945416",
       "task_id": "4.1",
       "split": "held_out_a",
       "select": 2,
@@ -10280,7 +9929,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 17,
+      "minimum_rationale_words": 19,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -10288,8 +9937,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-070",
@@ -10317,8 +9965,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-071",
@@ -10350,8 +9997,7 @@
           "platform_batch"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-072",
@@ -10379,12 +10025,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-073",
-      "sha256": "30ff0bfec6977538a9bcbb0795911cfde32170c52d801de5193a88de224e1881",
+      "sha256": "d0e3619a28bacb9f835a063489feb86aa435b7006528e88e51b8f1c991c593e4",
       "task_id": "4.2",
       "split": "training",
       "select": 1,
@@ -10400,16 +10045,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 39,
-      "unique_longest_is_key": false,
+      "minimum_rationale_words": 30,
+      "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-074",
@@ -10437,8 +10081,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-075",
@@ -10466,8 +10109,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-076",
@@ -10495,8 +10137,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-077",
@@ -10524,8 +10165,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-078",
@@ -10553,8 +10193,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-079",
@@ -10582,8 +10221,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-080",
@@ -10611,12 +10249,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-081",
-      "sha256": "23f5f0cd7abfb422c783bea10c352f8670359b18ab606f8303747baa895d89c5",
+      "sha256": "080594b3554fbe82a21cf5fb4f98623f10393a993d12217ced663fcf3a8ed866",
       "task_id": "4.4",
       "split": "training",
       "select": 1,
@@ -10632,7 +10269,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 19,
+      "minimum_rationale_words": 15,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -10640,12 +10277,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-082",
-      "sha256": "0da1bff835cbd56b378b9f0347dae3e1dce4bba626012292ec2f981f0288bc0e",
+      "sha256": "a49d39e68c117bb972af9c2d2bc5ca38bc3ad40acfb3baf9d48c0111688262d6",
       "task_id": "4.1",
       "split": "training",
       "select": 1,
@@ -10661,7 +10297,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 30,
+      "minimum_rationale_words": 14,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -10669,8 +10305,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-083",
@@ -10698,8 +10333,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-084",
@@ -10727,8 +10361,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-085",
@@ -10756,8 +10389,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-086",
@@ -10785,8 +10417,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-087",
@@ -10814,8 +10445,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-088",
@@ -10847,12 +10477,11 @@
           "platform_batch"
         ],
         "verified": "2026-12-16"
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-089",
-      "sha256": "366f1fb66b026c47f2aa882897a4b7e9c7b0ef77001afbbc0775d5f35375cc4e",
+      "sha256": "0a2d2c4df55157ee49f4cc06647a17c89391d231417470424720ad8a76fa0b8a",
       "task_id": "4.3",
       "split": "held_out_b",
       "select": 1,
@@ -10876,12 +10505,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-090",
-      "sha256": "51baf601900d94ee366e25efe2e8f625ffe53aca4edd69afd0c29609a28a8b2b",
+      "sha256": "459620278a6ad53bec661069e2adc072fcc2c5a5be84f0a607ed24941c98bfb9",
       "task_id": "4.3",
       "split": "training",
       "select": 1,
@@ -10898,15 +10526,14 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 22,
-      "unique_longest_is_key": true,
-      "unique_shortest_is_key": false,
+      "unique_longest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-091",
@@ -10934,8 +10561,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-092",
@@ -10963,8 +10589,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-093",
@@ -10992,8 +10617,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f4-094",
@@ -11021,8 +10645,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-001",
@@ -11050,12 +10673,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-002",
-      "sha256": "ce6dd6acddf6b5642533dcfd84a4c048f80e509004752f8a25ff027449b02c16",
+      "sha256": "d66c8f53c2deaceef8f156d16d505e132c077290386d5ff06e2b347e56d71295",
       "task_id": "5.6",
       "split": "training",
       "select": 1,
@@ -11073,14 +10695,13 @@
       },
       "minimum_rationale_words": 19,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": true,
+      "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-003",
@@ -11108,8 +10729,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-004",
@@ -11137,12 +10757,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-005",
-      "sha256": "5112567e5c629db5e9fd7e382ec45cdb677f615bf5b557a37eef6341557984f5",
+      "sha256": "76cf783b3cf45f5ebf8195cd0fa9eea74b8c58ae77a5035aef447d3316c9dd87",
       "task_id": "5.6",
       "split": "held_out_a",
       "select": 1,
@@ -11158,7 +10777,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 39,
+      "minimum_rationale_words": 18,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": true,
       "volatility_signals": [],
@@ -11166,8 +10785,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-006",
@@ -11195,12 +10813,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-007",
-      "sha256": "d7b42e9bf453d3b1fd5a7eae8957a4feeeaade08bc2fd7f6442cd7433a904e69",
+      "sha256": "5c8e780abdf18d538d5fc6d1da007ef03b32f435259b998b266be4a5818be076",
       "task_id": "5.5",
       "split": "training",
       "select": 1,
@@ -11224,8 +10841,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-008",
@@ -11253,12 +10869,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-009",
-      "sha256": "439b1e9ac49f3d3be34b341217d0ca3089f09dba6ae2a677eda9f20784573893",
+      "sha256": "3447d66412da79f5c9725adbdb26d90ea5910e9e39fe9e3ac80e7ca1b76122c1",
       "task_id": "5.5",
       "split": "held_out_c",
       "select": 1,
@@ -11282,8 +10897,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-010",
@@ -11311,8 +10925,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-011",
@@ -11340,8 +10953,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-012",
@@ -11369,8 +10981,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-013",
@@ -11398,8 +11009,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-014",
@@ -11427,12 +11037,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-015",
-      "sha256": "472f066ab9d581df2822f55c43261240373458d0e4fc2b6f95d733a414777a6c",
+      "sha256": "1fa9c06c2813a6101b4473d6ee585173eb6583793035aa34bdacdcfab61da354",
       "task_id": "5.6",
       "split": "training",
       "select": 1,
@@ -11456,8 +11065,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-016",
@@ -11485,8 +11093,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-017",
@@ -11514,8 +11121,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-018",
@@ -11543,8 +11149,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-019",
@@ -11572,12 +11177,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-020",
-      "sha256": "538030b0b6a182f2ba6818e77ee4c6fe3563a48a7a24324a2e0265c18cd58690",
+      "sha256": "6ff65016bdde257a029656a00c4cc15fb4af8d09595a8de0ee9d9449b5a804df",
       "task_id": "5.6",
       "split": "training",
       "select": 1,
@@ -11593,7 +11197,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 24,
+      "minimum_rationale_words": 15,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -11601,8 +11205,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-021",
@@ -11630,12 +11233,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-022",
-      "sha256": "7fdfe4a32f5990da5d86d1da572e4038d4c8f3d463b0a98ab08635bd8f738e11",
+      "sha256": "b9da03101b096890562e1ffcfc28df1b2d917f5785bf5de4c296d683b4c656b9",
       "task_id": "5.3",
       "split": "training",
       "select": 1,
@@ -11651,7 +11253,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 22,
+      "minimum_rationale_words": 26,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -11659,8 +11261,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-023",
@@ -11688,8 +11289,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-024",
@@ -11717,8 +11317,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-025",
@@ -11746,8 +11345,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-026",
@@ -11775,8 +11373,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-027",
@@ -11804,8 +11401,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-028",
@@ -11833,12 +11429,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-029",
-      "sha256": "58fdc63213d3a14d9c06c249da721d2aa17f208e734657c932f8ada7ddc71017",
+      "sha256": "ff8a967ee69b1e02a4a763f9e1dfcd4f22120a2fcb3530e0ffa6195c123adabf",
       "task_id": "5.2",
       "split": "training",
       "select": 1,
@@ -11854,7 +11449,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 22,
+      "minimum_rationale_words": 21,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -11862,8 +11457,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-030",
@@ -11891,12 +11485,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-031",
-      "sha256": "86e7c0c0079b067898981990387d330afe80139eda30e07408ae20905ede7da0",
+      "sha256": "906e22365bd9ba012a622e8452ab7c7abf397b657b66758def9ed20ff14574c4",
       "task_id": "5.1",
       "split": "training",
       "select": 1,
@@ -11920,8 +11513,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-032",
@@ -11949,12 +11541,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-033",
-      "sha256": "82883c992ec04755cd4ff90e087bc05a523dee83a6db8d980ca3b11cc31840f0",
+      "sha256": "43512cd8387072af762f6f2769868a72db922bc537d02b688077be05e0263329",
       "task_id": "5.3",
       "split": "training",
       "select": 1,
@@ -11970,7 +11561,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 40,
+      "minimum_rationale_words": 24,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -11978,8 +11569,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-034",
@@ -12007,12 +11597,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-035",
-      "sha256": "cfb904048e5da57f6a35e6f10af33119ca28c979c927cf593d7f432f497fc03a",
+      "sha256": "d70e6ed7d1112ece918ba3ef29432b8f009c33197645786318f11c543560fc6a",
       "task_id": "5.2",
       "split": "training",
       "select": 1,
@@ -12036,12 +11625,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-036",
-      "sha256": "9e7a2f0e3fe6239211f30e09d2371907727ed72fd81c9ea296eac7c6fd76aa01",
+      "sha256": "765646089b1ca67bfe10602de7833fbdfec6ed002fb33b286356608bc13d3c1b",
       "task_id": "5.4",
       "split": "training",
       "select": 1,
@@ -12057,7 +11645,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 19,
+      "minimum_rationale_words": 24,
       "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -12065,8 +11653,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-037",
@@ -12094,8 +11681,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-038",
@@ -12123,8 +11709,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-039",
@@ -12152,8 +11737,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-040",
@@ -12181,8 +11765,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-041",
@@ -12210,12 +11793,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-042",
-      "sha256": "49d6fa6a5af13be6b95480d0e7b2e87cb62b6cad07d02c411af7bdd43f42582a",
+      "sha256": "911ca595dadb2aabd7de3e67dde2bf6fd49f20afebeee3d947ae0f87855441fc",
       "task_id": "5.4",
       "split": "training",
       "select": 1,
@@ -12231,7 +11813,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 23,
+      "minimum_rationale_words": 24,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -12239,8 +11821,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-043",
@@ -12268,8 +11849,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-044",
@@ -12297,8 +11877,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-045",
@@ -12326,8 +11905,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-046",
@@ -12355,12 +11933,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-047",
-      "sha256": "c8f6947f25f9ffffa89cdb57a7f3a26928db86a4b299d481fcb12cedc3dfdaf6",
+      "sha256": "5daeae6aaf88e3b80909708498ff9749d0daee49557f35817bdd9ec31630a1da",
       "task_id": "5.1",
       "split": "held_out_c",
       "select": 1,
@@ -12384,8 +11961,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-048",
@@ -12413,12 +11989,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-049",
-      "sha256": "8dbc6118a2012069d39fc451fe609b8abb6542f607fd96d3b5d05d61e2a9504d",
+      "sha256": "b4b8edb2d808765749c3cceea9894144371ed1a02165480561aa757561b6c73e",
       "task_id": "5.1",
       "split": "training",
       "select": 1,
@@ -12434,16 +12009,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 30,
-      "unique_longest_is_key": true,
+      "minimum_rationale_words": 27,
+      "unique_longest_is_key": false,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-050",
@@ -12471,8 +12045,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-051",
@@ -12500,12 +12073,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-052",
-      "sha256": "d2fb61d7e3f30ae40cd0c81f3c25c3bf2f68ad301b565d30b7246f050597fa9f",
+      "sha256": "6f30a857461af6ca3aa1e76c1416aaf17c1e8a4c4648ea367c8976c2c0ec75c8",
       "task_id": "5.3",
       "split": "training",
       "select": 1,
@@ -12522,15 +12094,14 @@
         "product_sensitive_evidence_mapping": true
       },
       "minimum_rationale_words": 17,
-      "unique_longest_is_key": false,
+      "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-053",
@@ -12558,8 +12129,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-054",
@@ -12587,8 +12157,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-055",
@@ -12616,12 +12185,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-056",
-      "sha256": "d62f8d76da6a81299933c86907300f9996d5785fe5e11a2f8cefda19190e8f2a",
+      "sha256": "227e44f9688900ff62485cbed601c1fab11f8f2211902b26f48284b20cb79850",
       "task_id": "5.1",
       "split": "held_out_a",
       "select": 1,
@@ -12645,8 +12213,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-057",
@@ -12674,8 +12241,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-058",
@@ -12703,8 +12269,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-059",
@@ -12732,12 +12297,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-060",
-      "sha256": "13a63bc62df7548425a5ee620bcbd4d9f1296ec9dc0efad6648ed49dfc6d94c4",
+      "sha256": "2819e95c7e8761bedabe65df3324e1d75476b657c8df27c4d0df3fc041dcdd24",
       "task_id": "5.4",
       "split": "training",
       "select": 1,
@@ -12755,14 +12319,13 @@
       },
       "minimum_rationale_words": 26,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-061",
@@ -12790,12 +12353,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-062",
-      "sha256": "17eb86efb6861fbea070f2657deedee6a4fb25c91c429e26c35cde828597cb79",
+      "sha256": "e5126dd133a8f586b211bfc72ee8d6d1f106906a0b03d4b5282df12be350645c",
       "task_id": "5.3",
       "split": "training",
       "select": 1,
@@ -12819,8 +12381,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-063",
@@ -12848,8 +12409,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-064",
@@ -12877,8 +12437,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-065",
@@ -12906,8 +12465,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-066",
@@ -12935,8 +12493,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-067",
@@ -12964,8 +12521,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-068",
@@ -12993,8 +12549,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-069",
@@ -13022,12 +12577,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-070",
-      "sha256": "ae8fe243e5c81a7289ab1e8cf2e8db4f3dc46f36351f71d03d2929123a0806c6",
+      "sha256": "de834a45e3931e81996cd31d1de679dc0c2fd6cc081db0f42f9c0a35e4e4ec0d",
       "task_id": "5.3",
       "split": "training",
       "select": 1,
@@ -13043,7 +12597,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 17,
+      "minimum_rationale_words": 21,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -13051,12 +12605,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-071",
-      "sha256": "043535092b133a345027cbeff429a393932a0dd0f5cc2b8c2adccf22625ec1b5",
+      "sha256": "c9bc60ead7ce4679ca3b98f90547b481ed8750921a9bd2154d925aaa7fd70854",
       "task_id": "5.2",
       "split": "training",
       "select": 1,
@@ -13080,8 +12633,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-072",
@@ -13109,8 +12661,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-073",
@@ -13138,8 +12689,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-074",
@@ -13167,12 +12717,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-075",
-      "sha256": "8753ee5b890579c6a7172c9d277c0029c852cdaf09348bdb9f2a5315663979ff",
+      "sha256": "bc4cedbd12befc262d91c48f46948f53c12a91e60aa5c2fb860057e7373f4d96",
       "task_id": "5.4",
       "split": "held_out_b",
       "select": 1,
@@ -13196,12 +12745,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-076",
-      "sha256": "8a1c0a8a730715d1ed442ac7bc1100e923f96f411dec91dea8d48deb38df2077",
+      "sha256": "009056a72b118c46995e2c36e387cfcbef602854600f8174fadd0a81da92ff51",
       "task_id": "5.5",
       "split": "held_out_b",
       "select": 1,
@@ -13225,8 +12773,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-077",
@@ -13254,8 +12801,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-078",
@@ -13283,8 +12829,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-079",
@@ -13312,8 +12857,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-080",
@@ -13341,8 +12885,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-081",
@@ -13370,8 +12913,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-082",
@@ -13399,12 +12941,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-083",
-      "sha256": "273e0bebeb4e3d5b1871044bed767d1721609ab1fbb888be7b2871ec68b14a31",
+      "sha256": "42b336bded1984fb8da505ae02ef880db72b68fa39783bef77f72d5645401251",
       "task_id": "5.2",
       "split": "training",
       "select": 1,
@@ -13428,8 +12969,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-084",
@@ -13457,12 +12997,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-085",
-      "sha256": "de0063a43629a85ba6aa438e4927e0f990a9098765a19697421161cec7d7f104",
+      "sha256": "a3555c363d8b346534dd73ea1796058e8389bb327bcedf63ea98165b33713df8",
       "task_id": "5.1",
       "split": "training",
       "select": 1,
@@ -13478,16 +13017,15 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 40,
-      "unique_longest_is_key": false,
-      "unique_shortest_is_key": true,
+      "minimum_rationale_words": 30,
+      "unique_longest_is_key": true,
+      "unique_shortest_is_key": false,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-086",
@@ -13515,12 +13053,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-087",
-      "sha256": "54423d5361297bd769fade758f9d08da7961f07a01678d2a2ed357cdd8c50667",
+      "sha256": "79508b63fed7cf6956ab82f57602bef52731b4753665217bd50203312156cd7c",
       "task_id": "5.1",
       "split": "held_out_a",
       "select": 1,
@@ -13536,7 +13073,7 @@
         "rationales_present": true,
         "product_sensitive_evidence_mapping": true
       },
-      "minimum_rationale_words": 18,
+      "minimum_rationale_words": 23,
       "unique_longest_is_key": true,
       "unique_shortest_is_key": false,
       "volatility_signals": [],
@@ -13544,8 +13081,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-088",
@@ -13573,12 +13109,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-089",
-      "sha256": "ff7731d13036bd4e783495b336d61304a85a0a9196ff257226807115dfa9ef6f",
+      "sha256": "ac2fd286a25d1336e2a2733879ae84e61b409946a81a884d98839dc38d0351b8",
       "task_id": "5.6",
       "split": "held_out_b",
       "select": 1,
@@ -13602,8 +13137,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-090",
@@ -13631,12 +13165,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-091",
-      "sha256": "6e54b0055bf564d533e13594a246a58cc2ddd0c9e3b307382ad30bb18a4bcb0c",
+      "sha256": "d97b323756668e2a7be3f0d0dde6155dd2846c52fbd069e7717077781611eefe",
       "task_id": "5.4",
       "split": "held_out_a",
       "select": 1,
@@ -13660,8 +13193,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-092",
@@ -13689,12 +13221,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-093",
-      "sha256": "725aebb27c681bb11f2004f17f58301fc7e8761f57a93e401dc3849236f075c4",
+      "sha256": "9659cc51723c9198a842f748d274f7a25e4ce508c5f7696261dd07fb4fc8ca63",
       "task_id": "5.6",
       "split": "held_out_b",
       "select": 1,
@@ -13712,14 +13243,13 @@
       },
       "minimum_rationale_words": 22,
       "unique_longest_is_key": false,
-      "unique_shortest_is_key": false,
+      "unique_shortest_is_key": true,
       "volatility_signals": [],
       "evidence_mapping": {
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-094",
@@ -13747,8 +13277,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-095",
@@ -13776,8 +13305,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-110",
@@ -13805,8 +13333,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f1-111",
@@ -13834,8 +13361,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f3-097",
@@ -13863,8 +13389,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "f5-096",
@@ -13892,8 +13417,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr1-001",
@@ -13921,8 +13445,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr1-002",
@@ -13950,8 +13473,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr1-003",
@@ -13979,12 +13501,11 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr2-001",
-      "sha256": "ab24bf78405cb9b61fcca2661491c94fc02babe300a70338f3ff25d7c77b648f",
+      "sha256": "14d3dc264e54bc5f0c59097bfa2680d108014ec8b31e61482d506d0c7003e751",
       "task_id": "2.1",
       "split": "training",
       "select": 2,
@@ -14008,8 +13529,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr2-002",
@@ -14037,8 +13557,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr3-001",
@@ -14066,8 +13585,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr3-002",
@@ -14095,8 +13613,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr4-001",
@@ -14124,8 +13641,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr4-002",
@@ -14153,8 +13669,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     },
     {
       "id": "mr5-001",
@@ -14182,8 +13697,7 @@
         "state": "not_required_by_detector",
         "source_ids": [],
         "verified": null
-      },
-      "fresh_independent_semantic_review": "not_performed"
+      }
     }
   ]
 }
