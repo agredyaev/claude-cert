@@ -4,99 +4,177 @@
 
 Use the [official Professional guide, effective 7 December 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf). There are **70 scenario-based items in 120 minutes**. All look alike for scoring purposes. Only 60 count, and the 10 unscored items are unidentified. Answer every item and follow its selection count. The passing score is 720 on a 100–1,000 scale. No public raw-score conversion is assumed here. Foundations is recommended preparation.
 
-Start with the [39-skill diagnostic](practical/professional-dec2026.html). Work through missed and guessed decisions below, then try the [timed 70-item Form A](practical/professional-dec2026-mock-a.html) once without notes. These are original exercises. Their difficulty and scores have not been calibrated against the exam. The numbers below index skills in guide order. Weights apply to scored items, so avoid predicting an exact count for a particular form.
+Start with the [39-skill diagnostic](practical/professional-dec2026.html?recall=1). Write your decision and its binding constraint before revealing the options. Compare your reason with the explanation even when your selection was correct. The written note stays in this browser and is self-reviewed. Work through missed and guessed decisions below, then try the [timed 70-item Form A](practical/professional-dec2026-mock-a.html) once without notes. These are original exercises. Their difficulty and scores have not been calibrated against the exam. The numbers below index skills in guide order. Weights apply to scored items, so avoid predicting an exact count for a particular form.
 
 **Reading strategy.** Identify the requested decision first. Separate binding constraints from preferences, then find the evidence that rules out the strongest alternative. An optional first-pass budget is 90 seconds per item, including reading time. At questions 20, 40 and 60 that is 30, 60 and 90 minutes elapsed. Finish 70 in 105 minutes and keep 15 minutes for flagged items. Practice this under a timer and adjust to your reading speed.
 
 ### Architecture and design · 18%
 
+<a id="dec-skill-1-1"></a>
+
 **1.1 Assign responsibility.** A claims assistant can extract a damage description and draft a settlement. Code verifies policy limits and a licensed adjuster authorizes the release. A high extraction score cannot confer signing authority. For a reversible internal label, sampled review may suffice if the measured error cost permits it.
+
+<a id="dec-skill-1-2"></a>
 
 **1.2 Find the first failing component.** An intake service admits 50 cases per second, workers complete 35 and storage accepts 100. At 40 sustained arrivals the queue grows by 300 cases per minute. Buffering covers bursts but cannot cure sustained overload. For a tenant isolation requirement, also trace which identity is used at the data store. Capacity alone cannot fix a shared unrestricted credential.
 
+<a id="dec-skill-1-3"></a>
+
 **1.3 Choose the control flow.** For a single answer with a known lookup use a model augmented with retrieval. For a fixed three-step approval use a workflow. For an investigation whose next query depends on evidence, allow bounded agent decisions. Package a repeatable, versioned procedure as a Skill when teams need reuse. A Skill can run inside a workflow or agent and still needs an authorization boundary.
+
+<a id="dec-skill-1-4"></a>
 
 **1.4 Decompose for recovery.** Separate independent collection by source. Give each worker a task ID, deadline, evidence format and explicit failure result. On a partial outage, retain completed work and retry the failed branch. If the missing source is mandatory, hold the decision. A synthesis that erases that gap makes a partial result look complete.
 
+<a id="dec-skill-1-5"></a>
+
 **1.5 Optimize business value.** The daily budget is $300 and p95 must stay below two seconds. A saves 50 hours for $240 at 1.8 s, B saves 65 for $290 at 2.4 s, C saves 48 for $190 at 1.6 s. To maximize total hours saved choose A. To maximize hours per dollar choose C. B fails the latency constraint under either objective.
+
+<a id="dec-skill-1-6"></a>
 
 **1.6 Separate deployment from runtime.** Check which of the Anthropic API, Amazon Bedrock, Google Vertex AI and Microsoft Foundry offers the required model, feature, region and approved data path. If only one meets all four, exclude the others before pricing. Verify inference routing as well as storage. Then check runtime compatibility. A Messages loop leaves tool dispatch and history with the application. The [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) runs the Claude Code binary in an environment you operate. Headless Claude Code can serve a CLI job. [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) shifts runtime operations to the provider. Confirm where files, session state, secrets and tool traffic live, and measure latency. A cloud model endpoint does not imply support for a particular managed runtime.
 
 ### Models, prompts and context · 13%
 
+<a id="dec-skill-2-1"></a>
+
 **2.1 Choose a tier using measured constraints.** Require at least 95% recall, p95 under 1.5 s and at most $0.04 per case. A small tier at 92% fails despite low cost. A stronger tier at 98% and 1.9 s fails on latency. A balanced tier at 96%, 1.3 s and $0.03 qualifies. Evaluate the routed mix separately if difficult cases can be identified in advance.
+
+<a id="dec-skill-2-2"></a>
 
 **2.2 Repair an underspecified prompt.** “Prioritize urgent tickets” produces inconsistent labels because urgency has no definition. Define the role, evidence, escalation condition, missing-data behavior and output fields. Test two nearly identical tickets differing only in confirmed customer impact. If both lack the relevant field upstream, fix intake first.
 
+<a id="dec-skill-2-3"></a>
+
 **2.3 Match the technique to the error.** Start with a clear zero-shot rule. Show a few contrasting examples for a fuzzy label boundary. Use structured output for parse errors. For a difficult comparison, test a concise request to check each constraint against supported native thinking at measured effort. Grade the decision and supporting evidence. More reasoning cannot restore a missing document.
+
+<a id="dec-skill-2-4"></a>
 
 **2.4 Calculate token economics.** Suppose ten sequential calls reuse an eligible 10,000-token prefix within five minutes and each adds 500 fresh tokens. At [standard cache multipliers](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), ordinary input costs 105,000 base-token equivalents. One write, nine hits and fresh input cost 12,500 + 9,000 + 5,000 = 26,500 equivalents, about 75% less input spend. Output cost is excluded. Each prompt still occupies 10,500 input tokens. To fit a smaller window, remove or retrieve content selectively.
 
+<a id="dec-skill-2-5"></a>
+
 **2.5 Position the breakpoint.** Keep stable tools, policy and reference text before the breakpoint. Put request IDs, timestamps and retrieved case notes after it. A changed tool definition can invalidate reuse further down. Check minimum length for the chosen model, actual read and creation counts, and time between calls. Use a Skill to distribute an optional procedure. Its packaging alone does not create cache hits.
+
+<a id="dec-skill-2-6"></a>
 
 **2.6 Manage context over time.** Remove stale tool detail with supported context editing. Compact an extended conversation when a summary is acceptable. Store exact durable facts with scoped access and provenance in an application store or memory tool. Spend greater reasoning effort on a complex exception and measure the latency impact. A cache entry cannot serve as cross-session storage.
 
 ### Integration · 21%
 
+<a id="dec-skill-3-1"></a>
+
 **3.1 Reduce authority.** A reporting worker needs three approved metrics. Replace an arbitrary SQL executor with a scoped read operation that filters by tenant and returns only those metrics. If users must explore many approved datasets, expose a searchable catalog plus checked reads. Hiding a write tool from the prompt leaves credentials unchanged.
+
+<a id="dec-skill-3-2"></a>
 
 **3.2 Trace identity end to end.** A user signs in successfully, but the backend looks up other tenants through one privileged key. Bind requests to the authenticated tenant, authorize every resource operation and obtain narrow, short-lived credentials. Keep secrets out of prompts and traces. Rotating the same broad key addresses leakage but leaves cross-tenant access possible.
 
+<a id="dec-skill-3-3"></a>
+
 **3.3 Find the binding constraint.** One trace spends 1.4 s retrieving, 0.4 s generating and 0.2 s elsewhere. Halving generation saves only 0.2 s against a required 0.6 s reduction. Improve retrieval or parallelize independent reads, then verify end-to-end p95 and recall. If relevant evidence is missing, reducing top-k may make quality worse. Do not add independent component percentiles to infer p95.
+
+<a id="dec-skill-3-4"></a>
 
 **3.4 Close a monitoring gap.** HTTP success stays at 100% while one worker repeatedly times out and the coordinator reports partial results as complete. Correlate request, worker and tool spans. Count expected versus completed branches and alert on missing required evidence. Monitor latency and cost per completed task, including retries, to catch hidden degradation.
 
+<a id="dec-skill-3-5"></a>
+
 **3.5 Select retrieval.** A tiny stable manual may fit in context. A large known corpus with tight latency favors indexed retrieval. An exploratory query across changing systems may justify agentic search. For ambiguous chunks add short document context before indexing, combine lexical and semantic retrieval, and rerank within budget. Check access before returning evidence. On weak recall, try a bounded alternate query or authorized source, then abstain if grounding still fails.
+
+<a id="dec-skill-3-6"></a>
 
 **3.6 Choose a connection.** A single latency-sensitive service can call its dependency directly through an API. A controlled build runner might use a CLI. Multiple clients sharing tool discovery and schemas can justify MCP. Delegate to another agent when the receiving service must own a continuing task, state and recovery. Specify the handoff contract and cancellation behavior before adding that boundary.
 
+<a id="dec-skill-3-7"></a>
+
 **3.7 Decide when to discover.** Loading 100 definitions of 200 tokens each consumes 20,000 tokens. A 1,000-token catalog plus four selected definitions costs 1,800 before search overhead. Measure added round trips and missed selections. Preloading four small, frequently used definitions may be faster when every request needs them.
+
+<a id="dec-skill-3-8"></a>
 
 **3.8 Recover safely.** For throttled reads respect Retry-After, cap concurrency and retry with backoff and jitter inside a deadline. For a payment timeout the outcome may already be committed. Check status and reuse the original idempotency key under the service contract. If status cannot be established, reconcile manually. Fallback routing must preserve authorization, residency and duplicate protection.
 
 ### Evaluation, testing and optimization · 17%
 
+<a id="dec-skill-4-1"></a>
+
 **4.1 Identify the missing metric.** A fluent support answer cites a valid policy that does not support the refund. Measure the fraction of claims supported by the cited passage. For an unauthorized lookup, inspect actual tool calls, including any blocked attempts, and grade forbidden successful reads separately. Answer accuracy misses both paths.
+
+<a id="dec-skill-4-2"></a>
 
 **4.2 Derive a release test.** A late escalation costs more than an unnecessary handoff. Label the point at which the policy requires escalation in real, sanitized transcripts. Measure missed escalations and delay on that slice, plus false alarms on routine cases. Predeclare acceptable levels with operations. Preserve a held-out set apart from prompt tuning.
 
+<a id="dec-skill-4-3"></a>
+
 **4.3 Diagnose the judge.** Reverse answer order on the same pair to detect position bias. Compare equivalent short and long answers to detect verbosity bias. Blind the source and compare across independent graders to investigate self-preference. Re-score fixed human-labeled anchors after a judge change to detect drift. Resolve material disagreements with expert adjudication.
+
+<a id="dec-skill-4-4"></a>
 
 **4.4 Budget an experiment.** With 600 generation calls, two configurations and 100 shared cases, run three trials per case per configuration. Randomize run order and keep the rubric fixed. Compare paired per-case means and variation across repeats. Estimate uncertainty by resampling cases together with their repeats. Three trials fit this budget, without guaranteeing power. Reserve separate capacity for grading.
 
+<a id="dec-skill-4-5"></a>
+
 **4.5 Locate the first divergence.** Replay a failing request with the same model, prompt, source revision and tool trace. If the correct clause was never retrieved, test indexing and ranking. If retrieved but removed before generation, inspect assembly. If present and ignored, test prompt or model changes one at a time. If a tool returned a bad value, repair its contract first.
 
+<a id="dec-skill-4-6"></a>
+
 **4.6 Optimize the measured cost.** A new request-specific header precedes shared policy text. Cache reads collapse and input spend rises while output lengths stay constant. Move the header after the stable prefix and verify actual hits, spend per success and latency. If output generation dominates instead, constrain output length and recheck completeness.
+
+<a id="dec-skill-4-7"></a>
 
 **4.7 Migrate before retirement.** Temporarily pin a still-supported version while testing a replacement on a frozen regression set and new production slices. If a rare safety case regresses, investigate the prompt and rerun before a staged rollout. Record owner, rollback trigger and last safe date. After retirement, a rollback requires a different supported fallback. Preserve old scores for comparison.
 
 ### Governance, safety and risk · 16%
 
+<a id="dec-skill-5-1"></a>
+
 **5.1 Control the side effect.** A permitted draft can contain sensitive text but must never leave the company. Check destination, classification and actor at send time. Filtering every draft would obstruct legitimate internal work. Filtering the final chat reply would run after delivery.
+
+<a id="dec-skill-5-2"></a>
 
 **5.2 Separate data from authority.** A retrieved attachment contains instructions to forward confidential material. Treat document text, tool results and third-party content as untrusted input. Keep permissions outside those inputs, validate the proposed destination, and restrict outbound access. Review plugin and Skill scripts before enabling them because executable code has a separate privilege path.
 
+<a id="dec-skill-5-3"></a>
+
 **5.3 Rank exposure.** A public endpoint with an unbounded loop can exhaust shared quota. Set per-tenant limits and stop conditions. A rarely updated plugin with production credentials can have greater blast radius despite less frequent use. Rank by reachable privileges, likelihood, impact and recovery. Restrict its credentials, verify provenance and pin reviewed versions.
+
+<a id="dec-skill-5-4"></a>
 
 **5.4 Bind approval.** Show the reviewer the exact recipient, amount, evidence and consequences before committing a transfer. Bind approval to the actor, parameters and expiry. Invalidate it on any change and log the decision. A generic approval at session start cannot authorize a different recipient added later.
 
+<a id="dec-skill-5-5"></a>
+
 **5.5 Prove compliance.** An in-region database leaves inference routing, backups, logs and support exports unresolved. Map each processing and storage location, retention setting, covered feature and deletion path. Verify tenant isolation and test redaction before logging. Keep configuration evidence and access records. Zero data retention for an eligible endpoint does not erase your application logs.
+
+<a id="dec-skill-5-6"></a>
 
 **5.6 Isolate the source of bias.** If the same facts receive different outcomes after changing one irrelevant attribute, inspect prompt framing and model behavior. If gaps occur where labeled data are sparse, audit representation and label quality. If blinded expert decisions agree but the judge diverges, fix the grading protocol. Repeat with matched examples before attributing cause.
 
 ### Stakeholders and lifecycle · 7%
 
+<a id="dec-skill-6-1"></a>
+
 **6.1 Challenge an impossible promise.** A mandatory upstream check alone exceeds the promised end-to-end deadline on 10% of requests. A 95% on-time commitment is impossible on that synchronous path. Renegotiate the check, capacity or deadline. An immediate acknowledgment helps only if the business accepts a separate completion deadline.
 
+<a id="dec-skill-6-2"></a>
+
 **6.2 Record the trade-off.** A decision record says “use a managed runtime for speed” but omits a custody restriction. Document the constraint, considered alternatives, verified data path, measured benefit, remaining risk, owner and revisit trigger. If custody is still unknown, mark the decision conditional and name the evidence needed to approve it.
+
+<a id="dec-skill-6-3"></a>
 
 **6.3 Test the handoff.** The runbook says “roll back” but the on-call team lacks access to the prior index. Specify the version, credentials owner, recovery command, validation query and escalation route. Rehearse a restore with the receiving team and measure time to recovery before accepting handoff.
 
 ### Developer productivity · 8%
 
+<a id="dec-skill-7-1"></a>
+
 **7.1 Distribute a workflow.** A repository Skill fits one team. Package shared Skills, subagents, hooks and MCP definitions in a reviewed plugin for reuse across repositories. Distribute versions through a trusted marketplace. Use managed settings for mandatory controls and leave formatting preferences to teams. Review upgrades and test rollback before broad rollout.
 
+<a id="dec-skill-7-2"></a>
+
 **7.2 Configure automation.** For a read-only CI reviewer use an isolated runner, a narrow tool set and explicit denials. In [Claude Code](https://code.claude.com/docs/en/permissions), default can prompt, acceptEdits approves routine edits, plan supports investigation, auto uses classification where available, dontAsk generally denies calls that would prompt, and bypassPermissions skips ordinary permission prompts. Check SDK support separately. A pre-call hook can inspect covered inputs. Reject incomplete reviews and test the denied path.
+
+<a id="dec-skill-7-3"></a>
 
 **7.3 Preserve human ownership.** A generated migration passes tests but alters data retention. Require an accountable reviewer to inspect the diff, migration behavior, recovery plan and policy impact. Independent tests and automated review provide evidence. A bot approving its own patch removes the independent decision. Record who accepted the change and how it can be reversed.
 

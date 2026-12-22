@@ -645,7 +645,8 @@ function professionalDashboard(blueprint, ontology, lang = 'en') {
       <h2>${ru ? 'Актуальная программа: декабрь 2026' : 'Current blueprint: December 2026'}</h2>
       <p>${ru ? '70 заданий (60 оцениваемых, 10 пилотных), 120 минут, 39 навыков. Начните с новой диагностики. Остальные формы ниже относятся к предыдущей программе из 63 заданий/38 навыков и не подтверждают готовность к новой версии.' : '70 items (60 scored, 10 unscored), 120 minutes, 39 skills. Start with the new diagnostic. The remaining forms below use the previous 63-item/38-skill blueprint and do not establish readiness for the current exam.'}</p>
       <a class="training-btn" href="${guide}#december-2026-study-route">${ru ? 'Разбор 39 навыков и два кейса на время' : '39 worked decisions and two timed cases'}</a>
-      <a class="training-btn training-btn-primary" href="practical/professional-dec2026.html">${ru ? 'Диагностика: 39 заданий' : '39-skill diagnostic'}</a>
+      <a class="training-btn training-btn-primary" href="practical/professional-dec2026.html?recall=1">${ru ? 'Сначала свой ответ' : 'Decide before seeing options'}</a>
+      <a class="training-btn" href="practical/professional-dec2026.html">${ru ? 'Диагностика: 39 заданий' : '39-skill diagnostic'}</a>
       <a class="training-btn training-btn-primary" href="practical/professional-dec2026-mock-a.html">${ru ? 'Пробный экзамен: 70 заданий (черновая форма A)' : 'Timed mock: 70 items (draft Form A)'}</a>
     </section>
 
