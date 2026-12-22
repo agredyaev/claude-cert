@@ -6,16 +6,16 @@
   "metrics": {
     "structural_errors": 0,
     "sensitive_term_occurrences": {
-      "updatedToolOutput": 13,
+      "updatedToolOutput": 14,
       "updatedMCPToolOutput": 6,
       ".claude/commands/": 5,
       "allowedTools": 48,
-      "bypassPermissions": 54,
-      "Message Batches API": 41,
-      "--resume": 8,
-      "--bare": 6,
-      "fork_session": 11,
-      "tool_choice": 57,
+      "bypassPermissions": 56,
+      "Message Batches API": 40,
+      "--resume": 7,
+      "--bare": 5,
+      "fork_session": 8,
+      "tool_choice": 55,
       "Agent tool": 22
     },
     "current_docs_review": true,

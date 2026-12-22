@@ -177,7 +177,7 @@
   "H3": {
     "explanation": "Strict tool use constrains arguments to the supported schema; ordinary tool use does not guarantee schema conformance. It does not make the values true: totals can still disagree, fields can be semantically wrong, and source information can be missing. Required fields and tool_choice should reflect the contract.",
     "example": "An extraction tool requires `category` and `severity`, allows a nullable `owner`, and defines an `unclear` category. The application receives valid structured data, then checks whether the cited text actually supports the selected category and severity.",
-    "guidance": "Where supported, use `tool_choice: any` to require a call or force a named tool; use strict separately for argument conformance. Mark unavailable facts nullable, include honest enum values, and add semantic validation after parsing rather than treating schema validity as accuracy."
+    "guidance": "Where supported, use `tool_choice: {\"type\":\"any\"}` to require a call or force a named tool; use strict separately for argument conformance. Mark unavailable facts nullable, include honest enum values, and add semantic validation after parsing rather than treating schema validity as accuracy."
   },
   "H4": {
     "explanation": "tool_choice controls whether Claude may answer in text, must call some tool, or must call a named tool. A forced call on a compatible model can request metadata first; the application must verify the result before enrichment. Subsequent dependent calls should receive the prerequisite result rather than racing ahead.",

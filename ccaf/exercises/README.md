@@ -2,7 +2,7 @@
 
 Source: https://claudecertificationguide.com/learn/exercises
 
-30 hands-on build exercises across 5 certification domains, copied verbatim from each lesson's `#build-exercise` section.
+30 core exercises and four extensions. Adapted from the source above. Use the [reviewed study guide](../guide_en.md) for product details and official scope. The workloads, thresholds and expected observations below are illustrative. Use local fixtures and simulated actions. Measure actual outcomes, including failures.
 
 ## Domain 1 · Agentic Architecture & Orchestration
 
@@ -15,11 +15,11 @@ Source: https://claudecertificationguide.com/learn/exercises
 2. Implement the agentic loop that sends requests to Claude and inspects stop_reason after each response
    *Why:* The agentic loop is the core execution pattern — the exam tests whether you use stop_reason (deterministic) versus content-type checks or natural language parsing (unreliable).
    **You should see:** A while loop that calls client.messages.create() and checks response.stop_reason after each iteration.
-3. Handle the tool_use stop_reason by executing the requested tool, creating a tool result message, and appending it to conversation history
+3. Handle every client tool request, checking permissions, inputs and dependencies before execution.
    *Why:* This is the critical handoff in the loop — the exam specifically tests whether you correctly extract tool calls, execute them, and return results in the right message format.
-   **You should see:** When Claude requests a tool, your code extracts the tool_use block, runs the corresponding function, and appends both the assistant response and a user message with tool_result to the conversation.
+   **Check.** Preserve the full assistant content. Send one immediate user message with all result blocks first, each matched by tool_use_id. Test a failed call and reversed completion order.
 4. Handle the end_turn stop_reason by extracting and returning the final response
-   *Why:* end_turn is Claude signal that it has completed the task — extracting the final text response correctly closes the loop and returns the result to the user.
+   **Why.** An end_turn ends this model turn. Check the task result independently. Add separate handling for max_tokens, refusal and server-tool pause_turn.
    **You should see:** When stop_reason is end_turn, your loop exits and returns the text content from the final response.
 5. Test with a prompt that requires multiple sequential tool calls (e.g., search for a value then calculate something with it) and verify the loop continues correctly through all iterations
    *Why:* Sequential tool calls test the full loop lifecycle — the agent must complete one tool call, receive the result, reason about it, and decide to call another tool before finally returning.
@@ -47,13 +47,13 @@ Source: https://claudecertificationguide.com/learn/exercises
    **You should see:** A loop that checks coverage, identifies gaps, sends targeted follow-up queries to subagents for the missing subtopics, and re-evaluates until a coverage threshold is met or a maximum iteration count is reached.
 6. Test with the topic renewable energy technologies and verify that the final output covers solar, wind, geothermal, tidal, biomass, and fusion
    *Why:* This specific test case maps to the exam narrow decomposition failure pattern. If your output only covers solar and wind, the root cause is the coordinator decomposition — the exact diagnostic the exam expects you to make.
-   **You should see:** A final research report with substantive sections on all six energy types: solar, wind, geothermal, tidal, biomass, and fusion. The coverage evaluation should show 100% completeness.
+   **Check.** Compare coverage with a declared list such as solar, wind, geothermal, tidal, biomass and hydro. Flag missing sources and separate uncovered topics from unsupported conclusions.
 ### 1.3. Implement Context Passing with Structured Metadata
 **Difficulty:** Intermediate · **Estimate:** 50 minutes · [article](https://claudecertificationguide.com/learn/1-agentic-architecture/1-3-subagent-invocation-context#build-exercise)
 
-1. Create a coordinator agent with Task (or Agent) in its allowedTools
-   *Why:* Task is the hard gate for subagent spawning (renamed Agent in current Claude Code v2.1.63; Task still works as an alias). Without it in allowedTools, the coordinator cannot invoke any subagent. The exam tests this as a binary requirement — it is not optional or configurable at runtime.
-   **You should see:** A query() call whose options include allowedTools explicitly containing Agent (or Task) alongside any other tools the coordinator needs directly, plus the subagent definitions under options.agents.
+1. Configure a coordinator with the Agent tool available and include it in allowedTools for automatic approval in this lab.
+   **Why.** The exam guide uses Task. Current SDK examples use Agent. Enabling a tool and automatically approving it are separate operations.
+   **Check.** Confirm which tools are exposed and which calls require approval. Capture a successful delegation and a denial.
 2. Define two subagents: a web search agent that returns results with source URLs and titles, and a document analysis agent that returns analysis with page references
    *Why:* Each subagent needs scoped tool access matching its role. The exam tests whether you define subagents with proper AgentDefinition fields: description, system prompt, and tool restrictions.
    **You should see:** Two AgentDefinition objects, each with a description, system prompt, and restricted tool set. The web search agent has search tools only; the document analysis agent has file reading tools only.
@@ -66,23 +66,23 @@ Source: https://claudecertificationguide.com/learn/exercises
 5. Verify that the synthesis agent can attribute every claim in its output to a specific source with URL and page number
    *Why:* This verification step confirms the context passing worked. If any claim lacks attribution, trace back to whether the metadata was actually passed — do not blame the synthesis agent prompt.
    **You should see:** A synthesis report where every factual claim includes a citation with source URL and page number. No orphaned claims without attribution.
-6. Refactor the coordinator to spawn both research subagents in parallel using multiple Task tool calls in a single response
-   *Why:* The exam tests latency awareness. Sequential spawning of independent subagents wastes time. Parallel spawning via multiple Task tool calls in a single coordinator response is the correct pattern for independent tasks.
-   **You should see:** Both the web search and document analysis subagents invoked simultaneously via parallel Task tool calls, with the coordinator waiting for both to complete before proceeding to synthesis.
+6. Request concurrent work from both independent workers using separate Agent calls in the same response.
+   **Why.** Independent reads can overlap. Compare duration and shared quota pressure with sequential execution.
+   **Check.** Compare start and finish timestamps and verify that synthesis waits for both results or a recorded failure.
 ### 1.4. Build a Prerequisite Gate for Financial Operations
 **Difficulty:** Advanced · **Estimate:** 60 minutes · [article](https://claudecertificationguide.com/learn/1-agentic-architecture/1-4-workflow-enforcement-handoff#build-exercise)
 
 1. Create a customer support agent with three tools: get_customer (returns customer ID and verification status), lookup_order (returns order details), and process_refund (processes a refund for a given amount)
-   *Why:* These three tools create the exact scenario the exam uses for the 8% failure rate question. The workflow dependency between get_customer and process_refund is where programmatic enforcement becomes essential.
+   **Why.** The exercise separates lookup, verification and mutation so that each can be tested independently.
    **You should see:** Three tool definitions with proper JSON Schema input_schema. get_customer accepts a name or email, lookup_order accepts an order ID, and process_refund accepts a customer ID and amount.
-2. Implement a programmatic prerequisite gate that blocks process_refund from executing until get_customer has returned a verified customer ID in the current session
-   *Why:* This is the core exam concept: prompt instructions work 92% of the time but fail 8%. A prerequisite gate provides 100% deterministic enforcement. The exam always rejects prompt-based solutions for financial operations.
-   **You should see:** A session-level state tracker that records whether get_customer has returned a verified customer. The process_refund handler checks this state before executing and returns an error if verification has not occurred.
+2. Require verification tied to the caller, customer and order before process_refund. Enforce the prerequisite in the service.
+   **Why.** A prompt can guide ordering. Test the invariant by calling the service directly with missing, expired and mismatched evidence.
+   **Check.** All three invalid requests leave balances unchanged. Verify that only an authorized order can be refunded.
 3. Test that the gate works by prompting the agent to skip verification and process a refund directly — verify the gate blocks the attempt
    *Why:* Testing the bypass attempt demonstrates the difference between prompt-based and programmatic enforcement. Even when the model decides to skip verification, the gate blocks the action — which is the entire point of deterministic enforcement.
-   **You should see:** The agent attempts to call process_refund without prior verification. The gate returns a blocked error message. The agent then calls get_customer before retrying the refund successfully.
+   **Check.** Inject a direct call with missing evidence if the model declines to skip verification. Confirm denial before any payment.
 4. Implement a structured handoff protocol: when the agent cannot resolve an issue, it compiles a self-contained summary with customer ID, conversation summary, root cause analysis, refund amount, and recommended action
-   *Why:* Human agents do NOT have access to the conversation transcript. The handoff summary is the only information they receive. The exam tests whether you include all five required fields: customer ID, summary, root cause, amount, and recommended action.
+   **Why.** Assume the recipient cannot see this transcript. Include verified facts, steps taken, unresolved issues and the requested next action.
    **You should see:** A handoff function that produces a structured object with all five fields populated. No field should be empty or contain placeholder text.
 5. Test the handoff with a multi-concern request (return plus billing dispute plus account update) and verify the handoff summary is complete and self-contained
    *Why:* Multi-concern requests test whether the agent decomposes the request into distinct items and addresses all of them. The exam expects decomposition, parallel investigation, and unified resolution — not sequential handling or forgetting items.
@@ -91,23 +91,23 @@ Source: https://claudecertificationguide.com/learn/exercises
 **Difficulty:** Advanced · **Estimate:** 60 minutes · [article](https://claudecertificationguide.com/learn/1-agentic-architecture/1-5-agent-sdk-hooks#build-exercise)
 
 1. Create an agent with three MCP tools that return data in different formats: Tool A returns Unix timestamps and numeric status codes, Tool B returns ISO 8601 dates and string statuses, Tool C returns DD/MM/YYYY dates and single-character status codes
-   *Why:* This recreates the data format chaos example from the exam. Without normalisation, the model must interpret three different date formats and three different status representations, leading to inconsistent parsing across iterations.
+   **Why.** Use fixtures with incompatible date representations to make conversion errors observable.
    **You should see:** Three tool implementations that each return data with distinct date and status formats. Tool A uses epoch seconds and numeric codes, Tool B uses ISO strings and English statuses, Tool C uses DD/MM/YYYY and single characters.
-2. Implement a PostToolUse hook that intercepts all tool results and normalises dates to ISO 8601 format and status codes to human-readable English strings
+2. Normalize known dates and status codes in a supported PostToolUse hook or result adapter. Preserve the expected output shape.
    *Why:* PostToolUse hooks run after execution but before the model processes the result. This is the correct hook direction for data normalisation — the exam tests whether you know that PostToolUse transforms data after execution, not before.
    **You should see:** A hook function that detects the format of each field and converts it: Unix timestamps to ISO 8601, DD/MM/YYYY to ISO 8601, numeric status codes to English strings, and single-character codes to full words.
 3. Verify the model receives consistent data by testing with queries that require results from all three tools
-   *Why:* Consistent data eliminates interpretation errors. Without normalisation, the model might confuse day/month order in DD/MM/YYYY or misinterpret status code P as processed instead of pending. Verification proves the hook works across all tool outputs.
+   **Why.** Use each source’s declared locale, timezone and codebook. Flag ambiguous values instead of guessing.
    **You should see:** Three tool results that all use ISO 8601 dates and English status strings, regardless of which tool produced them. The model response should reference dates and statuses consistently without confusion.
 4. Add a PreToolUse hook that blocks process_refund when the amount exceeds $500 and redirects to a human escalation workflow
    *Why:* A PreToolUse hook runs before execution — the refund never processes. The exam specifically warns against using PostToolUse for blocking, because by that point the action has already occurred. Pre-execution interception is the only correct hook direction for policy enforcement.
    **You should see:** A pre-execution hook that inspects process_refund calls, checks the amount parameter, and blocks the call with a redirect message if the amount exceeds 500. The refund tool never executes for blocked calls.
-5. Add a second PreToolUse hook that blocks transfer_funds until aml_check has returned a pass result in the current session
-   *Why:* This is the AML compliance scenario from the exam. Prompt instructions achieve 95% compliance, but regulatory requirements demand 100%. The hook provides deterministic enforcement that no prompt can match — a single missed AML check can result in legal penalties.
+5. Require a current simulated AML approval tied to this transfer and actor before running transfer_funds.
+   **Why.** A session-wide flag could cover a different transaction. Bind evidence to the exact action and enforce it in the service as well.
    **You should see:** A pre-execution hook that checks session state for a completed AML check before allowing transfer_funds to execute. Without a prior passing aml_check, the transfer is blocked with a descriptive error.
 6. Test both hooks by attempting to trigger the blocked operations and verify they are prevented before execution
-   *Why:* Testing confirms that the hooks provide deterministic enforcement. The key verification is that blocked tools never execute — the hook prevents the call, not just logs a warning after the fact.
-   **You should see:** Both blocked operations return interception messages without the underlying tool executing. After satisfying prerequisites (completing AML check, reducing refund amount), the operations succeed.
+   **Check.** Confirm the service receives no blocked operation through the normal route. Disable the hook in a fixture and check the service independently.
+   **Expected.** A valid AML result permits only the agreed transfer. Higher refunds still require the appropriate approval.
 ### 1.6. Build a Multi-Pass Code Review Pipeline
 **Difficulty:** Advanced · **Estimate:** 60 minutes · [article](https://claudecertificationguide.com/learn/1-agentic-architecture/1-6-task-decomposition#build-exercise)
 
@@ -125,10 +125,10 @@ Source: https://claudecertificationguide.com/learn/exercises
    **You should see:** A separate analysis that takes the per-file summaries and checks for cross-file issues: inconsistent API usage, data flow problems between modules, and patterns used differently across files.
 5. Compare results: document which issues the single-pass review caught versus the multi-pass approach, paying special attention to consistency of analysis depth across all files
    *Why:* This comparison demonstrates the exam argument quantitatively. Attention dilution is not a model capability problem — it is an architectural problem. The same model produces better results with multi-pass architecture, proving the fix is structural.
-   **You should see:** A comparison table showing: more total issues found by multi-pass, consistent issue counts across files (no drop-off for later files), and cross-file issues caught only by the integration pass.
+   **Check.** Compare confirmed defects, false positives, missed defects and cost for both review designs using a labeled change.
 6. Record any cases where the single-pass review flagged a pattern in one file but approved identical code in another — these are attention dilution artefacts
-   *Why:* Contradictory pattern evaluation is the clearest symptom of attention dilution. The exam uses the forEach example: flagged as inefficient in File 3, approved without comment in File 11. Documenting these artefacts proves the structural nature of the problem.
-   **You should see:** At least one case where the single-pass review treated identical code patterns differently across files. The multi-pass review should treat the same pattern consistently.
+   **Why.** A difference may reflect context or inconsistent grading. Inspect both sites before counting it as an error.
+   **Check.** Record any contradictions and repeat with reversed file order. A consistent result is valid evidence too.
 ### 1.7. Implement Session Management Strategies
 **Difficulty:** Intermediate · **Estimate:** 45 minutes · [article](https://claudecertificationguide.com/learn/1-agentic-architecture/1-7-session-state-resumption#build-exercise)
 
@@ -145,7 +145,7 @@ Source: https://claudecertificationguide.com/learn/exercises
    *Why:* This demonstrates the stale context problem. The resumed session contains old tool results showing the unfixed code. The agent may recommend fixing issues that are already fixed, or give contradictory advice by referencing both old and new file contents.
    **You should see:** The agent giving contradictory advice: recommending fixes for issues already resolved, referencing code that no longer exists, or providing inconsistent guidance about the modified files. These are the hallmarks of stale context.
 5. Start a fresh session with the structured summary injected into the initial prompt, specifying the 3 changed files for targeted re-analysis
-   *Why:* Fresh start with summary injection is the correct approach when files have changed. The exam specifically tests this: no stale tool results, preserved knowledge from the prior session, and targeted re-analysis of only the changed files instead of wasteful full re-exploration.
+   **Why.** Re-read changed files on resume. A fresh handoff can help when much of the old trace has become obsolete.
    **You should see:** A clean session that knows about the prior findings (from the injected summary), targets only the 3 changed files for re-analysis, and produces consistent advice without contradictions.
 6. Compare the quality and consistency of advice between the stale resume and the fresh start with targeted re-analysis
    *Why:* This comparison demonstrates why the exam favours fresh start with summary injection over naive resume after file changes. The fresh start produces consistent, accurate advice while the resume produces contradictions from stale context.
@@ -181,7 +181,7 @@ Source: https://claudecertificationguide.com/learn/exercises
    **You should see:** Four distinct error responses, each with isError: true, a specific errorCategory value, the correct isRetryable boolean, and a descriptive message explaining what went wrong and what to do next.
 3. Include structured metadata in each error: errorCategory, isRetryable boolean, and a human-readable description
    *Why:* Structured metadata is what enables intelligent recovery. Without these fields, the agent cannot distinguish a transient timeout from a permanent policy violation. The exam specifically tests whether you know that isRetryable: false means the agent must take an alternative path, not retry.
-   **You should see:** Each error response parses to a JSON object containing exactly three fields: errorCategory (one of transient, validation, business, permission), isRetryable (boolean), and description (a sentence explaining the error and suggesting recovery).
+   **Check.** Put the three application fields in the error detail. MCP also needs its result envelope, including content and isError. Keep protocol errors distinct.
 4. Implement a valid empty result response (isError: false, resultCount: 0) clearly distinguished from an access failure
    *Why:* This is one of the most critical distinctions in Domain 2. Confusing access failures with valid empty results causes wasted retries and incorrect escalations. The exam tests this directly — an agent retrying a successful empty query is the canonical anti-pattern.
    **You should see:** Two structurally different responses: a valid empty result with isError: false and resultCount: 0 (indicating the query ran successfully but found nothing), and an access failure with isError: true, errorCategory: transient, and isRetryable: true.
@@ -195,11 +195,11 @@ Source: https://claudecertificationguide.com/learn/exercises
    *Why:* Tool overload degrades selection reliability. The exam tests the principle that each agent should have 4-5 tools scoped to its specific role. Giving a single agent 18 tools is a known anti-pattern that causes misrouting.
    **You should see:** A configuration object or table listing three agents, each with exactly 4-5 tools. No tool appears in more than one agent role (except scoped cross-role tools added later). Tool names clearly indicate their purpose and scope.
 2. Add a scoped verify_fact tool to the synthesis agent that handles simple lookups directly
-   *Why:* Routing every fact verification through the coordinator adds 2-3 round trips and up to 40% latency. The exam tests the scoped cross-role tool pattern — give the agent a constrained version of a capability for the 85% simple case, routing only complex cases to the coordinator.
+   **Why.** Compare extra coordination calls, evidence quality and privilege scope before granting direct access.
    **You should see:** A verify_fact tool added to the synthesis agent toolset with a description that explicitly limits it to simple single-source lookups and states that complex multi-source verifications should be escalated to the coordinator.
-3. Configure tool_choice forced selection on the document analysis agent to ensure extract_metadata runs as the mandatory first step
-   *Why:* Forced selection enforces workflow ordering. The exam tests your knowledge of all three tool_choice modes: auto lets the model choose freely, any guarantees a tool call, and forced selection guarantees a specific tool call. This prevents the model from skipping mandatory steps.
-   **You should see:** A document analysis agent configuration where the first API call uses tool_choice with type: tool and name: extract_metadata, and subsequent calls switch to tool_choice: auto for the remaining analysis steps.
+3. Where supported, require extract_metadata with a named tool choice and gate downstream calls on its validated result.
+   **Why.** Forcing selection controls the request. The application still has to execute it and check the result.
+   **Check.** Inject a failed extraction and verify no enrichment runs. After success, expose the remaining tools with auto selection.
 4. Replace a generic fetch_url tool with a constrained load_document that validates document URLs only
    *Why:* This applies the principle of least privilege to tool design. A generic fetch_url tool can fetch anything from anywhere, enabling misuse. A constrained load_document that validates URLs prevents the agent from fetching arbitrary resources. The exam tests this pattern directly.
    **You should see:** A load_document tool definition that includes URL validation logic (checking for document file extensions or trusted domains) and rejects non-document URLs with a clear error message.
@@ -215,14 +215,14 @@ Source: https://claudecertificationguide.com/learn/exercises
 2. Use ${GITHUB_TOKEN} environment variable expansion for authentication credentials
    *Why:* Committing credentials directly in .mcp.json is a security risk the exam penalises. The ${VARIABLE_NAME} syntax lets the configuration file reference environment variables without containing the actual values, keeping secrets out of repository history.
    **You should see:** The env section of your server configuration contains ${GITHUB_TOKEN} (not an actual token value). Running git diff confirms no secrets are staged for commit. Each developer sets their own token locally.
-3. Add a personal or experimental MCP server to ~/.claude.json for user-level configuration
-   *Why:* User-level configuration in ~/.claude.json is personal, not version-controlled, and not shared with teammates. The exam tests whether you know the scoping hierarchy: .mcp.json for team servers, ~/.claude.json for personal or experimental servers.
+3. Use explicit user scope for a personal server across projects. Compare it with the default local scope for a single project.
+   **Why.** Both private scopes use ~/.claude.json. Local entries are associated with a project path.
    **You should see:** A ~/.claude.json file with an mcpServers entry for a personal server (e.g. an experimental integration you are testing). This file is NOT in your project repository and NOT in version control.
 4. Expose a content catalogue (e.g. a documentation hierarchy or database schema) as an MCP resource
    *Why:* MCP resources give agents visibility into available data without requiring exploratory tool calls. Without resources, an agent might call list_tables then describe_table for every table, wasting multiple tool calls. A schema resource makes that information available immediately.
    **You should see:** An MCP resource definition that exposes structured data (e.g. a list of database tables with column types, or a documentation table of contents) accessible at a URI like db://schema/main. The resource should have a name, description, and mimeType.
-5. Enhance the tool descriptions for your configured MCP server to explain capabilities and outputs in detail, preventing the agent from preferring built-in tools
-   *Why:* When an MCP tool has a sparse description, the agent prefers built-in tools like Grep because their descriptions are richer and more detailed. The exam tests whether you know that enhanced MCP descriptions are required to compete with built-in tools for selection priority.
+5. Define each tool’s input, output and boundary relative to the built-in tools.
+   **Why.** Compare routing on labeled ambiguous cases before and after the edit.
    **You should see:** Tool descriptions that are 3-5 sentences long, explaining what the tool does, what it returns, when to use it, and how it compares to built-in alternatives. For example, a search_codebase tool description that explicitly states it is more accurate than Grep for semantic searches.
 ### 2.5. Trace and Refactor a Deprecated Function Using Built-in Tools
 **Difficulty:** Intermediate · **Estimate:** 30 minutes · [article](https://claudecertificationguide.com/learn/2-tool-design-mcp/2-5-built-in-tools#build-exercise)
@@ -259,9 +259,9 @@ Source: https://claudecertificationguide.com/learn/exercises
 4. Use an @ path import in the project-level CLAUDE.md to reference a shared standards file at ./standards/naming.md
    *Why:* The @ import syntax enables modular organisation of conventions. There is no @import keyword — a path prefixed with @ on its own line is the import. Each package can import only relevant standards, reducing duplication and drift in the source files. The exam tests whether you know the mechanism exists and how the syntax actually looks.
    **You should see:** The project-level .claude/CLAUDE.md contains a line beginning with @ pointing to ./standards/naming.md. A separate file at .claude/standards/naming.md (or standards/naming.md relative to the CLAUDE.md) exists with naming conventions. Running /context confirms the imported content is loaded inline.
-5. Run /context in different directories to verify the correct files are loaded in each context
-   *Why:* The exam tests that the diagnostic command reveals loaded files but does not trigger loading — configuration loads automatically based on location. The guide names /memory for this; current Claude Code reports the loaded set under /context, so that is what you run here.
-   **You should see:** In the project root, /context shows the project-level CLAUDE.md and rules files under Memory files. In /packages/api/, it additionally shows the directory-level CLAUDE.md. The imported standards file content appears as part of the project-level configuration.
+5. Start fresh sessions at the root and in the API package. Inspect Memory files with /context all before and after reading a file in that package.
+   **Why.** Conditional rules and nested instructions may enter context on demand. Inspect the active session.
+   **Check.** Compare root instructions and unconditional rules with the nested instructions after a matching read.
 6. Move one convention from project-level to user-level (~/.claude/CLAUDE.md) and verify that a different user session does NOT pick it up — confirming the scoping boundary
    *Why:* This is the exam favourite trap scenario. When conventions live in user-level config, new team members who clone the repo do not receive them. Proving this boundary experimentally cements the concept.
    **You should see:** After moving a convention to ~/.claude/CLAUDE.md, your own /context shows it loaded. A simulated second user session (or a fresh clone without your home directory config) does NOT show that convention. This confirms the scoping boundary.
@@ -274,15 +274,15 @@ Source: https://claudecertificationguide.com/learn/exercises
 2. Create a personal /brainstorm skill in ~/.claude/skills/brainstorm/SKILL.md with context: fork in the frontmatter
    *Why:* The context: fork frontmatter option isolates verbose skill output from the main conversation. Without it, codebase analysis output fills the context window and degrades subsequent responses. The exam directly tests this concept.
    **You should see:** A SKILL.md file at ~/.claude/skills/brainstorm/SKILL.md with YAML frontmatter containing context: fork. The skill is available only in your sessions, not shared with teammates.
-3. Add allowed-tools to the brainstorm skill, restricting it to Read, Grep, and Glob (read-only operations)
-   *Why:* The exam guide describes allowed-tools as restricting which tools a skill can access, and that is the expected exam answer. In current Claude Code it pre-approves the listed tools so they run without a permission prompt (disallowed-tools is the actual boundary), but the intent is the same: a read-only analysis skill should never be using Write or Bash.
-   **You should see:** The SKILL.md frontmatter now includes an allowed-tools list with exactly Read, Grep, and Glob. Under the exam-guide model the skill cannot use Write or Bash; in current Claude Code the list pre-approves those three tools for promptless use.
+3. Pre-approve Read, Grep and Glob with allowed-tools, then scope the worker’s actual tool set and permissions separately.
+   **Why.** Pre-approval alone does not make the worker read-only. Exclude alternate write routes and use a read-only fixture.
+   **Check.** Verify approved reads work and denied writes leave the fixture unchanged.
 4. Add argument-hint to the brainstorm skill: "Provide a feature description or codebase area to explore"
-   *Why:* The argument-hint prompts developers for required parameters when invoking the skill without arguments. This improves developer experience and is one of the three SKILL.md frontmatter options tested on the exam.
-   **You should see:** The SKILL.md frontmatter now includes argument-hint. When a developer invokes /brainstorm without arguments, they see a prompt asking for a feature description or codebase area.
+   **Why.** argument-hint helps users supply arguments in the completion interface. Validate required arguments inside the workflow.
+   **Check.** Confirm the hint is visible and invoke the skill without arguments to test its missing-input handling.
 5. Test that /review appears for all project users (shared via git) and /brainstorm only for you
    *Why:* This verifies the scoping boundary that the exam repeatedly tests: .claude/ is project-scoped and shared via git, while ~/.claude/ is user-scoped and personal. Confirming this experimentally solidifies the concept.
-   **You should see:** Running /review works in any clone of the repository. Running /brainstorm works only in your session. A colleague or fresh clone without your home directory config does not see /brainstorm as an available command.
+   **Check.** Compare the project command in two trusted clones and confirm a second user profile without the personal skill cannot discover it.
 6. Invoke the brainstorm skill and verify that its verbose output does not appear in the main conversation context
    *Why:* The context: fork option runs the skill in an isolated sub-agent. The main conversation receives only the summary, not the full verbose output. This is critical for preserving context window tokens during exploratory tasks.
    **You should see:** After invoking /brainstorm with a codebase area, the main conversation shows a concise summary of findings. The verbose file listings, code excerpts, and analysis notes are not visible in the main conversation history. Subsequent responses remain high quality because the context window is not filled with exploration output.
@@ -293,20 +293,20 @@ Source: https://claudecertificationguide.com/learn/exercises
    *Why:* Path-specific rules with glob patterns are the correct solution for conventions that apply to a file type spread across many directories. The exam favourite scenario is test files co-located with source files across 50+ directories.
    **You should see:** A file at .claude/rules/testing.md with YAML frontmatter containing a paths array with glob patterns. The body contains at least three test conventions covering naming, assertions, and mocking.
 2. Create .claude/rules/api-conventions.md with paths: [`"src/api/**/*"`, `"**/routes/**/*"`] and API conventions (response shape, validation, error handling)
-   *Why:* Separating API conventions into their own path-scoped rule means they only load when editing API files. This avoids consuming tokens with irrelevant context when working on frontend or infrastructure code.
+   **Why.** Matching file reads and edits can load API conventions. An unrelated file alone should not trigger them.
    **You should see:** A file at .claude/rules/api-conventions.md with YAML frontmatter paths targeting API directories. The body contains at least three API conventions.
 3. Create .claude/rules/terraform.md with paths: [`"terraform/**/*"`, `"**/*.tf"`] and infrastructure conventions
-   *Why:* Infrastructure conventions are completely irrelevant when editing application code. Path-scoped rules ensure Terraform rules never consume tokens during React or API development sessions.
+   **Why.** Test both a Terraform file and an unrelated file in fresh sessions, so earlier loaded context cannot confound the check.
    **You should see:** A file at .claude/rules/terraform.md with YAML frontmatter paths matching Terraform files. The body contains infrastructure-specific conventions.
-4. Edit a test file and use /memory to verify that testing rules are loaded but API and Terraform rules are not
-   *Why:* This proves the conditional loading mechanism works. The exam tests whether you understand that path-specific rules load only for matching files, and /memory is the diagnostic tool to verify this.
-   **You should see:** When editing a .test.ts file, /memory output lists .claude/rules/testing.md as loaded. The .claude/rules/api-conventions.md and .claude/rules/terraform.md files do NOT appear in the /memory output.
-5. Edit an API handler and verify that API rules load while testing and Terraform rules do not
-   *Why:* This is the complementary verification. Switching contexts should swap which rules are loaded, confirming that the glob patterns correctly scope each rule file.
-   **You should see:** When editing a file in src/api/, /memory output lists .claude/rules/api-conventions.md as loaded. The testing and Terraform rule files do NOT appear.
+4. In a fresh session read tests/order.test.ts and inspect Memory files with /context all.
+   **Why.** A matching read is enough to load the rule. A separate edit should not be required.
+   **Check.** Only the test rule among the three scoped rules should match this path.
+5. In separate fresh sessions read src/api/order.ts and src/api/order.test.ts.
+   **Why.** Rules can overlap. Context previously loaded in a session can remain present.
+   **Check.** Expect the API rule for both and the test rule for the second as well.
 6. Compare the token footprint when all conventions are in root CLAUDE.md versus split into path-specific rules
    *Why:* Token efficiency is a key exam concept. Root CLAUDE.md loads all conventions for every session regardless of relevance. Path-specific rules load only matching conventions, reducing irrelevant context and preserving token budget for actual work.
-   **You should see:** With all conventions in root CLAUDE.md, /memory shows the full set of conventions loaded even when editing a simple utility file. With path-specific rules, /memory shows only the relevant subset. The token count for loaded configuration is measurably smaller when using path-specific rules for targeted editing sessions.
+   **Check.** Compare /context all and measured token use for identical tasks in fresh sessions.
 ### 3.4. Practice Plan Mode vs Direct Execution Decision-Making
 **Difficulty:** Intermediate · **Estimate:** 45 minutes · [article](https://claudecertificationguide.com/learn/3-claude-code-config/3-4-plan-mode-execution#build-exercise)
 
@@ -347,14 +347,14 @@ Source: https://claudecertificationguide.com/learn/exercises
 **Difficulty:** Advanced · **Estimate:** 45 minutes · [article](https://claudecertificationguide.com/learn/3-claude-code-config/3-6-cicd-integration#build-exercise)
 
 1. Write a CI script that runs Claude Code with the -p flag for non-interactive PR analysis
-   *Why:* The -p flag is the single most directly testable fact in Domain 3. Without it, the CI job hangs indefinitely waiting for interactive input. This is Question 10 in the official sample questions.
+   **Why.** The -p flag enables non-interactive use. Test timeout, unavailable credentials and denied calls.
    **You should see:** A CI script (GitHub Actions YAML, GitLab CI, or similar) that invokes claude -p with a review prompt. The job completes successfully without hanging. The output is printed to stdout and captured by the CI system.
 2. Add --output-format json and --json-schema to produce structured findings with file, line, severity, and message fields
    *Why:* CI output must be machine-parseable. Automated systems need structured JSON to post inline PR comments, filter by severity, and track findings across runs. Human-readable text output cannot be reliably parsed by downstream tools.
    **You should see:** The Claude Code output is a JSON envelope whose structured_output field conforms to the specified schema. Each finding has file, line, severity, and message fields. Piping the output to jq .structured_output extracts the validated data without errors.
-3. Configure the pipeline to parse the JSON output and post findings as inline PR comments
-   *Why:* Inline PR comments at exact file and line numbers provide actionable feedback. Generic PR-level comments are ignored. Structured JSON output makes precise inline commenting possible.
-   **You should see:** Each finding from the JSON output appears as an inline comment on the PR at the exact file and line number. Severity levels are visible. Developers can see the finding in context alongside the code it references.
+3. Validate process status, error status, structured_output and diff locations before rendering simulated inline comments.
+   **Why.** Missing output cannot be treated as a successful review. Use a fixture without write credentials.
+   **Check.** Valid findings map to changed lines. A failed or truncated review produces an explicit incomplete status.
 4. Add a section to CLAUDE.md documenting testing standards, available fixtures, and review criteria for CI-invoked Claude Code
    *Why:* Claude Code reads CLAUDE.md in CI just as in interactive mode. Without project context, CI-invoked test generation produces low-value boilerplate. With testing standards and fixture documentation, generated tests follow team patterns.
    **You should see:** The CLAUDE.md file contains a clearly marked CI-relevant section with testing standards, available fixture paths, and review severity criteria. CI-invoked Claude Code produces tests using the documented factories and fixtures rather than generic boilerplate.
@@ -380,10 +380,10 @@ Source: https://claudecertificationguide.com/learn/exercises
    **You should see:** Your prompt now contains at least one code snippet per severity level, each showing the actual pattern that defines that severity, not a prose description of what that severity means.
 4. Compare false positive rates between the two versions on the same test set and document which approach produces more consistent classification
    *Why:* Quantifying the improvement validates the explicit criteria approach and builds the evaluation skill the exam expects. You should be able to articulate why one approach outperforms the other with data, not intuition.
-   **You should see:** A clear reduction in false positives with the explicit criteria version. The vague prompt should produce 30-50% inconsistency while the explicit criteria version should be below 15%. Classification should be stable across repeated runs.
-5. Temporarily disable any category with above 25% false positive rate and document the criteria refinements needed before re-enabling
-   *Why:* The trust recovery strategy is a key exam concept: high false positive rates in one category destroy developer trust in ALL categories. Disabling problematic categories restores system-wide trust while you iterate on their criteria.
-   **You should see:** A document listing which categories exceed the 25% threshold, what specific criteria refinements are needed (e.g., add code examples for edge cases), and a re-enablement plan with target false positive rates.
+   **Check.** Report measured false positives among true negatives and missed issues among true positives. A tiny sample cannot establish stable rates.
+5. Investigate noisy categories against a predefined tolerance. Retain independent review of high-risk categories.
+   **Why.** Suppressing a noisy category can raise missed-defect risk. Check both rates after revising the rubric.
+   **Check.** Document the observed counts, chosen threshold, risk owner and retest criteria.
 ### 4.2. Build a Few-Shot Enhanced Extraction Prompt
 **Difficulty:** Intermediate · **Estimate:** 45 minutes · [article](https://claudecertificationguide.com/learn/4-prompt-engineering/4-2-few-shot-prompting#build-exercise)
 
@@ -406,25 +406,25 @@ Source: https://claudecertificationguide.com/learn/exercises
 **Difficulty:** Intermediate · **Estimate:** 45 minutes · [article](https://claudecertificationguide.com/learn/4-prompt-engineering/4-3-structured-output#build-exercise)
 
 1. Define an extraction tool with a JSON schema: 3 required fields, 3 optional/nullable fields, an enum with unclear and other options, and a detail string field for the other category
-   *Why:* Schema design directly prevents fabrication. Required fields pressure the model to invent values when information is absent. Optional/nullable fields allow honest null responses. This is the root cause fix for hallucinated extraction data.
+   **Why.** Nullable fields can represent unknowns. Check values against evidence even when the schema is valid.
    **You should see:** A valid JSON schema with required array containing only the 3 always-present fields, nullable type definitions for optional fields, and an enum array including unclear and other alongside the standard categories.
 2. Test with tool_choice auto and observe cases where the model returns text instead of calling the tool
    *Why:* The exam tests the distinction between auto, any, and forced tool_choice. Auto allows the model to respond conversationally instead of calling a tool, which means no guaranteed structured output. You need to see this failure mode firsthand.
-   **You should see:** At least one response where the model returns a text message describing the document contents instead of calling the extraction tool. This demonstrates why auto is unsuitable when you need guaranteed structured output.
-3. Switch to tool_choice any and verify the model always returns structured output via a tool call
-   *Why:* tool_choice any guarantees a tool call while letting the model choose which tool. This is the correct setting for guaranteed structured output when the document type is unknown, a key exam distinction from auto.
-   **You should see:** Every response has stop_reason of tool_use and contains a valid tool call with structured output conforming to your schema. No text-only responses.
-4. Force a specific tool with tool_choice {type: tool, name: extract_metadata} and verify the mandatory extraction step runs
-   *Why:* Forced tool selection ensures a mandatory first step executes regardless of the model decision. The exam tests this for scenarios like metadata extraction that must run before enrichment steps.
-   **You should see:** The response always calls the exact tool you specified, even when the document content might suggest a different tool would be more appropriate. The model has no flexibility in tool selection.
+   **Check.** Record the observed mix of calls and text. Auto permits both but a small sample can contain just one.
+3. On a compatible configuration use `tool_choice: {"type":"any"}` and define strict tools for schema enforcement.
+   **Why.** Required selection and valid arguments are different controls. Inspect stop_reason before consuming a result.
+   **Check.** A successful forced turn should include a tool call. Test a truncated response separately and reject partial arguments.
+4. Require the named extract_metadata tool where supported and gate the next step on success.
+   **Why.** A named choice targets one tool. Authorization, execution and validation still belong to the application.
+   **Check.** A failed tool call or refusal must leave dependent enrichment pending.
 5. Process 5 documents — 3 with complete data and 2 with missing fields — and verify nullable fields return null rather than fabricated values
-   *Why:* This validates the most important schema design principle: optional/nullable fields prevent fabrication. The exam specifically tests the scenario where required fields pressure the model to invent plausible-looking data for absent information.
+   **Why.** A null value can represent missing evidence. Compare all non-null fields with the original document.
    **You should see:** For the 3 complete documents, all fields populated with correct values. For the 2 documents missing information, the nullable fields return null instead of fabricated values. No invented dates, amounts, or identifiers.
 ### 4.4. Build a Validation-Retry Loop for Document Extraction
 **Difficulty:** Advanced · **Estimate:** 60 minutes · [article](https://claudecertificationguide.com/learn/4-prompt-engineering/4-4-validation-retry-loops#build-exercise)
 
 1. Define an extraction tool with calculated_total and stated_total fields, a conflict_detected boolean, and detected_pattern fields for tracking which constructs trigger findings
-   *Why:* Self-correction fields like calculated_total vs stated_total enable automatic discrepancy detection without external logic. conflict_detected booleans and detected_pattern fields create the data foundation for systematic prompt improvement.
+   **Why.** Compute totals independently in code and compare them with stated values after accounting for discounts and tax. Model-generated flags alone may miss discrepancies.
    **You should see:** A JSON schema with separate calculated_total and stated_total number fields, a total_discrepancy boolean, a conflict_detected boolean, and a detected_pattern string field on each finding in the line_items array.
 2. Implement validation logic that checks: field completeness, numerical consistency (calculated sum matches stated total), enum validity, and date ordering
    *Why:* Semantic validation catches errors that tool_use cannot. The exam distinguishes schema syntax errors (eliminated by tool_use) from semantic errors (wrong sums, misplaced values) that require validation logic and retry loops.
@@ -433,8 +433,8 @@ Source: https://claudecertificationguide.com/learn/exercises
    *Why:* Retry-with-error-feedback is dramatically more effective than naive retries. Without the specific error, the model has no guidance and typically reproduces the same mistake. With the error, the model can target its self-correction.
    **You should see:** A retry message that includes all three elements: the original document text, the JSON of the failed extraction, and the specific validation error string. The model should produce a corrected extraction on retry.
 4. Test with 5 documents: 2 with fixable errors (misplaced values, wrong totals) and 3 with unfixable errors (absent information) — verify the loop retries only fixable cases
-   *Why:* The retry effectiveness boundary is the most aggressively tested concept in this task statement. Retries fix format mismatches and structural errors but cannot create information absent from the source. The exam presents both scenarios and expects you to identify which is fixable.
-   **You should see:** The 2 fixable documents succeed after 1-2 retries with corrected totals or field placements. The 3 unfixable documents are correctly identified as having absent information and flagged for human review rather than retried.
+   **Why.** Retry when supplied evidence can resolve the error. Stop when required information is absent.
+   **Check.** Record which fixable errors were corrected. Mark missing evidence explicitly and stop bounded retries on exhaustion.
 5. Log detected_pattern data for each finding and analyse which patterns are most frequently dismissed to identify prompt refinement priorities
    *Why:* detected_pattern fields create a systematic improvement loop. When developers consistently dismiss findings triggered by a specific pattern, that pattern likely needs prompt refinement. This turns dismissal data into actionable prompt improvement priorities.
    **You should see:** A log or table showing each detected_pattern, its frequency, its dismissal rate, and a prioritised list of patterns needing prompt refinement. Patterns with high dismissal rates should be at the top.
@@ -442,20 +442,20 @@ Source: https://claudecertificationguide.com/learn/exercises
 **Difficulty:** Intermediate · **Estimate:** 45 minutes · [article](https://claudecertificationguide.com/learn/4-prompt-engineering/4-5-batch-processing#build-exercise)
 
 1. List 5 workflows in a hypothetical organisation and categorise each as blocking (synchronous) or latency-tolerant (batch-eligible) with justification
-   *Why:* The matching rule between synchronous and batch API is the most tested concept in this task statement. The exam presents a scenario where a manager proposes switching everything to batch for cost savings, and you must identify which workflows cannot tolerate the 24-hour processing window.
+   **Why.** Consider both response latency and whether the same request must wait for a client-side tool result.
    **You should see:** A table with 5 workflows, each clearly categorised with justification. Blocking workflows have someone or something waiting for the result. Batch-eligible workflows consume results later with no real-time dependency.
 2. Define a batch submission for 20 documents using the Message Batches API format with unique custom_id fields for each document
    *Why:* custom_id fields are the mechanism for correlating request-response pairs in batch results. Without unique identifiers, you cannot determine which documents succeeded or failed, making failure handling impossible.
    **You should see:** A valid batch request object with 20 entries, each containing a unique custom_id, model specification, max_tokens, and a messages array with the document content.
 3. Implement failure handling: parse batch results, identify failures by custom_id, and construct a retry batch containing only failed documents with increased max_tokens
    *Why:* Resubmitting only failures with targeted modifications is the correct batch failure pattern. Resubmitting the entire batch wastes cost on already-successful documents. The exam tests that you understand custom_id correlation and targeted retry.
-   **You should see:** A failure handler that filters results by error status, extracts the custom_id values of failures, looks up the original documents, and creates a retry batch with modifications like increased max_tokens or chunked content.
-4. Calculate the batch submission frequency needed to guarantee a 30-hour SLA given the 24-hour maximum processing window
-   *Why:* SLA calculation with the 24-hour batch processing window is a direct exam test point. You must work backwards from the SLA deadline to determine when to submit, accounting for the maximum processing time plus a safety margin.
-   **You should see:** A calculation showing: 30-hour SLA minus 24-hour maximum processing window equals 6 hours of buffer. Submission must occur at least 30 hours before the deadline, with batches submitted every 4-6 hours to guarantee the SLA with margin.
+   **Check.** Match by custom_id, preserve successes and classify errors, expired and canceled requests. Correct invalid inputs before retrying.
+4. Calculate the recovery budget for a 30-hour target with a four-hour submission cadence.
+   **Why.** A 24-hour processing window can end with expiration. A submission schedule alone cannot guarantee successful completion.
+   **Check.** 30 − 4 − 24 leaves two hours. Simulate an expired item and check whether an authorized fallback can still meet the deadline.
 5. Create a 5-document sample set and refine extraction prompts iteratively before submitting the full batch of 20 documents
-   *Why:* Prompt refinement on a sample set before batch submission is the most cost-effective batch processing strategy. A 90% first-pass success rate means 2 retries on 20 documents. A 60% first-pass rate means 8 retries, four times the resubmission cost.
-   **You should see:** A sample set covering the range of document types and edge cases, 2-3 prompt iterations improving accuracy on the sample, and then the full batch submission achieving a high first-pass success rate.
+   **Why.** A small pilot can expose schema errors early. Hold back the other documents for a first-attempt comparison.
+   **Check.** Compare first-pass accuracy, retry volume and cost on the unseen subset, reported separately from the pilot.
 ### 4.6. Build a Multi-Pass Code Review System
 **Difficulty:** Advanced · **Estimate:** 60 minutes · [article](https://claudecertificationguide.com/learn/4-prompt-engineering/4-6-multi-pass-review#build-exercise)
 
@@ -472,8 +472,8 @@ Source: https://claudecertificationguide.com/learn/exercises
    *Why:* Confidence-based routing directs limited human reviewer attention to the findings that need it most. The exam distinguishes raw uncalibrated confidence from calibrated thresholds validated against labelled sets.
    **You should see:** Each finding annotated with a confidence score, reasoning for the score, and a routing decision (direct_report or human_review). The routing threshold should separate clear-cut findings from uncertain ones.
 5. Use a separate Claude instance (fresh session, no prior context) to review a subset of the generated findings and compare its assessment to the original confidence scores for calibration
-   *Why:* Independent review instances approach output fresh without the bias of I chose this because reasoning. This step calibrates confidence thresholds by comparing self-reported confidence against independent assessment, the method the exam identifies as the correct approach.
-   **You should see:** A calibration dataset showing the relationship between reported confidence scores and independent verification results. Some high-confidence findings may be overturned, revealing calibration gaps that adjust your routing thresholds.
+   **Why.** Independent model review measures agreement. Use human labels or verified tests to estimate actual accuracy.
+   **Check.** Compare each confidence band against adjudicated findings and identify bands with too few observations.
 ## Domain 5 · Context Management & Reliability
 
 ### 5.1. Build a Persistent Case Facts Context Manager
@@ -556,16 +556,16 @@ Source: https://claudecertificationguide.com/learn/exercises
    **You should see:** An extraction function that returns each field with its value and a confidence score between 0.0 and 1.0. The system should process at least 4 document types with noticeably different confidence distributions per type.
 2. Implement accuracy tracking broken down by document type and field segment — not just aggregate metrics
    *Why:* The aggregate metrics trap is the most dangerous misconception in production extraction systems. 97% overall accuracy can hide catastrophic failure rates on specific document types because standard invoices dominate the volume. The exam tests that you must validate by document type AND field segment before automating.
-   **You should see:** An accuracy table showing each document type and field combination separately. Standard invoices should show 95%+ accuracy while handwritten receipts and international documents show 40-70%. The aggregate should look excellent (90%+) despite the poor per-type numbers.
+   **Check.** Record correct counts and denominators per field and document type, along with overall accuracy. Investigate any important segment hidden by the aggregate.
 3. Build a calibration module that takes a labelled validation set (ground truth) and produces calibrated confidence thresholds per field type per document type
    *Why:* Raw model confidence scores are not calibrated. A model reporting 0.90 confidence might actually be correct 94% of the time on date fields but only 82% on amount fields. Calibration using labelled validation sets is required before confidence scores can drive automated routing decisions.
    **You should see:** A calibration curve for each field type per document type, mapping reported confidence ranges to actual accuracy percentages. The curve should reveal that the same confidence score means different things for different field-document combinations.
 4. Implement stratified random sampling that selects high-confidence extractions for ongoing verification, sampling proportionally across all document types
    *Why:* High-confidence extractions are automated and not reviewed. If the model develops a novel error pattern affecting high-confidence items, only stratified sampling will catch it. Sampling only low-confidence items leaves you blind to systematic errors in automated extractions.
    **You should see:** A sampling function that selects a representative subset from each stratum (document type and confidence band), including samples from the high-confidence automated extractions. The sample should be proportional to the volume in each stratum.
-5. Build a review router that prioritises limited reviewer capacity on the highest-uncertainty items, dynamically reordering the review queue as new extractions arrive
+5. Allocate reviewer capacity by expected harm and uncertainty, preserving a sample of accepted items for monitoring.
    *Why:* Human reviewers are expensive and limited. Spreading capacity evenly across all extractions wastes time on high-confidence items while leaving insufficient capacity for uncertain items that need human judgement. Dynamic priority ordering ensures the most uncertain items are always reviewed first.
-   **You should see:** A priority queue that orders items by uncertainty (lowest confidence first), dynamically reorders as new extractions arrive, and serves the next-highest-uncertainty item to each available reviewer. The queue should never serve items in chronological order.
+   **Check.** Verify that a high-impact error cannot bypass required review simply because the model reports high confidence.
 ### 5.6. Build a Provenance-Preserving Synthesis Pipeline
 **Difficulty:** Advanced · **Estimate:** 60 minutes · [article](https://claudecertificationguide.com/learn/5-context-management/5-6-information-provenance#build-exercise)
 
@@ -586,7 +586,7 @@ Source: https://claudecertificationguide.com/learn/exercises
    **You should see:** A rendering function that detects the content type of each section and applies the appropriate format. Financial data should appear in tables with columns for year, value, and source. News should be prose paragraphs. Technical findings should be bulleted lists.
 ## Fill-in exercises (custom additions)
 
-Four exercises written to cover gaps found by cross-checking the scraped set against the Ravn study guide (fork_session, Explore-subagent isolation, @path depth limit, /compact + /memory). Format matches the scraped set.
+Four additional exercises on session branching, scoped discovery, imports and context management.
 
 ### F1. Compare Approaches in Parallel with fork_session
 **Difficulty:** Intermediate · **Estimate:** 40 minutes · [guide](https://ravnhq.github.io/claude-certified-architect/guides/en.html)
@@ -596,7 +596,7 @@ Four exercises written to cover gaps found by cross-checking the scraped set aga
 1. Start a Claude Code session that investigates a shared problem, for example: "This React app re-renders too often. Map the component tree and identify where state lives."
    *Why:* fork_session branches from *shared* context. You need a completed investigation phase first so both forks inherit the same discoveries. Without shared groundwork, you are not forking — you are just starting two independent sessions.
    **You should see:** A session that has mapped the component tree and located the state-holding components, with the findings present in context. No new code written yet.
-2. Fork the session twice: fork A gets the prompt "Implement a fix using Redux", fork B gets "Implement a fix using Context API".
+2. Create two branches from the same saved session with `claude --resume <id> --fork-session`. Compare two design proposals. Use separate worktrees before editing any files.
    *Why:* Both forks inherit everything up to the branch point and then diverge independently. This is the exact exam use case: comparing viable implementation approaches from a common understanding without re-explaining the investigation to either branch.
    **You should see:** Two independent sessions whose contexts both contain the original investigation. Neither fork sees the other's work. Each pursues only its assigned approach.
 3. Let each fork complete a minimal implementation and record the results: lines changed, new dependencies, and any trade-offs each fork surfaced.
@@ -666,7 +666,7 @@ Four exercises written to cover gaps found by cross-checking the scraped set aga
    *Why:* This is the verification that the pattern works. After summarisation, the conversation history no longer contains the original turns verbatim — only the facts you protected survive intact. The exam tests that lossy summarisation is acceptable *because* critical facts were extracted first.
    **You should see:** Correct, specific answers post-compact: the exact amount, order number, date, and line number come back. Try the same questions on a control run where you compacted *without* step 2 and observe degraded answers ("around $250", "early March").
 4. Use /memory to persist a project convention or preference you want available next session, then confirm it loads in a fresh session.
-   *Why:* /memory is the guide's designated command for cross-session persistence: it opens the CLAUDE.md file for editing, and the saved information loads automatically on startup. The exam contrasts this with re-explaining the same instructions every session.
+   **Why.** Use /memory to inspect or edit an appropriate memory file. Save only reusable conventions there. Keep sensitive case data in an authorized case store.
    **You should see:** An entry added to CLAUDE.md through /memory (for example a testing convention or a frequently used command). A new session in the same project has that entry in its loaded configuration under /context, with zero re-explanation.
 5. Write a two-line rule for your team: when to /compact, and what must be true before you do it.
    *Why:* The exam rewards knowing the conditions, not the keystroke. The rule should bind the two commands together: /compact is for long sessions filling with verbose tool output; before running it, critical facts must live in a persistent block, scratchpad, or memory.

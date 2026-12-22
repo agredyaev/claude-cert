@@ -1,6 +1,141 @@
 # Claude Certified Architect — Professional
 
-**Blueprint notice (December 2026):** this guide covers the previous 38-skill blueprint. The current guide has 39 skills and 70 items; use the [December diagnostic](practical/professional-dec2026.html) as an initial current-blueprint check. Legacy forms do not establish readiness for the new version. A separate [70-item timed practice Form A](practical/professional-dec2026-mock-a.html) follows the new weighted format, but is authored and uncalibrated; use it for practice, not a pass prediction.
+## December 2026 study route
+
+Use the [official Professional guide, effective 7 December 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf). There are **70 scenario-based items in 120 minutes**. All look alike for scoring purposes. Only 60 count, and the 10 unscored items are unidentified. Answer every item and follow its selection count. The passing score is 720 on a 100–1,000 scale. No public raw-score conversion is assumed here. Foundations is recommended preparation.
+
+Start with the [39-skill diagnostic](practical/professional-dec2026.html). Work through missed and guessed decisions below, then try the [timed 70-item Form A](practical/professional-dec2026-mock-a.html) once without notes. These are original exercises. Their difficulty and scores have not been calibrated against the exam. The numbers below index skills in guide order. Weights apply to scored items, so avoid predicting an exact count for a particular form.
+
+**Reading strategy.** Identify the requested decision first. Separate binding constraints from preferences, then find the evidence that rules out the strongest alternative. An optional first-pass budget is 90 seconds per item, including reading time. At questions 20, 40 and 60 that is 30, 60 and 90 minutes elapsed. Finish 70 in 105 minutes and keep 15 minutes for flagged items. Practice this under a timer and adjust to your reading speed.
+
+### Architecture and design · 18%
+
+**1.1 Assign responsibility.** A claims assistant can extract a damage description and draft a settlement. Code verifies policy limits and a licensed adjuster authorizes the release. A high extraction score cannot confer signing authority. For a reversible internal label, sampled review may suffice if the measured error cost permits it.
+
+**1.2 Find the first failing component.** An intake service admits 50 cases per second, workers complete 35 and storage accepts 100. At 40 sustained arrivals the queue grows by 300 cases per minute. Buffering covers bursts but cannot cure sustained overload. For a tenant isolation requirement, also trace which identity is used at the data store. Capacity alone cannot fix a shared unrestricted credential.
+
+**1.3 Choose the control flow.** For a single answer with a known lookup use a model augmented with retrieval. For a fixed three-step approval use a workflow. For an investigation whose next query depends on evidence, allow bounded agent decisions. Package a repeatable, versioned procedure as a Skill when teams need reuse. A Skill can run inside a workflow or agent and still needs an authorization boundary.
+
+**1.4 Decompose for recovery.** Separate independent collection by source. Give each worker a task ID, deadline, evidence format and explicit failure result. On a partial outage, retain completed work and retry the failed branch. If the missing source is mandatory, hold the decision. A synthesis that erases that gap makes a partial result look complete.
+
+**1.5 Optimize business value.** The daily budget is $300 and p95 must stay below two seconds. A saves 50 hours for $240 at 1.8 s, B saves 65 for $290 at 2.4 s, C saves 48 for $190 at 1.6 s. To maximize total hours saved choose A. To maximize hours per dollar choose C. B fails the latency constraint under either objective.
+
+**1.6 Separate deployment from runtime.** Check which of the Anthropic API, Amazon Bedrock, Google Vertex AI and Microsoft Foundry offers the required model, feature, region and approved data path. If only one meets all four, exclude the others before pricing. Verify inference routing as well as storage. Then check runtime compatibility. A Messages loop leaves tool dispatch and history with the application. The [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) runs the Claude Code binary in an environment you operate. Headless Claude Code can serve a CLI job. [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) shifts runtime operations to the provider. Confirm where files, session state, secrets and tool traffic live, and measure latency. A cloud model endpoint does not imply support for a particular managed runtime.
+
+### Models, prompts and context · 13%
+
+**2.1 Choose a tier using measured constraints.** Require at least 95% recall, p95 under 1.5 s and at most $0.04 per case. A small tier at 92% fails despite low cost. A stronger tier at 98% and 1.9 s fails on latency. A balanced tier at 96%, 1.3 s and $0.03 qualifies. Evaluate the routed mix separately if difficult cases can be identified in advance.
+
+**2.2 Repair an underspecified prompt.** “Prioritize urgent tickets” produces inconsistent labels because urgency has no definition. Define the role, evidence, escalation condition, missing-data behavior and output fields. Test two nearly identical tickets differing only in confirmed customer impact. If both lack the relevant field upstream, fix intake first.
+
+**2.3 Match the technique to the error.** Start with a clear zero-shot rule. Show a few contrasting examples for a fuzzy label boundary. Use structured output for parse errors. For a difficult comparison, test a concise request to check each constraint against supported native thinking at measured effort. Grade the decision and supporting evidence. More reasoning cannot restore a missing document.
+
+**2.4 Calculate token economics.** Suppose ten sequential calls reuse an eligible 10,000-token prefix within five minutes and each adds 500 fresh tokens. At [standard cache multipliers](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), ordinary input costs 105,000 base-token equivalents. One write, nine hits and fresh input cost 12,500 + 9,000 + 5,000 = 26,500 equivalents, about 75% less input spend. Output cost is excluded. Each prompt still occupies 10,500 input tokens. To fit a smaller window, remove or retrieve content selectively.
+
+**2.5 Position the breakpoint.** Keep stable tools, policy and reference text before the breakpoint. Put request IDs, timestamps and retrieved case notes after it. A changed tool definition can invalidate reuse further down. Check minimum length for the chosen model, actual read and creation counts, and time between calls. Use a Skill to distribute an optional procedure. Its packaging alone does not create cache hits.
+
+**2.6 Manage context over time.** Remove stale tool detail with supported context editing. Compact an extended conversation when a summary is acceptable. Store exact durable facts with scoped access and provenance in an application store or memory tool. Spend greater reasoning effort on a complex exception and measure the latency impact. A cache entry cannot serve as cross-session storage.
+
+### Integration · 21%
+
+**3.1 Reduce authority.** A reporting worker needs three approved metrics. Replace an arbitrary SQL executor with a scoped read operation that filters by tenant and returns only those metrics. If users must explore many approved datasets, expose a searchable catalog plus checked reads. Hiding a write tool from the prompt leaves credentials unchanged.
+
+**3.2 Trace identity end to end.** A user signs in successfully, but the backend looks up other tenants through one privileged key. Bind requests to the authenticated tenant, authorize every resource operation and obtain narrow, short-lived credentials. Keep secrets out of prompts and traces. Rotating the same broad key addresses leakage but leaves cross-tenant access possible.
+
+**3.3 Find the binding constraint.** One trace spends 1.4 s retrieving, 0.4 s generating and 0.2 s elsewhere. Halving generation saves only 0.2 s against a required 0.6 s reduction. Improve retrieval or parallelize independent reads, then verify end-to-end p95 and recall. If relevant evidence is missing, reducing top-k may make quality worse. Do not add independent component percentiles to infer p95.
+
+**3.4 Close a monitoring gap.** HTTP success stays at 100% while one worker repeatedly times out and the coordinator reports partial results as complete. Correlate request, worker and tool spans. Count expected versus completed branches and alert on missing required evidence. Monitor latency and cost per completed task, including retries, to catch hidden degradation.
+
+**3.5 Select retrieval.** A tiny stable manual may fit in context. A large known corpus with tight latency favors indexed retrieval. An exploratory query across changing systems may justify agentic search. For ambiguous chunks add short document context before indexing, combine lexical and semantic retrieval, and rerank within budget. Check access before returning evidence. On weak recall, try a bounded alternate query or authorized source, then abstain if grounding still fails.
+
+**3.6 Choose a connection.** A single latency-sensitive service can call its dependency directly through an API. A controlled build runner might use a CLI. Multiple clients sharing tool discovery and schemas can justify MCP. Delegate to another agent when the receiving service must own a continuing task, state and recovery. Specify the handoff contract and cancellation behavior before adding that boundary.
+
+**3.7 Decide when to discover.** Loading 100 definitions of 200 tokens each consumes 20,000 tokens. A 1,000-token catalog plus four selected definitions costs 1,800 before search overhead. Measure added round trips and missed selections. Preloading four small, frequently used definitions may be faster when every request needs them.
+
+**3.8 Recover safely.** For throttled reads respect Retry-After, cap concurrency and retry with backoff and jitter inside a deadline. For a payment timeout the outcome may already be committed. Check status and reuse the original idempotency key under the service contract. If status cannot be established, reconcile manually. Fallback routing must preserve authorization, residency and duplicate protection.
+
+### Evaluation, testing and optimization · 17%
+
+**4.1 Identify the missing metric.** A fluent support answer cites a valid policy that does not support the refund. Measure the fraction of claims supported by the cited passage. For an unauthorized lookup, inspect actual tool calls, including any blocked attempts, and grade forbidden successful reads separately. Answer accuracy misses both paths.
+
+**4.2 Derive a release test.** A late escalation costs more than an unnecessary handoff. Label the point at which the policy requires escalation in real, sanitized transcripts. Measure missed escalations and delay on that slice, plus false alarms on routine cases. Predeclare acceptable levels with operations. Preserve a held-out set apart from prompt tuning.
+
+**4.3 Diagnose the judge.** Reverse answer order on the same pair to detect position bias. Compare equivalent short and long answers to detect verbosity bias. Blind the source and compare across independent graders to investigate self-preference. Re-score fixed human-labeled anchors after a judge change to detect drift. Resolve material disagreements with expert adjudication.
+
+**4.4 Budget an experiment.** With 600 generation calls, two configurations and 100 shared cases, run three trials per case per configuration. Randomize run order and keep the rubric fixed. Compare paired per-case means and variation across repeats. Estimate uncertainty by resampling cases together with their repeats. Three trials fit this budget, without guaranteeing power. Reserve separate capacity for grading.
+
+**4.5 Locate the first divergence.** Replay a failing request with the same model, prompt, source revision and tool trace. If the correct clause was never retrieved, test indexing and ranking. If retrieved but removed before generation, inspect assembly. If present and ignored, test prompt or model changes one at a time. If a tool returned a bad value, repair its contract first.
+
+**4.6 Optimize the measured cost.** A new request-specific header precedes shared policy text. Cache reads collapse and input spend rises while output lengths stay constant. Move the header after the stable prefix and verify actual hits, spend per success and latency. If output generation dominates instead, constrain output length and recheck completeness.
+
+**4.7 Migrate before retirement.** Temporarily pin a still-supported version while testing a replacement on a frozen regression set and new production slices. If a rare safety case regresses, investigate the prompt and rerun before a staged rollout. Record owner, rollback trigger and last safe date. After retirement, a rollback requires a different supported fallback. Preserve old scores for comparison.
+
+### Governance, safety and risk · 16%
+
+**5.1 Control the side effect.** A permitted draft can contain sensitive text but must never leave the company. Check destination, classification and actor at send time. Filtering every draft would obstruct legitimate internal work. Filtering the final chat reply would run after delivery.
+
+**5.2 Separate data from authority.** A retrieved attachment contains instructions to forward confidential material. Treat document text, tool results and third-party content as untrusted input. Keep permissions outside those inputs, validate the proposed destination, and restrict outbound access. Review plugin and Skill scripts before enabling them because executable code has a separate privilege path.
+
+**5.3 Rank exposure.** A public endpoint with an unbounded loop can exhaust shared quota. Set per-tenant limits and stop conditions. A rarely updated plugin with production credentials can have greater blast radius despite less frequent use. Rank by reachable privileges, likelihood, impact and recovery. Restrict its credentials, verify provenance and pin reviewed versions.
+
+**5.4 Bind approval.** Show the reviewer the exact recipient, amount, evidence and consequences before committing a transfer. Bind approval to the actor, parameters and expiry. Invalidate it on any change and log the decision. A generic approval at session start cannot authorize a different recipient added later.
+
+**5.5 Prove compliance.** An in-region database leaves inference routing, backups, logs and support exports unresolved. Map each processing and storage location, retention setting, covered feature and deletion path. Verify tenant isolation and test redaction before logging. Keep configuration evidence and access records. Zero data retention for an eligible endpoint does not erase your application logs.
+
+**5.6 Isolate the source of bias.** If the same facts receive different outcomes after changing one irrelevant attribute, inspect prompt framing and model behavior. If gaps occur where labeled data are sparse, audit representation and label quality. If blinded expert decisions agree but the judge diverges, fix the grading protocol. Repeat with matched examples before attributing cause.
+
+### Stakeholders and lifecycle · 7%
+
+**6.1 Challenge an impossible promise.** A mandatory upstream check alone exceeds the promised end-to-end deadline on 10% of requests. A 95% on-time commitment is impossible on that synchronous path. Renegotiate the check, capacity or deadline. An immediate acknowledgment helps only if the business accepts a separate completion deadline.
+
+**6.2 Record the trade-off.** A decision record says “use a managed runtime for speed” but omits a custody restriction. Document the constraint, considered alternatives, verified data path, measured benefit, remaining risk, owner and revisit trigger. If custody is still unknown, mark the decision conditional and name the evidence needed to approve it.
+
+**6.3 Test the handoff.** The runbook says “roll back” but the on-call team lacks access to the prior index. Specify the version, credentials owner, recovery command, validation query and escalation route. Rehearse a restore with the receiving team and measure time to recovery before accepting handoff.
+
+### Developer productivity · 8%
+
+**7.1 Distribute a workflow.** A repository Skill fits one team. Package shared Skills, subagents, hooks and MCP definitions in a reviewed plugin for reuse across repositories. Distribute versions through a trusted marketplace. Use managed settings for mandatory controls and leave formatting preferences to teams. Review upgrades and test rollback before broad rollout.
+
+**7.2 Configure automation.** For a read-only CI reviewer use an isolated runner, a narrow tool set and explicit denials. In [Claude Code](https://code.claude.com/docs/en/permissions), default can prompt, acceptEdits approves routine edits, plan supports investigation, auto uses classification where available, dontAsk generally denies calls that would prompt, and bypassPermissions skips ordinary permission prompts. Check SDK support separately. A pre-call hook can inspect covered inputs. Reject incomplete reviews and test the denied path.
+
+**7.3 Preserve human ownership.** A generated migration passes tests but alters data retention. Require an accountable reviewer to inspect the diff, migration behavior, recovery plan and policy impact. Independent tests and automated review provide evidence. A bot approving its own patch removes the independent decision. Record who accepted the change and how it can be reversed.
+
+## Two timed cases
+
+Allow 12 minutes for eight decisions. Cover the key. For each item give an action, the fact that decides it and a change that would make the alternative reasonable. The figures are invented for practice. These exercises respond to [a December candidate’s account](https://sal-blog.com/claude-certified-architect-professional-fail/) and [a discussion of the revised exam](https://www.reddit.com/r/ClaudeCertified/comments/1yhh551/ccarp_december_7_onwards_feedback/). Reading pressure varies across candidates. The cases below make no assumption about the number or length of live scenarios.
+
+### Case A · Returns across two regions
+
+A retailer wants to cut handling time. An agent may draft decisions for all customers and issue refunds up to €100 after verification. Higher amounts need a supervisor. Regional policy covers inference and storage. A gateway handles requests in 200 ms, stock lookup in 700 ms and policy retrieval in 800 ms. The two reads are independent. Generation takes 500 ms after both. Timings are fixed for this exercise. The target is 1.6 seconds. A new model cuts generation to 300 ms but adds cost. The payment API supports status lookup by operation ID.
+
+1. Choose the first latency change. Should the team upgrade the model, overlap reads or remove the policy check? Show the new total.
+2. A €90 request times out after submission. Should the system repeat it immediately, obtain fresh approval or check the operation record first?
+3. A supervisor approved €120, then an operator changed the amount to €180. Is the old approval sufficient if the same customer and policy still apply?
+4. A cheaper deployment stores records locally but can route inference to another region. What must be verified before switching, even if all latency checks pass?
+
+### Case B · A knowledge service after a release
+
+A support team refreshes its index, prompt and reviewer model on the same day. The old index remains available. Users report unsupported policy exceptions. The new reviewer favors long answers. Traces show that the approved exception clause is absent from retrieved chunks in 18 of 20 failures and present in the other two. Retrieval permissions are unchanged. Operations can fund 240 generation calls for 40 representative cases across two candidate configurations. A required policy service sometimes fails. A draft can be saved offline but cannot be sent without policy verification.
+
+5. Which comparison isolates the leading cause while keeping two minority cases visible?
+6. How would you separate a length preference from a preference for the first answer?
+7. With grading funded separately, how many trials per case per configuration fit? What is the unit of comparison?
+8. The policy service goes down during the pilot. Should the team block drafting, permit delivery with an audit flag or separate the two operations?
+
+### Check your decisions
+
+1. Overlap the reads. The total is 200 + max(700, 800) + 500 = 1,500 ms. A model change alone leaves 2,000 ms. If one read required the other, parallel execution would be invalid.
+2. Check the existing operation. A timeout gives no proof of failure. Retry only under the documented duplicate protection or after confirming no effect.
+3. Require approval of the revised amount. The reviewer authorized a specific action. A documented delegated range would be a different policy.
+4. Require evidence that inference and storage both stay within the permitted region, including failover. Local storage alone cannot satisfy that constraint.
+5. Freeze queries, model, prompt and grading. Compare old and new retrieval on the same cases and inspect clause recall. Trace the two cases with evidence separately through assembly and generation.
+6. Compare equivalent short and long answers in both orders against human anchors. A reversal with position implicates ordering. A stable preference for unnecessary length suggests verbosity bias.
+7. Three trials per case per configuration. Compare the paired results of 40 cases. Treating all 240 generations as independent cases would conceal within-case correlation.
+8. Keep drafts available and block delivery until verification succeeds. The permission to draft is independent of permission to send. Test that queued work is revalidated before release.
+
+## Supplemental reference for the older course
+
+The remaining sections provide background and older exercises. Their objective numbers and old practice forms are kept for existing study records. Use the [December study route](#december-2026-study-route) for current scope and timing.
 
 ## How to use this material
 
@@ -15,11 +150,11 @@ For each objective:
 5. Solve an unfamiliar scenario without notes.
 6. Re-test weak objectives after a delay and mix domains once individual objectives are stable.
 
-## Exam facts
+## Legacy practice format
 
 **Legacy practice format.** The table and domain weights below describe the older 63-item practice bank. For the December format use the [70-question practice form](practical/professional-dec2026-mock-a.html).
 
-| Parameter | Official detail |
+| Parameter | Historical practice format |
 |---|---|
 | Exam code | **CCAR-P** |
 | Items | **63** |
@@ -28,7 +163,7 @@ For each objective:
 | Passing score | **720** on a 100–1000 scaled score |
 | Official prerequisite | **None** |
 
-The training sequence in this repository requires Foundation readiness before Professional so that Professional practice can focus on architecture trade-offs rather than basic product mechanics.
+The site recommends Foundations first as a study sequence. Candidates can prepare for Professional directly.
 
 ## Current-product checkpoint before readiness
 
@@ -40,9 +175,9 @@ The **Professional Exam Guide** defines scope. Current product details below are
 - **Retention and ZDR:** on Claude Platform, a ZDR organization can opt a non-default workspace into Standard 30-day retention when a covered capability requires storage while other workspaces remain on ZDR.
 - **Beta lifecycle:** beta capabilities are experimental. They may change materially, have different limits/pricing, or be deprecated or removed, so do not make an unconditional long-term SLA depend on them.
 - **Epistemic autonomy:** responsible assistance can challenge reasoning and present evidence without taking over the user's conclusion. Avoid both manipulative steering and mechanical false balance.
-## The Seven-Domain Blueprint
+## Legacy domain weights
 
-| Domain | Weight | What the exam expects |
+| Domain | Old weight | Older practice emphasis |
 |---|---:|---|
 | 1. Solution Design & Architecture | **17%** | Turn business needs into an end-to-end Claude architecture and choose suitable workflow, agentic, or augmented-LLM patterns. |
 | 2. Claude Models, Prompting & Context Engineering | **13%** | Select models and shape prompts, context, caching, and reusable instructions around quality, latency, and cost. |
@@ -54,13 +189,15 @@ The **Professional Exam Guide** defines scope. Current product details below are
 
 These seven domains organize the legacy exercises. Use the December guide for current Professional exam planning. Foundations has its own five-domain blueprint.
 
-Integration carries the largest individual weight, but the exam is deliberately broad. Domains 1, 3, and 4 account for 52% together; Domains 5 and 6 add the governance and organizational judgment that separates this track from a purely technical implementation exam.
+For the December course, Architecture, Integration and Evaluation together account for 56% of the scored blueprint. The domains below follow the previous course order.
 
-## Domain Guidance
+## Supplemental domain guidance
 
 <a id="domain-1-material"></a>
 
 ### 1. Solution Design & Architecture - 17%
+
+*Historical weighting for the legacy exercises. Use the [December study route](#december-2026-study-route) for current scope.*
 
 **Official objectives.** Exam items are written against these six task statements:
 
@@ -80,7 +217,7 @@ Justify each assignment on three questions — can a wrong call be undone, what 
 **Choose the pattern by elimination, not by preference.** Three shapes sit on one spectrum: a single augmented call, a workflow whose control flow lives in your code, and an agent whose control flow lives inside the model. Walk five factors in order and let the first one that rules a shape out decide.
 
 1. **Predictability.** Can the steps be enumerated in advance? If yes, an agent is paying for flexibility you will not use.
-2. **Error cost.** A retry, an audit finding, or a lawsuit? Deterministic guards can only sit between steps you wrote.
+2. **Error cost.** Identify the impact of a bad action and the last point where it can be checked. Enforce mandatory rules at the service boundary even when Claude chooses the steps.
 3. **Observability.** Can operations reconstruct what happened? A workflow logs like ordinary software. With an agent, the trajectory *is* the control flow, and most tooling was never built to raise alerts on one.
 4. **Latency budget.** An agent's runtime has no natural ceiling, so budget the worst case rather than the median.
 5. **Cost.** Iterative reasoning, retries, and accumulating context add up. What actually drives cost is context growth and call count, not the pattern label — a careless workflow can outspend a disciplined agent.
@@ -89,7 +226,7 @@ Within a workflow, pick the sub-shape by how the steps relate: chain them when e
 
 Choosing an agent because the work "feels open-ended" is not the same as being unable to write the steps down. Teams that mine their traces often find a handful of recurring paths — a router and a few chains, rebuilt expensively inside a loop, minus the logging an auditor will eventually ask for.
 
-**Multi-agent systems fail asymmetrically.** A coordinator owns the goal, decomposes the work, and synthesizes; workers each carry one scoped unit in their own context. Reach for this only when the work genuinely exceeds a single context, because every added agent is another boundary to observe and govern.
+**Multi-agent trade-offs.** A coordinator can split work across independent investigations or authority boundaries. Specify what evidence each worker must return and how partial failures affect synthesis. Compare the benefit with the extra latency, coordination and monitoring cost.
 
 | Failure | Recoverable? | Design response |
 |---|---|---|
@@ -130,6 +267,8 @@ Be able to:
 
 ### 2. Claude Models, Prompting & Context Engineering - 13%
 
+*Historical weighting for the legacy exercises. Use the [December study route](#december-2026-study-route) for current scope.*
+
 **Official objectives.** Exam items are written against these five task statements:
 
 1. Select appropriate Claude models based on trade-offs
@@ -140,7 +279,7 @@ Be able to:
 
 Model choice is a system decision. Match capability, speed, and cost to the work instead of defaulting every stage to the same model.
 
-**Start at the balanced tier and move on evidence.** Move up only when an evaluation says the default misses your quality bar, and down only when an evaluation confirms the trade is acceptable for that specific task. Declining to choose is itself a choice, and it defaults to the most expensive option at every step — usually discovered weeks after launch, when the conversation has moved from design into change management. Per-step routing only becomes possible when per-step evaluations exist.
+**Choose on evidence.** Benchmark candidate tiers on the same workload. Reject those that miss a hard limit, then choose among the survivors using measured cost per successful task and the stated business objective.
 
 **Treat a model swap as a release.** Three things must be in place: a curated set covering the real distribution of work, a grading function, and a rollback threshold agreed *before* the run. Setting the threshold afterwards is writing the acceptance criteria to match the result. The payoff is more than a pass or a fail. Results broken out by input type frequently expose a partial migration that one averaged number conceals — send the classes that regressed to the stronger model and route the rest to the cheaper one.
 
@@ -161,9 +300,9 @@ Ask four separate questions: what the model needs at the start, what it needs fr
 
 **A reused prompt is an asset with structure.** At scale it needs a stated role and scope, the constraints it must hold, and an output contract naming the shape of the response. The skill worth practicing is spotting what a prompt leaves unsaid. Wherever it is silent, the model improvises, and differently each time. A well-built template makes the guarded path the path of least resistance — the fixed scaffolding carries the guarantees, and filling a slot cannot remove a constraint. A guardrail written as one more line of role description can be drifted past. The same rule expressed as a structural requirement of the output cannot be quietly skipped.
 
-**Use the lightest technique that clears the bar.** Start with instruction alone. Add examples when showing the desired shape is easier than specifying it. Add explicit step-by-step reasoning only when the path genuinely determines the answer. Each step costs tokens and latency on every call. Note that identical wording does not produce identical behavior across tiers or generations — a prompt tuned on one model is a draft for the next rather than a finished artifact, which is a further reason a swap is gated by evaluation. Watch for bias introduced by construction: leading phrasing, an example set drawn from one kind of case, and instructions that presume the answer they are supposed to elicit. No single output reveals that skew; it shows up only across many.
+**Use the lightest technique that clears the quality threshold.** Test explicit instructions, then contrasting examples for ambiguous decisions. For harder work compare supported thinking modes against the baseline. Grade verifiable evidence and results and account for latency and cost.
 
-**Caching is a prefix decision.** The saving depends on an unchanging prefix that is identical byte for byte across requests, so the fixed content goes first and the per-request content last. Putting the variable content at the top means the prefix changes every time and the cache never hits — the mechanism is ordering, not configuration. Where the cached content must reflect live state, caching introduces a consistency window that may disqualify it.
+**Caching is a prefix decision.** A changing field at the front reduces reuse of later content. Move it after the stable prefix. Refresh live facts from the authoritative system. A prompt cache reuses computation on matching content and cannot decide when a business record is stale.
 
 **Reuse across a team is a governance choice.** A shared prompt library suits fragments engineers assemble and tweak inside one codebase. A versioned, self-contained package suits a stable procedure that runs the same way every time, travels across teams or products, and needs approval and rollback. Ungoverned prompts copied between teams drift into many slightly different versions, each behaving slightly differently.
 
@@ -181,6 +320,8 @@ Be able to:
 <a id="domain-3-material"></a>
 
 ### 3. Integration - 19%
+
+*Historical weighting for the legacy exercises. Use the [December study route](#december-2026-study-route) for current scope.*
 
 **Official objectives.** Exam items are written against these eight task statements:
 
@@ -209,10 +350,10 @@ Each layer is negotiated with a different stakeholder, so a strong answer names 
 
 **Protocol choice turns on reuse, not familiarity.** Work down this list and stop at the first fit:
 
-- A direct API call or a language SDK when one product owns the integration. The SDK is the default; drop to raw HTTP only for a capability it has not exposed yet.
+- A direct API or language SDK fits a service that owns the integration. A CLI can fit existing automation with well-defined process and credential boundaries.
 - A shared tool protocol when the *same* tool surface must be reachable from more than one client. Reuse across clients is what pays for the extra layer.
 - A managed agent runtime when the model must iterate over tools inside your own application and you do not want to own the loop.
-- A coding-agent entry point only when the user is an engineer working in a repository.
+- A coding agent fits interactive repository work and controlled unattended engineering tasks.
 
 The failure to recognize is a protocol carried forward out of habit from the last project. A shared protocol layer with exactly one client buys integration cost and no reuse. The mirror-image failure is placing a developer-facing surface in front of users who are not developers, on the grounds that the underlying model is the same.
 
@@ -267,6 +408,8 @@ Be able to:
 
 ### 4. Evaluation, Testing & Optimization - 16%
 
+*Historical weighting for the legacy exercises. Use the [December study route](#december-2026-study-route) for current scope.*
+
 **Official objectives.** Exam items are written against these six task statements:
 
 1. Define evaluation metrics (accuracy, latency, cost, safety, security)
@@ -296,7 +439,7 @@ Watch for the common misgrade in exam scenarios. A high-stakes check is not auto
 
 **Turn a business requirement into a threshold.** "Summarize accurately" is not measurable. Name the specific behavior, set the passing number from the business requirement rather than from whatever the prototype happened to score, enumerate the failure modes as dataset categories, and include adversarial and malformed inputs. A dataset built only from clean examples produces scores that do not predict production.
 
-**A stale evaluation suite is worse than none.** It reports stable scores while measuring behavior the system no longer produces. Update the dataset whenever the prompt, retrieval strategy, or model changes. Single-turn sets also say nothing about conversation: multi-turn behavior needs its own dataset of full transcripts.
+**Keep a stable comparison set.** Preserve historical regression cases and add separate dated slices for new failure modes. Check multi-turn behavior on complete trajectories. Replacing the whole dataset during a migration makes before-and-after scores hard to interpret.
 
 **Diagnose the failure class before proposing a fix.** These four are separable, and the exam rewards separating them.
 
@@ -318,7 +461,7 @@ When a metric moves, attribute the cause before acting. Model drift means behavi
 
 Then read the result honestly. Statistical significance and practical significance are different questions, and a win on the primary metric that degrades cost or latency may not be a win at all. Watch for interaction effects: a change that helps typical inputs can hurt an edge case that is rare during the test window and common in a seasonal peak.
 
-**Shadow testing is the alternative when exposure is unacceptable.** Run the candidate on a copy of live traffic, serve everyone the current version, and score the shadow outputs offline. You give up downstream behavioral signal, because no user ever sees the new response. You gain a deployment decision made before anyone is exposed — often the only permissible option in a regulated deployment, and the right one when a single bad output is too costly or traffic is too thin for a live split.
+**Shadow testing.** Run a candidate on authorized copies of production inputs, keeping its output away from end users and disabling side effects. Check privacy and cost before replay. Shadow results reveal behavioral differences but cannot measure downstream user reactions.
 
 **Optimize against the tail, not the average.** Median latency is not what breaches a service level; the slow end is. Token distributions are usually skewed, so a cost model built on an average can understate spend by a wide margin. Aggregate dashboards can look healthy while a small share of requests consumes most of the budget and produces most of the wrong answers, which is why per-request decomposition sits alongside the aggregate view.
 
@@ -336,6 +479,8 @@ Be able to:
 <a id="domain-5-material"></a>
 
 ### 5. Governance, Safety & Risk Management - 14%
+
+*Historical weighting for the legacy exercises. Use the [December study route](#december-2026-study-route) for current scope.*
 
 **Official objectives.** Exam items are written against these five task statements:
 
@@ -358,13 +503,13 @@ Read the stack as four layers, each covering what the one below cannot:
 | Screening | Disallowed content on the way in and on the way out | Actions with side effects, and novel attacks a classifier misses | You |
 | Action authorization | Whether *this* caller may take *this* action now | Content quality and fairness | You |
 
-**Name the risk categories, then walk the paths.** Direct prompt injection overrides your instructions from user input. Indirect injection arrives through retrieved documents and tool responses that the model treats as trustworthy — the dominant vector wherever retrieval or tools exist, and the one input screening alone never sees. Token-budget exhaustion truncates work or inflates cost through oversized input. Tool and action abuse induces a side-effecting call outside policy. Data exposure puts sensitive fields into the context window or the logs regardless of how the model behaves. Walk the request path and the data path together, and at every entry point ask what an attacker could attempt there and which control would stop them.
+**Trace each exposure.** Direct injection attempts arrive through user input. Indirect attempts can appear in retrieved content, tool responses or other data. Inspect each route alongside resource exhaustion, credential scope and third-party dependency risks.
 
 **Three control points, three different questions.** Input screening decides whether a request reaches the model. Output screening decides whether a response reaches the user. Action authorization decides whether a side-effecting call may run. One filter sitting at the far end of the path covers exactly one of these, and it sits downstream of the only step that cannot be undone. Expect at least one exam scenario built on that gap.
 
-Choose the check type by the question, not by the stakes. Screening for fuzzy intent needs a model-based classifier because the patterns cannot be enumerated. Crisp rules — formats, blocklists, schemas, known strings — belong in deterministic code, which is faster and cannot be argued with. Authorization should be deterministic almost without exception, because it must be provable and replayable: an allowlist plus identity and scope. Because a classifier can be evaded and a rule can be brittle, chain them and know what each one misses.
+Use deterministic checks for explicit formats and authorization. A classifier may help where intent is ambiguous. Measure false positives and false negatives for the actual traffic and retain independent checks for consequential actions.
 
-**Decide the failure direction deliberately.** A screening service that errors and passes traffic through gives you the appearance of protection with none of its function. If you have not chosen, the surrounding code chooses for you, and that default nearly always resolves toward passing the request on. Where an unscreened request would cause harm, fail closed. This applies to the controls your team builds and operates.
+**Decide how failure is handled.** If the screening service fails, withhold any action requiring that check and preserve safe operations where possible. Test outage behavior explicitly.
 
 **Audit reusable capability before you trust it.** A packaged, distributable procedure is a supply-chain surface: the risk arrives in the bundle, upstream of anything your conversation-level screening watches. Read it for calls that do not match its stated purpose — network requests, shell execution, filesystem access, credential reads — and treat that stated purpose as the audit baseline. Then run it with least privilege in a sandbox anyway, because a clean bundle can still fetch code at runtime. End every audit in a recorded verdict of approve, reject, or remediate, and restrict where such packages may come from at all.
 
@@ -397,6 +542,8 @@ Be able to:
 <a id="domain-6-material"></a>
 
 ### 6. Stakeholder Communication & Lifecycle Management - 14%
+
+*Historical weighting for the legacy exercises. Use the [December study route](#december-2026-study-route) for current scope.*
 
 **Official objectives.** Exam items are written against these five task statements:
 
@@ -446,7 +593,7 @@ The completeness test is practical: could an equally capable architect who misse
 
 **Manage the lifecycle as named phases** — discovery, design, handoff, monitoring, iteration — and know which phase a decision belongs to, because that is what tells you when one phase is ready to close. When a deployment spans more than one route or entry point, write down which one owns which task before integration begins; otherwise routing drifts and a surface chosen for one job quietly acquires another.
 
-**Expect phase-gate items.** A recurring shape asks, in effect: you are at this stage of the lifecycle — which two things belong here, before the next stage begins? The distractors are usually activities that genuinely belong, just later in the sequence. Knowing *when* an activity happens discriminates more than knowing whether it is good practice, so learn the five phases as an ordering, not only as a list. Read the stem for the phase marker, then reject any option that belongs to a later phase no matter how sound it would be there.
+**Practice sequencing.** Identify whether a question asks for discovery, design, release approval or operations. A sound action may be premature if the team lacks the evidence to take it.
 
 **Close with an outcome document, not a dashboard export.** Volume, latency, and error rate say the system runs. A sponsor justifying expansion needs the use case with its scope boundary, the business metric before, the same metric measured the same way after, the control that makes that comparison checkable rather than merely asserted, the owner of ongoing measurement, and a note on where the pattern transfers. Capture the "before" number at the start; there is no way to reconstruct it at the end.
 
@@ -464,13 +611,15 @@ Be able to:
 
 ### 7. Developer Productivity & Operational Enablement - 7%
 
+*Historical weighting for the legacy exercises. Use the [December study route](#december-2026-study-route) for current scope.*
+
 **Official objectives.** Exam items are written against these three task statements:
 
 1. Configure Claude tools and environments for teams (e.g., Claude Code)
 2. Improve developer workflows using AI-assisted tooling
 3. Support debugging and operational issue resolution
 
-This smaller domain checks whether teams can use and operate the architecture effectively. At 7% it is roughly four scored items — worth an evening, not a week.
+Check how the team distributes, governs and reviews developer workflows. See the December route for current weighting.
 
 **Separate what shapes the agent from what governs it.** Standing project instructions, packaged procedures, scoped subagents, and connected tool servers shape what the agent knows and how it works. Lifecycle hooks, permission modes, approval flows, and sandboxing govern what it is allowed to touch. The distinction matters because a guarantee that must hold has to come from code and configuration, not from wording in an instructions file.
 
@@ -500,9 +649,9 @@ Be able to:
 
 **Practice artifact:** define a team rollout for Claude tooling that covers configuration ownership, access, review gates, usage guidance, telemetry, and support.
 
-## What the Official Sample Questions Teach
+## Examples from the older course
 
-Section 8 of the exam guide contains three sample items with full rationale. Read them in the source rather than a summary — the reasoning in the answer key is the most direct signal available about how items are constructed. What they demonstrate:
+These examples illustrate how to evaluate competing answers. Use the current official guide for the updated sample items and objectives.
 
 - **Sample 1 (Integration).** An agent holds tools its users never need. The credited answer *removes* the unneeded tools. Logging them and adding a confirmation prompt are offered as plausible distractors, and both are rejected: they are detective and compensating controls, not removal of privilege. Using a larger model is rejected as unrelated to authorization scope. This is the least-privilege tool audit from Domain 3 in item form — ask of each connected tool whether the task requires it or merely benefits from it, and remove the rest.
 - **Sample 2 (Models, Prompting & Context).** A large static prefix is re-sent on every request, and both latency and cost matter. The credited answer puts the stable content first and enables prompt caching. Truncating loses required policy; blind downsizing risks quality; moving the content into a few-shot block does not create a reusable cacheable prefix. The mechanism under test is ordering. A cache hit requires an unchanged prefix, so any per-request content placed ahead of the fixed block changes that prefix on every call and nothing is ever reused.
@@ -514,20 +663,20 @@ Two habits follow from this. Read the stem for the variable that changed and the
 
 ## The Highest-Value Failure Mode: Mitigation Over Structural Fix
 
-The most common way a strong candidate loses points is choosing the pragmatic mitigation over the structural fix. Retries instead of a durable queue. A summarizer instead of not feeding the coordinator raw data. A reconciliation pass instead of collapsing the work into a single call. Every one of those is something a competent engineer would genuinely ship, and every one reduces *how often* the failure occurs without stopping it from being generated. The exam consistently credits the option that removes the cause.
+A common practice error is treating a symptom when the question asks for prevention. The reverse mistake is redesigning the system when immediate containment is needed.
 
 Apply this test to any option that reads as a reasonable engineering improvement:
 
 > **Does my answer still let the failure keep being generated?**
-> If yes, look for the option that removes the cause rather than absorbing it.
+> If prevention is the goal, look for a design that removes the cause. If the question asks for the first safe action during an incident, consider containment first.
 
-A mitigation absorbs the failure after it appears. A structural fix changes the design so it cannot appear. Both are legitimate engineering, and that is exactly why the mitigation is the attractive distractor: it feels responsible, it would genuinely help in production, and it leaves the cause intact. Worked contrasts, in this guide's own terms:
+For each proposed change, state the remaining risk and check whether it violates a requirement.
 
-- **A worker intermittently returns nothing, and the coordinator summarizes whatever came back.** Mitigation a candidate reaches for: a reconciliation pass that flags missing units after the summary. Structural fix the exam credits: check every worker result at the boundary before synthesis, so a missing unit is caught and retried before it can be hidden inside a fluent summary. The summary no longer gets the chance to conceal the gap.
-- **Retrieved answers contradict the live database.** Mitigation: a scheduled job that re-checks retrieved facts against the system of record. Structural fix: stop retrieving a value another system owns and fetch it with a tool call, so the stale contradiction cannot be generated in the first place. The reconciliation job would still catch a failure the design keeps producing.
-- **A state-changing tool fires repeatedly inside an open-ended agent loop.** Mitigation: a tracker that counts tool calls and warns when a budget is exceeded. Structural fix: a turn limit plus a human review gate on state-changing tools, so the loop cannot run the tool unchecked at all. The warning arrives after the calls; the gate prevents them.
+- **Missing worker result.** Validate required evidence before synthesis. A report produced afterward can alert operators but arrives too late to prevent an unsupported conclusion.
+- **Stale records.** Read current values from the authoritative service when the decision requires fresh data. For an explicitly historical question, retrieve the appropriate version instead.
+- **Repeated writes.** Enforce idempotency at the action boundary. Set a turn limit to control cost and require approval when the risk calls for it. A turn limit alone still allows duplicate effects.
 
-The rule is general. When two options both look like improvements, ask which one merely lowers the frequency of a failure the design still permits, and which one removes the condition that produces it. Prefer the second.
+Check the requested outcome, urgency and remaining risk before choosing a control.
 
 ## Professional capstone — one end-to-end system
 
@@ -576,15 +725,15 @@ For each failure, state **where you would look first, what evidence would confir
 
 ## Practice engine
 
-This repository ships a **Professional practice exam** you can run in the browser:
+The older browser practice engine remains available for targeted revision.
 
-- A bank of collected practice items, each tagged to one of the 38 official objectives
-- Each attempt draws **63 questions weighted to the blueprint** — 11/8/12/10/9/9/4 across the seven domains
+- Legacy practice items grouped under 38 historical objectives
+- Legacy 63-item form allocation of 11/8/12/10/9/9/4 across the seven domains
 - **Multiple-response items** included, scored all-or-nothing, each stating how many responses to select
 - **Study mode** (rationale reveals per question) and **exam mode** (results at the end)
-- Per-domain breakdown against the 720 cut score, and progress saved in the browser
+- Per-domain practice feedback and progress saved in the browser
 
-> These are **collected practice items, not real exam content**, and no third party can reproduce the live item bank. They rehearse the reasoning the blueprint rewards. Treat a passing practice score as a readiness signal, never as a prediction.
+> Keep legacy results separate from December practice. The local scores have no official conversion.
 
 ## A Four-Phase Preparation Plan
 
@@ -656,7 +805,7 @@ Avoid answers that rely on a larger model to solve an authorization or architect
 
 ## Readiness Checklist
 
-You are ready when you can do all of the following without notes:
+Use these as self-checks alongside the current December skill list.
 
 - Sketch and defend an end-to-end Claude architecture from a short business scenario
 - Choose workflow, agentic, RAG, and direct-model patterns based on constraints
@@ -667,13 +816,13 @@ You are ready when you can do all of the following without notes:
 - Map major safety and compliance risks to enforceable controls and evidence
 - Communicate the same decision to executives, engineers, security, and operations
 - Define rollout, monitoring, incident, feedback, iteration, and ownership plans
-- Complete 63 mixed-format practice items within 120 minutes — the [practice engine](#practice-engine) in exam mode is one way to rehearse this
+- Complete the December 70-item timed practice form in 120 minutes and justify uncertain choices without the key. The [legacy practice engine](#practice-engine) remains supplementary.
 
 ## Resources
 
 ### Official — exam scope
 
-- [Claude Certified Architect - Professional Exam Guide (PDF)](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf) — authoritative blueprint and objective list.
+- [Current Professional exam guide, effective December 7, 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf)
 
 ### Official — product documentation
 

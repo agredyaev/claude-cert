@@ -185,13 +185,13 @@ function foundationLabsPage(lang = 'en') {
       title: 'Multi-Tool Agent',
       domains: 'D1 · D2 · D5',
       task: ru
-        ? 'Соберите agent loop с 3–4 инструментами, минимум двумя похожими по назначению, structured errors и обязательной эскалацией.'
+        ? "Соберите цикл агента с 3–4 инструментами. Два из них должны решать похожие задачи. Предусмотрите структурированные ошибки и передачу вопроса человеку."
         : 'Build an agent loop with 3–4 tools, at least two with overlapping intent, structured errors, and an explicit escalation path.',
       deliverable: ru
-        ? 'Код agent loop + tool schemas + два failure cases + журнал решения об эскалации.'
+        ? "Код цикла, схемы инструментов, два примера сбоев и журнал решений о передаче вопроса человеку."
         : 'Agent-loop code + tool schemas + two failure cases + an escalation decision log.',
       checks: ru
-        ? ['tool_use/end_turn обрабатываются явно', 'обязательный business invariant enforced программно', 'ошибка несёт category/retryability/context', 'неоднозначный запрос приводит к корректной clarification/escalation']
+        ? ["Ветви tool_use и end_turn обработаны явно", "Обязательное бизнес-правило проверяется программно", "Ошибка указывает причину, контекст и возможность повтора", "При неоднозначности агент запрашивает уточнение или передаёт вопрос человеку"]
         : ['tool_use/end_turn handled explicitly', 'mandatory business invariant enforced programmatically', 'error carries category/retryability/context', 'ambiguous request triggers the correct clarification/escalation path'],
     },
     {
@@ -199,13 +199,13 @@ function foundationLabsPage(lang = 'en') {
       title: 'Claude Code Team Workflow',
       domains: 'D3 · D2',
       task: ru
-        ? 'Настройте реальный репозиторий: CLAUDE.md, conditional rules, reusable skill/command и MCP integration.'
+        ? "Настройте в репозитории CLAUDE.md, правила для отдельных путей, общий навык или команду и подключение MCP."
         : 'Configure a real repository with CLAUDE.md, conditional rules, a reusable skill/command, and MCP integration.',
       deliverable: ru
-        ? 'Минимальный repo diff с конфигурацией + два примера задач, где разные правила загружаются по scope.'
+        ? "Изменения конфигурации и два примера задач, в которых загружаются разные правила."
         : 'Minimal repository diff + two task examples demonstrating scope-specific instruction loading.',
       checks: ru
-        ? ['общие правила не дублируются по подпапкам', 'path-specific conventions грузятся только где нужны', 'shared workflow version-controlled', 'сложная задача сначала исследуется/планируется']
+        ? ["Общие правила не дублируются в подпапках", "Для каждого пути загружаются нужные инструкции", "Общий сценарий хранится в системе контроля версий", "Сложные правки начинаются с анализа и плана"]
         : ['global rules are not duplicated across subdirectories', 'path-specific conventions load only where needed', 'shared workflow is version-controlled', 'complex change is explored/planned before edits'],
     },
     {
@@ -213,13 +213,13 @@ function foundationLabsPage(lang = 'en') {
       title: 'Structured Data Extraction',
       domains: 'D4 · D5',
       task: ru
-        ? 'Постройте extraction pipeline со schema-constrained output, semantic validation, retry-with-feedback и обработкой partial failures.'
+        ? "Настройте извлечение данных по схеме, проверку значений и повторную обработку проблемных записей с указанием конкретной ошибки."
         : 'Build an extraction pipeline with schema-constrained output, semantic validation, retry-with-feedback, and partial-failure handling.',
       deliverable: ru
-        ? 'Schema + 10 тестовых документов + validator + failure report по каждому неуспешному документу.'
+        ? "Схема, 10 тестовых документов, валидатор и отчёт по каждому сбою."
         : 'Schema + 10 test documents + validator + per-document failure report.',
       checks: ru
-        ? ['required/optional/null semantics различаются', 'semantic validation отделена от JSON syntax', 'retry получает конкретную validation error', 'успешные документы не перерабатываются из-за одного failure']
+        ? ["Различаются обязательное поле, необязательное поле и значение null", "Значения и синтаксис JSON проверяются отдельно", "При повторе передаётся конкретная ошибка проверки", "Успешные документы не обрабатываются повторно из-за сбоя в другом документе"]
         : ['required/optional/null semantics are distinct', 'semantic validation is separate from JSON syntax', 'retry receives the specific validation error', 'successful documents are not reprocessed because one item failed'],
     },
     {
@@ -227,13 +227,13 @@ function foundationLabsPage(lang = 'en') {
       title: 'Multi-Agent Research',
       domains: 'D1 · D5',
       task: ru
-        ? 'Спроектируйте coordinator + 2–3 subagents для исследования, где coverage, error propagation и provenance проверяются явно.'
+        ? "Спроектируйте исследование с координатором и 2–3 субагентами. Проверьте полноту охвата, передачу ошибок и происхождение данных."
         : 'Design a coordinator + 2–3 subagents for research with explicit coverage, error propagation, and provenance checks.',
       deliverable: ru
-        ? 'Task decomposition + subagent contracts + synthesis output с source attribution и отмеченными gaps.'
+        ? "План распределения задач, форматы обмена данными и итоговый отчёт со ссылками на источники и перечнем пробелов."
         : 'Task decomposition + subagent contracts + synthesis output with source attribution and explicit gaps.',
       checks: ru
-        ? ['decomposition покрывает все requested dimensions', 'subagent получает достаточный context', 'partial failure возвращает usable results + gap', 'synthesis не скрывает missing coverage']
+        ? ["Распределены все части запроса", "Каждый субагент получил необходимые данные", "При сбое сохраняются частичные результаты и указано, чего не хватает", "Итоговый отчёт явно отмечает пробелы"]
         : ['decomposition covers every requested dimension', 'subagent receives sufficient context', 'partial failure returns usable results + gap', 'synthesis does not hide missing coverage'],
     },
   ];
@@ -260,7 +260,7 @@ function foundationLabsPage(lang = 'en') {
     <section class="labs-head">
       <div>
         <p class="training-panel-label">CCAR-F · Hands-on</p>
-        <h1>${ru ? 'Практические лабораторные' : 'Practical labs'}</h1>
+        <h1>${ru ? 'Лабораторные работы' : 'Practical labs'}</h1>
       </div>
       <div class="labs-progress">
         <span>${ru ? 'Выполнено' : 'Completed'}</span>
@@ -268,10 +268,10 @@ function foundationLabsPage(lang = 'en') {
       </div>
     </section>
     <p class="labs-note">${ru
-      ? 'Отмечайте лабораторную только после проверки deliverable по всем критериям. Чтение примера не считается выполнением.'
+      ? 'Отметьте работу как выполненную, когда проверите свой результат по всем критериям. Прочитать пример недостаточно.'
       : 'Mark a lab complete only after checking the deliverable against every criterion. Reading an example does not count.'}</p>
     <div class="labs-grid">${cards}</div>
-    <p class="labs-reference"><a href="${guide}#hands-on-labs">${ru ? 'Материал и примеры в Foundation guide' : 'Reference material and examples in the Foundation guide'}</a></p>
+    <p class="labs-reference"><a href="${guide}#hands-on-labs">${ru ? 'Теория и примеры в руководстве Foundations' : 'Reference material and examples in the Foundation guide'}</a></p>
   </main>`;
 }
 
@@ -621,11 +621,11 @@ function professionalDashboard(blueprint, ontology, lang = 'en') {
 
   const methodRows = [
     ['01', ru ? 'Диагностика' : 'Diagnostic', ru ? 'Короткая смешанная попытка без подсказок.' : 'Short mixed attempt with no answer reveal.', `${practice}?mode=exam&length=quick`, ru ? 'Начать' : 'Start'],
-    ['02', ru ? 'Материал' : 'Study', ru ? 'Закрывать только обнаруженные пробелы по objective.' : 'Close only the diagnosed objective gaps.', guide, ru ? 'Открыть' : 'Open'],
-    ['03', 'Retrieval', ru ? 'Сценарные задачи с self-explanation перед rationale.' : 'Scenario tasks with self-explanation before rationale.', `${practice}?mode=study&length=quick`, ru ? 'Практика' : 'Practice'],
-    ['04', 'Capstone', ru ? '9 архитектурных artifacts + 5 failure injections.' : '9 architecture artifacts + 5 failure injections.', capstone, ru ? 'Работа' : 'Work', 'professional-capstone-link'],
+    ['02', ru ? 'Материал' : 'Study', ru ? 'Разберите темы, в которых были ошибки.' : 'Close only the diagnosed objective gaps.', guide, ru ? 'Открыть' : 'Open'],
+    ['03', ru ? 'Практика' : 'Retrieval', ru ? 'Сначала объясните своё решение, затем откройте разбор.' : 'Scenario tasks with self-explanation before rationale.', `${practice}?mode=study&length=quick`, ru ? 'Практика' : 'Practice'],
+    ['04', ru ? 'Итоговый проект' : 'Capstone', ru ? '9 проектных документов и 5 проверок на случай сбоя.' : '9 architecture artifacts + 5 failure injections.', capstone, ru ? 'Работа' : 'Work', 'professional-capstone-link'],
     ['05', ru ? 'Интервальное повторение' : 'Spaced review', ru ? 'Возвращаться к ошибкам по расписанию.' : 'Return to misses on schedule.', `${practice}?mode=study&focus=misses`, ru ? 'Повторить' : 'Review', 'professional-misses-link'],
-    ['06', 'Full mock', '63 / 120', `${practice}?mode=exam&length=full`, ru ? 'Запустить' : 'Run'],
+    ['06', ru ? 'Пробный экзамен' : 'Full mock', '63 / 120', `${practice}?mode=exam&length=full`, ru ? 'Запустить' : 'Run'],
     ['07', 'Held-out readiness', ru ? 'Forms A/B: две непересекающиеся проверки по 63 ранее не показанных вопроса.' : 'Forms A/B: two non-overlapping 63-question unseen checks.', readinessA, ru ? 'Проверить' : 'Check', 'professional-readiness-link'],
     ['08', ru ? 'Подтверждение' : 'Evidence', ru ? 'Mastery 38/38 + capstone 14/14 + held-out pass + readiness evidence.' : 'Mastery 38/38 + capstone 14/14 + held-out pass + readiness evidence.', preflight, ru ? 'Завершить' : 'Complete', 'professional-evidence-link'],
   ].map(([n,title,copy,href,action,id]) => `
@@ -644,6 +644,7 @@ function professionalDashboard(blueprint, ontology, lang = 'en') {
     <section class="training-section">
       <h2>${ru ? 'Актуальная программа: декабрь 2026' : 'Current blueprint: December 2026'}</h2>
       <p>${ru ? '70 заданий (60 оцениваемых, 10 пилотных), 120 минут, 39 навыков. Начните с новой диагностики. Остальные формы ниже относятся к предыдущей программе из 63 заданий/38 навыков и не подтверждают готовность к новой версии.' : '70 items (60 scored, 10 unscored), 120 minutes, 39 skills. Start with the new diagnostic. The remaining forms below use the previous 63-item/38-skill blueprint and do not establish readiness for the current exam.'}</p>
+      <a class="training-btn" href="${guide}#december-2026-study-route">${ru ? 'Разбор 39 навыков и два кейса на время' : '39 worked decisions and two timed cases'}</a>
       <a class="training-btn training-btn-primary" href="practical/professional-dec2026.html">${ru ? 'Диагностика: 39 заданий' : '39-skill diagnostic'}</a>
       <a class="training-btn training-btn-primary" href="practical/professional-dec2026-mock-a.html">${ru ? 'Пробный экзамен: 70 заданий (черновая форма A)' : 'Timed mock: 70 items (draft Form A)'}</a>
     </section>
@@ -1628,7 +1629,7 @@ async function buildGuides() {
     headingSlug = createSlugger();
     anchorLabel = ui.anchor;
     pageHref = `guides/${l.output}.html`;
-    const html = marked.parse(md).replace(/<a href="#/g, () => '<a href="' + pageHref + '#');
+    const html = marked.parse(l.output === 'en' ? md.replace('practical/ru.html?mode=exam', 'practical/en.html?mode=exam') : md).replace(/<a href="#/g, () => '<a href="' + pageHref + '#');
     const out = path.join(DOCS, 'guides', `${l.output}.html`);
     await ensureDir(path.dirname(out));
     // A guide reader has exactly one matching practice exam, so its bank is

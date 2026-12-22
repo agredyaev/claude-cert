@@ -26,3 +26,25 @@ The [December Professional mock A](dec2026-mock-a-audit.json) passed 18/18 check
 ## Build checks
 
 The training engine, rendered screens, scenario simulator, December diagnostic, timed mock, readiness manifest and mock validator tests passed. All seven payloads matched the generated site and their content-derived filenames. The scenario and December mock A JSON embedded in HTML matched the source data. The build minified 43 pages. The proposed extended CI file is preserved at commit 99e9802. The existing Pages workflow runs its original subset of the checks. Run the full review locally with a complete Git history. This report describes the local build before deployment.
+
+## Study material review · 22 December 2026
+
+[Foundations v1.1](https://agredyaev.github.io/claude-cert/guides/ru.html#two-focused-study-sessions) and [Professional v1.1](https://agredyaev.github.io/claude-cert/guides/professional-ru.html#december-2026-study-route) now distinguish exam terminology from runtime constraints. The sources of scope are the [November Foundations guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) and [7 December Professional guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf). English content is shared by the English and Russian interfaces.
+
+| Scope | Worked decisions | Practice available before timed assessment | Separate assessment |
+|---|---:|---|---|
+| Foundations | 30/30 | 305 items, 8–14 per task, plus six short cases and four labs | Three disjoint 60-item forms |
+| Current Professional | 39/39 | One diagnostic per skill and two timed cases with eight decisions | Form A has 70 items, with 1–2 scored items per skill |
+
+Reproduce the coverage check with `uv run --no-project python validation/architect/validate_study_routes.py`. It checks alignment of identifiers, worked sections, December weights and practice membership. A tag or a prior review receipt cannot establish calibration or factual accuracy by itself. This pass included targeted checks of error-prone details in the guides and exercises. It did not independently re-adjudicate every answer. No fresh candidate outcome dataset is available to estimate a pass probability.
+
+| Decision revised | Primary documentation |
+|---|---|
+| Cache lifetime, eligibility and cost | [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) |
+| Client and server tool continuations, truncation | [Stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) |
+| Normalization and enforcement | [Hooks](https://code.claude.com/docs/en/hooks), [permissions](https://code.claude.com/docs/en/permissions) |
+| Matching reads and edits, skill pre-approval, private MCP scope | [Memory](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills), [MCP](https://code.claude.com/docs/en/mcp) |
+| Expiration and partial results | [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing) |
+| Runtime ownership and branching | [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview), [sessions](https://platform.claude.com/docs/en/agent-sdk/sessions) |
+
+A [post-7 December Foundations account](https://www.reddit.com/r/ClaudeCertified/comments/1yn3jza/i_did_both_ccarf_and_ccdvf_post_dec_7_the/) informed the short decision exercises. A [9 December Professional attempt](https://sal-blog.com/claude-certified-architect-professional-fail/) and [discussion of the updated Professional exam](https://www.reddit.com/r/ClaudeCertified/comments/1yhh551/ccarp_december_7_onwards_feedback/) informed timed reading and comparing alternatives under competing constraints. The accounts are self-reported. No frequency estimates or exam items are inferred from them. Reports from the earlier Professional version were excluded from current timing guidance.
