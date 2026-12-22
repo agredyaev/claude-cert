@@ -141,16 +141,16 @@ These scenario families are useful because they force the same task statement to
 | Resource | URL |
 |---|---|
 | **Claude API — Messages** | https://platform.claude.com/docs/en/api/messages |
-| **Claude API — Tool Use** | https://platform.claude.com/docs/en/build-with-claude/tool-use |
-| **Claude API — Message Batches** | https://platform.claude.com/docs/en/build-with-claude/message-batches |
+| **Claude API — Tool Use** | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview |
+| **Claude API — Message Batches** | https://platform.claude.com/docs/en/build-with-claude/batch-processing |
 | **Claude Agent SDK — Overview** | https://platform.claude.com/docs/en/agent-sdk/overview |
 | **Claude Agent SDK — Hooks** | https://platform.claude.com/docs/en/agent-sdk/hooks |
 | **Claude Agent SDK — Subagents** | https://platform.claude.com/docs/en/agent-sdk/subagents |
 | **Claude Agent SDK — Sessions** | https://platform.claude.com/docs/en/agent-sdk/sessions |
 | **Model Context Protocol (MCP)** | https://modelcontextprotocol.io/ |
-| **MCP — Tools** | https://modelcontextprotocol.io/docs/concepts/tools |
-| **MCP — Resources** | https://modelcontextprotocol.io/docs/concepts/resources |
-| **MCP — Servers** | https://modelcontextprotocol.io/docs/concepts/servers |
+| **MCP — Tools** | https://modelcontextprotocol.io/specification/2026-07-28/server/tools |
+| **MCP — Resources** | https://modelcontextprotocol.io/specification/2026-07-28/server/resources |
+| **MCP — Servers** | https://modelcontextprotocol.io/docs/learn/server-concepts |
 | **Claude Code — Documentation** | https://code.claude.com/docs/en/overview |
 | **Claude Code — CLAUDE.md and Memory** | https://code.claude.com/docs/en/memory |
 | **Claude Code — Skills (incl. slash commands)** | https://code.claude.com/docs/en/skills |
@@ -393,7 +393,7 @@ For every scenario, identify these before reading the options:
 - On compatible configurations `tool_choice: {"type":"any"}` requires a call on an ordinary successful turn. Handle refusal, truncation and execution errors separately.
 - Force a specific tool to ensure execution order
 
-**Scope and selection.** Remove overlapping tools and measure selection errors. A document worker may need only `load_document` restricted to approved IDs. Use `{"type":"auto"}` for optional calls and `{"type":"tool","name":"extract_metadata"}` for a specific tool when supported. With `{"type":"any","disable_parallel_tool_use":true}` expect one call on a successful forced turn. Validate prerequisites in application state before enabling the next step.
+**Scope and selection.** Remove overlapping tools and measure selection errors. A document worker may need only `load_document` restricted to approved IDs. Use `{"type":"auto"}` for optional calls and `{"type":"tool","name":"extract_metadata"}` for a specific tool when supported. With [parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) disabled via `{"type":"any","disable_parallel_tool_use":true}` expect one call on a successful forced turn. Validate prerequisites in application state before enabling the next step.
 
 ## 2.4 Integrating MCP Servers into Claude Code and Agent Workflows
 
@@ -410,7 +410,9 @@ For every scenario, identify these before reading the options:
 - Keep personal/experimental servers in `~/.claude.json`
 - Prefer community MCP servers over custom servers for standard integrations
 
-**Connect and discover.** An MCP host manages client connections to servers. After initialization and capability negotiation, a client can discover with `tools/list` and invoke with `tools/call`. The [standard transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) are stdio and Streamable HTTP. A custom transport needs compatible endpoints. A client may defer loading a tool definition. Discovery alone grants no permission.
+**Connect and discover.** An MCP host manages client connections to servers. A client lists tools with `tools/list` and invokes a selected tool with `tools/call`. The [standard transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports) are stdio and Streamable HTTP. A custom transport needs compatible endpoints. A client may defer loading a tool definition. Discovery alone grants no permission.
+
+**Check the protocol revision.** Older traces can show an `initialize` handshake. Under [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog) each request carries protocol version and client capabilities in `_meta`. A client can call `server/discover` up front to learn the supported versions and capabilities. The initial handshake is no longer part of that revision. For questions about Claude Code configuration, focus on what the client exposes and who can use it.
 
 **Share the right configuration.** In [Claude Code](https://code.claude.com/docs/en/mcp), local is the default and is stored under the project path in `~/.claude.json`. User scope uses the same file across projects. Commit reviewed project definitions in `.mcp.json` with environment references such as `${GITHUB_TOKEN}`. Each developer supplies credentials separately.
 
