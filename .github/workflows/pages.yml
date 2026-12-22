@@ -74,6 +74,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 validation/architect/audit_foundation_per_item.py
 
+      - name: Verify Foundation blind review against the current question bank
+        if: ${{ !cancelled() }}
+        run: python3 validation/architect/validate_foundation_semantic.py
+
       - name: Run the ten Architect validation lenses
         if: ${{ !cancelled() }}
         run: python3 validation/architect/validate_course.py

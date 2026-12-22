@@ -91,13 +91,13 @@ Requires competing-constraint cases across every domain, with a deliberate densi
     "forms": {
       "a": {
         "singles": 49,
-        "tension_items": 19,
-        "share": 0.3878
+        "tension_items": 17,
+        "share": 0.3469
       },
       "b": {
         "singles": 46,
-        "tension_items": 13,
-        "share": 0.2826
+        "tension_items": 14,
+        "share": 0.3043
       }
     },
     "floors": {

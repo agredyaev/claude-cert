@@ -1161,32 +1161,32 @@
     "domain": 1,
     "task_id": "1.4",
     "objective": "Design multi-agent systems and orchestration strategies",
-    "situation": "Users report that a service disconnects after one request instead of staying connected, and the root cause is unclear. You want several agents to independently investigate different hypotheses and then actively try to disprove each other's theories before you settle on a conclusion.",
-    "question": "Which approach fits best?",
+    "situation": "An API drops its connection after the first request. Three engineers suspect different causes. Each wants an independent investigation followed by direct cross-examination of the evidence. A lead must track outstanding challenges in a shared task list and consolidate the verdict. Claude Code agent teams are enabled.",
+    "question": "Which arrangement supports the entire review process?",
     "options": [
       {
         "letter": "A",
-        "text": "Spawn ordinary subagents for each hypothesis but have them return only their final findings to the parent, with no peer-to-peer challenge phase",
+        "text": "Launch three isolated investigations and have the lead compare their final reports in a single review.",
         "correct": false,
-        "explanation": "Parallel subagents are useful for independent investigation, and current Claude Code can even let named subagents message peers. But this option explicitly omits the peer challenge/coordination phase the scenario asks for, so it reduces the design to parallel fan-out plus parent aggregation."
+        "explanation": "The lead can compare the reports, but no investigator gets to challenge a peer directly."
       },
       {
         "letter": "B",
-        "text": "Enable extended thinking in the main session so it reasons through every hypothesis internally before responding",
+        "text": "Ask one investigator to test the hypotheses in sequence and maintain a table of conflicting observations.",
         "correct": false,
-        "explanation": "Extended thinking happens inside one model's internal reasoning and does not provide independent investigators that can actively challenge each other's conclusions."
+        "explanation": "One context can compare evidence, but it does not provide three independent investigations."
       },
       {
         "letter": "C",
-        "text": "Use a peer-collaboration agent team where independent teammates investigate separate hypotheses and directly challenge one another's findings",
+        "text": "Assign one hypothesis per teammate and have peers exchange objections through the team while the lead tracks tasks.",
         "correct": true,
-        "explanation": "The required property is peer collaboration during the investigation, not just parallel work followed by parent synthesis. Claude Code's current experimental Agent Teams surface provides independent teammate contexts, direct teammate messaging, and shared coordination, and its documented use cases include debugging competing hypotheses. The architectural takeaway is the peer-collaboration pattern; current feature availability remains experimental."
+        "explanation": "Team members can message each other and use shared tasks. The lead can track unresolved challenges and synthesize the findings."
       },
       {
         "letter": "D",
-        "text": "Write a single subagent with a very long prompt listing every hypothesis to investigate sequentially",
+        "text": "Run two rounds of independent analysis with the lead privately scoring the reports after each round.",
         "correct": false,
-        "explanation": "A single subagent working through hypotheses sequentially loses the adversarial, parallel structure that helps avoid anchoring on the first plausible explanation it finds."
+        "explanation": "Private scoring provides independent judgments but omits direct peer challenges and the shared follow-up list."
       }
     ],
     "correct": "C",
@@ -1465,32 +1465,32 @@
     "domain": 1,
     "task_id": "1.6",
     "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
-    "situation": "A logistics company is piloting a Claude-based dispatch-optimization agent using a model/configuration that supports the effort control. Evals show routine routing decisions clear the required quality floor at low effort, while ambiguous cases improve materially at higher effort. Design X routes routine cases at low effort and ambiguous cases at higher effort. Design Y uses high effort for every routing decision. The sponsor prioritizes the best sustainable balance of decision quality and per-decision cost at high daily volume.",
-    "question": "Which design better aligns with that stated priority, and why?",
+    "situation": "A dispatch service handles 90% routine and 10% ambiguous requests. Both groups must reach 96% accuracy separately. At low effort they score 98% and 89%. At high effort they score 98% and 97%. Routing is reliable and already paid for. A high-effort request costs twice as much as a low-effort request.",
+    "question": "Which policy minimizes expected cost while meeting both quality floors?",
     "options": [
       {
         "letter": "A",
-        "text": "Design X, because lower effort increases the model's context window and therefore lets each routine call process more routes",
+        "text": "Use low effort for both groups and monitor the combined success rate.",
         "correct": false,
-        "explanation": "Effort controls how much work the model spends on a response; it is not a mechanism for increasing the context window. The scenario's justification for Design X comes from measured quality/cost differences across task slices."
+        "explanation": "The combined rate is 97.1%, but ambiguous requests fall seven points below their own minimum."
       },
       {
         "letter": "B",
-        "text": "Design Y, because using high effort on every call guarantees the highest possible decision quality regardless of the eval results",
+        "text": "Use high effort for both groups and monitor each group separately.",
         "correct": false,
-        "explanation": "The scenario already establishes that routine cases clear the quality floor at low effort. Spending high effort on all of them therefore adds cost without measured value on that slice and conflicts with the stated high-volume cost/quality objective."
+        "explanation": "Both groups pass, but spending twice as much on routine requests buys no measured gain."
       },
       {
         "letter": "C",
-        "text": "Design X, because using low effort where evals clear the quality floor and higher effort only on the ambiguous slice matches spend to measured task difficulty",
+        "text": "Reserve high effort for ambiguous requests and use low effort elsewhere.",
         "correct": true,
-        "explanation": "Effort is a supported control for trading response work, latency, and cost on compatible models. Because the scenario supplies eval evidence for both slices, Design X allocates extra effort only where it produces measured quality value rather than applying one expensive setting uniformly."
+        "explanation": "Both groups pass at 1.1 times the all-low cost. Only the smaller group needs more effort."
       },
       {
         "letter": "D",
-        "text": "Design Y, because effort is a fixed account-level setting and cannot vary across requests in the same application",
+        "text": "Reserve high effort for routine requests and use low effort elsewhere.",
         "correct": false,
-        "explanation": "Effort is configured on requests for supported models, so an application can evaluate different effort levels for different workload slices. Exact support and defaults are model-specific and should be checked against current capabilities rather than encoded as a permanent architectural fact."
+        "explanation": "Routine requests already pass at low effort. The ambiguous group still fails under this allocation."
       }
     ],
     "correct": "C",
@@ -2910,29 +2910,29 @@
     "task_id": "1.3",
     "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
     "situation": "A finance team generates a quarterly report by pulling data, drafting a summary, and formatting it as a PDF. The steps are always the same and predictable, and the team wants consistent, auditable behavior on every run.",
-    "question": "Which approach is most appropriate and why?",
+    "question": "Which design makes the execution sequence reproducible and leaves evidence for each phase?",
     "options": [
       {
         "letter": "A",
-        "text": "Use a fixed report outline but let an autonomous agent select and repeat the tool order during each run.",
+        "text": "Fix the report outline and let a planner choose the tool order for each reporting period.",
         "correct": false,
         "explanation": "The outline stabilizes the deliverable but leaves execution order variable, weakening repeatability and auditability."
       },
       {
         "letter": "B",
-        "text": "Use a fixed orchestrator entry point that dynamically delegates report phases according to its interpretation of the quarter's data.",
+        "text": "Start each run with the same supervisor and let it delegate phases based on the quarterly totals.",
         "correct": false,
         "explanation": "Dynamic delegation is useful when the work decomposition changes, but these phases are already known and stable."
       },
       {
         "letter": "C",
-        "text": "Use a fixed prompt chain with explicit retrieval, drafting and rendering steps plus per-step execution records.",
+        "text": "Use a predefined workflow and record each transition from data collection through drafting to PDF rendering.",
         "correct": true,
         "explanation": "The known sequence suits a predefined workflow and the step records make execution auditable."
       },
       {
         "letter": "D",
-        "text": "Use a fixed PDF validation stage after an autonomous agent chooses how to collect and draft the report.",
+        "text": "Validate the final PDF against a fixed template and let the agent choose how to produce it.",
         "correct": false,
         "explanation": "Output validation helps correctness, but it does not make the retrieval and drafting execution consistent."
       }
@@ -4879,32 +4879,32 @@
     "domain": 2,
     "task_id": "2.4",
     "objective": "Optimize context windows and manage token usage",
-    "situation": "A long agentic conversation uses automatic prompt caching, which writes at the last cacheable block of each request. Between two requests the conversation grows by more than 20 cache-lookback positions after the API's grouping rules are applied (a consecutive run of tool_use blocks counts as one position, and a consecutive run of tool_result blocks counts as one). On the next request, the automatic breakpoint is again at the end, but the previous write is now outside the 20-position lookback window.",
-    "question": "What is the most direct way to restore reliable reuse of the older stable prefix?",
+    "situation": "A multi-turn application keeps a large, identical policy manual before a growing conversation. Automatic prompt caching writes near the end. Each new turn adds more than 20 cache positions after grouping. The manual exceeds the minimum cache size and requests arrive within the cache lifetime.",
+    "question": "Where should the application add an explicit breakpoint to keep reusing the complete manual as the conversation grows?",
     "options": [
       {
         "letter": "A",
-        "text": "Split the stable prefix into pieces below the model's minimum cacheable token threshold so the lookback has fewer tokens to inspect.",
+        "text": "At the opening paragraph of the manual before the remaining policy sections.",
         "correct": false,
-        "explanation": "The lookback limit is measured in block positions, not tokens. Making a cacheable prefix too small can instead make it ineligible for caching."
+        "explanation": "This mark covers only the opening paragraph. It cannot directly cache the sections that follow."
       },
       {
         "letter": "B",
-        "text": "Add an explicit cache breakpoint at the end of the newest tool-result/message sequence, so the next request starts its 20-block lookback near the previous automatic write while leaving the older stable prefix implicit.",
+        "text": "At the most recent tool result immediately before each new assistant reply.",
         "correct": false,
-        "explanation": "An explicit breakpoint can solve lookback problems, but placing it only at the growing tail does not anchor the older stable prefix that has already fallen outside the 20-block scan. Put the explicit breakpoint on the last block of the stable reusable prefix itself."
+        "explanation": "The newest result moves with the conversation, leaving earlier writes outside the lookup window."
       },
       {
         "letter": "C",
-        "text": "Increase max_tokens so the API expands the lookback window proportionally to the output budget.",
+        "text": "At the newest user message after assembling the conversation for each request.",
         "correct": false,
-        "explanation": "max_tokens controls output length and does not change the cache lookback depth."
+        "explanation": "The latest user message also moves with each request and repeats the existing lookup problem."
       },
       {
         "letter": "D",
-        "text": "Add an explicit cache breakpoint at the end of the stable prefix (and keep it identical across requests), so the API can directly reuse that prior write instead of depending on an automatic final breakpoint whose lookback must cross more than 20 positions.",
+        "text": "At the last policy block before the first turn of conversation.",
         "correct": true,
-        "explanation": "Prompt caching checks at most 20 block positions backward from each breakpoint, counting the breakpoint itself. On the Claude API, consecutive tool_use blocks count as one position and consecutive tool_result blocks count as one, so raw tool-call count is not the same as lookback depth. Once the prior write is genuinely outside that window, an explicit breakpoint on the last stable block gives the reusable prefix its own write/read anchor."
+        "explanation": "The prefix through the final policy block remains identical. Checking this position directly avoids relying on the moving tail to reach a previous write."
       }
     ],
     "correct": "D",
@@ -7007,25 +7007,25 @@
     "options": [
       {
         "letter": "A",
-        "text": "Keep the callback in its current position and add an audit reconciler that detects sensitive actions missing from callback logs.",
+        "text": "Reconcile the callback log with the execution log and alert on calls missing a decision.",
         "correct": false,
         "explanation": "Reconciliation improves detection but remains post-action. It cannot satisfy a requirement that every sensitive action be intercepted before authorization."
       },
       {
         "letter": "B",
-        "text": "Enforce approval at a mandatory pre-action authorization gate before any sensitive tool executes.",
+        "text": "Require a verified approval at the tool gateway shared by all execution paths.",
         "correct": true,
-        "explanation": "A universal requirement needs a universal choke point. Enforcement must precede any branch that can authorize the sensitive action. That directly fixes the observed bypass because every authorization path must cross the same gate."
+        "explanation": "The gateway can reject a request before execution even when an earlier branch granted permission without invoking the callback."
       },
       {
         "letter": "C",
-        "text": "Keep the existing approval callback as the enforcement gate, but narrow the permissive mode so fewer sensitive tools can bypass it.",
+        "text": "Reduce the scope of automatic grants and retain the callback for requests requiring a decision.",
         "correct": false,
         "explanation": "Calling the existing callback an enforcement gate does not make it universal. Narrowing bypass is useful defense in depth, but the scenario already shows some requests can be authorized before that callback is reached."
       },
       {
         "letter": "D",
-        "text": "Require the model to label each proposed action as sensitive or routine before the current callback logic runs.",
+        "text": "Classify each proposed action in the planner and route flagged calls through the current callback.",
         "correct": false,
         "explanation": "Classification can support policy, but a model-supplied label cannot repair an enforcement boundary that some authorization paths bypass."
       }
@@ -8662,32 +8662,32 @@
     "domain": 3,
     "task_id": "3.5",
     "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
-    "situation": "A retail knowledge base contains scanned PDF product manuals where key information appears as screenshots, diagrams, and tables rather than extractable text. The team wants a single embedding model that can index the interleaved text and image content of these manuals directly, without a separate OCR and text-only embedding step.",
-    "question": "Which indexing approach best fits this corpus?",
+    "situation": "A retailer indexes repair manuals. A label in a screenshot often identifies which connector a nearby paragraph describes. The retrieval service must encode each page once without first converting the diagrams into text. Queries may be text or images.",
+    "question": "Which indexing design preserves the relationship between the label and its instructions in one representation?",
     "options": [
       {
         "letter": "A",
-        "text": "Use a multimodal embedding model that accepts interleaved text and visual content so diagrams, screenshots, tables, and surrounding text share one retrieval space.",
+        "text": "Encode each page with a multimodal model that jointly represents its visual and written elements.",
         "correct": true,
-        "explanation": "The retrieval unit contains meaning across text and visuals, so a multimodal embedding model preserves those relationships without forcing an OCR-only representation. Current Voyage models are one implementation option; the architecture decision is the modality-aware embedding strategy, not a model name."
+        "explanation": "Joint encoding retains visual relationships and nearby language in the same retrievable page representation."
       },
       {
         "letter": "B",
-        "text": "Use OCR-only text retrieval with source citations and provenance for every hit, discarding images after OCR so all evidence stays in one text index.",
+        "text": "Extract the words with OCR and encode each paragraph together with its page number.",
         "correct": false,
-        "explanation": "This produces a clean auditable text-retrieval pipeline, but it still throws away meaning that exists only in diagrams, screenshots, layout, or other visual structure. Provenance does not recover a modality that was discarded before embedding."
+        "explanation": "OCR can retain labels and page references, but it can discard their placement relative to a connector."
       },
       {
         "letter": "C",
-        "text": "Store raw PDF bytes as ordinary text embeddings and rely on cosine similarity to infer image semantics from the binary encoding.",
+        "text": "Generate captions for the diagrams and embed each caption beside the adjacent paragraph as text.",
         "correct": false,
-        "explanation": "A text embedding model does not recover the semantic content of raw image/PDF bytes. The representation must be produced by a model that supports the relevant modalities."
+        "explanation": "Captions may help a text index, but the design explicitly requires retaining diagrams without a conversion step."
       },
       {
         "letter": "D",
-        "text": "Use separate unrelated image and text indexes with no shared representation or fusion step. Then return whichever index has the highest raw similarity score.",
+        "text": "Encode figures and paragraphs separately and combine their ranked search results at query time.",
         "correct": false,
-        "explanation": "Scores from unrelated embedding spaces are not directly comparable, and separating the modalities loses cross-modal relationships unless an explicit fusion design reconciles them."
+        "explanation": "Rank fusion can combine results, but this design creates separate representations without encoding the page jointly."
       }
     ],
     "correct": "A",
@@ -9446,32 +9446,32 @@
     "domain": 4,
     "task_id": "4.3",
     "objective": "Conduct A/B testing and iterative improvements",
-    "situation": "A team is following the standard prompt engineering cycle while iterating on a customer-response prompt ahead of an A/B test. They have already written test cases and drafted a preliminary prompt.",
-    "question": "What is the next step in the cycle before final validation and shipping?",
+    "situation": "A team has a preliminary customer-response prompt, agreed success criteria, a development set and a separate untouched acceptance set. It can afford one final validation run before an online comparison. The first draft has not yet been evaluated.",
+    "question": "How should the team use the two datasets during the next iteration?",
     "options": [
       {
         "letter": "A",
-        "text": "Discard the test cases and rewrite the success criteria from scratch based on the preliminary prompt's output",
+        "text": "Rewrite the scoring criteria around typical first-draft responses and reserve the development cases for final acceptance.",
         "correct": false,
-        "explanation": "Success criteria should be defined before drafting the prompt and used to guide iteration, not discarded and rebuilt around whatever the draft happens to produce."
+        "explanation": "Fitting the criteria to initial outputs weakens the connection to the business requirements already agreed."
       },
       {
         "letter": "B",
-        "text": "Iteratively test the preliminary prompt against the test cases and refine it based on where it falls short",
+        "text": "Refine the draft using development failures and evaluate the frozen candidate once on the acceptance set.",
         "correct": true,
-        "explanation": "The standard cycle moves from test cases and a preliminary prompt into iterative testing and refinement, using eval results to progressively improve the prompt before moving to final validation."
+        "explanation": "Development errors guide revisions while the reserved examples provide a separate final estimate after selection."
       },
       {
         "letter": "C",
-        "text": "Immediately run the final validation pass on a held-out set and ship whichever version passes first",
+        "text": "Choose the best draft on the acceptance set and use those scores as the final release estimate.",
         "correct": false,
-        "explanation": "Jumping straight to final validation skips the iterative refinement step where most improvements against the test cases happen."
+        "explanation": "Final validation belongs after prompt selection. Using the acceptance set to choose the draft consumes the only reserved evaluation before the candidate is frozen and biases its score."
       },
       {
         "letter": "D",
-        "text": "Deploy the preliminary prompt to production traffic and gather live user feedback before any offline testing",
+        "text": "Combine both sets for prompt refinement and report the aggregate score from the last iteration.",
         "correct": false,
-        "explanation": "Deploying an unrefined preliminary prompt to production skips the offline iterative testing that the cycle is designed to front-load before any live exposure."
+        "explanation": "Combining both sets consumes the independent examples and makes the last score a development result."
       }
     ],
     "correct": "B",
@@ -10714,27 +10714,27 @@
     "options": [
       {
         "letter": "A",
-        "text": "Use exact-match scoring to check whether each response contains at least one phrase from a predefined empathetic phrase list, and aggregate the per-conversation scores.",
+        "text": "Count replies containing an approved empathy phrase and track the daily proportion by support queue.",
         "correct": false,
-        "explanation": "Exact-match scoring against a predefined phrase list is too rigid to capture empathetic tone expressed through varied, natural language. Many genuinely empathetic responses would be missed, resulting in poor evaluation accuracy."
+        "explanation": "Counting stock phrases rewards formulaic wording and can miss replies that acknowledge frustration naturally without an approved phrase."
       },
       {
         "letter": "B",
-        "text": "Prompt a separate grading model to rate each response's empathy on a defined 1-5 Likert scale, and track ratings daily, using a model not used for generation.",
+        "text": "Rate replies against an anchored empathy rubric with a separate grader calibrated on human judgments.",
         "correct": true,
-        "explanation": "A separate grading model with a clear 1-5 empathy rubric can automate a subjective evaluation at scale. Using a grader independent from the generation path can reduce some self-preference risk, but it does not guarantee objectivity; the grader and rubric should be calibrated against representative human judgments before production use."
+        "explanation": "A calibrated grader can assess tone across varied wording at scale. Compare its ratings with periodic human samples to detect bias or drift."
       },
       {
         "letter": "C",
-        "text": "Calculate the ROUGE-L overlap between each response and a human agent's transcript from a similar past conversation, and use the overlap score as a proxy for empathetic alignment.",
+        "text": "Compare replies with previous human transcripts using a reference overlap score for each support queue.",
         "correct": false,
-        "explanation": "ROUGE-L measures textual overlap with a past transcript, reflecting content similarity rather than the subjective quality of tone. It cannot reliably serve as a proxy for empathetic alignment in responses."
+        "explanation": "Reference overlap measures shared wording with earlier transcripts. It does not show whether a reply addresses this customer’s frustration."
       },
       {
         "letter": "D",
-        "text": "Compute the cosine similarity between each response and a single ideal empathetic response example, using sentence embeddings from a pretrained model to produce a per-response empathy score.",
+        "text": "Compare each reply with a single exemplary message using similarity between their sentence embeddings.",
         "correct": false,
-        "explanation": "Cosine similarity to a single ideal example penalizes any empathetic response that uses different wording, failing to recognize diverse expressions of empathy. This approach lacks the flexibility needed to reliably score empathy across many responses."
+        "explanation": "Similarity to one message can reward a shared topic even when the response shows little empathy for the customer."
       }
     ],
     "correct": "B",
@@ -11264,32 +11264,32 @@
     "domain": 4,
     "task_id": "4.1",
     "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
-    "situation": "A voice-based customer service agent needs to feel responsive in real time. The team defines a success criterion stating that the vast majority of user turns must receive a response within a strict time budget, while still tolerating occasional slower responses during traffic spikes.",
-    "question": "Which latency metric definition best matches this success criterion?",
+    "situation": "A voice assistant must begin speaking within 900 ms on at least 95% of completed turns during each hour. The team records end of user speech, first audible output and end of playback for each turn.",
+    "question": "Which hourly measurement directly tests the requirement?",
     "options": [
       {
         "letter": "A",
-        "text": "The mean response time averaged across all queries over the previous calendar month",
+        "text": "Mean time from end of speech to first audible output.",
         "correct": false,
-        "explanation": "A monthly average can hide a large share of slow responses behind many fast ones, so it doesn't guarantee that most individual turns meet the time budget."
+        "explanation": "A mean can conceal a substantial slow tail. The target specifies the fraction of turns meeting a deadline."
       },
       {
         "letter": "B",
-        "text": "The number of API requests successfully completed per minute during peak load",
+        "text": "Percentage of turns with playback completed within 900 ms of speech ending.",
         "correct": false,
-        "explanation": "Requests-per-minute measures throughput and capacity, not how quickly any individual user turn is answered."
+        "explanation": "Completion includes the duration of the spoken answer and can miss the target even when playback starts promptly."
       },
       {
         "letter": "C",
-        "text": "Track p95 production response time against the latency SLA.",
+        "text": "Percentage of turns with audio starting within 900 ms of speech ending.",
         "correct": true,
-        "explanation": "A percentile-based target (e.g., p95) directly captures 'the vast majority of turns are fast' while explicitly tolerating a small tail of slower responses, matching the stated criterion."
+        "explanation": "This measures the exact events and deadline in the service objective. Compare the hourly fraction with 95%."
       },
       {
         "letter": "D",
-        "text": "The total number of output tokens generated per response, averaged across the test set",
+        "text": "95th percentile of time from model invocation to the first generated token.",
         "correct": false,
-        "explanation": "Output token count relates to response length and indirectly to latency, but it is not itself a measurement of response time against a budget."
+        "explanation": "The first token omits speech processing and audio synthesis, so its timing can understate the actual wait."
       }
     ],
     "correct": "C",
@@ -11541,32 +11541,32 @@
     "domain": 4,
     "task_id": "4.2",
     "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
-    "situation": "An evaluator is building a test framework for a Claude-based tool that generates short summaries of long internal meeting transcripts. Reference summaries already exist for 300 transcripts.",
-    "question": "Which metric is best suited to automatically score how well the generated summaries preserve key content from the reference summaries?",
+    "situation": "A test suite contains 300 meeting transcripts and reference summaries. The team needs an inexpensive regression signal for ordered wording shared with each reference, including partial matches separated by intervening words. Reviewers assess factual correctness separately.",
+    "question": "Which metric best matches the automated check?",
     "options": [
       {
         "letter": "A",
-        "text": "Use an LLM Likert score for summary tone.",
+        "text": "Compare the two summaries using the cosine similarity of their sentence embeddings.",
         "correct": false,
-        "explanation": "A tone rating measures a subjective stylistic quality, not how well key content from the reference summary was preserved."
+        "explanation": "Embeddings can capture semantic similarity but do not directly measure the requested word order."
       },
       {
         "letter": "B",
-        "text": "Use a binary safe/unsafe classifier for each summary.",
+        "text": "Calculate unigram recall over the words that appear in the reference.",
         "correct": false,
-        "explanation": "A safety classifier addresses privacy risk, not content-preservation quality, and does not use the available reference summaries at all."
+        "explanation": "Unigram recall counts shared words even if they occur in a completely different order."
       },
       {
         "letter": "C",
-        "text": "Use ROUGE-L against the reference summaries across the evaluation set.",
+        "text": "Calculate ROUGE-L using the longest common subsequence of the paired summaries.",
         "correct": true,
-        "explanation": "ROUGE-L measures longest-common-subsequence overlap between generated and reference text, making it well suited to scoring content preservation in summarization tasks where references exist."
+        "explanation": "The common subsequence preserves order while permitting gaps. This overlap score alone cannot establish factual accuracy."
       },
       {
         "letter": "D",
-        "text": "Use exact-match against each reference summary.",
+        "text": "Measure the fraction of summaries matching their references after normalizing whitespace.",
         "correct": false,
-        "explanation": "Summarization has many valid phrasings for the same content, so exact-match would incorrectly penalize correct summaries that are worded differently than the reference."
+        "explanation": "Exact matching gives no partial credit when an otherwise similar summary includes extra words."
       }
     ],
     "correct": "C",
@@ -11622,25 +11622,25 @@
     "options": [
       {
         "letter": "A",
-        "text": "Apply a common disclaimer and monitor whether applicants request a follow-up explanation.",
+        "text": "Add a standard disclaimer to each reply and compare follow-up rates across equivalent applicant questions.",
         "correct": false,
         "explanation": "The disclaimer does not fix different access to decision reasons for equivalent cases."
       },
       {
         "letter": "B",
-        "text": "Render approved decline factors consistently for every applicant and retest equivalent phrasing variants.",
+        "text": "Use a fixed template for approved factors and verify it against paraphrases of the same request.",
         "correct": true,
         "explanation": "The controlled explanation contract preserves consistent access to reasons while excluding restricted signals. Testing phrasing variants validates that the observed disparity is resolved."
       },
       {
         "letter": "C",
-        "text": "Ask a reviewer to approve a random sample of decline messages after delivery.",
+        "text": "Sample explanations after delivery and send discrepancies to the support quality team for review.",
         "correct": false,
-        "explanation": "Sampling may detect inconsistent explanations, but does not prevent equivalent cases from receiving different information."
+        "explanation": "Sampling happens after the explanation has reached the applicant. First standardize how the approved decline factors are presented, then use monitoring to catch regressions."
       },
       {
         "letter": "D",
-        "text": "Generate a more detailed narrative when an applicant asks for reasons rather than using a common explanation contract.",
+        "text": "Adjust the amount of detail to the specificity of each question while filtering restricted fraud signals.",
         "correct": false,
         "explanation": "The resulting detail still depends on the applicant's phrasing and knowledge of the system, so the disparity remains."
       }
@@ -12151,32 +12151,32 @@
     "domain": 5,
     "task_id": "5.4",
     "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
-    "situation": "A US-regulated workload must ensure model inference runs only on US-based infrastructure. The team is using a Claude model that supports the data-residency feature on the first-party Messages API.",
-    "question": "Which Claude API capability directly addresses this requirement?",
+    "situation": "A workload uses a supported model on the first-party Messages API. Its workspace permits both global and US inference, with global as the default. Only one application needs US-only processing and the other applications must keep their existing routing.",
+    "question": "Which change directly satisfies the processing requirement for this application?",
     "options": [
       {
         "letter": "A",
-        "text": "Requesting a HIPAA-ready organization, since HIPAA readiness includes regional inference guarantees by default",
+        "text": "Select US storage for the application records and leave model requests on the workspace default.",
         "correct": false,
-        "explanation": "HIPAA readiness addresses PHI safeguards such as encryption and access controls, not geographic routing of inference."
+        "explanation": "Storage location concerns persisted data. It does not specify which region performs model inference."
       },
       {
         "letter": "B",
-        "text": "Set inference_geo to \"us\" on Messages API requests (or enforce the corresponding workspace default/allowlist) so inference runs only on US-based infrastructure.",
+        "text": "Send inference_geo set to \"us\" with each request from the affected application.",
         "correct": true,
-        "explanation": "For supported models, the data-residency documentation defines inference_geo=\"us\" as US-only inference. The parameter can be set per request, while workspace controls can restrict or default the allowed inference geographies."
+        "explanation": "The per-request geography selects US inference on a supported model while leaving the shared workspace default unchanged."
       },
       {
         "letter": "C",
-        "text": "Enabling zero data retention, which automatically restricts inference to the customer's home region",
+        "text": "Enable zero data retention for this workload and keep the default model routing.",
         "correct": false,
-        "explanation": "ZDR governs storage and retention of data, not the geographic location where inference is performed; the two controls are separate."
+        "explanation": "Retention controls how data is kept. It does not select the infrastructure serving model requests."
       },
       {
         "letter": "D",
-        "text": "Switch to the Batch API without setting inference_geo, because batches automatically run in the submitting account's home region.",
+        "text": "Submit jobs from a US-based application server using the default geography for each request.",
         "correct": false,
-        "explanation": "Batch processing does support inference_geo per request, but batching by itself does not create a regional-routing guarantee. The residency control still has to be specified."
+        "explanation": "The application server location alone does not override the global inference setting on a request."
       }
     ],
     "correct": "B",
@@ -12869,32 +12869,32 @@
     "domain": 5,
     "task_id": "5.2",
     "objective": "Identify risks, limitations, and failure modes of LLM systems",
-    "situation": "A fintech company uses Claude Opus 5.5 with the effort parameter set to low for a real-time loan-approval workflow to minimize latency. An audit finds that the model is missing multi-step eligibility conditions buried in the applicant's file, approving loans it should have flagged for review.",
-    "question": "What is the most likely cause, and what should the team change?",
+    "situation": "A pre-screening assistant flags applications that need manual review. After a team lowers reasoning effort to reduce latency, more multi-step conditions are missed. Reviewers retain final authority. The team has labeled examples and can replay the previous setup, but other prompt changes shipped in the same release.",
+    "question": "What experiment best isolates the contribution of the effort setting?",
     "options": [
       {
         "letter": "A",
-        "text": "The effort parameter only affects output length, not reasoning quality, so lowering it could not explain the missed conditions. The team should look for a prompt formatting bug instead.",
+        "text": "Compare the previous and current releases on identical cases and report the change in overall accuracy.",
         "correct": false,
-        "explanation": "The effort parameter affects how much work the model puts into the response, including reasoning depth when thinking is enabled, so low effort is a plausible contributor to missed multi-step conditions. But the symptom alone does not prove causality or rule out prompt/data problems; the team should raise effort and compare representative eval results before attributing the failure to one setting."
+        "explanation": "The prompt changed in the same release. Comparing releases cannot attribute a difference to effort alone."
       },
       {
         "letter": "B",
-        "text": "Low effort disables thinking on Claude Opus 5.5, so it can never evaluate multi-step conditions. The team should switch to a model that supports thinking at low latency instead.",
+        "text": "Compare the two effort settings on separate days of production traffic and track the rate of referrals.",
         "correct": false,
-        "explanation": "Claude Opus 5.5 uses adaptive thinking at every effort level; low effort reduces how much work the model performs but does not turn thinking off. The appropriate response is to compare effort levels on representative cases and inspect the rest of the workflow rather than infer an inherent inability from this symptom."
+        "explanation": "Traffic composition can vary by day and a referral count alone does not identify missed conditions."
       },
       {
         "letter": "C",
-        "text": "Treat low effort as a plausible contributor, raise effort and re-run representative evals for the multi-step eligibility slice, and keep deterministic or human review for the irreversible approval boundary.",
+        "text": "Replay the same labeled cases at both settings with a fixed prompt and compare multi-step misses.",
         "correct": true,
-        "explanation": "Lower effort spends fewer response tokens and can reduce capability on harder reasoning. The causal diagnosis must be validated with task-specific evals, and a high-consequence loan approval should not rely on model effort alone as the final safety gate."
+        "explanation": "Paired inputs and a fixed prompt isolate the setting. Measuring missed conditions on the affected slice tests the observed failure directly."
       },
       {
         "letter": "D",
-        "text": "The loan files exceed the model's context window, so later eligibility conditions are often silently dropped. The team should split each file into smaller documents before sending it.",
+        "text": "Split the files into smaller sections and rerun the previous prompt at its original effort setting.",
         "correct": false,
-        "explanation": "There is no evidence in the scenario that the loan files exceed the context window, so splitting them targets an unsupported diagnosis. Low effort is a plausible contributor, but the team should confirm causality with representative evals and inspect prompt/data quality before changing document boundaries."
+        "explanation": "Changing the document representation introduces another variable and obscures the contribution of reasoning effort."
       }
     ],
     "correct": "C",
@@ -14467,32 +14467,32 @@
     "domain": 6,
     "task_id": "6.4",
     "objective": "Document architectures and provide implementation guidance",
-    "situation": "A platform team is documenting the architecture for a new production agent that must run entirely on their own infrastructure, operate directly on files and git repositories checked out on their servers, and call custom in-process functions as tools. Security requires those operations to remain inside the team's existing authorization boundary, and the implementation should minimize custom orchestration code and operational complexity.",
-    "question": "Which implementation approach should the architecture document recommend?",
+    "situation": "A platform team can use hosted model inference. The agent loop and repository operations must run on company workers beside an existing checkout. The application also exposes custom Python functions as tools. The team wants a maintained agent loop with minimal orchestration code.",
+    "question": "Which runtime design should the architecture document recommend?",
     "options": [
       {
         "letter": "A",
-        "text": "Use the MCP connector to expose git operations as a remote MCP server that the Messages API calls directly, with no local agent loop or filesystem access running.",
+        "text": "Connect a remote MCP service to the Messages API and have the application coordinate model turns.",
         "correct": false,
-        "explanation": "The MCP connector only provides remote tool connectivity to the Messages API; it does not supply the agent loop, filesystem access, or in-process custom tool execution the scenario requires."
+        "explanation": "The connector provides tool connectivity. The application would still need to coordinate the agent loop."
       },
       {
         "letter": "B",
-        "text": "Embed the Agent SDK in the service so the agent loop, filesystem access and custom tools execute inside the team's own process.",
+        "text": "Run the Agent SDK on company workers and expose application functions as local tools.",
         "correct": true,
-        "explanation": "The Agent SDK runs as a library inside the team's own process, giving direct access to the local filesystem and git repositories along with in-process custom tools, matching every stated requirement."
+        "explanation": "The SDK supervises a local Claude CLI subprocess. The checkout and tool execution can stay on company infrastructure while inference uses the configured provider."
       },
       {
         "letter": "C",
-        "text": "Use the Client SDK to send prompts directly to the Messages API and implement a custom tool-execution loop that reads files and calls git commands.",
+        "text": "Use the Client SDK on company workers and implement tool dispatch and continuation in application code.",
         "correct": false,
-        "explanation": "The Client SDK requires the team to implement the tool-execution loop themselves, which adds unnecessary engineering work when the Agent SDK already provides that loop."
+        "explanation": "A custom loop can meet the locality constraint but requires the team to maintain dispatch and continuation logic."
       },
       {
         "letter": "D",
-        "text": "Use Managed Agents so Anthropic operates the sandbox and session infrastructure while the service exchanges events over a REST interface.",
+        "text": "Run an agent in a provider-hosted sandbox and synchronize repository changes back to company workers.",
         "correct": false,
-        "explanation": "Managed Agents runs the agent in an Anthropic-managed sandbox rather than the team's own infrastructure, which conflicts with the requirement to operate directly on locally checked-out files."
+        "explanation": "Moving the execution environment to a hosted sandbox conflicts with the required location of repository operations."
       }
     ],
     "correct": "B",
@@ -14505,32 +14505,32 @@
     "domain": 6,
     "task_id": "6.1",
     "objective": "Conduct structured discovery and requirement gathering",
-    "situation": "A discovery session with an insurance client reveals they need to classify 2 million historical claims documents overnight, with no requirement for an interactive response, and cost per document is the top concern.",
-    "question": "Which capability addresses this discovery finding?",
+    "situation": "An archive team needs to classify two million independent records. Each record requires a separate model request and shares little input with the others. The sponsor accepts asynchronous completion over several days and retries for expired requests. The team can partition work within service limits.",
+    "question": "Which proposal directly reduces the standard input and output token rates for this workload?",
     "options": [
       {
         "letter": "A",
-        "text": "Compaction, which automatically summarizes earlier parts of a long-running conversation as it nears the context limit",
+        "text": "Compact earlier messages before submitting each classification as a fresh conversation.",
         "correct": false,
-        "explanation": "Compaction manages context length in long-running conversations and does not address per-document cost for a one-off overnight classification run."
+        "explanation": "Independent requests have no long conversation history to compact. Compaction does not reduce the per-token rate."
       },
       {
         "letter": "B",
-        "text": "Fine-grained tool streaming, which reduces latency by not buffering large tool parameters before returning them",
+        "text": "Stream the classification results to the archive as soon as the first tokens arrive.",
         "correct": false,
-        "explanation": "Fine-grained tool streaming reduces latency for tool-parameter delivery, which is irrelevant to an overnight, non-interactive batch classification workload."
+        "explanation": "Streaming changes when results arrive, but standard token prices still apply to the requests."
       },
       {
         "letter": "C",
-        "text": "The code execution tool, which is free whenever it is paired with web search or web fetch in the same request",
+        "text": "Run individual requests through a queue with a fixed number of concurrent workers.",
         "correct": false,
-        "explanation": "Code execution's free pairing with web search or web fetch addresses sandboxed computation cost, not the bulk asynchronous document classification requirement described."
+        "explanation": "A queue controls throughput and retries. It does not by itself change the rate charged for model tokens."
       },
       {
         "letter": "D",
-        "text": "Batch processing, which handles large volumes of asynchronous requests at 50% lower cost than standard API calls",
+        "text": "Partition records into Message Batches and reconcile individual results by request identifier.",
         "correct": true,
-        "explanation": "Batch processing is documented as handling large asynchronous volumes at 50% lower cost than standard calls, matching the overnight, non-interactive, cost-sensitive discovery finding."
+        "explanation": "Batch processing discounts standard input and output token rates by 50%. Splitting work by size and request limits also permits retrying individual failures."
       }
     ],
     "correct": "D",
@@ -17340,32 +17340,32 @@
     "domain": 7,
     "task_id": "7.2",
     "objective": "Improve developer workflows using AI-assisted tooling",
-    "situation": "A platform team wants Claude Code to automatically block any Bash tool call that includes rm -rf targeting a path outside the working directory, without relying on the model choosing to avoid it on its own.",
-    "question": "Which mechanism should they configure?",
+    "situation": "An unattended Claude Code job must run Bash builds on a supported runner. A neighboring checkout is outside the configured writable paths and must remain protected from changes by build subprocesses. No exclusions apply. If the sandbox is unavailable, the job must stop.",
+    "question": "Which configuration meets the stated requirements?",
     "options": [
       {
         "letter": "A",
-        "text": "Delegate Bash calls to a restricted subagent but leave the parent session's Bash environment unsandboxed.",
+        "text": "Assign builds to a separate subagent with Bash access and restrict its direct file-editing tools.",
         "correct": false,
-        "explanation": "A restricted subagent can narrow its tool inventory, but subagents use the parent session's sandbox configuration. Delegation by itself is not a filesystem boundary, and an unsandboxed parent or subagent Bash process can still reach paths outside the repository."
+        "explanation": "Removing file-editing tools does not restrict filesystem writes performed through a Bash child process."
       },
       {
         "letter": "B",
-        "text": "Enable Claude Code's filesystem sandbox for Bash with the repository as the intended write boundary, keep outside paths out of allowWrite/additionalDirectories, and disable unsandboxed retries (with failIfUnavailable for a fail-closed deployment).",
+        "text": "Keep the neighboring checkout out of additionalDirectories and require sandboxed execution with no fallback.",
         "correct": true,
-        "explanation": "The filesystem sandbox is enforced by the operating system around Bash/PowerShell/Monitor commands and their child processes, so a shell command cannot write outside the configured writable paths merely because its command text was obfuscated or approved. For a strict boundary, do not add outside write paths, set allowUnsandboxedCommands to false so Claude cannot retry outside the sandbox, and use failIfUnavailable when the deployment must refuse to run without the sandbox."
+        "explanation": "Keep the checkout outside writable paths, including additionalDirectories and explicit write grants. Enable sandboxing, set failIfUnavailable to true and allowUnsandboxedCommands to false. Child processes inherit the restrictions. Isolate untrusted builds separately."
       },
       {
         "letter": "C",
-        "text": "Use a CLAUDE.md rule forbidding out-of-directory rm -rf.",
+        "text": "Enable sandboxing for the first attempt and permit unsandboxed retries for commands that fail during the build.",
         "correct": false,
-        "explanation": "A CLAUDE.md instruction is guidance the model may follow, but it is not deterministic enforcement; the model could still misjudge or ignore the instruction under certain phrasing of a task."
+        "explanation": "The retry path can lose the write restrictions that the initial sandboxed attempt provided."
       },
       {
         "letter": "D",
-        "text": "Use plan mode so Bash commands are proposed but not executed.",
+        "text": "Run an initial plan review and allow approved build scripts to execute in the ordinary shell environment.",
         "correct": false,
-        "explanation": "Plan mode is broader and has nuanced execution rules: some read-only commands can still run, while other calls may be reviewed or sent for approval depending on configuration. It is not a precise permanent policy for one forbidden rm -rf boundary."
+        "explanation": "A review can catch mistakes in the plan but does not enforce the write policy during execution."
       }
     ],
     "correct": "B",

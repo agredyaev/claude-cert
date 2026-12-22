@@ -1,10 +1,8 @@
 {
   "validator": "21-strategy-prior-key-attack",
-  "status": "FAIL",
+  "status": "PASS",
   "summary": "Attempts to answer unseen questions from global and same-objective architecture-strategy priors while ignoring the scenario.",
-  "findings": [
-    "Professional: same-objective strategy-prior attacker scores 37.1% on 70 informative held-out singles vs 25% chance (+12.1%)."
-  ],
+  "findings": [],
   "metrics": {
     "foundation": {
       "global_attack": {
@@ -172,34 +170,34 @@
     },
     "professional": {
       "global_attack": {
-        "informative_items": 79,
-        "accuracy": 0.3291,
+        "informative_items": 75,
+        "accuracy": 0.2933,
         "chance": 0.25,
-        "excess": 0.0791,
+        "excess": 0.0433,
         "per_form": {
           "a": {
-            "n": 41,
-            "accuracy": 0.3171
+            "n": 40,
+            "accuracy": 0.3
           },
           "b": {
-            "n": 38,
-            "accuracy": 0.3421
+            "n": 35,
+            "accuracy": 0.2857
           }
         }
       },
       "same_objective_attack": {
-        "informative_items": 70,
-        "accuracy": 0.3714,
+        "informative_items": 66,
+        "accuracy": 0.2879,
         "chance": 0.25,
-        "excess": 0.1214,
+        "excess": 0.0379,
         "per_form": {
           "a": {
-            "n": 38,
-            "accuracy": 0.3421
+            "n": 37,
+            "accuracy": 0.2432
           },
           "b": {
-            "n": 32,
-            "accuracy": 0.4062
+            "n": 29,
+            "accuracy": 0.3448
           }
         }
       },

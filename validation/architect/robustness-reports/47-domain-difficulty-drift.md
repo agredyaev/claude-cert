@@ -125,7 +125,7 @@ Checks same-domain difficulty consistency across independent held-out forms inst
     "domain_drift": [
       [
         1,
-        0.344,
+        0.322,
         [
           [
             "a",
@@ -134,14 +134,14 @@ Checks same-domain difficulty consistency across independent held-out forms inst
           ],
           [
             "b",
-            1.37,
+            1.345,
             11
           ]
         ]
       ],
       [
         2,
-        0.494,
+        0.488,
         [
           [
             "a",
@@ -150,18 +150,18 @@ Checks same-domain difficulty consistency across independent held-out forms inst
           ],
           [
             "b",
-            1.711,
+            1.708,
             8
           ]
         ]
       ],
       [
         3,
-        0.315,
+        0.345,
         [
           [
             "a",
-            1.358,
+            1.337,
             12
           ],
           [
@@ -173,48 +173,48 @@ Checks same-domain difficulty consistency across independent held-out forms inst
       ],
       [
         4,
-        0.256,
+        0.407,
         [
           [
             "a",
-            1.504,
+            1.406,
             10
           ],
           [
             "b",
-            1.659,
+            1.67,
             10
           ]
         ]
       ],
       [
         5,
-        0.196,
+        0.088,
         [
           [
             "a",
-            1.259,
+            1.231,
             9
           ],
           [
             "b",
-            1.19,
+            1.202,
             9
           ]
         ]
       ],
       [
         6,
-        0.712,
+        0.529,
         [
           [
             "a",
-            1.736,
+            1.661,
             9
           ],
           [
             "b",
-            1.407,
+            1.405,
             9
           ]
         ]

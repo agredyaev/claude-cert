@@ -513,7 +513,7 @@
       setNext(
         ru ? 'Интервальное повторение' : 'Spaced review',
         ru
-          ? `Сейчас к повторению ${missCount} вопрос(ов). Сначала восстановите ответ из памяти, затем сравните rationale.`
+          ? `К повторению — ${missCount}. Сначала ответьте по памяти, затем сравните решение с разбором.`
           : `${missCount} review item${missCount === 1 ? '' : 's'} are due. Retrieve first, then compare the rationale.`,
         `${practiceHref}?mode=study&focus=misses&fresh=1`,
         ru ? 'Повторить' : 'Review',
@@ -524,13 +524,13 @@
       const taskId = mockWeakTaskId;
       const taskPct = mockWeakTask ? Number(mockWeakTask[1].pct || 0) : null;
       setNext(
-        ru ? 'Remediation после full mock' : 'Remediate after full mock',
+        ru ? 'Разбор пробного экзамена' : 'Remediate after full mock',
         taskId
           ? (ru
-              ? `Mock: ${mockResult.score} / 1000. Слабейший objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Откройте Decision Map: rule → hinge → failure mode, затем подтвердите mastery на новых study-задачах.`
+              ? `Пробный экзамен — ${mockResult.score} из 1000. Повторите тему ${taskId} по карте решений. Выделите главное ограничение и решите новые задачи.`
               : `Mock: ${mockResult.score} / 1000. Weakest objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Open its Decision Map: rule → hinge → failure mode, then re-establish mastery on new study items.`)
           : (ru
-              ? `Mock: ${mockResult.score} / 1000. Сначала отработайте weakest domain D${domain}; unseen readiness пока не расходуется.`
+              ? `Пробный экзамен — ${mockResult.score} из 1000. Сначала повторите раздел D${domain}. Контрольная форма сохранена для следующего этапа.`
               : `Mock: ${mockResult.score} / 1000. First remediate weakest domain D${domain}; do not consume unseen readiness yet.`),
         taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
         taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
@@ -539,7 +539,7 @@
       setNext(
         ru ? 'Диагностика' : 'Diagnostic',
         ru
-          ? '20 смешанных вопросов без подсказок. Результат только выбирает первый материал; mastery и интервальные повторы начнутся уже в study mode.'
+          ? 'Ответьте на 20 вопросов без подсказок. По результату выберем первую тему. Прогресс по темам и интервальные повторы начнут учитываться в режиме обучения.'
           : '20 mixed questions with no answer reveal. The result only chooses the first study target; mastery and spaced review start in study mode.',
         `${practiceHref}?mode=exam&length=quick&focus=all&fresh=1`,
         ru ? 'Начать' : 'Start',
@@ -550,7 +550,7 @@
       setNext(
         `Diagnostic gap → Task ${target.taskId}: Decision Map`,
         ru
-          ? `Диагностика показала ${target.correct}/${target.total} по ${target.taskId}. Этот objective остаётся в remediation-очереди до mastery: rule → decision hinge → failure mode → новые study-вопросы.`
+          ? `По теме ${target.taskId} верных ответов — ${target.correct} из ${target.total}. Найдите решающее условие в карте решений, разберите ошибку и решите новые задачи.`
           : `Diagnostic was ${target.correct}/${target.total} on ${target.taskId}. Keep this objective in the remediation queue until mastery: rule → decision hinge → failure mode → new study items.`,
         taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${target.domain}-material`,
         taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
@@ -569,10 +569,10 @@
           : (ru ? `Домен ${domain}: материал → практика` : `Domain ${domain}: material → practice`),
         taskId
           ? (ru
-              ? `Освоено ${coverage.mastered} из ${coverage.total}. Сначала восстановите rule, decision hinge и failure mode для ${taskId}, затем решите новые задачи.`
+              ? `Освоено тем — ${coverage.mastered} из ${coverage.total}. Вспомните правило для темы ${taskId}, условия его применения и типичную ошибку. Затем решите новые задачи.`
               : `${coverage.mastered} of ${coverage.total} mastered. Restudy the rule, decision hinge, and failure mode for ${taskId}, then solve new items.`)
           : (ru
-              ? `Освоено ${coverage.mastered} из ${coverage.total} task statements. Закройте decision-rule gaps, затем делайте retrieval drill.`
+              ? `Освоено тем — ${coverage.mastered} из ${coverage.total}. Повторите правила выбора и проверьте себя на новых задачах.`
               : `${coverage.mastered} of ${coverage.total} task statements mastered. Close the decision-rule gaps, then run a retrieval drill.`),
         taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
         taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
@@ -581,7 +581,7 @@
       setNext(
         'Scenario transfer',
         ru
-          ? `Завершено ${caseDone} из 6 официальных scenario families. Сначала сформулируйте решение, затем откройте rubric.`
+          ? `Разобрано кейсов — ${caseDone} из 6. Сначала запишите решение, затем откройте критерии проверки.`
           : `${caseDone} of 6 official scenario families complete. Write the decision first, then open the rubric.`,
         ru ? 'cases/foundation-ru.html' : 'cases/foundation-en.html',
         ru ? 'Кейсы' : 'Cases',
@@ -590,7 +590,7 @@
       setNext(
         'Hands-on labs',
         ru
-          ? `Выполнено ${labDone} из 4. Лабораторная засчитывается только после проверки deliverable по acceptance criteria.`
+          ? `Выполнено работ — ${labDone} из 4. Сверьте результат с критериями, прежде чем отмечать работу выполненной.`
           : `${labDone} of 4 complete. A lab counts only after the deliverable is checked against its acceptance criteria.`,
         labsHref,
         ru ? 'Продолжить' : 'Continue',
@@ -599,7 +599,7 @@
       setNext(
         ru ? 'Delayed retrieval checkpoint' : 'Delayed retrieval checkpoint',
         ru
-          ? `${retentionPendingCount} слабых/неуверенных ответ(ов) ещё не подтверждены повторным извлечением после интервала. Дождитесь следующего due review; скрытую readiness-форму пока не расходуйте.`
+          ? `Осталось подтвердить ответы после перерыва — ${retentionPendingCount}. Дождитесь следующего повторения, чтобы сохранить контрольную форму для проверки готовности.`
           : `${retentionPendingCount} weak/uncertain item${retentionPendingCount === 1 ? '' : 's'} still need one successful delayed retrieval. Wait for the next due review before consuming an unseen readiness form.`,
         `${practiceHref}?mode=study&focus=misses&fresh=1`,
         ru ? 'Повторения' : 'Reviews',
@@ -608,10 +608,10 @@
       setNext(
         'Full mock · 60',
         ru
-          ? 'Перед unseen readiness выполните полный training mock. Он должен пройти порог ≥720; результат сохраняется отдельно от diagnostic и mastery.'
+          ? 'Пройдите пробный экзамен и наберите не менее 720 учебных баллов. Эта попытка учитывается отдельно от диагностики и прогресса по темам.'
           : 'Before consuming unseen readiness, complete one full training mock. It must clear ≥720; the result is stored separately from diagnostic and mastery.',
         `${practiceHref}?mode=exam&length=full&focus=all&fresh=1`,
-        ru ? 'Запустить mock' : 'Run mock',
+        ru ? 'Начать пробный экзамен' : 'Run mock',
       );
     } else if (!mockPassed && !mockRemediated) {
       const domain = mockWeakDomain || '1';
@@ -619,31 +619,31 @@
       const taskId = mockWeakTaskId;
       const taskPct = mockWeakTask ? Number(mockWeakTask[1].pct || 0) : null;
       setNext(
-        ru ? 'Remediation после full mock' : 'Remediate after full mock',
+        ru ? 'Разбор пробного экзамена' : 'Remediate after full mock',
         taskId
           ? (ru
-              ? `Mock: ${mockResult.score} / 1000. Слабейший objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Откройте Decision Map: rule → hinge → failure mode, затем подтвердите mastery на новых study-задачах.`
+              ? `Пробный экзамен — ${mockResult.score} из 1000. Повторите тему ${taskId} по карте решений. Выделите главное ограничение и решите новые задачи.`
               : `Mock: ${mockResult.score} / 1000. Weakest objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Open its Decision Map: rule → hinge → failure mode, then re-establish mastery on new study items.`)
           : (ru
-              ? `Mock: ${mockResult.score} / 1000. Сначала отработайте weakest domain D${domain}; unseen readiness пока не расходуется.`
+              ? `Пробный экзамен — ${mockResult.score} из 1000. Сначала повторите раздел D${domain}. Контрольная форма сохранена для следующего этапа.`
               : `Mock: ${mockResult.score} / 1000. First remediate weakest domain D${domain}; do not consume unseen readiness yet.`),
         taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
         taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
       );
     } else if (!mockPassed) {
       setNext(
-        ru ? 'Повторить full mock' : 'Retry full mock',
+        ru ? 'Повторный пробный экзамен' : 'Retry full mock',
         ru
-          ? 'После новой study-работы повторите полный mock и подтвердите ≥720 перед held-out readiness.'
+          ? 'После тренировки повторите пробный экзамен. Для перехода к контрольной форме нужно набрать от 720 учебных баллов.'
           : 'After new study work, repeat the full mock and demonstrate ≥720 before held-out readiness.',
         `${practiceHref}?mode=exam&length=full&focus=all&fresh=1`,
-        ru ? 'Повторить mock' : 'Retry mock',
+        ru ? 'Повторить экзамен' : 'Retry mock',
       );
     } else if (!readinessAResult) {
       setNext(
         'Held-out readiness · A',
         ru
-          ? '60 ранее не показанных вопросов. Exam-only: ответы откроются только после завершения.'
+          ? '60 новых вопросов. Ответы и объяснения откроются после завершения попытки.'
           : '60 unseen questions. Exam-only: answers reveal only after completion.',
         readinessAHref,
         ru ? 'Начать' : 'Start',
@@ -656,13 +656,13 @@
       const taskId = readinessWeakTaskId || (taskRow && taskRow.dataset.taskId);
       const taskPct = readinessWeakTask ? Number(readinessWeakTask[1].pct || 0) : null;
       setNext(
-        ru ? `Remediation после Form ${form}` : `Remediate after Form ${form}`,
+        ru ? `Разбор ошибок по форме ${form}` : `Remediate after Form ${form}`,
         readinessWeakTask
           ? (ru
-              ? `Слабейший objective: ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Начните с Decision Map: rule → hinge → failure mode, затем подтвердите mastery на новых training-задачах. Следующая скрытая форма пока не расходуется.`
+              ? `Повторите тему ${taskId}. Найдите правило на карте решений, разберите ошибку и решите новые задачи. Следующая контрольная форма сохранена.`
               : `Weakest objective: ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Start with its Decision Map: rule → hinge → failure mode, then re-establish mastery on new training items. The next unseen form stays locked.`)
           : (ru
-              ? `Худший домен: D${domain}${Number.isFinite(domainPct) ? ` · ${domainPct}%` : ''}. Решите новые training-задачи и обновите mastery; следующая скрытая форма пока не расходуется.`
+              ? `Повторите раздел D${domain} и решите новые задачи. Следующая контрольная форма сохранена.`
               : `Weakest domain: D${domain}${Number.isFinite(domainPct) ? ` · ${domainPct}%` : ''}. Solve new training items and update mastery; the next unseen form stays locked.`),
         taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
         taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
@@ -672,7 +672,7 @@
       setNext(
         `Held-out readiness · ${form}`,
         ru
-          ? 'После remediation используйте следующую ранее не показанную форму.'
+          ? 'После разбора ошибок пройдите следующую контрольную форму с новыми вопросами.'
           : 'After remediation, use the next previously unseen form.',
         href,
         ru ? 'Проверить' : 'Check',
@@ -682,22 +682,22 @@
       const taskRow = readinessWeakTaskRow || taskRowForDomain(domain, false);
       const taskId = readinessWeakTaskId || (taskRow && taskRow.dataset.taskId);
       setNext(
-        ru ? 'Продолжить remediation' : 'Continue remediation',
+        ru ? 'Продолжить работу над ошибками' : 'Continue remediation',
         taskId
           ? (ru
-              ? `Все подготовленные held-out формы использованы без проходного результата. Последняя форма указывает на objective ${taskId}; продолжайте новые training-задачи через его Decision Map. Для новой независимой проверки нужен новый form.`
+              ? `Все контрольные формы пройдены, порог пока не достигнут. Повторите тему ${taskId} по карте решений. Для независимой проверки понадобится новая форма.`
               : `All prepared held-out forms were used without a passing result. The latest form points to objective ${taskId}; continue with new training items through its Decision Map. A new independent check requires a new form.`)
           : (ru
-              ? `Все подготовленные held-out формы использованы без проходного результата. Продолжайте training в D${domain}; для новой независимой проверки нужен новый form.`
+              ? `Все контрольные формы пройдены, порог пока не достигнут. Повторите раздел D${domain}. Для независимой проверки понадобится новая форма.`
               : `All prepared held-out forms were used without a passing result. Continue training in D${domain}; a new independent check requires a new form.`),
         taskRow ? `#${taskRow.id}` : `${guideHref}#domain-${domain}-material`,
         taskRow ? 'Decision Map' : (ru ? 'Материал' : 'Material'),
       );
     } else if (checked < 10) {
       setNext(
-        ru ? 'Подтвердить readiness evidence' : 'Complete readiness evidence',
+        ru ? 'Проверить практические навыки' : 'Complete readiness evidence',
         ru
-          ? `Held-out пройден. Осталось подтвердить практические критерии: ${checked} / 10.`
+          ? `Контрольная форма пройдена. Подтверждено практических критериев — ${checked} из 10.`
           : `Held-out check passed. Complete the practical evidence: ${checked} / 10.`,
         'preflight/architect-foundations.html',
         ru ? 'Завершить' : 'Complete',
@@ -706,7 +706,7 @@
       setNext(
         'CCAR-P · Professional',
         ru
-          ? 'Foundation mastery, labs, held-out readiness и evidence подтверждены.'
+          ? 'Все этапы подготовки Foundation завершены.'
           : 'Foundation mastery, labs, held-out readiness, and evidence are complete.',
         professionalHref,
         ru ? 'Открыть' : 'Open',
@@ -718,9 +718,9 @@
     const professionalStatus = document.getElementById('professional-stage-status');
     if (professionalStatus) {
       professionalStatus.textContent = professionalReady
-        ? (ru ? 'Foundation gate завершён.' : 'Foundation gate complete.')
+        ? (ru ? 'Подготовка Foundation завершена.' : 'Foundation gate complete.')
         : (ru
-          ? `Нужно mastery 30 / 30, cases 6 / 6, labs 4 / 4, held-out ≥720, evidence 10 / 10 и delayed retrieval для ранее слабых ответов. Сейчас: ${masteredCount} / 30, ${caseDone} / 6, ${labDone} / 4, ${readinessPassed ? 'held-out PASS' : 'held-out —'}, ${checked} / 10, retention pending ${retentionPendingCount}.`
+          ? `Освоено тем — ${masteredCount} из 30, кейсов — ${caseDone} из 6, работ — ${labDone} из 4. Контрольная форма ${readinessPassed ? "пройдена" : "ещё не пройдена"}. Подтверждено критериев — ${checked} из 10. Осталось повторить — ${retentionPendingCount}.`
           : `Requires mastery 30 / 30, cases 6 / 6, labs 4 / 4, held-out ≥720, evidence 10 / 10, and delayed retrieval for prior weak answers. Current: ${masteredCount} / 30, ${caseDone} / 6, ${labDone} / 4, ${readinessPassed ? 'held-out PASS' : 'held-out —'}, ${checked} / 10, retention pending ${retentionPendingCount}.`);
     }
     for (const id of ['professional-workspace-link']) {
@@ -755,14 +755,14 @@
         setNext(
           ru ? 'Продолжить попытку' : 'Resume attempt',
           ru
-            ? `Вы уже ответили на ${answered} из ${order.length}. Не начинайте новый сет поверх незавершённого.`
+            ? `Вы ответили на ${answered} из ${order.length}. Продолжите текущую попытку, чтобы сохранить ответы.`
             : `You already answered ${answered} of ${order.length}. Finish the current retrieval set before starting another.`,
           practiceHref,
           ru ? 'Продолжить' : 'Resume',
         );
       } else if (detail) {
         detail.textContent = ru
-          ? `Последняя попытка завершена · mastery ${masteredCount} / 30.`
+          ? `Попытка завершена. Освоено тем — ${masteredCount} из 30.`
           : `Last attempt complete · mastery ${masteredCount} / 30.`;
       }
     }
@@ -1078,7 +1078,7 @@
           ? 'Перед Form A выполните полный Professional training mock и подтвердите ≥720. Mock не расходует held-out вопросы.'
           : 'Before Form A, complete one full Professional training mock and demonstrate ≥720. The mock does not consume held-out items.',
         `${practiceHref}?mode=exam&length=full&focus=all&fresh=1`,
-        ru ? 'Запустить mock' : 'Run mock',
+        ru ? 'Начать пробный экзамен' : 'Run mock',
       );
     } else if (!mockPassed && !mockRemediated) {
       const domain = mockWeakDomain || '1';
@@ -1086,7 +1086,7 @@
       const taskId = mockWeakTaskId;
       const taskPct = mockWeakTask ? Number(mockWeakTask[1].pct || 0) : null;
       setNext(
-        ru ? 'Remediation после full mock' : 'Remediate after full mock',
+        ru ? 'Разбор пробного экзамена' : 'Remediate after full mock',
         taskId
           ? (ru
               ? `Mock: ${mockResult.score} / 1000. Слабейший objective ${taskId}${Number.isFinite(taskPct) ? ` · ${taskPct}%` : ''}. Откройте Decision Map: rule → hinge → failure mode, затем подтвердите mastery на новых сценариях.`
@@ -1099,12 +1099,12 @@
       );
     } else if (!mockPassed) {
       setNext(
-        ru ? 'Повторить full mock' : 'Retry full mock',
+        ru ? 'Повторный пробный экзамен' : 'Retry full mock',
         ru
           ? 'После новой study-работы повторите полный mock и подтвердите ≥720 перед Form A.'
           : 'After new study work, repeat the full mock and demonstrate ≥720 before Form A.',
         `${practiceHref}?mode=exam&length=full&focus=all&fresh=1`,
-        ru ? 'Повторить mock' : 'Retry mock',
+        ru ? 'Повторить экзамен' : 'Retry mock',
       );
     } else if (!readinessAResult) {
       setNext(
@@ -1133,7 +1133,7 @@
               ? '. Обновите mastery в этом домене; Form B пока не расходуется.'
               : '. Update mastery in this domain before consuming Form B.'));
       setNext(
-        ru ? 'Remediation после Form A' : 'Remediate after Form A',
+        ru ? 'Разбор ошибок по форме A' : 'Remediate after Form A',
         detail + (taskId
           ? (ru
               ? ` Начните с Decision Map ${taskId}: rule → hinge → failure mode.`
@@ -1170,7 +1170,7 @@
       );
     } else if (evidenceCount < 10) {
       setNext(
-        ru ? 'Подтвердить readiness evidence' : 'Complete readiness evidence',
+        ru ? 'Проверить практические навыки' : 'Complete readiness evidence',
         ru
           ? `Held-out пройден. Осталось подтвердить практические критерии: ${evidenceCount} / 10.`
           : `Held-out passed. Complete the practical evidence: ${evidenceCount} / 10.`,

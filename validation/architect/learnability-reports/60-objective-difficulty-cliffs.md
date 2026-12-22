@@ -280,16 +280,16 @@ Detects extreme objective-level readiness cliffs while using a deliberately wide
         6,
         6,
         1.237,
-        1.163,
-        -0.138
+        1.124,
+        -0.21
       ],
       [
         "1.4",
         9,
         2,
         1.494,
-        0.879,
-        -0.914
+        1.095,
+        -0.593
       ],
       [
         "1.5",
@@ -304,8 +304,8 @@ Detects extreme objective-level readiness cliffs while using a deliberately wide
         9,
         3,
         1.92,
-        2.238,
-        0.974
+        1.602,
+        -0.974
       ],
       [
         "2.1",
@@ -336,8 +336,8 @@ Detects extreme objective-level readiness cliffs while using a deliberately wide
         8,
         4,
         1.394,
-        2.043,
-        1.67
+        2.031,
+        1.639
       ],
       [
         "2.5",
@@ -416,24 +416,24 @@ Detects extreme objective-level readiness cliffs while using a deliberately wide
         7,
         4,
         1.444,
-        1.23,
-        -0.522
+        0.965,
+        -1.169
       ],
       [
         "4.2",
         9,
         2,
         1.402,
-        1.301,
-        -0.228
+        1.451,
+        0.111
       ],
       [
         "4.3",
         10,
         2,
         1.262,
-        1.518,
-        0.766
+        1.422,
+        0.479
       ],
       [
         "4.4",
@@ -472,8 +472,8 @@ Detects extreme objective-level readiness cliffs while using a deliberately wide
         6,
         6,
         1.063,
-        1.38,
-        0.994
+        1.343,
+        0.878
       ],
       [
         "5.3",
@@ -528,8 +528,8 @@ Detects extreme objective-level readiness cliffs while using a deliberately wide
         6,
         4,
         0.981,
-        1.283,
-        0.994
+        1.05,
+        0.227
       ],
       [
         "6.5",
@@ -552,8 +552,8 @@ Detects extreme objective-level readiness cliffs while using a deliberately wide
         7,
         2,
         1.204,
-        1.205,
-        0.002
+        1.109,
+        -0.197
       ],
       [
         "7.3",

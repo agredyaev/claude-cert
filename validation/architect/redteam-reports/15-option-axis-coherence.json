@@ -116,10 +116,8 @@
       ],
       "near_duplicate_option_pairs": 0,
       "near_duplicate_rate": 0.0,
-      "length_heterogeneity_rate": 0.0024,
-      "length_heterogeneity_sample": [
-        "p7-028"
-      ]
+      "length_heterogeneity_rate": 0.0,
+      "length_heterogeneity_sample": []
     }
   }
 }

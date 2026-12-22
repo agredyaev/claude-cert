@@ -37,16 +37,16 @@
       "forms": {
         "a": {
           "items": 63,
-          "mean_complexity": 2.093,
-          "z_vs_training": -0.043,
-          "decision_rate": 0.762,
+          "mean_complexity": 2.07,
+          "z_vs_training": -0.075,
+          "decision_rate": 0.73,
           "zero_constraint_family_rate": 0.032
         },
         "b": {
           "items": 63,
-          "mean_complexity": 2.137,
-          "z_vs_training": 0.021,
-          "decision_rate": 0.889,
+          "mean_complexity": 2.14,
+          "z_vs_training": 0.025,
+          "decision_rate": 0.873,
           "zero_constraint_family_rate": 0.063
         }
       }

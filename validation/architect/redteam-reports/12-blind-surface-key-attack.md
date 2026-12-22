@@ -1,12 +1,8 @@
 # 12-blind-surface-key-attack
 
-Status: **FAIL**
+Status: **PASS**
 
 Trains a content-blind option-style attacker on training and tries to guess held-out keys.
-
-## Findings
-
-- Professional: blind surface-only key attack scores 41.1% vs 25.0% chance (+16.1%).
 
 ## Metrics
 
@@ -51,9 +47,9 @@ Trains a content-blind option-style attacker on training and tries to guess held
   },
   "professional": {
     "heldout_single_answer_n": 95,
-    "accuracy": 0.4105,
+    "accuracy": 0.2842,
     "chance": 0.25,
-    "excess": 0.1605,
+    "excess": 0.0342,
     "feature_weights": [
       0.019,
       0.125,
@@ -72,12 +68,12 @@ Trains a content-blind option-style attacker on training and tries to guess held
     "per_form": {
       "a": {
         "n": 49,
-        "accuracy": 0.3469,
+        "accuracy": 0.2245,
         "chance": 0.25
       },
       "b": {
         "n": 46,
-        "accuracy": 0.4783,
+        "accuracy": 0.3478,
         "chance": 0.25
       }
     }

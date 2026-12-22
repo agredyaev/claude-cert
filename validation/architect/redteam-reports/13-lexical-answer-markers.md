@@ -48,16 +48,6 @@ Finds training answer-marker vocabulary and requires the skew to reproduce on he
     "heldout_validated_marker_count": 2,
     "validated_markers": [
       [
-        "against",
-        29,
-        16,
-        19,
-        3.6,
-        7,
-        5,
-        0.714
-      ],
-      [
         "does",
         8,
         5,
@@ -66,6 +56,16 @@ Finds training answer-marker vocabulary and requires the skew to reproduce on he
         7,
         5,
         0.714
+      ],
+      [
+        "against",
+        29,
+        16,
+        19,
+        3.6,
+        8,
+        5,
+        0.625
       ]
     ]
   }

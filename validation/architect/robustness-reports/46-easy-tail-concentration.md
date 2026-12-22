@@ -37,14 +37,14 @@ Checks that no readiness form is padded with a disproportionate share of structu
     "forms": {
       "a": {
         "items": 63,
-        "easy_items": 20,
-        "easy_share": 0.3175,
-        "median": 1.308
+        "easy_items": 21,
+        "easy_share": 0.3333,
+        "median": 1.284
       },
       "b": {
         "items": 63,
-        "easy_items": 11,
-        "easy_share": 0.1746,
+        "easy_items": 12,
+        "easy_share": 0.1905,
         "median": 1.398
       }
     },

@@ -1,8 +1,8 @@
 {
   "validators": 10,
-  "pass": 9,
+  "pass": 10,
   "warn": 0,
-  "fail": 1,
+  "fail": 0,
   "results": [
     {
       "validator": "11-semantic-heldout-leakage",
@@ -10,7 +10,7 @@
     },
     {
       "validator": "12-blind-surface-key-attack",
-      "status": "FAIL"
+      "status": "PASS"
     },
     {
       "validator": "13-lexical-answer-markers",

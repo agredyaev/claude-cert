@@ -98,9 +98,9 @@ Requires decision questions to contain real interacting constraints, not decorat
       ]
     },
     "readiness_a": {
-      "decision_items": 48,
-      "with_1plus_constraint_family": 0.9792,
-      "with_2plus_constraint_families": 0.8333,
+      "decision_items": 46,
+      "with_1plus_constraint_family": 0.9783,
+      "with_2plus_constraint_families": 0.8478,
       "thin_count": 4,
       "thin_sample": [
         "p1-018",
@@ -110,9 +110,9 @@ Requires decision questions to contain real interacting constraints, not decorat
       ]
     },
     "readiness_b": {
-      "decision_items": 56,
-      "with_1plus_constraint_family": 0.9286,
-      "with_2plus_constraint_families": 0.7679,
+      "decision_items": 55,
+      "with_1plus_constraint_family": 0.9273,
+      "with_2plus_constraint_families": 0.8,
       "thin_count": 6,
       "thin_sample": [
         "p1-049",

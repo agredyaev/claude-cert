@@ -72,14 +72,14 @@ Checks the learner route: diagnostic targeting, acquisition mastery, spaced rete
       "ok": true,
       "positions": [
         13794,
-        15543,
-        16093,
-        16982,
-        18476,
-        18916,
-        19315,
-        19992,
-        22234
+        15462,
+        16027,
+        16884,
+        18382,
+        18807,
+        19201,
+        19851,
+        22063
       ]
     },
     "professional": {
@@ -92,7 +92,7 @@ Checks the learner route: diagnostic targeting, acquisition mastery, spaced rete
         15373,
         15782,
         16326,
-        18466
+        18480
       ]
     }
   },

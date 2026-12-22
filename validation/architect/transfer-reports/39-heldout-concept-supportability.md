@@ -89,8 +89,8 @@ Checks that unseen readiness items are learnable from same-objective training wh
   },
   "professional": {
     "heldout_singles": 95,
-    "unsupported": 28,
-    "unsupported_rate": 0.2947,
+    "unsupported": 36,
+    "unsupported_rate": 0.3789,
     "ceiling": 0.08,
     "sample": [
       [
@@ -130,6 +130,18 @@ Checks that unseen readiness items are learnable from same-objective training wh
         0.094
       ],
       [
+        "p3-045",
+        "p3-071",
+        "a",
+        0.099
+      ],
+      [
+        "p3-085",
+        "p3-060",
+        "a",
+        0.107
+      ],
+      [
         "p3-075",
         "p3-052",
         "a",
@@ -140,6 +152,12 @@ Checks that unseen readiness items are learnable from same-objective training wh
         "p3-036",
         "a",
         0.087
+      ],
+      [
+        "p4-061",
+        "p4-021",
+        "a",
+        0.118
       ],
       [
         "p4-011",
@@ -164,6 +182,12 @@ Checks that unseen readiness items are learnable from same-objective training wh
         "p5-052",
         "a",
         0.116
+      ],
+      [
+        "p5-031",
+        "p5-057",
+        "a",
+        0.061
       ],
       [
         "p5-048",
@@ -196,6 +220,12 @@ Checks that unseen readiness items are learnable from same-objective training wh
         0.11
       ],
       [
+        "p7-028",
+        "p7-010",
+        "a",
+        0.118
+      ],
+      [
         "p7-026",
         "p7-012",
         "a",
@@ -215,9 +245,9 @@ Checks that unseen readiness items are learnable from same-objective training wh
       ],
       [
         "p1-071",
-        "p1-023",
+        "p1-029",
         "b",
-        0.08
+        0.076
       ],
       [
         "p1-061",
@@ -226,10 +256,22 @@ Checks that unseen readiness items are learnable from same-objective training wh
         0.111
       ],
       [
+        "p1-036",
+        "p1-017",
+        "b",
+        0.129
+      ],
+      [
         "p3-062",
         "p3-058",
         "b",
         0.105
+      ],
+      [
+        "p4-068",
+        "p4-040",
+        "b",
+        0.091
       ],
       [
         "p5-041",
@@ -250,6 +292,12 @@ Checks that unseen readiness items are learnable from same-objective training wh
         0.114
       ],
       [
+        "p5-013",
+        "p5-028",
+        "b",
+        0.11
+      ],
+      [
         "p6-034",
         "p6-020",
         "b",
@@ -265,13 +313,13 @@ Checks that unseen readiness items are learnable from same-objective training wh
     "forms": {
       "a": {
         "singles": 49,
-        "unsupported": 18,
-        "rate": 0.3673
+        "unsupported": 23,
+        "rate": 0.4694
       },
       "b": {
         "singles": 46,
-        "unsupported": 10,
-        "rate": 0.2174
+        "unsupported": 13,
+        "rate": 0.2826
       }
     }
   }

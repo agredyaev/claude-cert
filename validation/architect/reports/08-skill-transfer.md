@@ -105,12 +105,12 @@ Scenario judgment, decision-operator coverage in training/readiness, official Fo
     "heldout_operator_coverage": {
       "a": {
         "operator_counts": {
-          "best_most": 17,
-          "tradeoff": 20,
-          "first_next": 7,
-          "minimum_change": 7,
-          "before_after": 13,
-          "root_cause": 4
+          "best_most": 16,
+          "tradeoff": 19,
+          "first_next": 9,
+          "minimum_change": 8,
+          "before_after": 14,
+          "root_cause": 3
         },
         "operator_categories_present": 6,
         "root_or_minimum_count": 11,
@@ -123,14 +123,13 @@ Scenario judgment, decision-operator coverage in training/readiness, official Fo
       },
       "b": {
         "operator_counts": {
-          "minimum_change": 2,
-          "best_most": 26,
+          "minimum_change": 3,
+          "best_most": 23,
+          "first_next": 8,
           "before_after": 12,
-          "root_cause": 1,
-          "tradeoff": 20,
-          "first_next": 8
+          "tradeoff": 19
         },
-        "operator_categories_present": 6,
+        "operator_categories_present": 5,
         "root_or_minimum_count": 3,
         "floors": {
           "first_next": 4,

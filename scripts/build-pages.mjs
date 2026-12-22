@@ -369,25 +369,25 @@ function decisionProtocol(lang = 'en') {
   const ru = lang === 'ru';
   const rows = [
     ['01', ru ? 'Что именно спрашивают' : 'Question operator', ru
-      ? 'Сначала зафиксируйте оператор вопроса: FIRST/NEXT, BEST/MOST, root cause, before/after, minimum change или конечное состояние. Не отвечайте на соседний, более привычный вопрос.'
+      ? 'Уточните, что требуется. FIRST и NEXT спрашивают о порядке действий, BEST и MOST — о выборе лучшего варианта. Различайте причину сбоя, минимальное исправление и конечный результат.'
       : 'First lock the operator: FIRST/NEXT, BEST/MOST, root cause, before/after, minimum change, or final state. Do not answer the adjacent, more familiar question.',
-      ru ? 'answer the asked stage' : 'answer the asked stage'],
+      ru ? 'Этап решения' : 'answer the asked stage'],
     ['02', ru ? 'Решающее ограничение' : 'Decision hinge', ru
-      ? 'Найдите 1–2 факта, которые реально меняют выбор: риск, обратимость, зависимость, latency/cost, authorization, provenance, uncertainty или stakeholder evidence.'
+      ? 'Найдите один-два факта, от которых зависит решение. Проверьте стоимость, сроки, права доступа, обратимость действий и надёжность источников.'
       : 'Find the 1–2 facts that actually change the choice: risk, reversibility, dependency, latency/cost, authorization, provenance, uncertainty, or stakeholder evidence.',
-      ru ? 'constraint > generic best practice' : 'constraint > generic best practice'],
+      ru ? 'Условия задачи' : 'constraint > generic best practice'],
     ['03', ru ? 'Правило до вариантов' : 'Rule before choices', ru
-      ? 'До чтения вариантов сформулируйте governing rule одной фразой. Затем предскажите форму решения. Это блокирует угадывание по стилю и знакомой формулировке.'
+      ? 'До чтения вариантов сформулируйте правило одной фразой и предложите своё решение. Так меньше риск выбрать ответ из-за знакомой формулировки.'
       : 'State the governing rule in one sentence before reading the choices, then predict the shape of the solution. This blocks answer-style and wording recognition.',
-      ru ? 'predict first' : 'predict first'],
+      ru ? 'Свой ответ' : 'predict first'],
     ['04', ru ? 'Сравнение двух финалистов' : 'Compare the final two', ru
-      ? 'Если два варианта технически работают, назовите, какой constraint каждый удовлетворяет или нарушает. Предпочитайте root cause вместо workaround, enforcement вместо prompt-only guidance и минимально достаточную архитектуру вместо лишней сложности.'
+      ? 'Если подходят два решения, проверьте каждое по условиям задачи. Какое устраняет причину сбоя? Где система гарантирует соблюдение запрета? Можно ли обойтись меньшим числом компонентов?'
       : 'If two options can technically work, name the constraint each satisfies or violates. Prefer root cause over workaround, enforcement over prompt-only guidance, and the minimally sufficient architecture over unnecessary complexity.',
-      ru ? 'reject by reason' : 'reject by reason'],
+      ru ? 'Проверка вариантов' : 'reject by reason'],
     ['05', ru ? 'Тип ошибки' : 'Classify the miss', ru
-      ? 'После ошибки пометьте только причину: knowledge gap, operator/stage miss, decision-hinge miss, distractor/trap или current-vs-snapshot confusion. Повторяйте именно этот слой, а не весь домен.'
+      ? 'Определите, что помешало ответить. Возможно, вы не знали правило, перепутали этапы, упустили ограничение или опирались на устаревшие сведения. Повторите эту тему и решите новую задачу.'
       : 'After a miss, tag only the cause: knowledge gap, operator/stage miss, decision-hinge miss, distractor/trap, or current-vs-snapshot confusion. Restudy that layer, not the whole domain.',
-      ru ? 'targeted remediation' : 'targeted remediation'],
+      ru ? 'Работа над ошибками' : 'targeted remediation'],
   ];
   return `
     <div class="decision-protocol">
@@ -565,7 +565,7 @@ function objectiveReasoningDetails(task, decisionMap, lang = 'en') {
       <summary>Primary Decision Map · ${ruleIds}${trapIds ? ` · ${trapIds}` : ''}</summary>
       <div class="objective-reasoning-grid">
         <div>
-          <span class="training-panel-label">${ru ? 'Правила и hinges' : 'Rules and hinges'}</span>
+          <span class="training-panel-label">${ru ? 'Правила и условия выбора' : 'Rules and hinges'}</span>
           <ul>${ruleRows}</ul>
         </div>
         <div>
@@ -620,7 +620,7 @@ function professionalDashboard(blueprint, ontology, lang = 'en') {
   }).join('');
 
   const methodRows = [
-    ['01', 'Diagnostic', ru ? 'Короткая смешанная попытка без подсказок.' : 'Short mixed attempt with no answer reveal.', `${practice}?mode=exam&length=quick`, ru ? 'Начать' : 'Start'],
+    ['01', ru ? 'Диагностика' : 'Diagnostic', ru ? 'Короткая смешанная попытка без подсказок.' : 'Short mixed attempt with no answer reveal.', `${practice}?mode=exam&length=quick`, ru ? 'Начать' : 'Start'],
     ['02', ru ? 'Материал' : 'Study', ru ? 'Закрывать только обнаруженные пробелы по objective.' : 'Close only the diagnosed objective gaps.', guide, ru ? 'Открыть' : 'Open'],
     ['03', 'Retrieval', ru ? 'Сценарные задачи с self-explanation перед rationale.' : 'Scenario tasks with self-explanation before rationale.', `${practice}?mode=study&length=quick`, ru ? 'Практика' : 'Practice'],
     ['04', 'Capstone', ru ? '9 архитектурных artifacts + 5 failure injections.' : '9 architecture artifacts + 5 failure injections.', capstone, ru ? 'Работа' : 'Work', 'professional-capstone-link'],
@@ -692,11 +692,11 @@ function professionalDashboard(blueprint, ontology, lang = 'en') {
       <div class="material-list">
         <a href="${guide}"><strong>Professional guide</strong><span>${ru ? '7 доменов, 38 objectives, decision rules и architecture patterns.' : '7 domains, 38 objectives, decision rules, and architecture patterns.'}</span></a>
         <a href="${capstone}"><strong>Professional capstone</strong><span>${ru ? '9 artifacts + 5 stress tests на одной end-to-end системе.' : '9 artifacts + 5 stress tests on one end-to-end system.'}</span></a>
-        <a href="${decisionMap}"><strong>Decision Map</strong><span>${ru ? '18 decision rules + 15 trap families для архитектурного reasoning.' : '18 decision rules + 15 trap families for architecture reasoning.'}</span></a>
+        <a href="${decisionMap}"><strong>Decision Map</strong><span>${ru ? '18 правил выбора архитектуры и 15 типичных ловушек.' : '18 decision rules + 15 trap families for architecture reasoning.'}</span></a>
         <a href="${bank}"><strong>${ru ? 'Банк вопросов' : 'Question bank'}</strong><span>${ru ? 'Сценарные задачи, варианты и rationale.' : 'Scenario tasks, choices, and rationale.'}</span></a>
         <a href="${readinessA}"><strong>Held-out readiness A</strong><span>${ru ? 'Первая независимая форма: 63 unseen questions.' : 'First independent 63-question unseen form.'}</span></a>
         <a href="${readinessB}"><strong>Held-out readiness B</strong><span>${ru ? 'Вторая непересекающаяся форма после remediation.' : 'Second non-overlapping form after remediation.'}</span></a>
-        <a href="score-report.html"><strong>Score report</strong><span>${ru ? 'Привязать официальный результат к слабым objectives.' : 'Map an official result to weak objectives.'}</span></a>
+        <a href="score-report.html"><strong>Score report</strong><span>${ru ? 'Определите темы для повторения по официальному отчёту.' : 'Map an official result to weak objectives.'}</span></a>
       </div>
     </section>
 
@@ -711,7 +711,7 @@ function professionalDashboard(blueprint, ontology, lang = 'en') {
       <div>
         <span class="training-panel-label">${ru ? 'Готовность' : 'Readiness'}</span>
         <strong id="professional-ready-status">${ru ? 'Не подтверждена' : 'Not demonstrated'}</strong>
-        <span id="professional-ready-detail">${ru ? 'Нужно mastery, capstone, held-out и evidence.' : 'Requires mastery, capstone, held-out, and evidence.'}</span>
+        <span id="professional-ready-detail">${ru ? 'Освойте темы, завершите итоговый проект, пройдите контрольную форму и подтвердите результаты.' : 'Requires mastery, capstone, held-out, and evidence.'}</span>
       </div>
     </section>
   </main>`;
@@ -764,15 +764,15 @@ function trainingDashboard(blueprint, ontology, lang = 'en') {
   }).join('');
 
   const pathSteps = [
-    ['01', 'Diagnostic', ru ? '20 смешанных вопросов без подсказок.' : '20 mixed questions with no answer reveal.', `${practice}?mode=exam&length=quick`, ru ? 'Начать' : 'Start'],
+    ['01', ru ? 'Диагностика' : 'Diagnostic', ru ? '20 смешанных вопросов без подсказок.' : '20 mixed questions with no answer reveal.', `${practice}?mode=exam&length=quick`, ru ? 'Начать' : 'Start'],
     ['02', ru ? 'Материал' : 'Study', ru ? 'Читать только то, что закрывает выявленный пробел.' : 'Read only what closes a diagnosed gap.', guide, ru ? 'Открыть' : 'Open'],
-    ['03', ru ? 'Извлечение из памяти' : 'Retrieval', ru ? 'Короткие weighted drills с rationale каждого варианта.' : 'Short weighted drills with rationale for every option.', `${practice}?mode=study&length=quick`, ru ? 'Практика' : 'Practice'],
-    ['04', 'Scenario transfer', ru ? '6 официальных scenario families · 18 открытых архитектурных задач.' : '6 official scenario families · 18 open architecture decisions.', casesHref, ru ? 'Кейсы' : 'Cases', 'training-cases-link'],
-    ['05', 'Hands-on', ru ? '4 задания с deliverable и acceptance criteria.' : 'Four builds with deliverables and acceptance criteria.', labsHref, ru ? 'Лабораторные' : 'Labs', 'training-labs-link'],
+    ['03', ru ? 'Извлечение из памяти' : 'Retrieval', ru ? 'Короткие тренировки с разбором каждого варианта ответа.' : 'Short weighted drills with rationale for every option.', `${practice}?mode=study&length=quick`, ru ? 'Практика' : 'Practice'],
+    ['04', ru ? 'Разбор кейсов' : 'Scenario transfer', ru ? '18 открытых архитектурных задач по шести типам сценариев из программы экзамена.' : '6 official scenario families · 18 open architecture decisions.', casesHref, ru ? 'Кейсы' : 'Cases', 'training-cases-link'],
+    ['05', ru ? 'Практические работы' : 'Hands-on', ru ? '4 задания с описанием результата и критериями проверки.' : 'Four builds with deliverables and acceptance criteria.', labsHref, ru ? 'Лабораторные' : 'Labs', 'training-labs-link'],
     ['06', ru ? 'Интервальное повторение' : 'Spaced review', ru ? 'Возвращаться к ошибкам по расписанию, а не сразу подряд.' : 'Return to misses on schedule instead of massed repetition.', `${practice}?mode=study&focus=misses`, ru ? 'Повторить' : 'Review', 'training-misses-link'],
-    ['07', 'Full mock', '60 / 120', `${practice}?mode=exam&length=full`, ru ? 'Запустить' : 'Run'],
-    ['08', 'Held-out readiness', ru ? '60 ранее не показанных вопросов. Forms A/B/C расходуются только после remediation.' : '60 unseen questions. Forms A/B/C are consumed only after remediation.', readinessA, ru ? 'Проверить' : 'Check', 'training-readiness-link'],
-    ['09', ru ? 'Подтверждение' : 'Evidence', ru ? 'Mastery 30/30 + cases 6/6 + labs 4/4 + held-out pass + объяснённые ошибки.' : 'Mastery 30/30 + cases 6/6 + labs 4/4 + held-out pass + explained misses.', 'preflight/architect-foundations.html', ru ? 'Завершить' : 'Complete', 'training-evidence-link'],
+    ['07', ru ? 'Пробный экзамен' : 'Full mock', ru ? '60 вопросов за 120 минут' : '60 / 120', `${practice}?mode=exam&length=full`, ru ? 'Запустить' : 'Run'],
+    ['08', ru ? 'Проверка готовности' : 'Held-out readiness', ru ? 'В каждой из форм A, B и C по 60 новых вопросов. Между попытками разберите ошибки.' : '60 unseen questions. Forms A/B/C are consumed only after remediation.', readinessA, ru ? 'Проверить' : 'Check', 'training-readiness-link'],
+    ['09', ru ? 'Подтверждение' : 'Evidence', ru ? 'Освойте 30 тем, разберите 6 кейсов, выполните 4 работы, пройдите контрольную форму и объясните ошибки.' : 'Mastery 30/30 + cases 6/6 + labs 4/4 + held-out pass + explained misses.', 'preflight/architect-foundations.html', ru ? 'Завершить' : 'Complete', 'training-evidence-link'],
   ];
 
   const methodRows = pathSteps.map(([n, title, copy, href, action, id]) => `
@@ -798,8 +798,8 @@ function trainingDashboard(blueprint, ontology, lang = 'en') {
         <div class="study-status-metrics">
           <span><b id="training-mastered">0 / 30</b> ${ru ? 'освоено' : 'mastered'}</span>
           <span><b id="training-misses">0</b> ${ru ? 'повторить' : 'due'}</span>
-          <span><b id="training-cases-stat">0 / 6</b> cases</span>
-          <span><b id="training-labs-stat">0 / 4</b> labs</span>
+          <span><b id="training-cases-stat">0 / 6</b> ${ru ? "кейсов" : "cases"}</span>
+          <span><b id="training-labs-stat">0 / 4</b> ${ru ? "работ" : "labs"}</span>
         </div>
       </div>
 
@@ -818,7 +818,7 @@ function trainingDashboard(blueprint, ontology, lang = 'en') {
       <div class="training-section-head">
         <div>
           <span class="training-panel-label">${ru ? 'Прогресс' : 'Progress'}</span>
-          <h2 id="objective-map-title">30 task statements</h2>
+          <h2 id="objective-map-title">${ru ? '30 тем' : '30 task statements'}</h2>
         </div>
       </div>
       <div class="objective-domains">${objectiveMap}</div>
@@ -832,14 +832,14 @@ function trainingDashboard(blueprint, ontology, lang = 'en') {
         </div>
       </div>
       <div class="material-list">
-        <a href="${guide}"><strong>${ru ? 'Foundation guide' : 'Foundation guide'}</strong><span>${ru ? 'Теория, decision rules, worked examples, domain notes.' : 'Theory, decision rules, worked examples, domain notes.'}</span></a>
+        <a href="${guide}"><strong>${ru ? 'Руководство Foundation (EN)' : 'Foundation guide'}</strong><span>${ru ? 'Теория, правила выбора и примеры решений по разделам.' : 'Theory, decision rules, worked examples, domain notes.'}</span></a>
         <a href="practical/scenario-en.html"><strong>${ru ? 'Сценарный экзамен (EN)' : 'Timed scenario exam'}</strong><span>${ru ? '4 из 6 кейсов · 60 связанных вопросов · 120 минут.' : '4 of 6 cases · 60 linked questions · 120 minutes.'}</span></a>
-        <a href="${casesHref}"><strong>Scenario cases</strong><span>${ru ? '6 official scenario families · письменное reasoning + rubric.' : '6 official scenario families · written reasoning + rubric.'}</span></a>
-        <a href="${labsHref}"><strong>Hands-on labs</strong><span>${ru ? '4 практических задания с acceptance criteria.' : 'Four practical builds with acceptance criteria.'}</span></a>
-        <a href="${decisionMap}"><strong>Decision Map</strong><span>${ru ? '18 decision rules + 15 trap families для архитектурного reasoning.' : '18 decision rules + 15 trap families for architecture reasoning.'}</span></a>
-        <a href="${bank}"><strong>${ru ? 'Банк вопросов' : 'Question bank'}</strong><span>${ru ? 'Поиск по task statement, варианты и rationale.' : 'Browse task statements, options, and rationale.'}</span></a>
-        <a href="cheatsheet/${lang}.html"><strong>Cheatsheet</strong><span>${ru ? 'Краткое повторение decision rules.' : 'Compact review of decision rules.'}</span></a>
-        <a href="score-report.html"><strong>Score report</strong><span>${ru ? 'Привязать официальный результат к слабым objectives.' : 'Map an official score report to weak objectives.'}</span></a>
+        <a href="${casesHref}"><strong>Scenario cases</strong><span>${ru ? 'Сформулируйте решение для каждого из шести кейсов и сверьтесь с критериями.' : '6 official scenario families · written reasoning + rubric.'}</span></a>
+        <a href="${labsHref}"><strong>Hands-on labs</strong><span>${ru ? '4 практических задания с критериями проверки.' : 'Four practical builds with acceptance criteria.'}</span></a>
+        <a href="${decisionMap}"><strong>Decision Map</strong><span>${ru ? '18 правил выбора архитектуры и 15 типичных ловушек.' : '18 decision rules + 15 trap families for architecture reasoning.'}</span></a>
+        <a href="${bank}"><strong>${ru ? 'Банк вопросов' : 'Question bank'}</strong><span>${ru ? 'Поиск по темам и объяснения ко всем вариантам ответа.' : 'Browse task statements, options, and rationale.'}</span></a>
+        <a href="cheatsheet/${lang}.html"><strong>Cheatsheet</strong><span>${ru ? 'Краткое повторение правил выбора решения.' : 'Compact review of decision rules.'}</span></a>
+        <a href="score-report.html"><strong>Score report</strong><span>${ru ? 'Определите темы для повторения по официальному отчёту.' : 'Map an official score report to weak objectives.'}</span></a>
       </div>
     </section>
 
@@ -854,10 +854,10 @@ function trainingDashboard(blueprint, ontology, lang = 'en') {
       <div>
         <span class="training-panel-label">CCAR-P</span>
         <strong>Professional</strong>
-        <span id="professional-stage-status">${ru ? 'Откроется после Foundation mastery.' : 'Unlocks after Foundation mastery.'}</span>
+        <span id="professional-stage-status">${ru ? 'Откроется после завершения Foundation.' : 'Unlocks after Foundation mastery.'}</span>
       </div>
       <div class="training-stage-actions">
-        <a class="training-btn disabled" id="professional-workspace-link" aria-disabled="true" href="${ru ? 'professional-ru.html' : 'professional.html'}">${ru ? 'Открыть workspace' : 'Open workspace'}</a>
+        <a class="training-btn disabled" id="professional-workspace-link" aria-disabled="true" href="${ru ? 'professional-ru.html' : 'professional.html'}">${ru ? 'Перейти к подготовке' : 'Open workspace'}</a>
       </div>
     </section>
   </main>`;

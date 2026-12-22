@@ -30,15 +30,15 @@ Removes the scenario and tries to recover held-out keys from question wording al
     }
   },
   "professional": {
-    "items": 40,
-    "accuracy": 0.3,
+    "items": 39,
+    "accuracy": 0.2564,
     "random_baseline": 0.25,
-    "excess": 0.05,
+    "excess": 0.0064,
     "ceiling_excess": 0.1,
     "per_form": {
       "a": {
-        "n": 21,
-        "accuracy": 0.3333
+        "n": 20,
+        "accuracy": 0.25
       },
       "b": {
         "n": 19,

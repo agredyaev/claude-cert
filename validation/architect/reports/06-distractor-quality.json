@@ -1,10 +1,8 @@
 {
   "validator": "06-distractor-quality",
-  "status": "FAIL",
+  "status": "PASS",
   "summary": "Anti-slop and distractor gate across training and held-out readiness: answer cues, option-shape balance, and final-pair plausibility.",
-  "findings": [
-    "Professional readiness B: stem-overlap answer cue is 39.1%; ceiling 39%."
-  ],
+  "findings": [],
   "metrics": {
     "foundation": {
       "single_answer_positions": {
@@ -1613,14 +1611,18 @@
       "heldout_form_quality": {
         "a": {
           "single_answer_items": 49,
-          "correct_unique_longest_rate": 0.204,
-          "correct_unique_shortest_rate": 0.245,
-          "correct_highest_stem_overlap_rate": 0.286,
-          "categorical_wrong_minus_correct": 0.034,
-          "cartoonish_wrong_rate": 0.082,
-          "weak_final_pair_rate_lt_0_10": 0.143,
-          "surface_plausible_ge_2_rate": 0.98,
+          "correct_unique_longest_rate": 0.184,
+          "correct_unique_shortest_rate": 0.224,
+          "correct_highest_stem_overlap_rate": 0.265,
+          "categorical_wrong_minus_correct": 0.014,
+          "cartoonish_wrong_rate": 0.068,
+          "weak_final_pair_rate_lt_0_10": 0.163,
+          "surface_plausible_ge_2_rate": 1.0,
           "weak_final_pair_items": [
+            {
+              "id": "p3-045",
+              "nearest_wrong_jaccard": 0.062
+            },
             {
               "id": "p5-048",
               "nearest_wrong_jaccard": 0.074
@@ -1647,15 +1649,10 @@
             },
             {
               "id": "p7-028",
-              "nearest_wrong_jaccard": 0.077
+              "nearest_wrong_jaccard": 0.0
             }
           ],
-          "low_surface_plausibility_items": [
-            {
-              "id": "p7-028",
-              "plausible_wrong_options": 1
-            }
-          ],
+          "low_surface_plausibility_items": [],
           "cartoonish_items": [
             "p1-006",
             "p1-030",
@@ -1663,28 +1660,25 @@
             "p2-040",
             "p2-024",
             "p3-029",
-            "p3-045",
             "p5-023",
-            "p5-031",
             "p5-048",
             "p6-045",
             "p7-030"
           ],
           "stem_overlap_cue_items": [
             "p1-020",
-            "p3-045",
             "p3-083",
-            "p3-085",
             "p3-067",
             "p3-075",
             "p3-051",
-            "p4-061",
             "p4-011",
+            "p5-031",
             "p5-022",
             "p5-030",
             "p6-021",
             "p6-013",
-            "p6-006"
+            "p6-006",
+            "p7-028"
           ],
           "length_cue_items": [
             "p1-006",
@@ -1693,11 +1687,9 @@
             "p1-052",
             "p2-037",
             "p2-040",
-            "p3-045",
             "p3-067",
             "p3-075",
             "p3-051",
-            "p4-061",
             "p4-011",
             "p4-002",
             "p5-031",
@@ -1713,17 +1705,21 @@
         },
         "b": {
           "single_answer_items": 46,
-          "correct_unique_longest_rate": 0.217,
-          "correct_unique_shortest_rate": 0.174,
-          "correct_highest_stem_overlap_rate": 0.391,
-          "categorical_wrong_minus_correct": 0.043,
-          "cartoonish_wrong_rate": 0.072,
-          "weak_final_pair_rate_lt_0_10": 0.196,
+          "correct_unique_longest_rate": 0.152,
+          "correct_unique_shortest_rate": 0.217,
+          "correct_highest_stem_overlap_rate": 0.283,
+          "categorical_wrong_minus_correct": 0.087,
+          "cartoonish_wrong_rate": 0.065,
+          "weak_final_pair_rate_lt_0_10": 0.217,
           "surface_plausible_ge_2_rate": 1.0,
           "weak_final_pair_items": [
             {
               "id": "p1-071",
-              "nearest_wrong_jaccard": 0.043
+              "nearest_wrong_jaccard": 0.05
+            },
+            {
+              "id": "p1-028",
+              "nearest_wrong_jaccard": 0.083
             },
             {
               "id": "p1-012",
@@ -1732,6 +1728,10 @@
             {
               "id": "p3-005",
               "nearest_wrong_jaccard": 0.095
+            },
+            {
+              "id": "p4-068",
+              "nearest_wrong_jaccard": 0.077
             },
             {
               "id": "p5-055",
@@ -1743,15 +1743,11 @@
             },
             {
               "id": "p5-001",
-              "nearest_wrong_jaccard": 0.053
-            },
-            {
-              "id": "p5-013",
-              "nearest_wrong_jaccard": 0.083
+              "nearest_wrong_jaccard": 0.0
             },
             {
               "id": "p6-014",
-              "nearest_wrong_jaccard": 0.04
+              "nearest_wrong_jaccard": 0.062
             },
             {
               "id": "p7-018",
@@ -1761,7 +1757,6 @@
           "low_surface_plausibility_items": [],
           "cartoonish_items": [
             "p1-049",
-            "p1-036",
             "p2-018",
             "p2-050",
             "p3-062",
@@ -1773,37 +1768,31 @@
           ],
           "stem_overlap_cue_items": [
             "p1-049",
-            "p1-028",
-            "p1-036",
             "p1-062",
             "p1-012",
             "p2-052",
             "p2-029",
+            "p2-047",
             "p3-034",
             "p3-059",
-            "p4-068",
-            "p4-018",
             "p5-008",
             "p5-042",
-            "p5-001",
-            "p5-013",
             "p6-014",
             "p6-002",
             "p6-047"
           ],
           "length_cue_items": [
-            "p1-036",
+            "p1-028",
             "p2-044",
-            "p2-047",
             "p3-069",
             "p3-059",
             "p3-061",
             "p3-021",
             "p4-024",
-            "p4-068",
             "p4-025",
             "p5-041",
             "p5-055",
+            "p5-001",
             "p5-013",
             "p6-037",
             "p6-002",

@@ -74,27 +74,12 @@
       "warnings": [],
       "review_queue": [
         {
-          "id": "p2-047",
-          "severity": "review",
-          "reason": "Correct option is a strong length outlier versus distractors."
-        },
-        {
-          "id": "p5-013",
-          "severity": "review",
-          "reason": "Correct option is a strong length outlier versus distractors."
-        },
-        {
           "id": "p6-040",
           "severity": "review",
           "reason": "Correct option is a strong length outlier versus distractors."
         },
         {
           "id": "p7-023",
-          "severity": "review",
-          "reason": "Correct option is a strong length outlier versus distractors."
-        },
-        {
-          "id": "p7-028",
           "severity": "review",
           "reason": "Correct option is a strong length outlier versus distractors."
         }
@@ -107,19 +92,16 @@
         "repeated_leadins": [],
         "exact_duplicate_stem_groups": [],
         "lexical_giveaway_items": 0,
-        "absolute_word_wrong": 200,
-        "absolute_word_correct": 75,
-        "absolute_word_wrong_rate": 0.1591,
-        "absolute_word_correct_rate": 0.122,
-        "correct_wrong_mean_length_ratio": 0.984,
+        "absolute_word_wrong": 194,
+        "absolute_word_correct": 73,
+        "absolute_word_wrong_rate": 0.1543,
+        "absolute_word_correct_rate": 0.1187,
+        "correct_wrong_mean_length_ratio": 0.983,
         "correct_is_longest_rate": 0.3158,
-        "correct_is_shortest_rate": 0.3344,
+        "correct_is_shortest_rate": 0.3437,
         "strong_correct_length_outliers": [
-          "p2-047",
-          "p5-013",
           "p6-040",
-          "p7-023",
-          "p7-028"
+          "p7-023"
         ],
         "answer_position_counts": {
           "B": 88,
@@ -128,7 +110,7 @@
           "C": 76
         },
         "meta_option_items": [],
-        "review_queue_size": 5
+        "review_queue_size": 2
       }
     }
   }

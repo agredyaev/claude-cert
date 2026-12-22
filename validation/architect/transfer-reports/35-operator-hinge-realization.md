@@ -35,8 +35,8 @@ Checks that FIRST/NEXT/root-cause/minimum-change operators change the decision r
   },
   "professional": {
     "eligible_items": 32,
-    "realized_items": 20,
-    "rate": 0.625,
+    "realized_items": 21,
+    "rate": 0.6562,
     "floor": 0.62,
     "weak_sample": [
       "p2-036",
@@ -46,7 +46,6 @@ Checks that FIRST/NEXT/root-cause/minimum-change operators change the decision r
       "p4-025",
       "p4-035",
       "p4-037",
-      "p5-001",
       "p5-028",
       "p6-005",
       "p6-018",

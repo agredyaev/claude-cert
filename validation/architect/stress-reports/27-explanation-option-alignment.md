@@ -124,9 +124,9 @@ Checks that feedback explains the option actually selected instead of drifting i
     ]
   },
   "professional": {
-    "evaluated_explanations": 1869,
-    "misaligned_count": 16,
-    "rate": 0.0086,
+    "evaluated_explanations": 1868,
+    "misaligned_count": 17,
+    "rate": 0.0091,
     "sample": [
       [
         "p1-009",
@@ -193,6 +193,12 @@ Checks that feedback explains the option actually selected instead of drifting i
         "C",
         0.0,
         0.167
+      ],
+      [
+        "p5-013",
+        "B",
+        0.0,
+        0.188
       ],
       [
         "p5-015",
