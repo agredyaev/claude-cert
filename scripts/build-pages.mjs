@@ -271,7 +271,7 @@ function foundationLabsPage(lang = 'en') {
       ? 'Отмечайте лабораторную только после проверки deliverable по всем критериям. Чтение примера не считается выполнением.'
       : 'Mark a lab complete only after checking the deliverable against every criterion. Reading an example does not count.'}</p>
     <div class="labs-grid">${cards}</div>
-    <p class="labs-reference"><a href="${guide}#practical-exercises">${ru ? 'Материал и примеры в Foundation guide' : 'Reference material and examples in the Foundation guide'}</a></p>
+    <p class="labs-reference"><a href="${guide}#hands-on-labs">${ru ? 'Материал и примеры в Foundation guide' : 'Reference material and examples in the Foundation guide'}</a></p>
   </main>`;
 }
 
@@ -1628,7 +1628,7 @@ async function buildGuides() {
     headingSlug = createSlugger();
     anchorLabel = ui.anchor;
     pageHref = `guides/${l.output}.html`;
-    const html = marked.parse(md);
+    const html = marked.parse(md).replace(/<a href="#/g, () => '<a href="' + pageHref + '#');
     const out = path.join(DOCS, 'guides', `${l.output}.html`);
     await ensureDir(path.dirname(out));
     // A guide reader has exactly one matching practice exam, so its bank is
@@ -1977,4 +1977,4 @@ async function main() {
   console.log('docs/ built');
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+await main();

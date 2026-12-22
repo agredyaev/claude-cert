@@ -17,6 +17,8 @@ For each objective:
 
 ## Exam facts
 
+**Legacy practice format.** The table and domain weights below describe the older 63-item practice bank. For the December format use the [70-question practice form](practical/professional-dec2026-mock-a.html).
+
 | Parameter | Official detail |
 |---|---|
 | Exam code | **CCAR-P** |
@@ -50,7 +52,7 @@ The **Professional Exam Guide** defines scope. Current product details below are
 | 6. Stakeholder Communication & Lifecycle Management | **14%** | Lead discovery, explain trade-offs, document decisions, align SLAs, and manage feedback throughout the lifecycle. |
 | 7. Developer Productivity & Operational Enablement | **7%** | Configure Claude tooling for teams and improve development, debugging, and operational workflows. |
 
-Take these seven domains from the official exam guide only. Published prep pages describe the Architect exam as five domains and 60 questions, which is the Foundations shape, not the seven-domain 63-item Professional blueprint — never let an outside blueprint replace this one.
+These seven domains organize the legacy exercises. Use the December guide for current Professional exam planning. Foundations has its own five-domain blueprint.
 
 Integration carries the largest individual weight, but the exam is deliberately broad. Domains 1, 3, and 4 account for 52% together; Domains 5 and 6 add the governance and organizational judgment that separates this track from a purely technical implementation exam.
 
@@ -627,7 +629,7 @@ This mirrors the judgment the Professional blueprint rewards.
 
 Practice mixed architecture questions under the 120-minute limit. Include multiple-response items and force yourself to verify the requested number of selections. Review misses by failure type, not just topic: overlooked constraint, weak trade-off, unsafe default, confused metric, or incomplete lifecycle thinking.
 
-Use the [practice engine](#ravn-practice-exam) in **exam mode** for the timed run, then re-run the same domains in **study mode** to read the rationale for every option you got wrong — including why the distractor you picked was attractive.
+Use the [practice engine](#practice-engine) in **exam mode** for the timed run, then re-run the same domains in **study mode** to read the rationale for every option you got wrong — including why the distractor you picked was attractive.
 
 ## Exam Decision Framework
 
@@ -665,7 +667,7 @@ You are ready when you can do all of the following without notes:
 - Map major safety and compliance risks to enforceable controls and evidence
 - Communicate the same decision to executives, engineers, security, and operations
 - Define rollout, monitoring, incident, feedback, iteration, and ownership plans
-- Complete 63 mixed-format practice items within 120 minutes — the [practice engine](#ravn-practice-exam) in exam mode is one way to rehearse this
+- Complete 63 mixed-format practice items within 120 minutes — the [practice engine](#practice-engine) in exam mode is one way to rehearse this
 
 ## Resources
 

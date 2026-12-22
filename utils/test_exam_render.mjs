@@ -16,10 +16,31 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+// Generated pages are absent from a clean checkout. Build the fixtures before
+// checking the dashboard and the rendered practice links.
+if (!fs.existsSync(path.join(ROOT, 'docs/index.html'))) {
+  await import('../scripts/build-pages.mjs');
+}
+
 let failures = 0;
 function check(name, cond, detail = '') {
   if (cond) { console.log(`  ok   ${name}`); }
   else { console.log(`  FAIL ${name}${detail ? ' — ' + detail : ''}`); failures++; }
+}
+
+for (const lang of ['en', 'ru']) {
+  const page = name => fs.readFileSync(path.join(ROOT, 'docs', name), 'utf8');
+  const labs = page('labs/foundation-' + lang + '.html');
+  const guide = page('guides/' + lang + '.html');
+  check('Lab link resolves in ' + lang, labs.includes('guides/' + lang + '.html#hands-on-labs') && guide.includes('id="hands-on-labs"'));
+  const name = 'guides/professional-' + lang + '.html';
+  const prof = page(name);
+  for (const id of ['practice-engine', 'the-highest-value-failure-mode-mitigation-over-structural-fix']) {
+    check('Professional guide target ' + id + ' in ' + lang,
+      prof.includes(name + '#' + id) && prof.includes('id="' + id + '"'));
+  }
+  check('No guide links resolve against the site root in ' + lang,
+    !/<a\b[^>]*href="#/.test(prof) && !/<a\b[^>]*href="#/.test(guide));
 }
 
 // Stub DOM: only what init(), renderQuestion() and showSummary() touch.
